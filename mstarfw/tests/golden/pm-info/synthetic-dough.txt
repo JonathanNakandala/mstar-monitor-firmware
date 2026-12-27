@@ -1,0 +1,33 @@
+exit=1
+--stdout--
+<TMP>/synthetic-dough.bin: 2 PM bank(s)
+  [WARN] no-key-range: bank 0: discovery found no key-shaped material and no other bank carries a mask; `pm extract` refuses this image because the key could end up in the file [I]
+  [WARN] no-key-range: bank 1: discovery found no key-shaped material and no other bank carries a mask; `pm extract` refuses this image because the key could end up in the file [I]
+hashes are of the released (masked) 64 KiB bank view, never of a key range or an unreleased bank-1 span; bank 0 code address c is flash 0x10080+c, bank 1 is 0x20080+c
+
+Banks
+bank  flash window     code end  released sha12  key masked ranges
+0     0x10080-0x20000  0xff80    22d46313f122    none known
+1     0x20080-0x30000  0xff80    22d46313f122    none known
+
+Bank 0 vectors
+vector  opcode  LJMP target
+0x0000  00      -
+0x0003  00      -
+0x000b  00      -
+0x0013  00      -
+0x001b  00      -
+0x0023  00      -
+0x002b  00      -
+
+Bank 1 vectors
+vector  opcode  LJMP target
+0x0000  00      -
+0x0003  00      -
+0x000b  00      -
+0x0013  00      -
+0x001b  00      -
+0x0023  00      -
+0x002b  00      -
+
+--stderr--

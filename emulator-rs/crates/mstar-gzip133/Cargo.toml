@@ -1,0 +1,17 @@
+[package]
+name = "mstar-gzip133"
+description = "The stock MStar compressor, byte for byte (the format of GNU gzip 1.3.3, levels 4 to 9): an altered version of zlib, std only"
+version.workspace = true
+edition.workspace = true
+# The project's own licence for the changes, and zlib's for the source they were made to (NOTICE).
+license = "(MIT OR Apache-2.0) AND Zlib"
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+sha2.workspace = true # output identity in the golden test only

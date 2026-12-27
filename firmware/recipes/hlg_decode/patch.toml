@@ -1,0 +1,18 @@
+# Decode HLG as HLG in the live HDR path. Tried in the emulator only. The EDID is not changed: nothing advertises HLG (../hdr_tone adds that).
+name = "hlg-decode"
+description = "HLG input: inverse OETF x 0.1 with a per-channel 1.2 gamma in LUT 0 instead of PQ; PQ and SDR as stock"
+sources = ["hlg.c"]
+
+[[wrap]]
+function = "hdr_metadata_sanitise"
+around = "hlg_sanitise"
+proto = "uint32_t (uint8_t *record)"
+
+[[wrap]]
+function = "pq_st2084_lut513_build"
+around = "hlg_build_lut"
+proto = "void (uint32_t *lut)"
+
+[check]
+behaviour = "differs"   # for HLG only; check.py requires equality for every other input
+script = "check.py"

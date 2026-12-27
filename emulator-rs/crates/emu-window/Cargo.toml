@@ -1,0 +1,22 @@
+[package]
+name = "emu-window"
+description = "Live OSD window logic: frame composition, button panel, key and mouse mapping, event loop over a Sim and a Presenter; no windowing library (the window itself is in emu-window-winit)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# No external dependencies on purpose: the offline gate builds this crate. A window backend (winit + softbuffer) is a
+# separate crate, `emu-window-winit`.
+[dependencies]
+emu-core.workspace = true
+emu-aeon-decode.workspace = true
+serde_json.workspace = true
+emu-machine.workspace = true
+emu-keys = { path = "../emu-keys" }
+emu-osd = { path = "../emu-osd" }
+emu-source = { path = "../emu-source" }
+
+[lints]
+workspace = true

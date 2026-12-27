@@ -1,0 +1,44 @@
+# Local dimming in SDR, off by default. Tried in the emulator only.
+# README.md beside this file. Combines with ../led_steps (different call sites) and with ../dimming.
+name = "sdr-dimming"
+description = "SDR local dimming (Off / Accurate / Deep): zone duty only ever lowered below stock's"
+sources = ["sdr_dimming.c"]
+cave = 0x376d10   # zero stretch: above led_steps (0x376c20), below pixel_compensation (0x377000); 7 bytes spare
+reserve_heap = 0x5424f0   # the loader's reservation; our two words are at 0x533560 and 0x533568
+
+# Stock's test "is dimming strength non-zero" in the frame scheduler: also true while SDR dimming has work.
+[[instructions]]
+at = 0x23e07e
+expect = "bg.jal 23baef"
+clobbers = ["r3", "r4", "r5", "r6", "r7", "r8"]
+asm = """
+.set stock_strength_get, 0x23baef
+bg.jal stock_strength_get
+bg.jal sdr_need_update
+"""
+
+# In the send routine, after the power limit and the status byte, before the packet is filled: r17 = duty per zone,
+# r16 = zone count (both kept by the calls).
+[[instructions]]
+at = 0x23cf5d
+expect = "bg.jal 23deb8"
+clobbers = ["r3", "r4", "r5", "r6", "r7", "r8"]
+asm = """
+.set stock_test_mode_get, 0x23d444
+.set stock_send_next, 0x23deb8
+bg.jal stock_test_mode_get
+bt.mov r5,r3
+bt.mov r3,r17
+bt.mov r4,r16
+bg.jal sdr_dim
+bg.jal stock_send_next
+"""
+
+[lint]
+writes = [
+  { addr = 0x533568, len = 4, why = "whether the last frame sent was dimmed, in reserve_heap" },
+]
+
+[check]
+behaviour = "same"     # with the mode word unset
+result = "same"

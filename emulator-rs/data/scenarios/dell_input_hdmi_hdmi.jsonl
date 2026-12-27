@@ -1,0 +1,53 @@
+{"scenario": "dell-input_hdmi_hdmi", "description": "input walk: HDMI 1 and HDMI 2 both plugged: HDMI 2, HDMI 1, HDMI 2; strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"h1": {"kind": "pc", "link": "hdmi"}, "h2": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "h1", "hdmi2": "h2"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "uhd"}, {"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "fhd"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "picture"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 2: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 45, "digest": "daef07b5780943116e6c2cb25dd372bec3827fd65c490287e624291cb790225e", "name": "step 3: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "52c8e069544fef22e5b8ee8019cf6ace4e8c9c4b615a63d0aaf8c68f4b781b08", "name": "step 4: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 142, "digest": "0d98ca82610fac97c83548d5e077f462668d27aa4a4d39dd695cccbbabfe0949", "name": "step 5: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 145, "digest": "2cca8bce82063662e694e4c154c149e7002ce55acfed230dc6355dd39fda0574", "name": "step 6: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 20000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 7: ok"}
+{"op": "run", "ticks": 50000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "input row 3"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 9: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "36892b14a5d4ccbcebfb8bd2a0751a5f315c6091d9c7e37a48332d10086dcd6f", "name": "step 10: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 145, "digest": "bf71190ffc003ba0ece4f96964fb0e53bc7526f1fad8c1aae746b168df1f8c2c", "name": "step 11: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 148, "digest": "3b3d508987db8a493d01336ab5ca617a8397dbdcdb7dd9af551e10411a9166dc", "name": "step 12: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 150, "digest": "0f2dc30f62f14269d7532c518f71cdaf71ddd55593b95e0e266c8711d0395b17", "name": "step 13: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 136, "digest": "881961d09e1adfa71c5ae7902fd43c96d476027db2e6685d8532b32a2ffdb0dc", "name": "step 14: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 139, "digest": "c86580e65d9829a924458fbb5633845491d284304b0e361a15f6f600a594c650", "name": "step 15: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 142, "digest": "ceee8f5116b5d52e65a3e6a0109f9d2dc8a7858f64a32ef73288d609c8aff07e", "name": "step 16: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 20000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 17: ok"}
+{"op": "run", "ticks": 50000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "input row 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 19: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "52c8e069544fef22e5b8ee8019cf6ace4e8c9c4b615a63d0aaf8c68f4b781b08", "name": "step 20: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 142, "digest": "0d98ca82610fac97c83548d5e077f462668d27aa4a4d39dd695cccbbabfe0949", "name": "step 21: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 26, "page": 1, "focus": 145, "digest": "2cca8bce82063662e694e4c154c149e7002ce55acfed230dc6355dd39fda0574", "name": "step 22: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 20000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 23: ok"}
+{"op": "run", "ticks": 50000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "input row 3"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

@@ -1,0 +1,434 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "cooler-master-gp27u",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, Secure R2 0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0109",
+   "010a",
+   "010f",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id: a partition with one of these ids is protected wherever it sits"
+ },
+ "images": [
+  {
+   "name": "cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin",
+   "image_sha256": "b9695ae252f7963797476a2096e18065b877b72399ed77c1b5e24f4ecb3a947f",
+   "prefix": "0x30080",
+   "table": "0x32080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0817",
+     "start": "0x1563a8",
+     "end": "0x1578d8",
+     "length": 5424,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "key-container",
+     "tag": "[I]",
+     "reason": "named HDCP key material by an ES07D03 document; never opened, never patched",
+     "catalogue_row": "GP27-035",
+     "classification": {
+      "class": "G5",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "structural",
+        "source": "decode test: inflates (trailer = inflated length), MST magic, header size 0x42+5n, 20 of 20 ARGB1555 bitmap entries decode, 8 bytes of padding (the MStar logo among them); the Dell UP2718Q 0810 bitmap container is the control",
+        "grade": "[C]"
+       },
+       {
+        "kind": "transfer",
+        "source": "byte-identical (in-memory compare, no hash) to the same partition on KTC M27P20P, GP27U and every listed Dough build; a default OSD resource shipped unchanged",
+        "grade": "[C]"
+       },
+       {
+        "kind": "release",
+        "source": "reclassify 0817 and 0827 as OSD data on KTC, GP27U, Dough and LG by image fingerprint plus structural check",
+        "grade": "[C]"
+       },
+       {
+        "kind": "document",
+        "source": "an ES07D03 document and the family-neutral id rule called this key material [I]; contradicted by the decode, recorded for the reviewer (the legacy record is superseded)",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": "REL-7",
+      "notes": "released by record REL-7 for this image only (fingerprint: table length and compressed flag, then inflate with trailer = inflated length, MST magic, header size 0x42+5n and entry count (bitmaps) or language and string counts with monotone in-range offsets (strings)); read-side only: the hdcp domain and the partition-id rule are unchanged, so a patch, build or pin touching it is still refused; which partition holds the HDCP material on this board is untested and stays where it is protected",
+      "fingerprint": {
+       "length": 5424,
+       "table_flags": "0x4",
+       "container": "bitmaps",
+       "entries": 20,
+       "format": "ARGB1555"
+      }
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0827",
+     "start": "0x1578d8",
+     "end": "0x157f48",
+     "length": 1648,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "key-container",
+     "tag": "[I]",
+     "reason": "named HDCP key material by an ES07D03 document; never opened, never patched",
+     "catalogue_row": "GP27-035",
+     "classification": {
+      "class": "G5",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "structural",
+        "source": "decode test: inflates (trailer = inflated length), MST magic, 2 languages x 102 strings, offsets monotone and in range, 100 % valid UTF-16, 84.9 % printable; the Dell UP2718Q 0820 string container is the control",
+        "grade": "[C]"
+       },
+       {
+        "kind": "transfer",
+        "source": "byte-identical (in-memory compare, no hash) to the same partition on KTC M27P20P, GP27U and every listed Dough build; a default OSD resource shipped unchanged",
+        "grade": "[C]"
+       },
+       {
+        "kind": "release",
+        "source": "reclassify 0817 and 0827 as OSD data on KTC, GP27U, Dough and LG by image fingerprint plus structural check",
+        "grade": "[C]"
+       },
+       {
+        "kind": "document",
+        "source": "an ES07D03 document and the family-neutral id rule called this key material [I]; contradicted by the decode, recorded for the reviewer (the legacy record is superseded)",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": "REL-7",
+      "notes": "released by record REL-7 for this image only (fingerprint: table length and compressed flag, then inflate with trailer = inflated length, MST magic, header size 0x42+5n and entry count (bitmaps) or language and string counts with monotone in-range offsets (strings)); read-side only: the hdcp domain and the partition-id rule are unchanged, so a patch, build or pin touching it is still refused; which partition holds the HDCP material on this board is untested and stays where it is protected",
+      "fingerprint": {
+       "length": 1648,
+       "table_flags": "0x4",
+       "container": "strings",
+       "languages": 2,
+       "strings_per_language": 102
+      }
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "010f",
+     "start": "0x157f48",
+     "end": "0x20ff50",
+     "length": 753672,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "peripheral-firmware",
+     "tag": "[I]",
+     "reason": "input front-end chip firmware: readable (REL-9) except the blocks in closed_runs; never patched, built or pinned",
+     "catalogue_row": "GP27-034",
+     "classification": {
+      "class": "G6",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "consumer",
+        "source": "the application looks partition 010F up by id and sends it over a bit-banged I2C download to an external chip (slave 0xb6/0xb7); code side",
+        "grade": "[C]"
+       },
+       {
+        "kind": "consumer",
+        "source": "the PM mailbox request is a hello (class 0x70, command 0xff) that the PM only forwards over UART1; no key sink in the forwarder",
+        "grade": "[I]"
+       },
+       {
+        "kind": "release",
+        "source": "EDID data and FreeSync ranges are not sensitive, and marking the sections they are read from as protected is incorrect; 010F is input-chip firmware, readable",
+        "grade": "[C]"
+       },
+       {
+        "kind": "structural",
+        "source": "EDID blocks with valid headers and checksums, names of the three products, printable strings; screened for high-entropy blocks, which stay closed (offsets in closed_runs)",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "REL-9",
+      "notes": "firmware of an external input front-end chip, released for reading by REL-9; the hdcp domain is unchanged, so a patch, build or pin touching 010F is still refused. High-entropy blocks are not read (the chip's firmware has HDCP code of its own; what the blocks hold is not known)"
+     },
+     "closed_runs": [
+      [
+       "0xcc80",
+       727
+      ],
+      [
+       "0x47600",
+       256
+      ],
+      [
+       "0x62690",
+       256
+      ],
+      [
+       "0x7b190",
+       256
+      ],
+      [
+       "0xa4910",
+       256
+      ],
+      [
+       "0xa68c0",
+       1472
+      ],
+      [
+       "0xa7eb0",
+       400
+      ]
+     ]
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x101a3",
+     "end": "0x10344",
+     "discovered_start": "0x101e3",
+     "discovered_end": "0x10304",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "GP27-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "dangerous": [
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "fald-config-struct",
+     "start": "0x199fc4",
+     "end": "0x19a014",
+     "extent": "covers the fields read so far; may be larger",
+     "tag": "[C]",
+     "reason": "FALD config (zones, rise/fall, thresholds, weights, strength): needs a catalogue approval id",
+     "catalogue_row": "GP27-015",
+     "sha256_16": "6e872e981d957eed",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row GP27-015",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    }
+   ]
+  }
+ ],
+ "partition_tables": [
+  {
+   "table": "0x32080",
+   "ids": "010f 0110 0111 0112 0120 0121 0122 0817 0827 d000"
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[C]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively",
+   "catalogue_row": "GP27-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[C]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition",
+   "catalogue_row": "GP27-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[C]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2)",
+   "catalogue_row": "GP27-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[C]",
+   "reason": "Secure-R2-to-main interrupt (bit 1)",
+   "catalogue_row": "GP27-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[U]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved",
+   "catalogue_row": "GP27-036",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "HDMI/DP HDCP engine register blocks unmapped (see family_ranges)"
+ ],
+ "evidence": "`mstarfw list`, `pm info` and `fald info` on the listed images; offsets, lengths and ids only",
+ "partition_classes": [
+  {
+   "id": "010f",
+   "classification": {
+    "class": "G6",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "the application looks partition 010F up by id and sends it over a bit-banged I2C download to an external chip (slave 0xb6/0xb7); code side",
+      "grade": "[C]"
+     },
+     {
+      "kind": "consumer",
+      "source": "the PM mailbox request is a hello (class 0x70, command 0xff) that the PM only forwards over UART1; no key sink in the forwarder",
+      "grade": "[I]"
+     },
+     {
+      "kind": "release",
+      "source": "EDID data and FreeSync ranges are not sensitive, and marking the sections they are read from as protected is incorrect; 010F is input-chip firmware, readable",
+      "grade": "[C]"
+     },
+     {
+      "kind": "structural",
+      "source": "EDID blocks with valid headers and checksums, names of the three products, printable strings; screened for high-entropy blocks, which stay closed (offsets in closed_runs)",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-9",
+    "notes": "firmware of an external input front-end chip, released for reading by REL-9; the hdcp domain is unchanged, so a patch, build or pin touching 010F is still refused. High-entropy blocks are not read (the chip's firmware has HDCP code of its own; what the blocks hold is not known)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+# Two more HDR choices, "Calibrated" and "Reference" (VCP E7 and two menu rows), with hdr_tone (VCP EF) included.
+# As a change to Dell's program: emulator only. Do not combine with hdr_tone, hlg_decode (contained) or dimming
+# (same call site 0x2dea6a); ddc_checks and ddc_new_codes overlap the code cave.
+name = "hdr-modes"
+description = "Smart HDR: Calibrated and Reference choices on top of Normal; VCP E7; includes hdr-tone. Default: stock"
+sources = ["modes.c", "rows.c"]
+cave = 0x375700      # above fixes (0x375000), so that one image can hold both
+
+# ---- what the choices do ------------------------------------------------------------------------------------------
+
+[[wrap]]
+function = 0x20877a  # HDR Normal loader: backlight curve, matrix record 5, table record 0x17
+around = "modes_load_normal"
+proto = "void (uint32_t record)"
+
+[[wrap]]
+function = 0x23e921  # contrast apply: window, value
+around = "modes_contrast"
+proto = "void (uint32_t window, uint32_t contrast)"
+
+[[wrap]]
+function = 0x2b6265  # HDR enter (1) / leave (0)
+before = "modes_hdr_switch"
+proto = "void (uint32_t unused, uint32_t enter)"
+
+[[instructions]]
+at = 0x2dea6a
+expect = "bg.jal 2dd042"
+asm = "bg.jal modes_blocks_to_zones\nbt.mov r3,r3"
+
+# ---- hdr_tone, with the mode's own roll-off and dispatcher around it -----------------------------------------------
+
+[[wrap]]
+function = "hdr_metadata_sanitise"
+around = "tone_sanitise"
+proto = "uint32_t (uint8_t *record)"
+
+[[wrap]]
+function = "pq_st2084_lut513_build"
+around = "modes_build_lut"
+proto = "void (uint32_t *lut)"
+
+[[wrap]]
+function = 0x216925  # EDID SRAM loader: port, block count, buffer
+before = "tone_edid_load"
+proto = "void (uint32_t port, uint32_t blocks, uint8_t *edid)"
+
+[[instructions]]
+at = 0x210643
+expect = "bg.jal 2781d2"
+asm = "bg.jal modes_ddc_dispatch\nbt.mov r3,r3"
+
+# ---- the two menu rows --------------------------------------------------------------------------------------------
+
+[[wrap]]
+function = "main_menu_open"
+before = "rows_open"
+proto = "void (void)"
+
+[[wrap]]
+function = "window_show"
+after = "rows_shown"
+proto = "uint32_t (uint32_t id, uint32_t on)"
+
+[[wrap]]
+function = "window_move"
+after = "rows_moved"
+proto = "uint32_t (uint32_t id, uint32_t x, uint32_t y)"
+
+[[wrap]]
+function = "zui_state_text_win_proc"
+after = "rows_paint"
+proto = "uint32_t (uint32_t id, const uint32_t *message)"
+
+[[wrap]]
+function = 0x288643  # page 1 radio mark getter
+around = "rows_mark"
+proto = "uint32_t (uint32_t id, uint32_t second)"
+
+[[wrap]]
+function = "osd_main_menu_action_dispatcher"
+around = "rows_action"
+proto = "uint32_t (uint32_t action)"
+
+[lint]
+reentry = ["window_show", "window_move"]
+# Stock variables the code writes itself; everything else is in the stack or our heap block.
+writes = [
+    { addr = 0x4878e2, len = 128, why = "the DDC reply stock built in its port buffer (E7, and EF of hdr_tone)" },
+    { addr = 0x3fe22c, len = 2, why = "focused window id" },
+    { addr = 0x3efff0, len = 4, why = "page 1 window table pointer" },
+    { addr = 0x3effec, len = 2, why = "page 1 window count" },
+    { addr = 0x3f67a8, len = 4, why = "page 1 position table pointer" },
+    { addr = 0x3fb690, len = 4, why = "page 1 style table pointer" },
+    { addr = 0x4735e4, len = 1, why = "stock's parameters-changed byte of the HDR task" },
+    { addr = 0x4006b2, len = 4, why = "hdr_tone: clip and normalisation around one stock table build, put back" },
+]
+
+[check]
+behaviour = "differs"
+result = "differs"
+script = "check.py"
+walk = "same"

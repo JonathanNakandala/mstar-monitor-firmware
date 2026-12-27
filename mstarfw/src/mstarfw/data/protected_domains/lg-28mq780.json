@@ -1,0 +1,397 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "lg-28mq780",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, Secure R2 0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0109",
+   "010a",
+   "010f",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id: a partition with one of these ids is protected wherever it sits"
+ },
+ "images": [
+  {
+   "name": "lg-28mq780_3.03_update-image_966b3b38e7a1.bin",
+   "image_sha256": "966b3b38e7a1d14f0e2df06d78922fa5a7c5aff67d1ed7fbbd1245b12d60a645",
+   "prefix": "0x31080",
+   "table": "0x33080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0109",
+     "start": "0x1b0008",
+     "end": "0x1d0010",
+     "length": 131080,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 coprocessor firmware (HDCP / content protection); never opened, never patched",
+     "catalogue_row": "LG28-034",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0109: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0827",
+     "start": "0x27fff8",
+     "end": "0x280668",
+     "length": 1648,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "key-container",
+     "tag": "[I]",
+     "reason": "named HDCP key material by an ES07D03 document; never opened, never patched",
+     "catalogue_row": "LG28-035",
+     "classification": {
+      "class": "G5",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "consumer",
+        "source": "read from the code: id store 0x27300c, function 0x272ffa is the Dell 0820 string loader shape (flag mask 0x112 at 0x2730f7, 24-byte header read, parser 0x2728c0); shared helper special-cases 0x827 at 0x27212d; no sink in the closure",
+        "grade": "[C]"
+       },
+       {
+        "kind": "metadata",
+        "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 1,648 (mstarfw classify, catalog metadata)",
+        "grade": "[C]"
+       },
+       {
+        "kind": "structural",
+        "source": "decode test: inflates (trailer = inflated length), MST magic, 2 languages x 102 strings, offsets monotone and in range, 100 % valid UTF-16, 84.9 % printable; the Dell UP2718Q 0820 string container is the control; byte-identical to the KTC 0827",
+        "grade": "[C]"
+       },
+       {
+        "kind": "document",
+        "source": "first taken for a key container from its id alone [I]; the code that reads it shows otherwise",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": "REL-2",
+      "notes": "overrides the existing P1 record; the same id on KTC, GP27U, Dough, 27GL850 stays P1 protected. Caveat: length 1,648 equals 0827 on those families; released by record REL-2 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged); further confirmed by REL-7 (decoded, byte-identical to the KTC/GP27U/Dough resource); still read-side only",
+      "fingerprint": {
+       "length": 1648,
+       "table_flags": "0x4",
+       "container": "strings",
+       "languages": 2,
+       "strings_per_language": 102
+      }
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x13525",
+     "end": "0x136c6",
+     "discovered_start": "0x13565",
+     "discovered_end": "0x13686",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "LG28-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank1-key-range",
+     "start": "0x23525",
+     "end": "0x236c6",
+     "discovered_start": "0x23565",
+     "discovered_end": "0x23686",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "LG28-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank1-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "dangerous": [
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "fald-config-struct",
+     "start": "0x1fbd88",
+     "end": "0x1fbdd0",
+     "extent": "covers the fields read so far; may be larger",
+     "tag": "[C]",
+     "reason": "FALD config (zones, rise/fall, thresholds, weights, strength): needs a catalogue approval id",
+     "catalogue_row": "LG28-015",
+     "sha256_16": "0c38aaf90bff2f0c",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row LG28-015",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    }
+   ]
+  }
+ ],
+ "partition_tables": [
+  {
+   "table": "0x33080",
+   "ids": "0109 0131 0132 0134 0141 0142 0144 0151 0152 0154 0161 0162 0164 0171 0172 0174 0177 0181 0182 0184 0187 0819 0827 d000"
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[C]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively",
+   "catalogue_row": "LG28-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[C]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition",
+   "catalogue_row": "LG28-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[C]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2)",
+   "catalogue_row": "LG28-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[C]",
+   "reason": "Secure-R2-to-main interrupt (bit 1)",
+   "catalogue_row": "LG28-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[U]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved",
+   "catalogue_row": "LG28-036",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "HDMI/DP HDCP engine register blocks unmapped (see family_ranges)"
+ ],
+ "evidence": "`mstarfw list`, `pm info` and `fald info` on the listed images; offsets, lengths and ids only",
+ "partition_classes": [
+  {
+   "id": "0819",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: run-time 0x2731cc/0x27332d, second loader checks container magic 'MST\\0' at 0x27330b like the Dell bitmap loader; no sink in the 149-function closure",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 148,528 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "OSD bitmap container; released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "0827",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: id store 0x27300c, function 0x272ffa is the Dell 0820 string loader shape (flag mask 0x112 at 0x2730f7, 24-byte header read, parser 0x2728c0); shared helper special-cases 0x827 at 0x27212d; no sink in the closure",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 1,648 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "structural",
+      "source": "decode test: inflates (trailer = inflated length), MST magic, 2 languages x 102 strings, offsets monotone and in range, 100 % valid UTF-16, 84.9 % printable; the Dell UP2718Q 0820 string container is the control; byte-identical to the KTC 0827",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "first taken for a key container from its id alone [I]; the code that reads it shows otherwise",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-2",
+    "notes": "overrides the existing P1 record; the same id on KTC, GP27U, Dough, 27GL850 stays P1 protected. Caveat: length 1,648 equals 0827 on those families; released by record REL-2 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged); further confirmed by REL-7 (decoded, byte-identical to the KTC/GP27U/Dough resource); still read-side only",
+    "fingerprint": {
+     "length": 1648,
+     "table_flags": "0x4",
+     "container": "strings",
+     "languages": 2,
+     "strings_per_language": 102
+    }
+   }
+  }
+ ]
+}

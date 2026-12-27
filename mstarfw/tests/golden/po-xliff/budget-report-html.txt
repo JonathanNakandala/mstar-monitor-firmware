@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>language pack for <TMP>/in.bin</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}th{background:#eee}.ok{color:#176f2c}.info{color:#0b5b7a}.warn{color:#9a6a00}.fail{color:#b00020;font-weight:600}code,pre{background:#f3f3f3;padding:0 .2rem}pre{padding:.5rem;overflow:auto}</style></head><body>
+<h1>language pack for <TMP>/in.bin</h1>
+<p>Subject: <code><TMP>/in.bin</code></p>
+<h2>Findings</h2>
+<ul>
+<li><span class="fail">FAIL</span> <code>rebuild</code>: rebuild refused: new stream needs 176 bytes (stream + u32 size + BE EF + CRC-16), the slot is 152; use --allow-resize [C]</li>
+<li><span class="info">INFO</span> <code>grew</code>: 1 entries are longer than before (the partition budget decides; see rebuild) [C]</li>
+<li><span class="fail">FAIL</span> <code>over-budget</code>: 0820: the import needs 176 bytes, the slot is 152 (over by 24); in file order the first edit that no longer fits is 4 lang0 (0820) [C]</li>
+<li><span class="info">INFO</span> <code>drop</code>: 0820: dropping these edits fits: 4 lang0 (31 B) (0820) [C]</li>
+<li><span class="info">INFO</span> <code>slot-growth</code>: 0820: 0 free bytes after the slot (next partition d000); needs 24 more bytes; a resize would move d000; preflight after a resize: no failure (0820) [I]</li>
+<li><span class="fail">FAIL</span> <code>blocked</code>: nothing written: fix the problems above [C]</li>
+</ul>
+<h2>Coverage before</h2>
+<table>
+<caption>per language, as the image is</caption>
+<tr><th>language</th><th>ids</th><th>own text</th><th>alias</th><th>empty</th><th>glyph-missing texts</th><th>missing chars</th></tr>
+<tr><td>lang0</td><td>5</td><td>4</td><td>0</td><td>1</td><td>n/a (no --font)</td><td></td></tr>
+<tr><td>lang1</td><td>5</td><td>4</td><td>0</td><td>1</td><td>n/a (no --font)</td><td></td></tr>
+</table>
+<h2>Coverage after</h2>
+<table>
+<caption>per language, after the import</caption>
+<tr><th>language</th><th>ids</th><th>own text</th><th>alias</th><th>empty</th><th>glyph-missing texts</th><th>missing chars</th></tr>
+<tr><td>lang0</td><td>5</td><td>4</td><td>0</td><td>1</td><td>n/a (no --font)</td><td></td></tr>
+<tr><td>lang1</td><td>5</td><td>4</td><td>0</td><td>1</td><td>n/a (no --font)</td><td></td></tr>
+</table>
+<h2>Slot budget</h2>
+<table>
+<caption>bytes; stream + 8 bytes (size, BE EF, CRC-16) must fit the slot; alone = size(with this edit only) - size(stock); together = all edits; interaction = together - sum(alone) (deflate window matches and per-block Huffman tables)</caption>
+<tr><th>partition</th><th>slot</th><th>stock stream</th><th>free before</th><th>all edits cost</th><th>sum of single costs</th><th>interaction</th><th>need after</th><th>headroom after</th><th>fits</th></tr>
+<tr><td>0820</td><td>152</td><td>137</td><td>7</td><td>31</td><td>31</td><td>0</td><td>176</td><td>-24</td><td>no</td></tr>
+</table>
+<h2>Cost per edit</h2>
+<table>
+<caption>marginal compressed bytes of each edit applied alone</caption>
+<tr><th>partition</th><th>id</th><th>language</th><th>old text bytes</th><th>new text bytes</th><th>compressed cost</th><th>over alone</th><th>method</th></tr>
+<tr><td>0820</td><td>4</td><td>lang0</td><td>8</td><td>8002</td><td>31</td><td>yes</td><td></td></tr>
+</table>
+<h2>Equivalent encodings 0820</h2>
+<table>
+<caption>only gzip133 -9 is stock; other streams are valid DEFLATE but firmware acceptance is [U]; use --encoder smallest to opt in</caption>
+<tr><th>encoder</th><th>size</th><th>stock</th></tr>
+<tr><td>zlib level 9 mem 8 filtered</td><td>157</td><td>False</td></tr>
+<tr><td>zlib level 9 mem 9 filtered</td><td>157</td><td>False</td></tr>
+<tr><td>zlib level 6 mem 8 filtered</td><td>157</td><td>False</td></tr>
+<tr><td>zlib level 6 mem 9 filtered</td><td>157</td><td>False</td></tr>
+<tr><td>gzip133 -9 (stock)</td><td>168</td><td>True</td></tr>
+<tr><td>zlib level 9 mem 8 default</td><td>168</td><td>False</td></tr>
+</table>
+<h2>Edits</h2>
+<table>
+<tr><th>language</th><th>texts changed</th></tr>
+<tr><td>lang0</td><td>1</td></tr>
+</table>
+<p>Result: <span class="fail">fail</span> (exit code 1)</p>
+</body></html>

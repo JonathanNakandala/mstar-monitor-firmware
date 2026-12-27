@@ -1,0 +1,29 @@
+{
+"schema": "emu.recipe/1",
+"name": "pixel-compensation",
+"description": "VCP EB pixel-compensation test option (built from patch.toml); off unless set: everything but EB as stock",
+"pokes_file": ".mstarfw/patchkit/out/pixel-compensation/pokes.json",
+"scenarios": [
+  {"name": "pixcomp_codes", "kind": "serve", "file": "firmware/recipes/pixel_compensation/codes.jsonl"},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "pixcomp_codes/*:ddc"}
+  ],
+  "may_differ": [
+    "pixcomp_codes/*:mmio/0xa0205e44@4e",
+    "pixcomp_codes/*:mmio/0xa0205e45@4e",
+    "pixcomp_codes/*:mmio/0xa0205edc@2e",
+    "pixcomp_codes/*:mmio/0xa0205ef4@2e",
+    "pixcomp_codes/*:mmio/0xa0205ef4@4e",
+    "pixcomp_codes/*:mmio/0xa0205ef5@2e",
+    "pixcomp_codes/*:mmio/0xa0205ef5@4e",
+    "pixcomp_codes/*:mmio/0xa0205efc@2e",
+    "pixcomp_codes/*:mmio/0xa0205efc@4e",
+    "pixcomp_codes/*:mmio/0xa0205efd@2e",
+    "pixcomp_codes/*:mmio/0xa0205efd@4e",
+    "pixcomp_codes/*:mmio/0xa0205f18@2e"
+  ]
+}
+}

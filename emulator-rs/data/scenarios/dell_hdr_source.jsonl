@@ -1,0 +1,54 @@
+{"scenario": "dell-hdr-source", "description": "A source with an HDR descriptor built by the source op (HDMI DRM window in the firmware's pair-swapped order, DP packet page) sets the firmware HDR state byte 0x473650 to 1 on DP (PQ and HLG), HDMI 1 and HDMI 2, and the unplug returns it to 0; an SDR source leaves it 0. Each case reloads the cached boot, because the firmware stays on the input a previous source selected. Strict: no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "DP HDR10 (PQ): HDR state byte 0x473650"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 2, "name": "DP HDR10 (PQ): parsed EOTF byte 0x473657"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "DP HDR10 (PQ) unplugged: HDR state byte is 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hlg", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "DP HLG: HDR state byte 0x473650"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 3, "name": "DP HLG: parsed EOTF byte 0x473657"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "DP HLG unplugged: HDR state byte is 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020", "format": "ycbcr420", "depth": 10}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDMI 1 HDR10: HDR state byte 0x473650"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 2, "name": "HDMI 1 HDR10: parsed EOTF byte 0x473657"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "HDMI 1 HDR10 unplugged: HDR state byte is 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi2": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020", "format": "ycbcr420", "depth": 10}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDMI 2 HDR10: HDR state byte 0x473650"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 2, "name": "HDMI 2 HDR10: parsed EOTF byte 0x473657"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "HDMI 2 HDR10 unplugged: HDR state byte is 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hlg", "colorimetry": "bt2020", "format": "ycbcr420", "depth": 10}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDMI 1 HLG: HDR state byte 0x473650"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 3, "name": "HDMI 1 HLG: parsed EOTF byte 0x473657"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "HDMI 1 HLG unplugged: HDR state byte is 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "DP SDR control: HDR state byte stays 0"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 0, "name": "DP SDR control: EOTF byte stays 0"}
+{"expect": "record", "ui": 16, "name": "DP SDR control: locked (UI 0x10)"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr420", "depth": 10}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "HDMI 1 SDR control: HDR state byte stays 0"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 0, "name": "HDMI 1 SDR control: EOTF byte stays 0"}
+{"expect": "record", "ui": 16, "name": "HDMI 1 SDR control: locked (UI 0x10)"}
+{"expect": "no_halt", "name": "strict walk: no halt"}

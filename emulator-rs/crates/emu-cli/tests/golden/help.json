@@ -1,0 +1,5102 @@
+{
+  "access": "",
+  "arguments": [
+    {
+      "choices": [],
+      "default": [],
+      "help": "KTC M27P20P and Cooler Master GP27U: do not run the standby processor beside the main one",
+      "id": "no_pm_peer",
+      "kind": "flag",
+      "long": "no-pm-peer",
+      "repeatable": false,
+      "required": false,
+      "short": null
+    },
+    {
+      "choices": [],
+      "default": [],
+      "help": "KTC M27P20P and Cooler Master GP27U: run it, but leave out the answers of the second chip that are assumed",
+      "id": "pm_peer_evidence_only",
+      "kind": "flag",
+      "long": "pm-peer-evidence-only",
+      "repeatable": false,
+      "required": false,
+      "short": null
+    },
+    {
+      "choices": [
+        [
+          "nested",
+          ""
+        ],
+        [
+          "vector",
+          ""
+        ]
+      ],
+      "default": [],
+      "help": "How the 1 ms timer interrupt reaches the firmware: nested calls its handler directly, vector takes the real exception. Default: what the board profile says, nested if it says nothing",
+      "id": "interrupt_delivery",
+      "kind": "MODE",
+      "long": "interrupt-delivery",
+      "repeatable": false,
+      "required": false,
+      "short": null
+    },
+    {
+      "choices": [],
+      "default": [],
+      "help": "Let the delay timer count. Without this, short waits end at once. Not for `serve`, `test` and `discover`",
+      "id": "timer_model",
+      "kind": "flag",
+      "long": "timer-model",
+      "repeatable": false,
+      "required": false,
+      "short": null
+    },
+    {
+      "choices": [],
+      "default": [],
+      "help": "Stop the run when the firmware does not feed its watchdog in time (implies `--timer-model`)",
+      "id": "watchdog",
+      "kind": "flag",
+      "long": "watchdog",
+      "repeatable": false,
+      "required": false,
+      "short": null
+    }
+  ],
+  "commands": [
+    {
+      "access": "reads the files you name. Writes only the files and folders given with `--stack-json`, `--dcache-json`, `--trust-json`, `--gfx-render` and `--cell-render`, and with `--cache`, starts saved in `.emu-cache/`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop after this many instructions. The count can end a little later, at the end of a block",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop when the program reaches this address (decimal or 0x hex)",
+          "id": "until_pc",
+          "kind": "number",
+          "long": "until-pc",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Boot, then run for this many ticks. A tick is one millisecond of the monitor's time",
+          "id": "ticks",
+          "kind": "number",
+          "long": "ticks",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "none",
+              "No source"
+            ],
+            [
+              "dp4k60",
+              "A steady 3840x2160 60 Hz source on the first `DisplayPort` input"
+            ]
+          ],
+          "default": [],
+          "help": "Plug in a simple source after the boot (needs `--ticks`)",
+          "id": "signal",
+          "kind": "text",
+          "long": "signal",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Press buttons, plug and unplug at set times, from an `emu.events/1` file (needs `--ticks`). `emu board events` lists the names",
+          "id": "events",
+          "kind": "path",
+          "long": "events",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Plug in the sources of an `emu.source/1` file (needs `--ticks`; not with `--signal` or `--events`)",
+          "id": "source",
+          "kind": "path",
+          "long": "source",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up after this many instructions, with `--until-pc` and during the boot before `--ticks`",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print the full state as JSON instead of the summary",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "For a `program.elf`: print the instruction count and the registers at the end",
+          "id": "stats",
+          "kind": "flag",
+          "long": "stats",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Keep the started machine in `.emu-cache/` and continue from there next time. Not used with options that change the start, such as `--registers`, `--eeprom` or `--settings`. See `emulator-rs/docs/snapshot_cache.md`",
+          "id": "cache",
+          "kind": "flag",
+          "long": "cache",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Watch the stack: deepest use, overflow and overwritten saved registers. Exit status 1 on a fault. See `emulator-rs/docs/stack_monitor.md`",
+          "id": "stack",
+          "kind": "flag",
+          "long": "stack",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Check the functions at `LO:HI` more closely (repeatable), for example those of a patch",
+          "id": "stack_range",
+          "kind": "LO:HI",
+          "long": "stack-range",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Where a stack is, `NAME=LO:HI` (repeatable), instead of the board's known ones",
+          "id": "stack_region",
+          "kind": "NAME=LO:HI",
+          "long": "stack-region",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also write the result as JSON to this file",
+          "id": "stack_json",
+          "kind": "path",
+          "long": "stack-json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Look for a forgotten flush of the data cache around hardware accesses. Exit status 1 if one is found. See `emulator-rs/docs/dcache.md`",
+          "id": "dcache",
+          "kind": "flag",
+          "long": "dcache",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Check the drawing engine's reads and writes too",
+          "id": "dcache_ge",
+          "kind": "flag",
+          "long": "dcache-ge",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Memory `LO:HI` that is on the screen all the time (repeatable): data left unflushed there counts as a fault",
+          "id": "dcache_scanout",
+          "kind": "LO:HI",
+          "long": "dcache-scanout",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also write the result as JSON to this file",
+          "id": "dcache_json",
+          "kind": "path",
+          "long": "dcache-json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Say which modelled or guessed hardware the code at `LO:HI` relied on (repeatable). See `emulator-rs/docs/trust_report.md`",
+          "id": "trust",
+          "kind": "LO:HI",
+          "long": "trust",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also write the result as JSON to this file",
+          "id": "trust_json",
+          "kind": "path",
+          "long": "trust-json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the screen at the end of the run into this folder, as `screen.png` and `screen.txt`. For menus drawn by the 2D engine (Dell UP2718Q and UP3218K, Samsung G5). The folder must be under `.mstarfw/` or a temporary folder. Not with `--cache`",
+          "id": "gfx_render",
+          "kind": "path",
+          "long": "gfx-render",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "The same for menus made of character cells (KTC, GP27U, Dough). The order of the colours is inferred. Not with `--cache`",
+          "id": "cell_render",
+          "kind": "path",
+          "long": "cell-render",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run a firmware for a time (`--ticks`), for a number of instructions (`--steps`) or up to an address (`--until-pc`). A program (`program.elf`) runs to its end and needs none of these",
+      "name": "run"
+    },
+    {
+      "access": "reads the files you name. Writes only with `--cache`, starts saved in `.emu-cache/`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Keep the started machine in `.emu-cache/` and continue from there next time. Not used with options that change the start, such as `--registers`, `--eeprom` or `--settings`. See `emulator-rs/docs/snapshot_cache.md`",
+          "id": "cache",
+          "kind": "flag",
+          "long": "cache",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Start a firmware and show when it reaches each boot stage",
+      "name": "boot"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "How many instructions to run",
+          "id": "count",
+          "kind": "number",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one line per block (a run of instructions without a jump): count so far, address, first instruction, length",
+          "id": "trace",
+          "kind": "flag",
+          "long": "trace",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one line per instruction as well. Those of the timer interrupt are not shown",
+          "id": "trace_insn",
+          "kind": "flag",
+          "long": "trace-insn",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run a number of instructions from the reset address, and list them if asked",
+      "name": "step"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Run this many instructions first (this or `--boot` is needed). The count can end a little later, at the end of a block",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Run until the main program starts, instead of a number of instructions",
+          "id": "boot",
+          "kind": "flag",
+          "long": "boot",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print the record as one line of JSON",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Leave out the checksum of the 256 MiB of memory, which is slow. `emu compare` then ignores memory",
+          "id": "no_dram",
+          "kind": "flag",
+          "long": "no-dram",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Switch a processor detail on or off, `NAME=on|off` (repeatable), such as `mul_sets_high=off`",
+          "id": "quirks",
+          "kind": "NAME=on|off",
+          "long": "quirk",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run, then print a short record of the machine's state, for comparing two runs",
+      "name": "hash"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "First record: one JSON object, or one a line",
+          "id": "a",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Second record. Of several, the one with the first file's instruction count is used",
+          "id": "b",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Compare two records made with `--json` and name what differs. Exit status 1 if something does",
+      "name": "compare"
+    },
+    {
+      "access": "reads the files you name. Writes only the file given with `--out`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop after this many instructions. The count can end a little later, at the end of a block",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop when the program reaches this address (decimal or 0x hex)",
+          "id": "until_pc",
+          "kind": "number",
+          "long": "until-pc",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Boot, then run for this many ticks. A tick is one millisecond of the monitor's time",
+          "id": "ticks",
+          "kind": "number",
+          "long": "ticks",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "none",
+              "No source"
+            ],
+            [
+              "dp4k60",
+              "A steady 3840x2160 60 Hz source on the first `DisplayPort` input"
+            ]
+          ],
+          "default": [],
+          "help": "Plug in a simple source after the boot (needs `--ticks`)",
+          "id": "signal",
+          "kind": "text",
+          "long": "signal",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Press buttons, plug and unplug at set times, from an `emu.events/1` file (needs `--ticks`). `emu board events` lists the names",
+          "id": "events",
+          "kind": "path",
+          "long": "events",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Plug in the sources of an `emu.source/1` file (needs `--ticks`; not with `--signal` or `--events`)",
+          "id": "source",
+          "kind": "path",
+          "long": "source",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up after this many instructions, with `--until-pc` and during the boot before `--ticks`",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "File to write. It holds the maker's firmware in memory form: do not share it",
+          "id": "out",
+          "kind": "path",
+          "long": "out",
+          "repeatable": false,
+          "required": true,
+          "short": "o"
+        }
+      ],
+      "commands": [],
+      "help": "Run, then save the whole machine to a file. Without a stop condition it stops when the main program starts",
+      "name": "snapshot"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "File made by `emu snapshot`, or a state saved by the menu window, from the same firmware",
+          "id": "snapshot",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "Instructions to run after that",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print the state as JSON",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Keep the last N blocks of the run and print how it got to its end: registers, call stack, instructions. Useful for a saved crash",
+          "id": "record",
+          "kind": "number",
+          "long": "record",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Button to press after that, by its name in `emu keys`; repeatable",
+          "id": "press",
+          "kind": "KEY",
+          "long": "press",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "5000"
+          ],
+          "help": "Ticks to run after each `--press`",
+          "id": "wait",
+          "kind": "number",
+          "long": "wait",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Continue from a file saved with `emu snapshot`",
+      "name": "restore"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "Hex digits (`85 29` or `8529`), or the name of a file",
+          "id": "input",
+          "kind": "text",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Address of the first byte (decimal or 0x hex), so that jumps show where they go. Without it a file counts from its start, and hex digits from 0",
+          "id": "pc",
+          "kind": "number",
+          "long": "pc",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "Skip this many bytes of a file first",
+          "id": "offset",
+          "kind": "number",
+          "long": "offset",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "64"
+          ],
+          "help": "Stop after this many instructions",
+          "id": "count",
+          "kind": "number",
+          "long": "count",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "repo",
+              "This project's names"
+            ],
+            [
+              "vendor",
+              "The names the chip maker's disassembler prints"
+            ]
+          ],
+          "default": [
+            "repo"
+          ],
+          "help": "Which instruction names to print",
+          "id": "names",
+          "kind": "text",
+          "long": "names",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Disassemble machine code: hex digits, or a file",
+      "name": "decode"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware file",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Show the size and first words of a firmware file and whether its standby processor would run too",
+      "name": "info"
+    },
+    {
+      "access": "reads the files you name. Writes only `edid_*.bin` files in the folder given with `--out-dir`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up the boot after this many instructions",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write each EDID (256 bytes) as `edid_receiverN.bin` into this folder, which must exist",
+          "id": "out_dir",
+          "kind": "path",
+          "long": "out-dir",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also show the EDIDs of the HDMI inputs, which the firmware stores at the first start. The emulator opens the condition for that itself, which a normal boot does not. Needs `--eeprom-blank`, or an `--eeprom` on which this has not been done yet",
+          "id": "hdmi",
+          "kind": "flag",
+          "long": "hdmi",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Show the EDID a Dell UP2718Q would present on each `DisplayPort` input. Other boards are refused",
+      "name": "edid"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "A message as hex digits, without the first two bytes (address, length) and the checksum; repeatable. Every message starts from the same freshly started monitor",
+          "id": "msg",
+          "kind": "HEX",
+          "long": "msg",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "A file with one such message a line. `#` starts a comment",
+          "id": "file",
+          "kind": "path",
+          "long": "file",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Ask for a setting by its number (decimal or 0x hex), such as 0x10 for brightness; repeatable",
+          "id": "get_vcp",
+          "kind": "number",
+          "long": "get-vcp",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Dell's message that reads a register: the register's number (decimal or 0x hex); repeatable",
+          "id": "read_register",
+          "kind": "number",
+          "long": "read-register",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Send five example messages of a Dell UP2718Q: brightness, a factory question and three register reads",
+          "id": "examples",
+          "kind": "flag",
+          "long": "examples",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "The input the message arrives on, as the firmware numbers them",
+          "id": "port",
+          "kind": "number",
+          "long": "port",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "2"
+          ],
+          "help": "How often the firmware's main loop runs per message",
+          "id": "passes",
+          "kind": "number",
+          "long": "passes",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Treat this register bank as switched off, so that reading it hangs; repeatable",
+          "id": "absent",
+          "kind": "number",
+          "long": "absent",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up the boot after this many instructions",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "A JSON file that says where this firmware keeps its messages. Default: the board's own (`emulator-rs/data/ddc/`, which also shows the format)",
+          "id": "ddc_map",
+          "kind": "path",
+          "long": "ddc-map",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also print the registers the firmware writes to send each reply",
+          "id": "tx",
+          "kind": "flag",
+          "long": "tx",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one JSON line per message, with the full state of the machine",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Send control messages (DDC/CI) to the emulated firmware and print its replies",
+      "name": "ddc"
+    },
+    {
+      "access": "reads the files you name. Writes only the file given with `--census`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "A full dump of a Dell UP2718Q",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Run only this scenario (`power`, `ladder 0`, `ladder 1`, `standby`, `wake`, `stub`); repeatable. The ladders are the two inputs the front buttons are on",
+          "id": "only",
+          "kind": "NAME",
+          "long": "only",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Shorter runs",
+          "id": "short",
+          "kind": "flag",
+          "long": "short",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the memory and register addresses the button, standby and wake scenarios used to this file, as JSON",
+          "id": "census",
+          "kind": "path",
+          "long": "census",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one JSON object instead of the table",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run the standby processor's program (8051) of a Dell UP2718Q through fixed scenarios: buttons, standby, waking",
+      "name": "pm"
+    },
+    {
+      "access": "",
+      "arguments": [],
+      "commands": [
+        {
+          "access": "reads no files, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "Print one JSON object instead of text",
+              "id": "json",
+              "kind": "flag",
+              "long": "json",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "List the rows: what each one is, and which registers it sets",
+          "name": "list"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "Name of the row (`emu scenario list`)",
+              "id": "row",
+              "kind": "text",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The firmware: an update file or a full dump. It is never changed",
+              "id": "flash",
+              "kind": "path",
+              "long": "flash",
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "auto"
+              ],
+              "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file",
+              "id": "board",
+              "kind": "ID|FILE|auto",
+              "long": "board",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Ticks (milliseconds of the monitor's time) to run after the signal is there. Default: 14,000, and 16,000 for `sequence`",
+              "id": "ticks",
+              "kind": "number",
+              "long": "ticks",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Stop at the first unknown register and end with exit status 1. This is the default",
+              "id": "strict",
+              "kind": "flag",
+              "long": "strict",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Go on at unknown registers and list them",
+              "id": "learn",
+              "kind": "flag",
+              "long": "learn",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+              "id": "registers",
+              "kind": "path",
+              "long": "registers",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+              "id": "patch",
+              "kind": "path",
+              "long": "patch",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Contents of the settings memory: a file of 0x20000 bytes. Without it one is made and the input is chosen by `--rx`",
+              "id": "eeprom",
+              "kind": "path",
+              "long": "eeprom",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Start with an empty settings memory and let the firmware choose the input",
+              "id": "eeprom_blank",
+              "kind": "flag",
+              "long": "eeprom-blank",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The input stored in the settings memory: 0 `DisplayPort`, 1 HDMI 1, 2 HDMI 2. Default: the one of `--rx`",
+              "id": "source",
+              "kind": "number",
+              "long": "source",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "0"
+              ],
+              "help": "HDMI input the rows apply to: 0 is HDMI 1, 1 is HDMI 2",
+              "id": "rx",
+              "kind": "number",
+              "long": "rx",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Report the new signal to the firmware once instead of all the time. It then never locks on",
+              "id": "one_shot_event",
+              "kind": "flag",
+              "long": "one-shot-event",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also press buttons, plug and unplug at set times, from an `emu.events/1` file. Time counts from when the signal is there",
+              "id": "events",
+              "kind": "path",
+              "long": "events",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "600000000"
+              ],
+              "help": "Give up a boot after this many instructions",
+              "id": "limit",
+              "kind": "number",
+              "long": "limit",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also list what each register answered. The JSON always has this",
+              "id": "log",
+              "kind": "flag",
+              "long": "log",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Print one JSON object instead of text",
+              "id": "json",
+              "kind": "flag",
+              "long": "json",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Boot, apply one row and report what the firmware did",
+          "name": "run"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "Names of the rows, in order. If the first is not a complete signal, a basic one is put before it",
+              "id": "rows",
+              "kind": "text",
+              "long": null,
+              "repeatable": true,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The firmware: an update file or a full dump. It is never changed",
+              "id": "flash",
+              "kind": "path",
+              "long": "flash",
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "auto"
+              ],
+              "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file",
+              "id": "board",
+              "kind": "ID|FILE|auto",
+              "long": "board",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Ticks (milliseconds of the monitor's time) to run after the signal is there. Default: 14,000, and 16,000 for `sequence`",
+              "id": "ticks",
+              "kind": "number",
+              "long": "ticks",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Stop at the first unknown register and end with exit status 1. This is the default",
+              "id": "strict",
+              "kind": "flag",
+              "long": "strict",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Go on at unknown registers and list them",
+              "id": "learn",
+              "kind": "flag",
+              "long": "learn",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+              "id": "registers",
+              "kind": "path",
+              "long": "registers",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+              "id": "patch",
+              "kind": "path",
+              "long": "patch",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Contents of the settings memory: a file of 0x20000 bytes. Without it one is made and the input is chosen by `--rx`",
+              "id": "eeprom",
+              "kind": "path",
+              "long": "eeprom",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Start with an empty settings memory and let the firmware choose the input",
+              "id": "eeprom_blank",
+              "kind": "flag",
+              "long": "eeprom-blank",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The input stored in the settings memory: 0 `DisplayPort`, 1 HDMI 1, 2 HDMI 2. Default: the one of `--rx`",
+              "id": "source",
+              "kind": "number",
+              "long": "source",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "0"
+              ],
+              "help": "HDMI input the rows apply to: 0 is HDMI 1, 1 is HDMI 2",
+              "id": "rx",
+              "kind": "number",
+              "long": "rx",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Report the new signal to the firmware once instead of all the time. It then never locks on",
+              "id": "one_shot_event",
+              "kind": "flag",
+              "long": "one-shot-event",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also press buttons, plug and unplug at set times, from an `emu.events/1` file. Time counts from when the signal is there",
+              "id": "events",
+              "kind": "path",
+              "long": "events",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "600000000"
+              ],
+              "help": "Give up a boot after this many instructions",
+              "id": "limit",
+              "kind": "number",
+              "long": "limit",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also list what each register answered. The JSON always has this",
+              "id": "log",
+              "kind": "flag",
+              "long": "log",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Print one JSON object instead of text",
+              "id": "json",
+              "kind": "flag",
+              "long": "json",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "The same with several rows one after the other: plug, unplug, plug in again, switch",
+          "name": "sequence"
+        },
+        {
+          "access": "reads no files, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The register: its address (`0xa02e04c8`) or its number (`0x170264`), decimal or 0x hex",
+              "id": "addr",
+              "kind": "number",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Print one JSON object instead of text",
+              "id": "json",
+              "kind": "flag",
+              "long": "json",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Show what the list knows about one register",
+          "name": "explain"
+        }
+      ],
+      "help": "Show the firmware an HDMI or `DisplayPort` signal by setting the registers it reads, from a built-in list of rows. The list was made for the Dell UP2718Q; `emu source` is the easier way to plug something in",
+      "name": "scenario"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop after this many instructions. The count can end a little later, at the end of a block",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop when the program reaches this address (decimal or 0x hex)",
+          "id": "until_pc",
+          "kind": "number",
+          "long": "until-pc",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Boot, then run for this many ticks. A tick is one millisecond of the monitor's time",
+          "id": "ticks",
+          "kind": "number",
+          "long": "ticks",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "none",
+              "No source"
+            ],
+            [
+              "dp4k60",
+              "A steady 3840x2160 60 Hz source on the first `DisplayPort` input"
+            ]
+          ],
+          "default": [],
+          "help": "Plug in a simple source after the boot (needs `--ticks`)",
+          "id": "signal",
+          "kind": "text",
+          "long": "signal",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Press buttons, plug and unplug at set times, from an `emu.events/1` file (needs `--ticks`). `emu board events` lists the names",
+          "id": "events",
+          "kind": "path",
+          "long": "events",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Plug in the sources of an `emu.source/1` file (needs `--ticks`; not with `--signal` or `--events`)",
+          "id": "source",
+          "kind": "path",
+          "long": "source",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up after this many instructions, with `--until-pc` and during the boot before `--ticks`",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "What to watch, `START[+LEN][:r|w|rw][:log|stop]` (repeatable), such as `0x02000000+0x100:w`. Default: one byte, reads and writes, log",
+          "id": "watches",
+          "kind": "text",
+          "long": "watch",
+          "repeatable": true,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "100000"
+          ],
+          "help": "List at most this many accesses. The rest are only counted",
+          "id": "max_hits",
+          "kind": "number",
+          "long": "max-hits",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one JSON object instead of text",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run and list every access to chosen memory or registers, or stop at the first one",
+      "name": "watch"
+    },
+    {
+      "access": "reads the files you name. Writes only the files given with `--bus`, `--executed` and `--census`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop after this many instructions. The count can end a little later, at the end of a block",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop when the program reaches this address (decimal or 0x hex)",
+          "id": "until_pc",
+          "kind": "number",
+          "long": "until-pc",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Boot, then run for this many ticks. A tick is one millisecond of the monitor's time",
+          "id": "ticks",
+          "kind": "number",
+          "long": "ticks",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "none",
+              "No source"
+            ],
+            [
+              "dp4k60",
+              "A steady 3840x2160 60 Hz source on the first `DisplayPort` input"
+            ]
+          ],
+          "default": [],
+          "help": "Plug in a simple source after the boot (needs `--ticks`)",
+          "id": "signal",
+          "kind": "text",
+          "long": "signal",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Press buttons, plug and unplug at set times, from an `emu.events/1` file (needs `--ticks`). `emu board events` lists the names",
+          "id": "events",
+          "kind": "path",
+          "long": "events",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Plug in the sources of an `emu.source/1` file (needs `--ticks`; not with `--signal` or `--events`)",
+          "id": "source",
+          "kind": "path",
+          "long": "source",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up after this many instructions, with `--until-pc` and during the boot before `--ticks`",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write every register access, in order, to this file (JSON lines)",
+          "id": "bus",
+          "kind": "path",
+          "long": "bus",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "2000000"
+          ],
+          "help": "Keep at most this many of them. The last line says how many were dropped",
+          "id": "cap",
+          "kind": "number",
+          "long": "cap",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write which instructions ran to this file (JSON)",
+          "id": "executed",
+          "kind": "path",
+          "long": "executed",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write how often each register was read and written, and from where first, to this file (JSON)",
+          "id": "census",
+          "kind": "path",
+          "long": "census",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Name of the firmware to put in the files (default: the file's name)",
+          "id": "label",
+          "kind": "text",
+          "long": "label",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also count accesses to this range (written as for `emu watch`; repeatable)",
+          "id": "watches",
+          "kind": "text",
+          "long": "watch",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run and record register accesses and executed instructions in files",
+      "name": "trace"
+    },
+    {
+      "access": "reads the files you name. Writes only the file given with `--write-registers`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "menu,menu,button2,exit"
+          ],
+          "help": "Buttons in order, comma separated: menu, exit, button1, button2, button3",
+          "id": "press",
+          "kind": "text",
+          "long": "press",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "none",
+              "No source"
+            ],
+            [
+              "dp4k60",
+              "A steady 3840x2160 60 Hz source on the first `DisplayPort` input"
+            ]
+          ],
+          "default": [],
+          "help": "Plug in a simple source after the boot",
+          "id": "signal",
+          "kind": "text",
+          "long": "signal",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Apply these rows of `emu scenario list` as the source; comma separated or repeated",
+          "id": "rows",
+          "kind": "ROW",
+          "long": "signal-row",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "HDMI input the rows apply to: 0 is HDMI 1, 1 is HDMI 2",
+          "id": "rx",
+          "kind": "number",
+          "long": "rx",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the registers used, as a table for `--registers`, to this file",
+          "id": "write_registers",
+          "kind": "path",
+          "long": "write-registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up the boot after this many instructions",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Press buttons on a Dell UP2718Q and show which of its functions handle them. For pictures of a menu use `emu keys`",
+      "name": "menu"
+    },
+    {
+      "access": "reads the files you name. Writes only the file given with `--write-registers`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop after this many instructions. The count can end a little later, at the end of a block",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Stop when the program reaches this address (decimal or 0x hex)",
+          "id": "until_pc",
+          "kind": "number",
+          "long": "until-pc",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Boot, then run for this many ticks. A tick is one millisecond of the monitor's time",
+          "id": "ticks",
+          "kind": "number",
+          "long": "ticks",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "none",
+              "No source"
+            ],
+            [
+              "dp4k60",
+              "A steady 3840x2160 60 Hz source on the first `DisplayPort` input"
+            ]
+          ],
+          "default": [],
+          "help": "Plug in a simple source after the boot (needs `--ticks`)",
+          "id": "signal",
+          "kind": "text",
+          "long": "signal",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Press buttons, plug and unplug at set times, from an `emu.events/1` file (needs `--ticks`). `emu board events` lists the names",
+          "id": "events",
+          "kind": "path",
+          "long": "events",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Plug in the sources of an `emu.source/1` file (needs `--ticks`; not with `--signal` or `--events`)",
+          "id": "source",
+          "kind": "path",
+          "long": "source",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up after this many instructions, with `--until-pc` and during the boot before `--ticks`",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Apply these rows of `emu scenario list` as the source; comma separated or repeated",
+          "id": "rows",
+          "kind": "ROW",
+          "long": "signal-row",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "HDMI input the rows apply to: 0 is HDMI 1, 1 is HDMI 2",
+          "id": "rx",
+          "kind": "number",
+          "long": "rx",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the registers used, as a table for `--registers`, to this file. An existing file is replaced",
+          "id": "write_registers",
+          "kind": "path",
+          "long": "write-registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run without stopping at unknown registers, and write down every register the firmware used",
+      "name": "learn"
+    },
+    {
+      "access": "reads the files you name. Writes only the files given with `--out`, `--export-registers` and, with `--apply`, `--overlay`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware file",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file, or give an id (`emu board list`) or a profile file. For a firmware nobody has added yet, use the file that `mstarfw board new` makes",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "2000000"
+          ],
+          "help": "Run at most this many instructions",
+          "id": "steps",
+          "kind": "number",
+          "long": "steps",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "3000"
+          ],
+          "help": "Stop when the program has read the same unknown register this often in one place: it is waiting for an answer",
+          "id": "poll_stop",
+          "kind": "number",
+          "long": "poll-stop",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "4000000"
+          ],
+          "help": "With `--rounds`: when nothing more can be applied and the program still waits, try again with ten times `--poll-stop`, up to this number. 0: do not",
+          "id": "poll_stop_max",
+          "kind": "number",
+          "long": "poll-stop-max",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start without the board's own register table",
+          "id": "no_table",
+          "kind": "flag",
+          "long": "no-table",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start from this register table instead of the board's own",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Your file of accepted register answers. It is read in addition to the table, and `--apply` adds to it. It need not exist yet",
+          "id": "overlay",
+          "kind": "path",
+          "long": "overlay",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Accept proposals and add them to the `--overlay` file: `all`, `safe` (those that need no review) or ids such as `P0001,P0003`",
+          "id": "apply",
+          "kind": "all|safe|IDS",
+          "long": "apply",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "1"
+          ],
+          "help": "With `--apply`: run and accept again, up to this many times, until nothing new is found",
+          "id": "rounds",
+          "kind": "number",
+          "long": "rounds",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the proposals as JSON to this file",
+          "id": "out",
+          "kind": "path",
+          "long": "out",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the accepted answers as a table for `--registers` to this file",
+          "id": "export_registers",
+          "kind": "path",
+          "long": "export-registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Take answers from the tables of these boards (ids, comma separated), or `none`. Default: all other boards",
+          "id": "borrow_from",
+          "kind": "IDS|none",
+          "long": "borrow-from",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Compare the proposals with this finished table, to judge how good they are",
+          "id": "compare_table",
+          "kind": "path",
+          "long": "compare-table",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also list every register without an answer, the proposals and the loops",
+          "id": "verbose",
+          "kind": "flag",
+          "long": "verbose",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Find what an unknown firmware needs in order to boot, and propose answers for the registers it reads",
+      "name": "discover"
+    },
+    {
+      "access": "reads the files you name. Writes only the file given with `--trust-json`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Address of the function (decimal or 0x hex)",
+          "id": "addr",
+          "kind": "number",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Arguments of the function (registers r3 and up), at most 6; comma separated or repeated",
+          "id": "args",
+          "kind": "number",
+          "long": "args",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also stop at this address (repeatable)",
+          "id": "stops",
+          "kind": "number",
+          "long": "stop",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "3000000"
+          ],
+          "help": "Give up the call after this many instructions, with exit status 1",
+          "id": "limit",
+          "kind": "number",
+          "long": "limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "reset",
+              "Not at all, for a function that needs nothing set up"
+            ],
+            [
+              "app",
+              "Until the main program starts"
+            ],
+            [
+              "main-loop",
+              "Until its main loop runs (the default)"
+            ]
+          ],
+          "default": [
+            "main-loop"
+          ],
+          "help": "How far to start the firmware before the call",
+          "id": "at",
+          "kind": "text",
+          "long": "at",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "Ticks to let the firmware run after that, before the call. Drawing functions need about 2,000",
+          "id": "settle",
+          "kind": "number",
+          "long": "settle",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Go on at unknown registers instead of stopping",
+          "id": "learn",
+          "kind": "flag",
+          "long": "learn",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "600000000"
+          ],
+          "help": "Give up the boot after this many instructions",
+          "id": "boot_limit",
+          "kind": "number",
+          "long": "boot-limit",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one JSON object instead of text",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also print the registers before and after, the stack writes, the hardware registers used and how the call ended. A call that hangs or fails is then a result, not an error",
+          "id": "regs_after",
+          "kind": "flag",
+          "long": "regs-after",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Put bytes into memory before the call: a JSON file `[{\"addr\": A, \"old\": HEX, \"new\": HEX}, ...]`. With `old`, those bytes must be there. Memory only, not registers or flash",
+          "id": "pokes",
+          "kind": "path",
+          "long": "pokes",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Say which modelled or guessed hardware the code at `LO:HI` relied on (repeatable). See `emulator-rs/docs/trust_report.md`",
+          "id": "trust",
+          "kind": "LO:HI",
+          "long": "trust",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also write the result as JSON to this file",
+          "id": "trust_json",
+          "kind": "path",
+          "long": "trust-json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Start a firmware, call one of its functions and print what it returned",
+      "name": "call"
+    },
+    {
+      "access": "",
+      "arguments": [],
+      "commands": [
+        {
+          "access": "reads no files, writes none.",
+          "arguments": [],
+          "commands": [],
+          "help": "List the built-in profiles: id, chip, monitor",
+          "name": "list"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The firmware file: an update file or a dump, of any length",
+              "id": "flash",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Print which profile a firmware file belongs to. Exit status 1 if none or several fit",
+          "name": "detect"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "Board id (`emu board list`), or a profile file",
+              "id": "board",
+              "kind": "text",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "List what can be done to a board: buttons, sources, switches. These are the names for `--events` files",
+          "name": "events"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "Id of a built-in profile, or a profile file",
+              "id": "profile",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Check that a profile is well formed",
+          "name": "validate"
+        }
+      ],
+      "help": "Board profiles, which describe one monitor each: list them, find the one for a file, check one",
+      "name": "board"
+    },
+    {
+      "access": "",
+      "arguments": [],
+      "commands": [
+        {
+          "access": "reads no files. Writes only `*.rust.smt2` files in the folder of `--out`, or `.mstarfw/smt`; none with `--list`.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The instruction (`bn.add`), or `all`",
+              "id": "row",
+              "kind": "text",
+              "long": "row",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Folder to write to (default: `.mstarfw/smt`)",
+              "id": "out",
+              "kind": "path",
+              "long": "out",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Leave out that `bn.mul` also writes the upper half of its result",
+              "id": "no_mul_sets_high",
+              "kind": "flag",
+              "long": "no-mul-sets-high",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "List the instructions and write nothing",
+              "id": "list",
+              "kind": "flag",
+              "long": "list",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Write one file (`NAME.rust.smt2`) per arithmetic instruction",
+          "name": "alu"
+        }
+      ],
+      "help": "For checking the emulator itself: write its arithmetic as formulas for a solver",
+      "name": "smt"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The cases, tab separated (default: standard input). The columns are described at the top of `emulator-rs/crates/emu-cli/src/commands/insn_run.rs`",
+          "id": "input",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Contents of the memory at 0x02000000, for instructions that load and store",
+          "id": "pattern",
+          "kind": "path",
+          "long": "pattern",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Compare with the expected results in the further columns and print a verdict per case. Exit status 1 if one differs",
+          "id": "check",
+          "kind": "flag",
+          "long": "check",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "For checking the emulator itself: run single instructions from a table of cases, one per line",
+      "name": "insn-run"
+    },
+    {
+      "access": "reads the files you name, writes none.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The program: an AEON ELF file or a raw binary",
+          "id": "image",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "auto",
+              "Look at the file"
+            ],
+            [
+              "raw",
+              "A raw binary, copied to `--load`"
+            ],
+            [
+              "elf",
+              "An AEON ELF file, which says itself where it goes"
+            ]
+          ],
+          "default": [
+            "auto"
+          ],
+          "help": "Kind of file",
+          "id": "format",
+          "kind": "text",
+          "long": "format",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Address to copy a raw binary to (default: the board's)",
+          "id": "load",
+          "kind": "number",
+          "long": "load",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Address to start at (default: the ELF file's own, or `--load`)",
+          "id": "entry",
+          "kind": "number",
+          "long": "entry",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "First value of the stack pointer (default: the board's)",
+          "id": "sp",
+          "kind": "number",
+          "long": "sp",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Set a register at the start, `rN=VALUE` (repeatable). r3 and up are the arguments of a function",
+          "id": "args",
+          "kind": "rN=VALUE",
+          "long": "arg",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "10000000"
+          ],
+          "help": "Stop after this many instructions, with exit status 3",
+          "id": "max_insns",
+          "kind": "number",
+          "long": "max-insns",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "bare-aeon"
+          ],
+          "help": "The made-up board: an id or a profile file. Boards of monitors do not work here",
+          "id": "board",
+          "kind": "ID|FILE",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also print `LEN` bytes of memory at `ADDR` after the run (repeatable)",
+          "id": "dump",
+          "kind": "ADDR:LEN",
+          "long": "dump",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Print one JSON object instead of text",
+          "id": "json",
+          "kind": "flag",
+          "long": "json",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Run the program once for each set of inputs in this file (`emu.vectors/1`, JSON or TSV). See `emulator-rs/docs/bare_runner.md`",
+          "id": "vectors",
+          "kind": "path",
+          "long": "vectors",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Check that the function at `--abi-fn` keeps the rules for registers and stack at every call and return. Exit status 5 if not. See `emulator-rs/docs/abi_check.md`",
+          "id": "abi_check",
+          "kind": "flag",
+          "long": "abi-check",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "The function to check: an address, or a name from an ELF file (default: where the program starts)",
+          "id": "abi_fn",
+          "kind": "ADDR|NAME",
+          "long": "abi-fn",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "16"
+          ],
+          "help": "How many words above the stack pointer count as arguments of the function",
+          "id": "abi_stack_words",
+          "kind": "number",
+          "long": "abi-stack-words",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "With `--vectors`: report all 32 registers for each set, not only r3 and r4",
+          "id": "all_registers",
+          "kind": "flag",
+          "long": "all-registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run your own AEON program without any firmware, on a made-up board with a text output",
+      "name": "bare"
+    },
+    {
+      "access": "reads the files you name. Writes only the log and the folder given with `--osd-log` and `--osd-render`, and with `--cache`, starts saved in `.emu-cache/`.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The firmware: an update file or a full dump. It is never changed",
+          "id": "flash",
+          "kind": "path",
+          "long": null,
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+          "id": "registers",
+          "kind": "path",
+          "long": "registers",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+          "id": "patch",
+          "kind": "path",
+          "long": "patch",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+          "id": "eeprom",
+          "kind": "path",
+          "long": "eeprom",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Attach an empty settings memory, as in a new monitor",
+          "id": "eeprom_blank",
+          "kind": "flag",
+          "long": "eeprom-blank",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "auto"
+          ],
+          "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+          "id": "board",
+          "kind": "ID|FILE|auto",
+          "long": "board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Does nothing; kept for old scripts",
+          "id": "require_board",
+          "kind": "flag",
+          "long": "require-board",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "File with the commands, such as `plug`, `wait 9000` and `tap ok`. With `-` or without this option they are read from standard input. All commands: `emulator-rs/docs/osd.md`",
+          "id": "script",
+          "kind": "path",
+          "long": "script",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "250"
+          ],
+          "help": "Print the state every this many ticks",
+          "id": "slice",
+          "kind": "number",
+          "long": "slice",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Keep the started machine in `.emu-cache/` and continue from there next time",
+          "id": "cache",
+          "kind": "flag",
+          "long": "cache",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [
+            [
+              "slices",
+              "The state at every `--slice`, and what `commands` prints"
+            ],
+            [
+              "commands",
+              "Button presses, markers and the states asked for"
+            ],
+            [
+              "none",
+              "Only the state at the end"
+            ]
+          ],
+          "default": [
+            "slices"
+          ],
+          "help": "What to print",
+          "id": "lines",
+          "kind": "text",
+          "long": "lines",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "Run no faster than this many ticks a second. 0: as fast as possible. The result is the same",
+          "id": "pace",
+          "kind": "number",
+          "long": "pace",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write what the firmware drew to this file (`emu.osd.log/1`). Without `--osd-full` it holds no texts and cannot be drawn later",
+          "id": "osd_log",
+          "kind": "path",
+          "long": "osd-log",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Keep the maker's texts in the log, so that `emu osd render` can draw it. The file must be under `.mstarfw/` or a temporary folder",
+          "id": "osd_full",
+          "kind": "flag",
+          "long": "osd-full",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Write the menu as `final.png` and `final.txt` into this folder, which must be under `.mstarfw/` or a temporary folder",
+          "id": "osd_render",
+          "kind": "path",
+          "long": "osd-render",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Also write a picture after every button press, not only the last one",
+          "id": "osd_frames",
+          "kind": "flag",
+          "long": "osd-frames",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "0"
+          ],
+          "help": "Language of the texts (0 is English)",
+          "id": "osd_lang",
+          "kind": "number",
+          "long": "osd-lang",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Keep only this part of the picture, `X,Y,W,H`. Default: everything that was drawn",
+          "id": "osd_crop",
+          "kind": "X,Y,W,H",
+          "long": "osd-crop",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [
+            "160"
+          ],
+          "help": "Width of the text picture in characters",
+          "id": "osd_cols",
+          "kind": "number",
+          "long": "osd-cols",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Show the transparent colour as a colour",
+          "id": "osd_raw_key",
+          "kind": "flag",
+          "long": "osd-raw-key",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Use this file (`emu.osd.map/1`), which says where the firmware draws, instead of the board's own",
+          "id": "osd_map",
+          "kind": "path",
+          "long": "osd-map",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Press buttons from a script or from standard input, and save pictures of the menus",
+      "name": "keys"
+    },
+    {
+      "access": "",
+      "arguments": [],
+      "commands": [
+        {
+          "access": "reads the files you name. Writes only pictures in the folder given with `--out`.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The firmware: an update file or a full dump. It is never changed",
+              "id": "flash",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+              "id": "registers",
+              "kind": "path",
+              "long": "registers",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+              "id": "patch",
+              "kind": "path",
+              "long": "patch",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+              "id": "eeprom",
+              "kind": "path",
+              "long": "eeprom",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Attach an empty settings memory, as in a new monitor",
+              "id": "eeprom_blank",
+              "kind": "flag",
+              "long": "eeprom-blank",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+              "id": "settings",
+              "kind": "path",
+              "long": "settings",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "auto"
+              ],
+              "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+              "id": "board",
+              "kind": "ID|FILE|auto",
+              "long": "board",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Does nothing; kept for old scripts",
+              "id": "require_board",
+              "kind": "flag",
+              "long": "require-board",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The log",
+              "id": "log",
+              "kind": "path",
+              "long": "log",
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Folder for the pictures, under `.mstarfw/` or a temporary folder. `--osd-log`, `--osd-render`: no effect here",
+              "id": "out",
+              "kind": "path",
+              "long": "out",
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Write what the firmware drew to this file (`emu.osd.log/1`). Without `--osd-full` it holds no texts and cannot be drawn later",
+              "id": "osd_log",
+              "kind": "path",
+              "long": "osd-log",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Keep the maker's texts in the log, so that `emu osd render` can draw it. The file must be under `.mstarfw/` or a temporary folder",
+              "id": "osd_full",
+              "kind": "flag",
+              "long": "osd-full",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Write the menu as `final.png` and `final.txt` into this folder, which must be under `.mstarfw/` or a temporary folder",
+              "id": "osd_render",
+              "kind": "path",
+              "long": "osd-render",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also write a picture after every button press, not only the last one",
+              "id": "osd_frames",
+              "kind": "flag",
+              "long": "osd-frames",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "0"
+              ],
+              "help": "Language of the texts (0 is English)",
+              "id": "osd_lang",
+              "kind": "number",
+              "long": "osd-lang",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Keep only this part of the picture, `X,Y,W,H`. Default: everything that was drawn",
+              "id": "osd_crop",
+              "kind": "X,Y,W,H",
+              "long": "osd-crop",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "160"
+              ],
+              "help": "Width of the text picture in characters",
+              "id": "osd_cols",
+              "kind": "number",
+              "long": "osd-cols",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Show the transparent colour as a colour",
+              "id": "osd_raw_key",
+              "kind": "flag",
+              "long": "osd-raw-key",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Use this file (`emu.osd.map/1`), which says where the firmware draws, instead of the board's own",
+              "id": "osd_map",
+              "kind": "path",
+              "long": "osd-map",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Draw a menu from a log made with `emu keys --osd-log FILE --osd-full`",
+          "name": "render"
+        },
+        {
+          "access": "reads the files you name. Writes only pictures in the folder given with `--out`, a report and a saved state in `.mstarfw/window/` when the firmware stops, and with `--cache`, starts saved in `.emu-cache/`.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The firmware: an update file or a full dump. It is never changed",
+              "id": "flash",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Use this table of known registers instead of the board's own. A run stops at a register the table does not list",
+              "id": "registers",
+              "kind": "path",
+              "long": "registers",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Change bytes before starting, in memory only: a JSON file `[[offset, \"hex\"], ...]`, with offsets into the firmware file",
+              "id": "patch",
+              "kind": "path",
+              "long": "patch",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Attach a settings memory (EEPROM) with these contents: a file of 0x20000 bytes. It is not changed",
+              "id": "eeprom",
+              "kind": "path",
+              "long": "eeprom",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Attach an empty settings memory, as in a new monitor",
+              "id": "eeprom_blank",
+              "kind": "flag",
+              "long": "eeprom-blank",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Start with chosen saved settings, such as Smart HDR off (`emu.settings/1`, `emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+              "id": "settings",
+              "kind": "path",
+              "long": "settings",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "auto"
+              ],
+              "help": "Board profile: `auto` finds it from the file and refuses an unknown one, or give an id (`emu board list`) or a profile file. `generic-mstar` tries guesses",
+              "id": "board",
+              "kind": "ID|FILE|auto",
+              "long": "board",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Does nothing; kept for old scripts",
+              "id": "require_board",
+              "kind": "flag",
+              "long": "require-board",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Keep the started machine in `.emu-cache/` and continue from there next time",
+              "id": "cache",
+              "kind": "flag",
+              "long": "cache",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The script (required). Its commands (`frames`, `down`, `up`, `key`, `click`, `shot`): `emulator-rs/docs/window.md`",
+              "id": "headless",
+              "kind": "path",
+              "long": "headless",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Plug in the sources of this `emu.source/1` file",
+              "id": "source",
+              "kind": "path",
+              "long": "source",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Folder for the pictures taken with `shot`, under `.mstarfw/` or a temporary folder",
+              "id": "out",
+              "kind": "path",
+              "long": "out",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "500"
+              ],
+              "help": "Ticks between two pictures",
+              "id": "ticks_per_frame",
+              "kind": "number",
+              "long": "ticks-per-frame",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "0"
+              ],
+              "help": "Ticks between two pictures while nothing changes. 0: as `--ticks-per-frame`",
+              "id": "idle_ticks",
+              "kind": "number",
+              "long": "idle-ticks",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "10000"
+              ],
+              "help": "Plug in a source at the start and run this many ticks. 0: plug nothing in",
+              "id": "settle",
+              "kind": "number",
+              "long": "settle",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "1"
+              ],
+              "help": "Show the menu smaller by this whole number",
+              "id": "down",
+              "kind": "number",
+              "long": "down",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "63"
+              ],
+              "help": "How solid the menu is over the background, 0 to 63",
+              "id": "opacity",
+              "kind": "number",
+              "long": "opacity",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Dough Spectrum One: leave out the work-around that makes its menu readable",
+              "id": "no_osd_quirk",
+              "kind": "flag",
+              "long": "no-osd-quirk",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also draw the menu with the model of the 2D engine (key `e` switches)",
+              "id": "gfx_view",
+              "kind": "flag",
+              "long": "gfx-view",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Model the interrupt controller",
+              "id": "irq_controller",
+              "kind": "flag",
+              "long": "irq-controller",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Look for a forgotten flush of the data cache (key `i` shows the findings)",
+              "id": "dcache",
+              "kind": "flag",
+              "long": "dcache",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "With `--dcache`: check the drawing engine's reads and writes too",
+              "id": "dcache_ge",
+              "kind": "flag",
+              "long": "dcache-ge",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Say which modelled or guessed hardware the code at `LO:HI` relied on (repeatable; key `i` shows it)",
+              "id": "trust",
+              "kind": "LO:HI",
+              "long": "trust",
+              "repeatable": true,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Write what the firmware drew to this file (`emu.osd.log/1`). Without `--osd-full` it holds no texts and cannot be drawn later",
+              "id": "osd_log",
+              "kind": "path",
+              "long": "osd-log",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Keep the maker's texts in the log, so that `emu osd render` can draw it. The file must be under `.mstarfw/` or a temporary folder",
+              "id": "osd_full",
+              "kind": "flag",
+              "long": "osd-full",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Write the menu as `final.png` and `final.txt` into this folder, which must be under `.mstarfw/` or a temporary folder",
+              "id": "osd_render",
+              "kind": "path",
+              "long": "osd-render",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also write a picture after every button press, not only the last one",
+              "id": "osd_frames",
+              "kind": "flag",
+              "long": "osd-frames",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "0"
+              ],
+              "help": "Language of the texts (0 is English)",
+              "id": "osd_lang",
+              "kind": "number",
+              "long": "osd-lang",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Keep only this part of the picture, `X,Y,W,H`. Default: everything that was drawn",
+              "id": "osd_crop",
+              "kind": "X,Y,W,H",
+              "long": "osd-crop",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [
+                "160"
+              ],
+              "help": "Width of the text picture in characters",
+              "id": "osd_cols",
+              "kind": "number",
+              "long": "osd-cols",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Show the transparent colour as a colour",
+              "id": "osd_raw_key",
+              "kind": "flag",
+              "long": "osd-raw-key",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Use this file (`emu.osd.map/1`), which says where the firmware draws, instead of the board's own",
+              "id": "osd_map",
+              "kind": "path",
+              "long": "osd-map",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Replay a script in the menu window without showing it, for tests. The window to click in is a program of its own, `emu-window-winit` (`emulator-rs/docs/window.md`). Of the `--osd-` options only `--osd-lang`, `--osd-crop` and `--osd-map` have an effect here",
+          "name": "window"
+        },
+        {
+          "access": "reads the firmware. Writes only a folder under `.mstarfw/`: the one given with `--out`, or `.mstarfw/discover/BOARD`.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The firmware, then any of `--board ID`, `--out DIR`, `--calibrate`, `--no-walk`, `--no-validate`, `--draw-top N` and `--family auto|a|b`. See `emulator-rs/docs/osd.md`",
+              "id": "args",
+              "kind": "IMAGE [OPTIONS]",
+              "long": null,
+              "repeatable": true,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Look for the menu's drawing functions in a firmware that has no menu description",
+          "name": "discover"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "Board id (`emu board list`), or a board folder",
+              "id": "board",
+              "kind": "text",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Print where a board's firmware draws and keeps its menu state",
+          "name": "map"
+        }
+      ],
+      "help": "Menu tools: draw a recorded menu, replay the menu window from a script, show or find where a firmware draws",
+      "name": "osd"
+    },
+    {
+      "access": "",
+      "arguments": [],
+      "commands": [
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The source file (`emu.source/1`, `emulator-rs/docs/source.md`)",
+              "id": "file",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Show the devices, signals and times in a file. Without a file: which boards, picture sizes and EDIDs can be used",
+          "name": "list"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The source file (`emu.source/1`, `emulator-rs/docs/source.md`)",
+              "id": "file",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Go through a file step by step: what the firmware is told, and what has no effect on this board",
+          "name": "explain"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The source file (`emu.source/1`, `emulator-rs/docs/source.md`)",
+              "id": "file",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Check a file and name the first mistake (exit status 2)",
+          "name": "check"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "A built-in, made-up EDID (`emu source list`)",
+              "id": "preset",
+              "kind": "text",
+              "long": "preset",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "An EDID file, 128 bytes a block",
+              "id": "file",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Also read it back through this input (`dp1`, `hdmi2`), as a computer would",
+              "id": "port",
+              "kind": "text",
+              "long": "port",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "With `--port`: read only this block (repeatable)",
+              "id": "blocks",
+              "kind": "number",
+              "long": "blocks",
+              "repeatable": true,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Print what an EDID says and whether it is valid. Serial numbers and names are left out",
+          "name": "edid"
+        },
+        {
+          "access": "reads the files you name, writes none.",
+          "arguments": [
+            {
+              "choices": [],
+              "default": [],
+              "help": "The source file (`emu.source/1`, `emulator-rs/docs/source.md`)",
+              "id": "file",
+              "kind": "path",
+              "long": null,
+              "repeatable": false,
+              "required": true,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "With `--port`: print the register values the input answers at this time instead",
+              "id": "at",
+              "kind": "number",
+              "long": "at",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "The input for `--at`, such as `dp1`",
+              "id": "port",
+              "kind": "text",
+              "long": "port",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            },
+            {
+              "choices": [],
+              "default": [],
+              "help": "Count time in instructions, not ticks",
+              "id": "insns",
+              "kind": "flag",
+              "long": "insns",
+              "repeatable": false,
+              "required": false,
+              "short": null
+            }
+          ],
+          "commands": [],
+          "help": "Print a file as the board events it turns into, the format of `--events`",
+          "name": "lower"
+        }
+      ],
+      "help": "Files that describe a plugged-in video source (`emu.source/1`): check one, and see what the firmware would notice",
+      "name": "source"
+    },
+    {
+      "access": "reads the files you name. Writes only under the folder given with `--scratch`, and starts in the one given with `--cache-dir`. No network.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "The folder for everything the server writes. It is made if missing. Pictures and saved states hold the maker's data, so they are only written if it is under `.mstarfw/` or a temporary folder",
+          "id": "scratch",
+          "kind": "path",
+          "long": "scratch",
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Where a `load` with `\"cache\": true` keeps started machines (default: `boot-cache` in the scratch folder)",
+          "id": "cache_dir",
+          "kind": "path",
+          "long": "cache-dir",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Saved settings for every `load` that names none (`emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Record which modelled or guessed hardware the code at `LO:HI` relies on (repeatable). The `trust` request reads it",
+          "id": "trust",
+          "kind": "LO:HI",
+          "long": "trust",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Let another program drive the emulator: one JSON request a line in, one JSON answer a line out. See `emulator-rs/docs/serve.md`",
+      "name": "serve"
+    },
+    {
+      "access": "reads the files you name. Writes only under the folder given with `--scratch`, and starts in the one given with `--cache-dir`. No network.",
+      "arguments": [
+        {
+          "choices": [],
+          "default": [],
+          "help": "Test files, one JSON object a line. The format: `emulator-rs/docs/serve.md`",
+          "id": "files",
+          "kind": "path",
+          "long": null,
+          "repeatable": true,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "The folder for everything a test writes. It is made if missing",
+          "id": "scratch",
+          "kind": "path",
+          "long": "scratch",
+          "repeatable": false,
+          "required": true,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Where a `load` with `\"cache\": true` keeps started machines (default: `boot-cache` in the scratch folder)",
+          "id": "cache_dir",
+          "kind": "path",
+          "long": "cache-dir",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Saved settings for every `load` that names none (`emulator-rs/docs/settings_profiles.md`). Dell UP2718Q only",
+          "id": "settings",
+          "kind": "path",
+          "long": "settings",
+          "repeatable": false,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Replace `{NAME}` in the test files by VALUE (repeatable), such as `IMAGE=firmware.bin`. `{SCRATCH}` is always the scratch folder",
+          "id": "vars",
+          "kind": "NAME=VALUE",
+          "long": "var",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        },
+        {
+          "choices": [],
+          "default": [],
+          "help": "Add to the report which modelled or guessed hardware the code at `LO:HI` relied on (repeatable)",
+          "id": "trust",
+          "kind": "LO:HI",
+          "long": "trust",
+          "repeatable": true,
+          "required": false,
+          "short": null
+        }
+      ],
+      "commands": [],
+      "help": "Run test files with expected results and print a JSON report. Exit status: 0 pass, 1 fail, 2 a file could not run",
+      "name": "test"
+    }
+  ],
+  "help": "Run a monitor's firmware on this computer. Works on files only, never on a real monitor",
+  "name": "emu"
+}

@@ -1,0 +1,47 @@
+# Separate workspace on purpose: its own Cargo.lock and target dir, so the root lock and the offline gate never see
+# winit or softbuffer (the root Cargo.toml excludes this directory). Build:
+#   CARGO_TARGET_DIR=$PWD/../target_OSD4 cargo build --locked --release
+[workspace]
+
+[package]
+name = "emu-window-winit"
+description = "Real window backend for emu-window: winit 0.30 event loop on the main thread, softbuffer presenter"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.98"
+publish = false
+
+[[bin]]
+name = "emu-window-winit"
+path = "src/main.rs"
+
+[dependencies]
+emu-window = { path = "../crates/emu-window" }
+emu-osd = { path = "../crates/emu-osd" }
+emu-machine = { path = "../crates/emu-machine" }
+emu-keys = { path = "../crates/emu-keys" }
+vpanel = { path = "../crates/vpanel" }
+clap = { version = "4", features = ["derive"] }
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen"] }
+softbuffer = { version = "0.4", default-features = false, features = ["x11", "wayland"] }
+
+# The native macOS menu bar. macOS only, so no other platform pulls it (or gtk). It is in this
+# workspace's Cargo.lock only, not in the one of `emulator-rs/`.
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "0.17", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+module_name_repetitions = "allow"

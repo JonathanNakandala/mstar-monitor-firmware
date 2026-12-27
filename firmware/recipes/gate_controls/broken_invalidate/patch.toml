@@ -1,0 +1,8 @@
+# A planted mistake for gate.py: DELIBERATELY BROKEN. Claims to be a transparent wrapper, drops every fifth window invalidation.
+name = "broken-invalidate"
+description = "planted mistake: every fifth zui_invalidate_window call is dropped; gate.py must report differences"
+sources = ["broken.c"]
+
+[[wrap]]
+function = "zui_invalidate_window"
+around = "drop_some"

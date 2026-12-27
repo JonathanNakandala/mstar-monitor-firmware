@@ -1,0 +1,264 @@
+clang knows the target and the options -maeon-board= and -maeon-allow-unconfirmed=. The new files are in compiler/Clang.
+
+diff --git a/clang/include/clang/Basic/DiagnosticDriverKinds.td b/clang/include/clang/Basic/DiagnosticDriverKinds.td
+index ae3eecc60..3339b6e49 100644
+--- a/clang/include/clang/Basic/DiagnosticDriverKinds.td
++++ b/clang/include/clang/Basic/DiagnosticDriverKinds.td
+@@ -14,6 +14,9 @@ def err_drv_no_such_file_with_suggestion : Error<
+ def err_drv_unsupported_opt : Error<"unsupported option '%0'">;
+ def err_drv_unsupported_opt_with_suggestion : Error<
+   "unsupported option '%0'; did you mean '%1'?">;
++def err_drv_aeon_board_required : Error<
++  "AEON code generation needs a board: pass -maeon-board=ID">;
++
+ def err_drv_unsupported_opt_for_target : Error<
+   "unsupported option '%0' for target '%1'">;
+ def err_drv_unsupported_opt_for_language_mode : Error<
+diff --git a/clang/include/clang/Basic/TargetOptions.h b/clang/include/clang/Basic/TargetOptions.h
+index 51a2cfe14..6d01cabb5 100644
+--- a/clang/include/clang/Basic/TargetOptions.h
++++ b/clang/include/clang/Basic/TargetOptions.h
+@@ -35,6 +35,13 @@ public:
+   /// If given, the name of the target CPU to generate code for.
+   std::string CPU;
+ 
++  /// AEON: board id (-maeon-board=), empty when not given.
++  std::string AeonBoard;
++
++  /// AEON: highest unconfirmed instruction tier to use
++  /// (-maeon-allow-unconfirmed=), empty when not given.
++  std::string AeonAllowUnconfirmed;
++
+   /// If given, the name of the target CPU to tune code for.
+   std::string TuneCPU;
+ 
+diff --git a/clang/include/clang/Options/Options.td b/clang/include/clang/Options/Options.td
+index a7b94639e..6155a702f 100644
+--- a/clang/include/clang/Options/Options.td
++++ b/clang/include/clang/Options/Options.td
+@@ -5453,6 +5453,14 @@ def inline_asm_EQ : Joined<["-"], "inline-asm=">, Group<m_Group>,
+ def mcmodel_EQ : Joined<["-"], "mcmodel=">, Group<m_Group>,
+   Visibility<[ClangOption, CC1Option, FlangOption, FC1Option]>,
+   MarshallingInfoString<TargetOpts<"CodeModel">, [{"default"}]>;
++def maeon_board_EQ : Joined<["-"], "maeon-board=">, Group<m_Group>,
++  Flags<[TargetSpecific]>, Visibility<[ClangOption, CC1Option, CC1AsOption]>,
++  HelpText<"AEON: board id whose ABI variant and instruction tiers apply (mandatory for code generation)">,
++  MarshallingInfoString<TargetOpts<"AeonBoard">>;
++def maeon_allow_unconfirmed_EQ : Joined<["-"], "maeon-allow-unconfirmed=">, Group<m_Group>,
++  Flags<[TargetSpecific]>, Visibility<[ClangOption, CC1Option, CC1AsOption]>,
++  HelpText<"AEON: also use instructions not confirmed on the board, up to tier T1, T2 or T3 (default: none)">,
++  MarshallingInfoString<TargetOpts<"AeonAllowUnconfirmed">>;
+ def mlarge_data_threshold_EQ : Joined<["-"], "mlarge-data-threshold=">, Group<m_Group>,
+   Flags<[TargetSpecific]>, Visibility<[ClangOption, CC1Option,FlangOption, FC1Option]>,
+   MarshallingInfoInt<TargetOpts<"LargeDataThreshold">, "0">;
+diff --git a/clang/lib/Basic/CMakeLists.txt b/clang/lib/Basic/CMakeLists.txt
+index 21851e79b..dfd2fd5be 100644
+--- a/clang/lib/Basic/CMakeLists.txt
++++ b/clang/lib/Basic/CMakeLists.txt
+@@ -122,6 +122,7 @@ add_clang_library(clangBasic
+   Targets/X86.cpp
+   Targets/XCore.cpp
+   Targets/Xtensa.cpp
++  Targets/Aeon.cpp
+   TokenKinds.cpp
+   TypeTraits.cpp
+   Version.cpp
+diff --git a/clang/lib/Basic/Targets.cpp b/clang/lib/Basic/Targets.cpp
+index 8c01cfca8..1792d3b83 100644
+--- a/clang/lib/Basic/Targets.cpp
++++ b/clang/lib/Basic/Targets.cpp
+@@ -40,6 +40,7 @@
+ #include "Targets/X86.h"
+ #include "Targets/XCore.h"
+ #include "Targets/Xtensa.h"
++#include "Targets/Aeon.h"
+ #include "clang/Basic/Diagnostic.h"
+ #include "clang/Basic/DiagnosticFrontend.h"
+ #include "llvm/ADT/StringExtras.h"
+@@ -829,6 +830,9 @@ std::unique_ptr<TargetInfo> AllocateTarget(const llvm::Triple &Triple,
+ 
+   case llvm::Triple::xtensa:
+     return std::make_unique<XtensaTargetInfo>(Triple, Opts);
++
++  case llvm::Triple::aeon:
++    return std::make_unique<AeonTargetInfo>(Triple, Opts);
+   }
+ }
+ } // namespace targets
+diff --git a/clang/lib/CodeGen/BackendUtil.cpp b/clang/lib/CodeGen/BackendUtil.cpp
+index e3ae446fb..118b1289f 100644
+--- a/clang/lib/CodeGen/BackendUtil.cpp
++++ b/clang/lib/CodeGen/BackendUtil.cpp
+@@ -642,6 +642,11 @@ void EmitAssemblyHelper::CreateTargetMachine(bool MustCreateTM) {
+                                           Options, RM, CM, OptLevel));
+   if (TM)
+     TM->setLargeDataThreshold(CodeGenOpts.LargeDataThreshold);
++  else if (MustCreateTM) // a registered target without a code generator (an MC-only target) must not fail silently
++    Diags.Report(diag::err_fe_unable_to_create_target)
++        << (Twine("target '") + TheTarget->getName() +
++            "' is registered but has no code generator (no TargetMachine) in this build")
++               .str();
+ }
+ 
+ static OptimizationLevel mapToLevel(const CodeGenOptions &Opts) {
+diff --git a/clang/lib/CodeGen/CMakeLists.txt b/clang/lib/CodeGen/CMakeLists.txt
+index 853f038c4..cf49de5f5 100644
+--- a/clang/lib/CodeGen/CMakeLists.txt
++++ b/clang/lib/CodeGen/CMakeLists.txt
+@@ -137,6 +137,7 @@ add_clang_library(clangCodeGen
+   TargetInfo.cpp
+   Targets/AArch64.cpp
+   Targets/AMDGPU.cpp
++  Targets/Aeon.cpp
+   Targets/ARC.cpp
+   Targets/ARM.cpp
+   Targets/AVR.cpp
+diff --git a/clang/lib/CodeGen/CodeGenModule.cpp b/clang/lib/CodeGen/CodeGenModule.cpp
+index a910e5e0c..994d9937f 100644
+--- a/clang/lib/CodeGen/CodeGenModule.cpp
++++ b/clang/lib/CodeGen/CodeGenModule.cpp
+@@ -289,6 +289,8 @@ createTargetCodeGenInfo(CodeGenModule &CGM) {
+     return createHexagonTargetCodeGenInfo(CGM);
+   case llvm::Triple::lanai:
+     return createLanaiTargetCodeGenInfo(CGM);
++  case llvm::Triple::aeon:
++    return createAeonTargetCodeGenInfo(CGM);
+   case llvm::Triple::r600:
+     return createAMDGPUTargetCodeGenInfo(CGM);
+   case llvm::Triple::amdgpu:
+diff --git a/clang/lib/CodeGen/TargetInfo.h b/clang/lib/CodeGen/TargetInfo.h
+index 9405cf012..d5494a2c9 100644
+--- a/clang/lib/CodeGen/TargetInfo.h
++++ b/clang/lib/CodeGen/TargetInfo.h
+@@ -507,6 +507,9 @@ createWindowsARMTargetCodeGenInfo(CodeGenModule &CGM, ARMABIKind K);
+ std::unique_ptr<TargetCodeGenInfo>
+ createAVRTargetCodeGenInfo(CodeGenModule &CGM, unsigned NPR, unsigned NRR);
+ 
++std::unique_ptr<TargetCodeGenInfo>
++createAeonTargetCodeGenInfo(CodeGenModule &CGM);
++
+ std::unique_ptr<TargetCodeGenInfo>
+ createBPFTargetCodeGenInfo(CodeGenModule &CGM);
+ 
+diff --git a/clang/lib/Driver/ToolChains/Clang.cpp b/clang/lib/Driver/ToolChains/Clang.cpp
+index db7893c54..aeeb16095 100644
+--- a/clang/lib/Driver/ToolChains/Clang.cpp
++++ b/clang/lib/Driver/ToolChains/Clang.cpp
+@@ -6315,11 +6315,27 @@ void Clang::ConstructJob(Compilation &C, const JobAction &JA,
+   // TODO: Audit uses of KernelOrKext and see where it'd be more appropriate to
+   // use Freestanding.
+   bool Freestanding =
+-      Args.hasFlag(options::OPT_ffreestanding, options::OPT_fhosted, false) ||
++      Args.hasFlag(options::OPT_ffreestanding, options::OPT_fhosted,
++                   Triple.getArch() == llvm::Triple::aeon) || // AEON: no hosted libc
+       KernelOrKext;
+   if (Freestanding)
+     CmdArgs.push_back("-ffreestanding");
+ 
++  // AEON: every action that runs the code generator (even -emit-llvm: the data layout comes from the target machine) needs a board.
++  if (Triple.getArch() == llvm::Triple::aeon &&
++      (Output.getType() == types::TY_Object || Output.getType() == types::TY_PP_Asm ||
++       Output.getType() == types::TY_LLVM_IR || Output.getType() == types::TY_LLVM_BC)) {
++    bool HasBoard = Args.hasArg(options::OPT_maeon_board_EQ);
++    for (const Arg *A : Args.filtered(options::OPT_mllvm)) // legacy spelling, kept working
++      HasBoard |= StringRef(A->getValue()).starts_with("-aeon-board=");
++    if (!HasBoard)
++      D.Diag(diag::err_drv_aeon_board_required);
++  }
++  if (Triple.getArch() == llvm::Triple::aeon) {
++    Args.AddLastArg(CmdArgs, options::OPT_maeon_board_EQ);
++    Args.AddLastArg(CmdArgs, options::OPT_maeon_allow_unconfirmed_EQ);
++  }
++
+   Args.AddLastArg(CmdArgs, options::OPT_fno_knr_functions);
+ 
+   BoundArch OffloadArch = JA.getOffloadingArch();
+@@ -9235,6 +9251,22 @@ void ClangAs::ConstructJob(Compilation &C, const JobAction &JA,
+   // Add the target features
+   getTargetFeatures(D, Triple, Args, CmdArgs, true);
+ 
++  // AEON: the instruction tiers depend on the board, so cc1as needs it too. A .s
++  // input has no cc1 job, so a missing board is reported here (for C and .S the
++  // cc1 job has already reported it).
++  if (Triple.getArch() == llvm::Triple::aeon) {
++    bool HasBoard = Args.hasArg(options::OPT_maeon_board_EQ);
++    for (const Arg *A : Args.filtered(options::OPT_mllvm)) // legacy spelling
++      HasBoard |= StringRef(A->getValue()).starts_with("-aeon-board=");
++    const Action *Src = &JA;
++    while (Src->getKind() != Action::InputClass)
++      Src = Src->getInputs()[0];
++    if (!HasBoard && Src->getType() == types::TY_PP_Asm)
++      D.Diag(diag::err_drv_aeon_board_required);
++    Args.AddLastArg(CmdArgs, options::OPT_maeon_board_EQ);
++    Args.AddLastArg(CmdArgs, options::OPT_maeon_allow_unconfirmed_EQ);
++  }
++
+   // Ignore explicit -force_cpusubtype_ALL option.
+   (void)Args.hasArg(options::OPT_force__cpusubtype__ALL);
+ 
+diff --git a/clang/lib/Driver/ToolChains/CommonArgs.cpp b/clang/lib/Driver/ToolChains/CommonArgs.cpp
+index 08c06951c..74c5733ba 100644
+--- a/clang/lib/Driver/ToolChains/CommonArgs.cpp
++++ b/clang/lib/Driver/ToolChains/CommonArgs.cpp
+@@ -97,6 +97,7 @@ static bool useFramePointerForTargetByDefault(const llvm::opt::ArgList &Args,
+   case llvm::Triple::wasm32:
+   case llvm::Triple::wasm64:
+   case llvm::Triple::msp430:
++  case llvm::Triple::aeon:
+     // XCore never wants frame pointers, regardless of OS.
+     // WebAssembly never wants frame pointers.
+     return false;
+diff --git a/clang/tools/driver/cc1as_main.cpp b/clang/tools/driver/cc1as_main.cpp
+index 0c716a7cc..eb4fec385 100644
+--- a/clang/tools/driver/cc1as_main.cpp
++++ b/clang/tools/driver/cc1as_main.cpp
+@@ -14,6 +14,8 @@
+ #include "clang/Basic/Diagnostic.h"
+ #include "clang/Basic/DiagnosticFrontend.h"
+ #include "clang/Basic/DiagnosticOptions.h"
++#include "clang/Basic/TargetInfo.h"
++#include "clang/Basic/TargetOptions.h"
+ #include "clang/Driver/DriverDiagnostic.h"
+ #include "clang/Frontend/TextDiagnosticPrinter.h"
+ #include "clang/Frontend/Utils.h"
+@@ -186,6 +188,12 @@ struct AssemblerInvocation {
+   /// otherwise.
+   std::string TargetABI;
+ 
++  /// AEON: board id (-maeon-board=), empty when not given.
++  std::string AeonBoard;
++
++  /// AEON: -maeon-allow-unconfirmed=, empty when not given.
++  std::string AeonAllowUnconfirmed;
++
+   /// Darwin target variant triple, the variant of the deployment target
+   /// for which the code is being compiled.
+   std::optional<llvm::Triple> DarwinTargetVariantTriple;
+@@ -370,6 +378,9 @@ bool AssemblerInvocation::CreateFromArgs(AssemblerInvocation &Opts,
+   Opts.RelocationModel =
+       std::string(Args.getLastArgValue(OPT_mrelocation_model, "pic"));
+   Opts.TargetABI = std::string(Args.getLastArgValue(OPT_target_abi));
++  Opts.AeonBoard = std::string(Args.getLastArgValue(OPT_maeon_board_EQ));
++  Opts.AeonAllowUnconfirmed =
++      std::string(Args.getLastArgValue(OPT_maeon_allow_unconfirmed_EQ));
+   Opts.IncrementalLinkerCompatible = Args.hasFlag(
+       OPT_mincremental_linker_compatible, OPT_mno_incremental_linker_compatible,
+       Opts.Triple.isDefaultIncrementalLinkerCompatibleByDefault());
+@@ -737,6 +748,17 @@ int cc1as_main(ArrayRef<const char *> Argv, const char *Argv0, void *MainAddr) {
+                                       /*Errs=*/nullptr, /*VFS=*/VFS.get());
+   }
+ 
++  // AEON: creating the clang target applies -maeon-board= to the backend (after
++  // -mllvm, so it wins) and rejects an unknown board with the same error as cc1.
++  if (Asm.Triple.getArch() == llvm::Triple::aeon) {
++    clang::TargetOptions TargetOpts;
++    TargetOpts.Triple = Asm.Triple.str();
++    TargetOpts.AeonBoard = Asm.AeonBoard;
++    TargetOpts.AeonAllowUnconfirmed = Asm.AeonAllowUnconfirmed;
++    IntrusiveRefCntPtr<TargetInfo>(
++        TargetInfo::CreateTargetInfo(Diags, TargetOpts));
++  }
++
+   // Execute the invocation, unless there were parsing errors.
+   bool Failed = Diags.hasErrorOccurred() || ExecuteAssembler(Asm, Diags, VFS);
+ 

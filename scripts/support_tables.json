@@ -1,0 +1,359 @@
+{
+ "instructions": {
+  "run": [
+   "bg.addi",
+   "bg.addic",
+   "bg.andi",
+   "bg.beq",
+   "bg.beqi",
+   "bg.bf",
+   "bg.bgts",
+   "bg.bgtsi",
+   "bg.bgtu",
+   "bg.bgtui",
+   "bg.bles",
+   "bg.blesi",
+   "bg.bleu",
+   "bg.bleui",
+   "bg.bne",
+   "bg.bnei",
+   "bg.bnf",
+   "bg.flush",
+   "bg.flush_invalidate",
+   "bg.flush_invalidate_line",
+   "bg.flush_line",
+   "bg.invalidate",
+   "bg.invalidate_line",
+   "bg.j",
+   "bg.jal",
+   "bg.lbs",
+   "bg.lbz",
+   "bg.lhs",
+   "bg.lhz",
+   "bg.lwz",
+   "bg.mfspr",
+   "bg.mfspr1",
+   "bg.movhi",
+   "bg.mtspr",
+   "bg.mtspr1",
+   "bg.muli",
+   "bg.ori",
+   "bg.prefetch",
+   "bg.sb",
+   "bg.sfeqi",
+   "bg.sfgtsi",
+   "bg.sfgtui",
+   "bg.sflesi",
+   "bg.sfleui",
+   "bg.sfnei",
+   "bg.sh",
+   "bg.sw",
+   "bg.syncwritebuffer",
+   "bg.xori",
+   "bn.add",
+   "bn.addc",
+   "bn.addi",
+   "bn.and",
+   "bn.andi",
+   "bn.beqi",
+   "bn.bf",
+   "bn.bgtsi",
+   "bn.bgtui",
+   "bn.blesi",
+   "bn.bleui",
+   "bn.bnei",
+   "bn.bnf",
+   "bn.clz",
+   "bn.cmov",
+   "bn.cmovii",
+   "bn.cmovir",
+   "bn.cmovri",
+   "bn.div",
+   "bn.divu",
+   "bn.extbs",
+   "bn.extbz",
+   "bn.exths",
+   "bn.exthz",
+   "bn.ff1",
+   "bn.j",
+   "bn.jal",
+   "bn.lbs",
+   "bn.lbz",
+   "bn.lhs",
+   "bn.lhz",
+   "bn.lwz",
+   "bn.movhi",
+   "bn.mul",
+   "bn.mulu",
+   "bn.nand",
+   "bn.nop",
+   "bn.or",
+   "bn.ori",
+   "bn.ror",
+   "bn.rori",
+   "bn.sb",
+   "bn.sfeq",
+   "bn.sfeqi",
+   "bn.sfgts",
+   "bn.sfgtsi",
+   "bn.sfgtu",
+   "bn.sfgtui",
+   "bn.sfles",
+   "bn.sflesi",
+   "bn.sfleu",
+   "bn.sfleui",
+   "bn.sfne",
+   "bn.sfnei",
+   "bn.sh",
+   "bn.sll",
+   "bn.slli",
+   "bn.sra",
+   "bn.srai",
+   "bn.srl",
+   "bn.srli",
+   "bn.sub",
+   "bn.subb",
+   "bn.sw",
+   "bn.xor",
+   "bn.xori",
+   "bt.add",
+   "bt.addi",
+   "bt.di",
+   "bt.ei",
+   "bt.j",
+   "bt.jalr",
+   "bt.jr",
+   "bt.mov",
+   "bt.movhi",
+   "bt.movi",
+   "bt.nop",
+   "bt.rfe",
+   "bt.sfgtsi_minus32769",
+   "bt.sfgtui_minus32769",
+   "bt.sflesi_minus32769",
+   "bt.sfleui_minus32769"
+  ],
+  "run_with_option": [
+   "bn.fl1",
+   "bt.push",
+   "bt.pop",
+   "bn.msw",
+   "bn.mlwz",
+   "bg.divl",
+   "bg.divlr",
+   "bg.divlu",
+   "bg.divlru"
+  ]
+ },
+ "firmware": [
+  {
+   "name": "Dell UP2718Q M2T102",
+   "sha256": "8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2",
+   "size": 2892996,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "own part",
+    "render": true,
+    "pictures": 197,
+    "tables": [
+     79,
+     88
+    ],
+    "edid": 34,
+    "fald": true,
+    "ddc": true
+   }
+  },
+  {
+   "name": "Dell UP3218K M2T204",
+   "sha256": "dc25f35062a591b723519e7b1387765e74191b0f537dbbb0b2874e370643a125",
+   "size": 2334756,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "own part",
+    "render": true,
+    "pictures": 256,
+    "tables": [
+     29,
+     88
+    ],
+    "edid": 16,
+    "fald": false,
+    "ddc": false
+   }
+  },
+  {
+   "name": "KTC M27P20P M2720 2.0.3A",
+   "sha256": "e1c8ae48a9ada8dab79087be8cb0e330dadf64f13f12fc88fa4e4bef5535e519",
+   "size": 1989724,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 41 texts",
+    "render": true,
+    "pictures": 22,
+    "tables": [
+     68,
+     90
+    ],
+    "edid": 42,
+    "fald": true,
+    "ddc": true
+   }
+  },
+  {
+   "name": "Cooler Master GP27U 1.45",
+   "sha256": "b9695ae252f7963797476a2096e18065b877b72399ed77c1b5e24f4ecb3a947f",
+   "size": 2162524,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 41 texts",
+    "render": true,
+    "pictures": 22,
+    "tables": [
+     68,
+     90
+    ],
+    "edid": 43,
+    "fald": true,
+    "ddc": true
+   }
+  },
+  {
+   "name": "LG 28MQ780 3.03",
+   "sha256": "966b3b38e7a1d14f0e2df06d78922fa5a7c5aff67d1ed7fbbd1245b12d60a645",
+   "size": 2623092,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 33 texts",
+    "render": false,
+    "pictures": 366,
+    "tables": [
+     72,
+     88
+    ],
+    "edid": 12,
+    "fald": true,
+    "ddc": true
+   }
+  },
+  {
+   "name": "LG 27GP950 4.04",
+   "sha256": "762a42af86a8957602fe205571a007ab00da5dbbb295d65569bdd0a87dcc0943",
+   "size": 7547460,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 33 texts",
+    "render": false,
+    "pictures": 289,
+    "tables": [
+     72,
+     88
+    ],
+    "edid": 17,
+    "fald": true,
+    "ddc": true
+   }
+  },
+  {
+   "name": "Samsung Odyssey G5 1012.1",
+   "sha256": "08085c4091728a085145a4e9fbf8ebd8972257546872aa11e3acb68a1e966947",
+   "size": 2932812,
+   "result": {
+    "check": "warnings",
+    "rebuild": true,
+    "text": "own part",
+    "render": true,
+    "pictures": 516,
+    "tables": [
+     72,
+     88
+    ],
+    "edid": 30,
+    "fald": true,
+    "ddc": false
+   }
+  },
+  {
+   "name": "Dough Spectrum One ES07D03 108",
+   "sha256": "136d982c65f8c7615c6f5dd4adc6f9bfa8226f1f877e6e6dcff3d7bb28591757",
+   "size": 2069060,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 393 texts",
+    "render": false,
+    "pictures": 22,
+    "tables": [
+     66,
+     90
+    ],
+    "edid": 36,
+    "fald": true,
+    "ddc": true
+   }
+  },
+  {
+   "name": "HP U28 1.0.4.0",
+   "sha256": "4034a08de61c867128336d9d40497ec06ef801cafbe84f0a531ce53e7bf84303",
+   "size": 1970238,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "not found",
+    "render": true,
+    "pictures": 0,
+    "tables": [
+     65,
+     88
+    ],
+    "edid": 22,
+    "fald": true,
+    "ddc": false
+   }
+  },
+  {
+   "name": "Dell S718QL",
+   "sha256": "0e752afa54400c0a599dfd9c1638ac4a8aff93ac5210f2b9204c5285bb5a94e9",
+   "size": 1473068,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 37 texts",
+    "render": false,
+    "pictures": 0,
+    "tables": [
+     11,
+     88
+    ],
+    "edid": 16,
+    "fald": false,
+    "ddc": false
+   }
+  },
+  {
+   "name": "Dell U2718Q M2B102",
+   "sha256": "3f515dbbcd6bacf2ade01237506a570c6dcb006b22a7203e838420824eaf0f2e",
+   "size": 674808,
+   "result": {
+    "check": "ok",
+    "rebuild": true,
+    "text": "in the program, 412 texts",
+    "render": false,
+    "pictures": 0,
+    "tables": [
+     17,
+     88
+    ],
+    "edid": 15,
+    "fald": false,
+    "ddc": false
+   }
+  }
+ ]
+}

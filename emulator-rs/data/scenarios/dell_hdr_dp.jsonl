@@ -1,0 +1,102 @@
+{"scenario": "dell-hdr-dp", "description": "DisplayPort source with HDR10 static metadata, built by the source op (the DRM packet page of receiver 1: EOTF at 0xa02c5044), takes the firmware into the HDR branch (state byte 0x473650 = 1), then Display > Smart HDR is walked through its three options, then the source unplugs. Strict: no halt. The former first OK (step 1, which opened nothing: the key was lost in colour table strobe time-outs) is removed; every later record is unchanged.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "settled on DP with HDR10 metadata: picture"}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDR state byte 0x473650 is 1 (the HDR branch was taken)"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 2, "name": "parsed metadata EOTF byte (0x473657) is 2 (PQ): the receiver window is read at the firmware's byte order"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 2: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 45, "digest": "caa41520bcbc8466f107385a092249d5bd7a5c8605ffc5ec83452175c1893eb9", "name": "step 3: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "f7d3912c35f0a96f6e96b02a590e2a2da8506e11ff0e37b8dc8760f9674214e1", "name": "step 4: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 63, "digest": "1eebbb19092c1f641bd88674a856720ed105bbe1fabfd77ee29f7148b56c6978", "name": "step 5: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 72, "digest": "407729bf3bf74fe42a7747de8c25dcffec5fd8bbde955e02cd3f3e55fbc323c5", "name": "step 6: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 176, "digest": "07b8aa1aa982ece6b6d00623ae71c76ef1d5864574a977b28535efea8165e9e4", "name": "step 7: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 178, "digest": "fbd87494147c1c8c94a3dd815295ffe365a98412c7dbcbe6673438d390bb85ca", "name": "step 8: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 180, "digest": "7388574355584c8f0f295667aab453a6331a54dd572478a03e1d1763a486600f", "name": "step 9: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 184, "digest": "fcbe9135d62670c527083032b0146e69b99df80cc9dbfc9d9afe9c2d7b2b3b8c", "name": "step 10: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 430, "digest": "cb6fa4bcf7dde386e30394f47b4d002a35180ed610234a1f3ca51976bced8066", "name": "step 11: ok"}
+{"expect": "record", "ui": 28, "page": 1, "focus": 430, "digest": "cb6fa4bcf7dde386e30394f47b4d002a35180ed610234a1f3ca51976bced8066", "name": "Display > Smart HDR list open"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 424, "digest": "849eba3234cff34c4ac7d46b7cf54e830bd0bb76d40a6c7aedd9bd0e8f6ac179", "name": "step 12: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 13: ok"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "after Smart HDR option 1 the HDR state byte is"}
+{"expect": "memory", "address": "0x4ee89b", "size": 2, "equals": 20513, "name": "Smart HDR settings word (settings+0xc3b)"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 14: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 72, "digest": "2ce689083116c509dc3a696d4e217887cd213f27df38f451b96b693d309bde73", "name": "step 15: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 176, "digest": "276e6fdba5781cba8a2a9ccd8ca31506554f114442ef742481067e7615c1104a", "name": "step 16: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 178, "digest": "66d9bbd2bbb99984ea865e8d3c4309d12c8c548e434d73b9a6603fa789117507", "name": "step 17: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 180, "digest": "778c0b45e2b3d63c597181ca71c30828961c3b5ee6c731d357760c07384f2c51", "name": "step 18: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 182, "digest": "ec0768928cb7f353040e4cb466bcb0ac072caa1b472af14d328422f61fc8a3c5", "name": "step 19: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 420, "digest": "14607d11957dd311ff70fa3363b9ab2d89aed65730d346100eba55e897a61f04", "name": "step 20: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 417, "digest": "9766000412e2c78d4e9a3ed0678b3a3744d9f7f37cbc9e4dcb052823ac70c55d", "name": "step 21: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 420, "digest": "14607d11957dd311ff70fa3363b9ab2d89aed65730d346100eba55e897a61f04", "name": "step 22: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 417, "digest": "9766000412e2c78d4e9a3ed0678b3a3744d9f7f37cbc9e4dcb052823ac70c55d", "name": "step 23: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 182, "digest": "66874079612af7df4814a389fbafcd1cc36953aea366fa6b811d973b1c040c4f", "name": "step 24: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 184, "digest": "b93361b8931c1195829b4b46e4154907a175df4a9c87006da8534ff596e5dfce", "name": "step 25: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 186, "digest": "cbe46486437e9ebb9f2da4f6e90b1587ec0d798f8d30055fc85ff2aa9decc65e", "name": "step 26: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 27: ok"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "after Smart HDR option 2 the HDR state byte is"}
+{"expect": "memory", "address": "0x4ee89b", "size": 2, "equals": 53281, "name": "Smart HDR settings word after option 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 28: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 72, "digest": "407729bf3bf74fe42a7747de8c25dcffec5fd8bbde955e02cd3f3e55fbc323c5", "name": "step 29: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 176, "digest": "07b8aa1aa982ece6b6d00623ae71c76ef1d5864574a977b28535efea8165e9e4", "name": "step 30: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 178, "digest": "fbd87494147c1c8c94a3dd815295ffe365a98412c7dbcbe6673438d390bb85ca", "name": "step 31: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 180, "digest": "7388574355584c8f0f295667aab453a6331a54dd572478a03e1d1763a486600f", "name": "step 32: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 184, "digest": "fcbe9135d62670c527083032b0146e69b99df80cc9dbfc9d9afe9c2d7b2b3b8c", "name": "step 33: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 430, "digest": "cb6fa4bcf7dde386e30394f47b4d002a35180ed610234a1f3ca51976bced8066", "name": "step 34: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 424, "digest": "849eba3234cff34c4ac7d46b7cf54e830bd0bb76d40a6c7aedd9bd0e8f6ac179", "name": "step 35: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 427, "digest": "46a7e9eb49c3384bc069a462d277ce4c43f9889429dbb4b495bc69311ee3c26f", "name": "step 36: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 430, "digest": "cb6fa4bcf7dde386e30394f47b4d002a35180ed610234a1f3ca51976bced8066", "name": "step 37: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 38: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 39: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 43, "page": 1, "focus": 838, "digest": "adc4665235e1eb105f9d6181a2672cb9c23508561edcc300d756840242e8272f", "name": "step 40: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 43, "page": 1, "focus": 841, "digest": "e0386a190db5cdba471dac3930d0a46db887a26e711a577b2da9bc80cd5044e0", "name": "step 41: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 43, "page": 0, "focus": 65535, "digest": "e0386a190db5cdba471dac3930d0a46db887a26e711a577b2da9bc80cd5044e0", "name": "step 42: ok"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x4ee89b", "size": 2, "equals": 53281, "name": "Smart HDR settings word after option 3"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "source unplugged: HDR state byte after the exit path"}
+{"expect": "no_halt", "name": "strict walk: no halt"}

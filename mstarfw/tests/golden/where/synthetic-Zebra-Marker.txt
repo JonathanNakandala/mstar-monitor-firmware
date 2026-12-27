@@ -1,0 +1,14 @@
+exit=0
+'Zebra-Marker': 1 match(es) in 1 image(s)
+  [INFO] left-out: planted: 2 areas left out, 342,152 bytes: 2 precaution (closed to be safe, it may be something else) [C]
+searched: decoded application, partitions, and boot code and standby program where their key areas are recorded; without the areas that are left out
+planted: not searched either, for reasons other than protection: partition d000 (end marker); bytes that belong to no partition
+
+planted
+region  kind      offset  file  run-time  enc    function  context
+app     inflated  0x1730  -     0x204f30  ascii  -         Zebra-Marker-One
+
+planted: Left out by mstarfw
+in    from     to       bytes   grade       what it is
+file  0x0      0x33880  211072  precaution  boot code and standby program: mostly ordinary code, closed whole because no key area is recorded for this file
+file  0x34068  0x54070  131080  precaution  partition 0109, known only by its number: on known monitors the firmware of the secure processor

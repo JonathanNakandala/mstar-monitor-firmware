@@ -1,0 +1,9 @@
+target_label	name	subsystem	source_label	source_size	score	votes	unique	method	confidence	evidence	status	collisions	note
+0x00200000	fn_4	osd_menu	0x0020019a	101	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x00200068	fn_5	osd_menu	0x002001ff	99	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x002000ce	fn_6	osd_menu	0x00200262	102	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x00200137	fn_7	osd_menu	0x002002c8	102	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x002001a0	fn_0	osd_menu	0x00200000	108	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x0020020f	fn_1	osd_menu	0x0020006c	106	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x0020027c	fn_2	osd_menu	0x002000d6	99	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue
+0x002002e2	fn_3	osd_menu	0x00200139	97	1.0	29	1	shingle	high	[I]	proposed		margin 1.0, target start has the prologue

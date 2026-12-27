@@ -1,0 +1,16 @@
+{
+"0xa02051c8": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "Colour slope of the 2D engine for gradient fills (bank 0x1028, registers 0x72 to 0x7f). The stock menus never write it; code that asks the stock drawing function for a gradient does."},
+"0xa02051cc": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051d0": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051d4": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051d8": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051dc": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051e0": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051e4": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051e8": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051ec": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051f0": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051f4": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051f8": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"},
+"0xa02051fc": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "C", "note": "colour slope, as 0xa02051c8"}
+}

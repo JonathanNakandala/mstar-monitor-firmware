@@ -1,0 +1,589 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "dell-up3218k",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, Secure R2 0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0109",
+   "010a",
+   "010f",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id: a partition with one of these ids is protected wherever it sits"
+ },
+ "images": [
+  {
+   "name": "dell-up3218k_M2T204_update-image_dc25f35062a5.bin",
+   "image_sha256": "dc25f35062a591b723519e7b1387765e74191b0f537dbbb0b2874e370643a125",
+   "prefix": "0x30080",
+   "table": "0x32080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0109",
+     "start": "0xb8ae8",
+     "end": "0xd8af0",
+     "length": 131080,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 slot by id and size (table row 0109, same id and length as the UP2718Q 0109); never opened, never patched",
+     "catalogue_row": "x.up3218k-0109",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0109: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x1255a",
+     "end": "0x12716",
+     "discovered_start": "0x1259a",
+     "discovered_end": "0x126d6",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "probable PM key window: its place (0x1259a..0x126d6) comes only from the detector that `pm info` uses, no code that reads it was looked up; margin added; never read",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "closed as a precaution: the detector alone gives the place"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x125a0",
+     "end": "0x126d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "documented UP2718Q PM key range 0x2520..0x264f applied to the same loader lineage (not re-derived for this build)",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank1-key-range",
+     "start": "0x2255a",
+     "end": "0x22716",
+     "discovered_start": "0x2259a",
+     "discovered_end": "0x226d6",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "probable PM key window: its place (0x2259a..0x226d6) comes only from the detector that `pm info` uses, no code that reads it was looked up; margin added; never read",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank1-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "closed as a precaution: the detector alone gives the place"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x225a0",
+     "end": "0x226d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "documented UP2718Q PM key range 0x2520..0x264f applied to the same loader lineage (not re-derived for this build)",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "ap-code",
+     "id": "Secure R2 partition loader",
+     "start": "0x2856f6",
+     "end": "0x285859",
+     "extent": "function extent from the scanner (`mstarfw code function`, start and end address); the whole containing function is protected",
+     "tag": "[C]",
+     "reason": "Secure R2 loader function",
+     "catalogue_row": "x.up3218k-0109",
+     "classification": {
+      "class": "G1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "consumer",
+        "source": "recorded as the code that loads partition 0109; place recorded for this version",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "addresses only; the content was not looked at"
+     }
+    }
+   ]
+  },
+  {
+   "name": "dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin",
+   "image_sha256": "5b6a81d04eb86e426ba468d2578cec50b4a366da913daf3dad36f008b44728c5",
+   "prefix": "0x30080",
+   "table": "0x32080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0109",
+     "start": "0xb8300",
+     "end": "0xd8308",
+     "length": 131080,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 slot by id and size (table row 0109, same id and length as the UP2718Q 0109); never opened, never patched",
+     "catalogue_row": "x.up3218k-0109",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0109: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x12522",
+     "end": "0x126dd",
+     "discovered_start": "0x12562",
+     "discovered_end": "0x1269d",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "probable PM key window: its place (0x12562..0x1269d) comes only from the detector that `pm info` uses, no code that reads it was looked up; margin added; never read",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "closed as a precaution: the detector alone gives the place"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x125a0",
+     "end": "0x126d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "documented UP2718Q PM key range 0x2520..0x264f applied to the same loader lineage (not re-derived for this build)",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank1-key-range",
+     "start": "0x22522",
+     "end": "0x226dd",
+     "discovered_start": "0x22562",
+     "discovered_end": "0x2269d",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "probable PM key window: its place (0x22562..0x2269d) comes only from the detector that `pm info` uses, no code that reads it was looked up; margin added; never read",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank1-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "closed as a precaution: the detector alone gives the place"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x225a0",
+     "end": "0x226d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "documented UP2718Q PM key range 0x2520..0x264f applied to the same loader lineage (not re-derived for this build)",
+     "catalogue_row": "x.up3218k-pm-key",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "ap-code",
+     "id": "Secure R2 partition loader",
+     "start": "0x284b07",
+     "end": "0x284c6a",
+     "extent": "function extent from the scanner (`mstarfw code function`, start and end address); the whole containing function is protected",
+     "tag": "[C]",
+     "reason": "Secure R2 loader function",
+     "catalogue_row": "x.up3218k-0109",
+     "classification": {
+      "class": "G1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "consumer",
+        "source": "recorded as the code that loads partition 0109; place from the recorded distance between the two versions (0xbef), and the function there has the same length",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "addresses only; the content was not looked at"
+     }
+    }
+   ]
+  }
+ ],
+ "partition_tables": [
+  {
+   "table": "0x32080",
+   "ids": "0109 0110 0111 0112 0120 0121 0122 0811 0821 d000"
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[I]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively (SoC-level register map of the MST9U4; applied to the UP3218K by SoC identity, not re-derived from its application) [I]",
+   "catalogue_row": "x.up3218k-riu",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[I]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition (SoC-level register map of the MST9U4; applied to the UP3218K by SoC identity, not re-derived from its application) [I]",
+   "catalogue_row": "x.up3218k-riu",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[I]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2) (SoC-level register map of the MST9U4; applied to the UP3218K by SoC identity, not re-derived from its application) [I]",
+   "catalogue_row": "x.up3218k-riu",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[I]",
+   "reason": "Secure-R2-to-main interrupt (bit 1) (SoC-level register map of the MST9U4; applied to the UP3218K by SoC identity, not re-derived from its application) [I]",
+   "catalogue_row": "x.up3218k-riu",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[I]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved (SoC-level register map of the MST9U4; applied to the UP3218K by SoC identity, not re-derived from its application) [I]",
+   "catalogue_row": "x.up3218k-riu",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "no HDCP key partition (0817, 0827, 0107, 010a) is in either image table [C]; where the monitor keeps its keys in the real ping-pong flash layout, outside these two image prefixes, is not known [U]",
+  "the application is a different build from the UP2718Q: no function offsets or dangerous settings (FALD, backlight, panel timing) were catalogued, so nothing is writable by any tool",
+  "ap-code HDCP entries of the UP2718Q were NOT carried over (they are build specific); only the loader of partition 0109 is recorded, code that passes HDCP messages is not located [U]; the HDCP engine register blocks follow from the SoC and are listed as riu entries [I]",
+  "the PM key window is taken from the detector of `pm info` (and, as a second range, the place in the UP2718Q documentation), with a margin; its true extent in this build is not re-verified [I]",
+  "the encrypted UPG3 manifest and the updater's key blobs were not read: per-image roles stay unknown [U]"
+ ],
+ "evidence": "`mstarfw list` and `pm info` on the listed images; offsets, lengths and ids only",
+ "partition_classes": [
+  {
+   "id": "0811",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: loaders at label 0x283d6e (id store 0x283d7f) and 0x283e6e (id store 0x283e84) call the table wrapper 0x282121; second loader is the bitmap registration shape of the Dell 0810 loaders; direct-call closure (143 functions with the 0821 and 0881 loaders) has no HDCP sink immediate; same ids and shape in M2T102",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "mstarfw classify (table only): 0811 flags 0x4 (compressed bit) in both images, extent 0xec400..0x109d70 (M2T204), 0xe8638..0x105e60 (M2T102)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "transfer",
+      "source": "0821 inflates to the same size as Dell 0820 (71,374), 0881 same compressed/inflated size as Dell 0880",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-6",
+    "notes": "OSD bitmap container, same role as Dell 0810; released by record REL-6 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "0821",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: loader label 0x283b32 (id store 0x283b44): wrapper 0x282121, flag-mask constant 0x112 (0x283ba9), 0x18-byte header read (0x283bc3): same shape as the Dell 0820 string loader and LG 0827 loader; same ids and shape in M2T102",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "mstarfw classify (table only): 0821 flags 0x4 (compressed bit) in both images, extent 0x109d70..0x10feb0 (M2T204), 0x105e60..0x10b970 (M2T102)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "transfer",
+      "source": "0821 inflates to the same size as Dell 0820 (71,374), 0881 same compressed/inflated size as Dell 0880",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-6",
+    "notes": "OSD string container, same role as Dell 0820; released by record REL-6 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "0881",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "metadata",
+      "source": "the row has no length; the 16-byte header in front of the partition has it, and the size field, end mark and checksum at its end agree in both images",
+      "grade": "[C]"
+     },
+     {
+      "kind": "structural",
+      "source": "unpacks to a picture container with 24 pictures (10 ARGB1555, 14 ARGB8888)",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-10",
+    "notes": "picture pack; released by record REL-10, approved 2026-12-27 (read-side only: mstarfw does not change it, because its length is not in the partition table)"
+   }
+  }
+ ]
+}

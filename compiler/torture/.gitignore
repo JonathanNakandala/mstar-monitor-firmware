@@ -1,0 +1,4 @@
+# GCC's files are never committed here. See README.md, "Licence".
+/downloads/
+/results/
+__pycache__/

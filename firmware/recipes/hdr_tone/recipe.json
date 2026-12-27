@@ -1,0 +1,15 @@
+{
+"schema": "emu.recipe/1",
+"name": "hdr-tone",
+"description": "VCP EF HDR tone and HLG choice (built from patch.toml); at its default of 0 everything but EF behaves as stock",
+"pokes_file": ".mstarfw/patchkit/out/hdr-tone/pokes.json",
+"scenarios": [
+  {"name": "hdr_tone_codes", "kind": "serve", "file": "firmware/recipes/hdr_tone/codes.jsonl"},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "hdr_tone_codes/*:ddc"}
+  ]
+}
+}

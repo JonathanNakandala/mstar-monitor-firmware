@@ -1,0 +1,25 @@
+name: Something here is wrong
+description: A mistake in the documentation or a tool. Issues may go unanswered.
+title: "Wrong: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Page or command
+      description: A link to the page, or the command you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What it says or does, what you expected, and how you know.
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send
+      options:
+        - label: I attached no firmware, dump, serial number or key.
+          required: true

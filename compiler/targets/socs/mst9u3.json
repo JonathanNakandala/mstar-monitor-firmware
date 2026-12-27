@@ -1,0 +1,90 @@
+{
+  "schema": "aeon.target.soc/1",
+  "id": "mst9u3",
+  "name": "MST9U3",
+  "core": "aeon-r2",
+  "core_tag": "I",
+  "core_version_register": null,
+  "features": {
+    "hard_mul": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "hard_div": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "mul_high_spr": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "ror": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "clz": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "mac": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "dsp": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "fpu": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "simd": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    },
+    "ext_insn": {
+      "state": "unknown",
+      "tag": "U",
+      "evidence": "no evidence for this chip"
+    }
+  },
+  "cache": {
+    "instruction": "unknown",
+    "data": "unknown",
+    "note": "not examined"
+  },
+  "mmu": null,
+  "peripheral_map": null,
+  "interrupt_controller": null,
+  "dma_engines": [
+    "bdma"
+  ],
+  "tier_inheritance": {
+    "cross_soc_max_tier": "T1",
+    "family_ids": [
+      "mst9u3"
+    ],
+    "note": "a different SoC: nothing is inherited from the MST9U4 boards"
+  },
+  "notes": "One board profile, dell-s718ql. core: its boot and application code decode and run as AEON R2 in the emulator [I]. Assembly written for AEON R2 by the author of github.com/joshado/s718ql-firmware-patch ran on a real projector, as they report; nothing was measured by this project.",
+  "mmio_windows": [
+    {
+      "id": "register-space",
+      "kind": "register-space",
+      "base": "0xa0000000",
+      "size": null,
+      "upper_bound": "0xb0000000",
+      "tag": "I",
+      "evidence": "every row of the dell-s718ql register table is a 0xa0xxxxxx address; extent unknown"
+    }
+  ]
+}

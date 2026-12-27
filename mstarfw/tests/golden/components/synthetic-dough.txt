@@ -1,0 +1,32 @@
+exit=0
+--stdout--
+5 components named by the image (0 hidden)
+  [INFO] left-out: 5 areas left out, 266,912 bytes: 5 precaution (closed to be safe, it may be something else) [C]
+presence: identity = the image states it; named = a lone reference; candidate = one of an option list (the firmware can drive it, the board may not carry it) [I]; driver = driver code or tables for the function are present
+
+cpu
+component                     detail                                              presence  evidence  source
+PM 8051 MCU code              2 bank(s), code 65408, 65408 bytes, build no stamp  identity  [C]       flash 0x10000/0x20000
+Secure R2 firmware partition  partition 0109, 131080 bytes, never opened          driver    [C]       partition 0109
+
+osd
+component      detail                        presence  evidence  source
+OSD resources  0 bitmaps, 6 font partitions  identity  [C]       partitions 08xx/01xx
+
+toolchain
+component        detail                presence  evidence  source
+no source paths  no GCC: string found  identity  [U]       boot/app
+
+signature
+component  detail                                              presence  evidence  source
+tail none  0 chars after the trailer CRC; trailer fields none  identity  [C]       trailer
+
+Left out by mstarfw
+in    from     to       bytes   grade       what it is
+file  0x10000  0x30080  131200  precaution  8051 standby program area
+file  0x3404e  0x54056  131080  precaution  partition 0109, known only by its number: on known monitors the firmware of the secure processor
+file  0x54416  0x54556  320     precaution  partition 0817, known only by its number: menu pictures on known monitors, called a key partition in one document
+file  0x54556  0x5462e  216     precaution  partition 0827, known only by its number: menu texts on known monitors, called a key partition in one document
+file  0x5462e  0x5562e  4096    precaution  partition 010f, known only by its number: on known monitors the firmware of an input chip
+
+--stderr--

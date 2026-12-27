@@ -1,0 +1,10 @@
+{"scenario": "fixes-factory-reset", "description": "Set VCP 04 (factory reset) over DDC/CI: the settings go back to defaults; the fixes image leaves the calibration slots."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "03100014", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "03040001", "allow_writes": true}
+{"op": "run", "ticks": 60000}
+{"op": "ddc", "payload": "0110"}

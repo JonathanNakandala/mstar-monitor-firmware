@@ -1,0 +1,90 @@
+{
+ "counts": {
+  "changed-context": 0,
+  "missing": 0,
+  "moved": 1,
+  "unchanged-location": 0
+ },
+ "gates": [
+  {
+   "detail": "family_id and signature family agree",
+   "id": "family",
+   "status": "pass"
+  },
+  {
+   "detail": "a patch file rebases onto a full dump or an update image",
+   "id": "image-kind",
+   "status": "pass"
+  },
+  {
+   "detail": "the new base parses",
+   "id": "layout",
+   "status": "pass"
+  },
+  {
+   "detail": "no edit touches a protected range of the new base",
+   "id": "protected",
+   "status": "pass"
+  }
+ ],
+ "judge": {
+  "ran": false,
+  "report_sha256_16": null,
+  "verdict": null
+ },
+ "new_base": {
+  "family_id": "fam-a",
+  "image_kind": "unknown",
+  "library_id": "lib-2",
+  "sha256_image": "d8f8bb029d6ae671673e7cd4c2bad3b78bc4392c83f6dd493b8cc6ee476f1250",
+  "signature_family": "none",
+  "size": 349589,
+  "version": "2"
+ },
+ "new_recipe": {
+  "file": "rebased.toml",
+  "sha256": "12e8b025016c0fc4bd3866923d11fa9d946e86048fe177322fbe70a4705ff843"
+ },
+ "old_base": {
+  "image_kind": null,
+  "library_id": null,
+  "sha256_image": "a22a7095ee01f2861ee79a35ed7c057410532914873f22b74666d133678c1e44",
+  "size": null,
+  "version": null
+ },
+ "outcome": "patch-written",
+ "patches": [
+  {
+   "anchor": {
+    "kind": "window",
+    "score": 1.0,
+    "window_sha256_16_new": "049c5a2bdea63d81",
+    "window_sha256_16_old": "049c5a2bdea63d81"
+   },
+   "class": "moved",
+   "delta": 37,
+   "id": "edit-1",
+   "new_offset": "0x40d",
+   "old_bytes_at_new_site": "equal",
+   "old_offset": "0x3e8",
+   "protected": "none",
+   "target": "0820"
+  }
+ ],
+ "rebase_id": "c426216b430914f4c19092dbae7aad548f18dab7ade1cbd95a7817cfea4ed401",
+ "recipe": {
+  "bases": [
+   "a22a7095ee01f2861ee79a35ed7c057410532914873f22b74666d133678c1e44"
+  ],
+  "family_id": "fam-a",
+  "kind": "patch",
+  "name": "demo",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ },
+ "schema": "mstarfw.rebase-report/1",
+ "unknowns": [
+  "partition-target edits are checked by the partition-id rule only (decoded offsets do not map to flash ranges)",
+  "verifiers and the emulator judge were not run: they need a built image (apply the new patch, then preflight and attest)"
+ ],
+ "verifiers": []
+}

@@ -1,0 +1,7 @@
+{
+"0xa0260814": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "I", "note": "capture bank, receiver 1 (mDP); read and written when the two-tile DP group (3840x4320 on DP and mDP) is set up; reads 0 unless written"},
+"0xa0260815": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "I", "note": "capture bank, receiver 1 (mDP); read and written when the two-tile DP group (3840x4320 on DP and mDP) is set up; reads 0 unless written"},
+"0xa0260818": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "I", "note": "capture bank, receiver 1 (mDP); read and written when the two-tile DP group (3840x4320 on DP and mDP) is set up; reads 0 unless written"},
+"0xa0260819": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "I", "note": "capture bank, receiver 1 (mDP); read and written when the two-tile DP group (3840x4320 on DP and mDP) is set up; reads 0 unless written"},
+"0xa026081c": {"access": "rw", "phase": "app", "assumed_zero": true, "grade": "I", "note": "capture bank, receiver 1 (mDP); read and written when the two-tile DP group (3840x4320 on DP and mDP) is set up; reads 0 unless written"}
+}

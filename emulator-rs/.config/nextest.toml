@@ -1,0 +1,25 @@
+# Settings of the test runner. Junit files with the time of each test go to <target dir>/nextest/<profile>/junit.xml.
+
+[profile.default.junit]
+path = "junit.xml"
+
+[profile.ci]
+# Only marks slow tests as SLOW; it never ends them.
+slow-timeout = { period = "60s" }
+failure-output = "immediate-final"
+
+[profile.ci.junit]
+path = "junit.xml"
+
+# The longest firmware tests start first, so that none of them runs alone at the end.
+[[profile.default.overrides]]
+filter = 'test(/^live::(gp27u|ktc)_walk/) | binary(=menu_tree) | binary(=pbp) | binary(=swap)'
+priority = 90
+
+[[profile.default.overrides]]
+filter = 'test(/^dell_(pip|pbp|settings_profiles|halt_)/) | test(/^(pip|pbp)/)'
+priority = 70
+
+[[profile.default.overrides]]
+filter = 'test(/^(lang_|others_pages|menu_pages|input_dp_hdmi|picture)/)'
+priority = 50

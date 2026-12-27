@@ -1,0 +1,24 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "dell-up3218k-m2t102",
+  "profile": "emulator-rs/data/boards/dell-up3218k-m2t102.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "inherits": {
+    "board": "dell-up2718q",
+    "groups": [
+      "memory_map",
+      "link",
+      "abi",
+      "stock_link",
+      "compiler_evidence"
+    ],
+    "state": "inherited-unverified",
+    "reason": "same SoC (MST9U4) as the Dell UP2718Q; layout assumed, not measured here (the profile has interrupt, hooks and a register table, but no toolchain facts)"
+  },
+  "confidence": {
+    "evidence": "inherited",
+    "inherit_from": "dell-up2718q",
+    "notes": "M2T102 sibling of dell-up3218k; no tiers of its own yet"
+  }
+}

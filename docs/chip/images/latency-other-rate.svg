@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>A 50 Hz and a 75 Hz source on the panel's own 60 Hz: frames are repeated or dropped and the delay drifts</title>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">Another rate (mode 0): the panel runs at 60 Hz by itself (a model, not measured)</text>
+<text x="16.0" y="54.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">50 Hz source</text>
+<text x="76.0" y="85.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">arrives</text>
+<text x="76.0" y="125.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">panel</text>
+<rect x="85.0" y="68.0" width="90.4" height="26.0" fill="#cfe2f8"/>
+<text x="130.2" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">1</text>
+<rect x="177.4" y="68.0" width="90.4" height="26.0" fill="#cfe2f8"/>
+<text x="222.6" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">2</text>
+<rect x="269.8" y="68.0" width="90.4" height="26.0" fill="#cfe2f8"/>
+<text x="315.0" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">3</text>
+<rect x="362.2" y="68.0" width="90.4" height="26.0" fill="#cfe2f8"/>
+<text x="407.4" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">4</text>
+<rect x="454.6" y="68.0" width="90.4" height="26.0" fill="#cfe2f8"/>
+<text x="499.8" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">5</text>
+<rect x="547.0" y="68.0" width="90.4" height="26.0" fill="#cfe2f8"/>
+<text x="592.2" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">6</text>
+<rect x="639.4" y="68.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="669.2" y="86.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">7</text>
+<rect x="243.6" y="108.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="281.1" y="126.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">1</text>
+<text x="281.1" y="152.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">34 ms</text>
+<rect x="320.6" y="108.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="358.1" y="126.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">2</text>
+<text x="358.1" y="152.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">31 ms</text>
+<rect x="397.6" y="108.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="435.1" y="126.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">3</text>
+<text x="435.1" y="152.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">28 ms</text>
+<rect x="474.6" y="108.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="512.1" y="126.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">4</text>
+<text x="512.1" y="152.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">24 ms</text>
+<rect x="551.6" y="108.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="589.1" y="126.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">5</text>
+<text x="589.1" y="152.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">21 ms</text>
+<rect x="628.6" y="108.0" width="70.4" height="26.0" fill="#e2e2e2"/>
+<text x="663.8" y="126.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">5</text>
+<text x="663.8" y="152.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">again</text>
+<text x="16.0" y="192.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">75 Hz source</text>
+<text x="76.0" y="223.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">arrives</text>
+<text x="76.0" y="263.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">panel</text>
+<rect x="85.0" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="114.8" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">1</text>
+<rect x="146.6" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="176.4" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">2</text>
+<rect x="208.2" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="238.0" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">3</text>
+<rect x="269.8" y="206.0" width="59.6" height="26.0" fill="#f47230"/>
+<text x="299.6" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">4 lost</text>
+<rect x="331.4" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="361.2" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">5</text>
+<rect x="393.0" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="422.8" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">6</text>
+<rect x="454.6" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="484.4" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">7</text>
+<rect x="516.2" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="546.0" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">8</text>
+<rect x="577.8" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="607.6" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">9</text>
+<rect x="639.4" y="206.0" width="59.6" height="26.0" fill="#cfe2f8"/>
+<text x="669.2" y="224.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">10</text>
+<rect x="166.6" y="246.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="204.1" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">1</text>
+<text x="204.1" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">18 ms</text>
+<rect x="243.6" y="246.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="281.1" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">2</text>
+<text x="281.1" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">21 ms</text>
+<rect x="320.6" y="246.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="358.1" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">3</text>
+<text x="358.1" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">24 ms</text>
+<rect x="397.6" y="246.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="435.1" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">5</text>
+<text x="435.1" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">14 ms</text>
+<rect x="474.6" y="246.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="512.1" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">6</text>
+<text x="512.1" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">18 ms</text>
+<rect x="551.6" y="246.0" width="75.0" height="26.0" fill="#fbd3bd"/>
+<text x="589.1" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">7</text>
+<text x="589.1" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">21 ms</text>
+<rect x="628.6" y="246.0" width="70.4" height="26.0" fill="#fbd3bd"/>
+<text x="663.8" y="264.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">8</text>
+<text x="663.8" y="290.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">24 ms</text>
+<text x="16.0" y="338.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Under each refresh: time from when that frame began to arrive until the panel starts to draw it.</text>
+<text x="16.0" y="357.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Assumed: a refresh shows the newest completely stored frame. The other parts of the delay come on top.</text>
+<text x="16.0" y="376.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Time runs to the right; one panel refresh is 16.7 ms.</text>
+</svg>

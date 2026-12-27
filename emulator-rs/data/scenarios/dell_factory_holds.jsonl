@@ -1,0 +1,75 @@
+{"scenario": "dell-factory-holds", "description": "how long a button must be held, in ticks (the firmware's long-press counts of 5, 6 and 8 come to about 1,000 ticks each): self-test (no cable, button 1), OSD lock (button 5) and the DP 1.2 prompt (button 4 in the input list), each just short and just long enough; buttons 1+2+power while soft off act after the debounce. Each try starts from a saved state.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "event", "name": "cable_absent_all"}
+{"op": "run", "ticks": 30000}
+{"op": "snapshot", "name": "s"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "button1", "action": "down"}
+{"op": "run", "ticks": 4900}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "ui", "not_equals": 22, "name": "4,900 ticks: no self-test"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "button1", "action": "down"}
+{"op": "run", "ticks": 5600}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "record", "ui": 22, "name": "5,600 ticks: self-test"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "picture, not locked"}
+{"op": "snapshot", "name": "s"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "exit", "action": "down"}
+{"op": "run", "ticks": 5900}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "5,900 ticks: not locked"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "exit", "action": "down"}
+{"op": "run", "ticks": 6700}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 57, "name": "6,700 ticks: OSD lock"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 26, "focus": 139, "name": "DP highlighted in the input list"}
+{"op": "snapshot", "name": "s"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "menu", "action": "down"}
+{"op": "run", "ticks": 7200}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "record", "ui": 26, "name": "7,200 ticks: still the list"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "menu", "action": "down"}
+{"op": "run", "ticks": 7900}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "record", "ui": 53, "name": "7,900 ticks: DP 1.2 prompt"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "key", "key": "power", "action": "tap", "hold": 300, "gap": 5000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 32, "name": "soft off"}
+{"op": "snapshot", "name": "s"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "button1", "action": "down"}
+{"op": "key", "key": "button2", "action": "down"}
+{"op": "key", "key": "power", "action": "down"}
+{"op": "run", "ticks": 30}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 32, "name": "30 ticks: nothing"}
+{"op": "restore", "name": "s"}
+{"op": "key", "key": "button1", "action": "down"}
+{"op": "key", "key": "button2", "action": "down"}
+{"op": "key", "key": "power", "action": "down"}
+{"op": "run", "ticks": 200}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 38, "name": "200 ticks: factory bits"}

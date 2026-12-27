@@ -1,0 +1,39 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "aeon-r2-generic",
+  "profile": "emulator-rs/data/boards/aeon-r2-generic.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "abi": "aeon-r2-stock",
+  "instructions": "common",
+  "compile_as": "dell-up2718q",
+  "soft_float": "ieee",
+  "memory_map": {
+    "status": "inferred",
+    "regions": [
+      {"id": "ram", "kind": "ram", "base": "0x200000", "size": null, "end_from_profile": "harness.sp", "tag": "I", "evidence": "chosen: the RAM a program may use. The emulator maps more, a linked program does not use it"},
+      {"id": "program", "kind": "slot", "base": null, "base_from_profile": "harness.load", "size": null, "tag": "I", "evidence": "chosen: code, constants and data, up to the bottom of the stack. The 4 KiB below it are kept free for exception vectors"},
+      {"id": "stack", "kind": "stack", "base": null, "size": "0xc000", "end_from_profile": "harness.sp", "tag": "I", "evidence": "chosen: 48 KiB at the end of the RAM, grows down"},
+      {"id": "console-port", "kind": "mmio", "base": null, "base_from_profile": "harness.console_port", "size": 4, "tag": "I", "evidence": "EMULATOR DEVICE, NOT HARDWARE: a store prints the low byte"},
+      {"id": "exit-port", "kind": "mmio", "base": null, "base_from_profile": "harness.exit_port", "size": 4, "tag": "I", "evidence": "EMULATOR DEVICE, NOT HARDWARE: a store ends the program, the word is the exit code"}
+    ],
+    "notes": "A synthetic board for programs that need no firmware. Every address is a choice, nothing was measured on a monitor. Addresses that the emulator also needs are written once, in the profile, and read from there."
+  },
+  "link": {
+    "status": "inferred",
+    "template": "freestanding-elf/1",
+    "load_region": "program",
+    "entry_symbol": "_start",
+    "stock_symbol_include": null,
+    "symbol_prefix": "",
+    "relocation_whitelist": null,
+    "notes": "Linked as an ELF file for the emulator. No firmware symbols are used."
+  },
+  "confidence": {
+    "evidence": "inherited",
+    "inherit_from": "dell-up2718q",
+    "notes": "No firmware of its own, so no tiers of its own: borrowed tiers, capped at T1. That an instruction is common to all known firmware does not make it T0 here."
+  },
+  "mmio_windows": [],
+  "notes": "compile_as names a board the compiler already knows whose T0 instructions are all inside `instructions`. It lets a new board be used without a new compiler build."
+}

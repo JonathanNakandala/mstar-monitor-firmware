@@ -1,0 +1,31 @@
+{"scenario": "dell-mdp-pbp", "description": "PBP with Mini DisplayPort beside DP, HDMI 1 and HDMI 2, the layout and inputs from saved settings.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": false, "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"layout": "pbp", "main_input": "mdp", "sub_input": "dp"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d", "dp1": "d"}, "signals": {"fhd": {"timing": "cta:16"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "fhd"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "PBP mdp + dp: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "PBP mdp + dp: mDP accepted"}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "PBP mdp + dp: DP record locked"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "PBP mdp + dp: DP accepted"}
+{"expect": "memory", "address": "0x4ed994", "size": 1, "equals": 1, "name": "PBP mdp + dp: window 0 shows mDP"}
+{"expect": "memory", "address": "0x4eda34", "size": 1, "equals": 0, "name": "PBP mdp + dp: window 1 shows DP"}
+{"op": "ddc", "payload": "0160", "expect_reply": "88 02 00 60 00 00 0e 0f 10 c5"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": false, "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"layout": "pbp", "main_input": "mdp", "sub_input": "hdmi1"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp1": "d", "hdmi1": "h"}, "signals": {"fhd": {"timing": "cta:16"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "fhd"}, {"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "PBP mdp + hdmi1: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "PBP mdp + hdmi1: mDP accepted"}
+{"expect": "memory", "address": "0x3befdc", "size": 1, "equals": 4, "name": "PBP mdp + hdmi1: HDMI 1 record locked"}
+{"expect": "memory", "address": "0x3beff0", "size": 1, "equals": 64, "name": "PBP mdp + hdmi1: HDMI 1 accepted"}
+{"expect": "memory", "address": "0x4ed994", "size": 1, "equals": 1, "name": "PBP mdp + hdmi1: window 0 shows mDP"}
+{"expect": "memory", "address": "0x4eda34", "size": 1, "equals": 2, "name": "PBP mdp + hdmi1: window 1 shows HDMI 1"}
+{"op": "ddc", "payload": "0160", "expect_reply": "88 02 00 60 00 00 0e 0f 10 c5"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": false, "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"layout": "pbp", "main_input": "hdmi2", "sub_input": "mdp"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi2": "h", "dp1": "d"}, "signals": {"fhd": {"timing": "cta:16"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "fhd"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bf03c", "size": 1, "equals": 4, "name": "PBP hdmi2 + mdp: HDMI 2 record locked"}
+{"expect": "memory", "address": "0x3bf050", "size": 1, "equals": 64, "name": "PBP hdmi2 + mdp: HDMI 2 accepted"}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "PBP hdmi2 + mdp: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "PBP hdmi2 + mdp: mDP accepted"}
+{"expect": "memory", "address": "0x4ed994", "size": 1, "equals": 3, "name": "PBP hdmi2 + mdp: window 0 shows HDMI 2"}
+{"expect": "memory", "address": "0x4eda34", "size": 1, "equals": 1, "name": "PBP hdmi2 + mdp: window 1 shows mDP"}
+{"op": "ddc", "payload": "0160", "expect_reply": "88 02 00 60 00 00 0e 0f 12 c7"}

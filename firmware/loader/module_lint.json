@@ -1,0 +1,39 @@
+{
+ "note": "What the manager and the custom menu may do, for binlint (lint_module.py). Each entry is a claim for a reviewer. Register writes through the stock routine hw_write are calls, not stores: binlint does not see them.",
+ "manager-ab": {
+  "writes": [
+   {"addr": "0x533fa0", "len": 96, "why": "the two code copies' headers, read by the manager into the loader's heap reservation"},
+   {"addr": "0x534000", "len": 58608, "why": "the menu body (from slot.FEATURE to the end of the reservation)"}
+  ],
+  "body_call": {"at": "0x53261e", "body": "0x534000", "why": "calls the body at 0x534000 + the header's entry; whatever writes a copy checks that body (fwtool copy checks what it packs, the flash steps take only the bodies in ladder.LINTED_BODIES)"},
+  "entries": ["0x2497a9"]
+ },
+ "custom-menu": {
+  "sites": [
+   {"at": "0x22345a", "clobbers": ["r11"]},
+   {"at": "0x223f93"},
+   {"at": "0x23f78e"},
+   {"at": "0x262ef7"},
+   {"at": "0x2b631d", "clobbers": ["r3", "r7"]}
+  ],
+  "writes": [
+   {"addr": "0x4ed9b8", "len": 164, "why": "window +0x4c of both windows, cleared around one stock call and put back (hdr_rgb_range)"},
+   {"addr": "0x533550", "len": 4, "why": "uniformity in HDR: the option word of its recipe, in the loader's heap reservation"},
+   {"addr": "0x533590", "len": 5, "why": "fixes and overscan: one byte each, on or off (fixes.h FIX_BYTE, the loader's heap reservation)"},
+   {"addr": "0x3efff0", "len": 4, "why": "page 1 record table pointer: our relocated copy, or stock's again (menu.c build/unbuild)"},
+   {"addr": "0x3effec", "len": 2, "why": "page 1 window count"},
+   {"addr": "0x3f67a8", "len": 4, "why": "page 1 position table pointer"},
+   {"addr": "0x3fb690", "len": 4, "why": "page 1 style table pointer"},
+   {"addr": "0x3fe22c", "len": 2, "why": "stock_focus_window"},
+   {"addr": "0x3bef2c", "len": 289, "why": "a flag bit in byte +0x18 of the four port records (self-test, patterns.c)"},
+   {"addr": "0x46e088", "len": 4, "why": "stock UI state, entering the self-test"},
+   {"addr": "0x46a45c", "len": 4, "why": "pending flags, entering the self-test"},
+   {"addr": "0x46bb54", "len": 2, "why": "mode bits, entering the self-test"},
+   {"addr": "0x4735e4", "len": 1, "why": "hdr_tone: rebuild the HDR tables on the next pass"},
+   {"addr": "0x4006b2", "len": 4, "why": "hdr_tone: clip and normalise words of the HDR path"},
+   {"addr": "0x4878e2", "len": 448, "why": "hdr_tone and hdr_modes: DDC port buffers, 7 x 64 bytes to the end of port 6's (the reply to VCP E7 and EF); the number of ports is inferred"},
+   {"addr": "0x47ec04", "len": 768, "why": "dimming: the temporal filter's copy of its last result (dimming.c)"}
+  ],
+  "entries": ["0x23bf74", "0x23be5d", "0x259dfa", "0x23e703", "0x2a460b", "0x2df116", "0x2a4662", "0x2df12b", "0x2497a9", "0x259780", "0x23b9bc", "0x23bb07", "0x245d14"]
+ }
+}

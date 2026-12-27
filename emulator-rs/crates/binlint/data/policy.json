@@ -1,0 +1,85 @@
+{
+ "note": "binlint policy for Dell UP2718Q M2T102. cave is the zero stretch of the application that patches use. max_stack is the whole budget: the frames the patch adds (stock frames are not counted) and the interrupt share (irq_registers.json stack_bytes). It leaves 4096 for the patch.",
+ "cave": ["0x375000", "0x3772b8"],
+ "board": "dell-up2718q",
+ "tiers": ["T0"],
+ "max_stack": 9280,
+ "index_shift": "0x3800",
+ "writes": [],
+ "ram": {
+  "no_write": [
+   {"addr": "0x208000", "len": "0x17a000", "what": "code and read-only data that stock write-protects at boot (call at 0x29ddb6)"},
+   {"addr": "0x3deaf5", "len": "0x1", "what": "RAM that stock saves to its EEPROM: service byte, EEPROM 0x0cec (writer 0x2610f3)"},
+   {"addr": "0x46e09c", "len": "0x1", "what": "RAM that stock saves to its EEPROM: button-test flag, EEPROM 0x0ceb (writer 0x2610dc)"},
+   {"addr": "0x483ba8", "len": "0x3c3", "what": "RAM that stock saves to its EEPROM: factory table record (0x3c3 bytes) (writer 0x208337)"},
+   {"addr": "0x483f6b", "len": "0x15", "what": "RAM that stock saves to its EEPROM: factory 21-byte record: type, 18 data bytes, two check bytes (writer 0x2082e9)"},
+   {"addr": "0x483f80", "len": "0x101", "what": "RAM that stock saves to its EEPROM: 256-byte table and its check byte (writer 0x20827b)"},
+   {"addr": "0x484284", "len": "0xe", "what": "RAM that stock saves to its EEPROM: CAL1 and CAL2 date summaries, 7 bytes each (writer 0x20b7cb)"},
+   {"addr": "0x484294", "len": "0x3640", "what": "RAM that stock saves to its EEPROM: staged calibration record (0x3640 bytes): 14 enable flags, count, tables, six-axis bytes at +0x360f, matrix at +0x3628; F0 02 stores it (writer 0x20b82b)"},
+   {"addr": "0x4bc450", "len": "0x8", "what": "RAM that stock saves to its EEPROM: 8-byte field written with the uniformity grid (writer 0x234ded)"},
+   {"addr": "0x4e548a", "len": "0x67ac", "what": "RAM that stock saves to its EEPROM: uniformity grid buffer (length from the EEPROM layout, not from the call) (writer 0x234e70)"},
+   {"addr": "0x4edc60", "len": "0x1f2b", "what": "RAM that stock saves to its EEPROM: settings mirror: RAM 0x4edc60 + EEPROM offset, saved in the ranges 0x0c00..0x0cea, 0x17eb..0x1aea, 0x1ceb..0x1f2a (writer 0x249ca7)"}
+  ],
+  "heap": {"word": "0x469cd4", "base": "0x5324f0", "end": "0x800000", "module_reserve": "0x5424f0"}
+ },
+ "spr_write": [],
+ "spr_read": [],
+ "module_entries": [
+  {"addr": "0x2003c4", "why": "icache invalidate of the loader prefix: the module interface (fwtool.module.ICACHE_INVALIDATE)"},
+  {"addr": "0x2002c4", "why": "CRC routine of the minimal loader stub; only the manager calls it, and only that loader has it"},
+  {"addr": "0x200004", "why": "CRC routine of the fail-safe loader (safe_loader.map.json b_crc); only manager-ab calls it, and only that loader has it"}
+ ],
+ "drive": {
+  "ranges": [
+   {"addr": "0x3bdf6c", "len": 73, "what": "local dimming config"},
+   {"addr": "0x3bdfb8", "len": 852, "what": "LED driver start-up frames"},
+   {"addr": "0x3be6ee", "len": 768, "what": "zone to LED channel map"},
+   {"addr": "0x3be9f0", "len": 130, "what": "LED driver SPI table and start-up registers"},
+   {"addr": "0x3bea74", "len": 16, "what": "LED status, level word, power budget, PWM scale, test state"},
+   {"addr": "0x3beab0", "len": 1056, "what": "overdrive table"},
+   {"addr": "0x46b9fe", "len": 1, "what": "LED test flag"},
+   {"addr": "0x46bb8c", "len": 3, "what": "thermal fallback counter and flag"},
+   {"addr": "0x21e8f0", "len": 460, "what": "overdrive table load"},
+   {"addr": "0x21eabc", "len": 325, "what": "overdrive buffers and init"},
+   {"addr": "0x26ce12", "len": 111, "what": "response time (overdrive weight)"},
+   {"addr": "0x23cb5b", "len": 612, "what": "LED driver start-up"},
+   {"addr": "0x23cdbf", "len": 1332, "what": "LED frame: duty cap, power budget, status"},
+   {"addr": "0x23d90b", "len": 413, "what": "LED driver SPI set-up"},
+   {"addr": "0x23dac6", "len": 4, "what": "test pattern setter"},
+   {"addr": "0x23daca", "len": 34, "what": "backlight level store"},
+   {"addr": "0x23daec", "len": 4, "what": "fixed LED duty store"},
+   {"addr": "0x23daf0", "len": 4, "what": "test pattern mode store"},
+   {"addr": "0x23daf4", "len": 34, "what": "backlight test select"},
+   {"addr": "0x23db1a", "len": 73, "what": "dimming strength setter"},
+   {"addr": "0x26427d", "len": 270, "what": "brightness curve"},
+   {"addr": "0x27ece2", "len": 32, "what": "brightness to level"},
+   {"addr": "0x27276f", "len": 1761, "what": "factory backlight test commands"},
+   {"addr": "0x27de82", "len": 466, "what": "HDR backlight mode"},
+   {"addr": "0x27e054", "len": 408, "what": "backlight thermal fallback"},
+   {"addr": "0x27f249", "len": 537, "what": "the output that is probably the fan"},
+   {"addr": "0x2ddb00", "len": 366, "what": "dimming config to registers"},
+   {"addr": "0x27f878", "len": 218, "what": "backlight test cycle"},
+   {"addr": "0x280916", "len": 430, "what": "factory backlight test mode"},
+   {"addr": "0x283344", "len": 386, "what": "backlight test select"}
+  ],
+  "bounds": [
+   {"addr": "0x3bdfa0", "min": 192, "max": 246, "what": "dimming rise filter, simulated values"},
+   {"addr": "0x3bdfa1", "min": 240, "max": 246, "what": "dimming fall filter, simulated values"}
+  ],
+  "calls": [
+   {"addr": "0x21e8f0", "what": "overdrive table load"},
+   {"addr": "0x23cb5b", "what": "LED driver start-up"},
+   {"addr": "0x23cdbf", "what": "LED frame: duty cap, power budget, status"},
+   {"addr": "0x23dac6", "what": "test pattern setter"},
+   {"addr": "0x23daca", "what": "backlight level store"},
+   {"addr": "0x23daec", "what": "fixed LED duty store"},
+   {"addr": "0x23daf0", "what": "test pattern mode store"},
+   {"addr": "0x23daf4", "what": "backlight test select"},
+   {"addr": "0x27276f", "what": "factory backlight test commands"},
+   {"addr": "0x27de82", "what": "HDR backlight mode"},
+   {"addr": "0x27f878", "what": "backlight test cycle"},
+   {"addr": "0x280916", "what": "factory backlight test mode"},
+   {"addr": "0x283344", "what": "backlight test select"}
+  ]
+ }
+}

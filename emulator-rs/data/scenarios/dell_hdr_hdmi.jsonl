@@ -1,0 +1,20 @@
+{"scenario": "dell-hdr-hdmi", "description": "HDR10 on HDMI 1 and on HDMI 2 (the source op lays the DRM window out the way the firmware reads it: EOTF at 0xa02e6384 and 0xa02e6784) each with a settle, an unplug and the leave path (state byte back to 0). Strict: no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr420", "depth": 10, "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "HDMI 1 locked with HDR10 metadata: picture"}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDMI 1: HDR state byte 0x473650 is 1"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 2, "name": "HDMI 1: parsed EOTF byte is 2 (PQ)"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 2, "page": 0, "focus": 65535, "digest": "6d0e220720305a8d19da23ae0f2466fb3f2c78d919bac58d6dd597da8ab5a591", "name": "HDMI 1 unplugged: picture"}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "HDMI 1 unplugged: HDR state byte is 0 (leave path taken)"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi2": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr420", "depth": 10, "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "HDMI 2 locked with HDR10 metadata: picture"}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDMI 2: HDR state byte is 1"}
+{"expect": "memory", "address": "0x473657", "size": 1, "equals": 2, "name": "HDMI 2: parsed EOTF byte is 2 (PQ)"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "HDMI 2 unplugged: HDR state byte is 0"}
+{"expect": "no_halt", "name": "strict walk: no halt"}

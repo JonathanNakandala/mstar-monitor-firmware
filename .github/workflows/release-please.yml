@@ -1,0 +1,29 @@
+name: release-please
+
+# Reads the conventional commits on main and keeps one pull request open with the next version and its changelog.
+# Merging that pull request makes the release and its tag. In the repository settings, Actions > General >
+# "Allow GitHub Actions to create and approve pull requests" must be on.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the release, its tag and the changelog commit
+      issues: write # the labels on the release pull request
+      pull-requests: write # the release pull request
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: .github/release-please/config.json
+          manifest-file: .github/release-please/manifest.json

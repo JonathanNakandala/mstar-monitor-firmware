@@ -1,0 +1,20 @@
+{"scenario": "ddc-checks-f1", "description": "F1 02, 04, 08 after a gain change. Stock runs the F0 body, patched does not."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03100032", "allow_writes": true}
+{"op": "ddc", "payload": "03160028", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0116"}
+{"op": "ddc", "payload": "f102", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "f108", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "0116"}
+{"op": "ddc", "payload": "f104", "allow_writes": true}
+{"op": "run", "ticks": 40000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0116"}
+{"op": "ddc", "payload": "0114"}
+{"op": "state"}

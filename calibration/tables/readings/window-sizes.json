@@ -1,0 +1,22 @@
+{
+ "about": "White read from one Dell UP2718Q in HDR, by size of the patch: [% of the screen, cd/m2], in the middle of the screen, on black, shown by a Mac. signal: cd/m2 the PQ signal asked for (for the two stock modes worked out from the Mac's HDR scale of 2.01); maximum: the brightest the test program can ask for. wait_s: seconds from the patch appearing to the reading, null if not kept. Readings with a wait of 3 seconds are in simulators/fald_sim/readings. Only points of one series compare with each other directly.",
+ "series": [
+  {"mode": "normal", "date": "2026-12-24", "signal": "maximum", "state": "as sold, contrast 75", "wait_s": 6, "points": [[1, 412.417], [2, 568.949], [4, 679.533], [10, 861.768], [25, 1017.835], [50, 624.038], [100, 356.593]]},
+  {"mode": "normal", "date": "2026-12-24", "signal": 201, "state": "as sold, contrast 75", "wait_s": 6, "points": [[1, 68.954], [2, 95.13], [4, 114.05], [10, 144.725], [25, 171.511], [50, 182.83], [100, 109.309]]},
+  {"mode": "vivid", "date": "2026-12-24", "signal": "maximum", "state": "as sold, contrast 75", "wait_s": 6, "points": [[1, 789.803], [2, 912.346], [4, 959.958], [10, 1056.015], [25, 932.03], [50, 505.597], [100, 381.031]]},
+  {"mode": "vivid", "date": "2026-12-24", "signal": 201, "state": "as sold, contrast 75", "wait_s": 6, "points": [[1, 279.545], [2, 338.096], [4, 359.153], [10, 403.398], [25, 407.877], [50, 219.49], [100, 153.068]]},
+  {"mode": "reference", "date": "2026-12-26", "signal": 200, "state": "curves and matrix, first run", "wait_s": null, "points": [[2, 171.282], [10, 171.524], [50, 171.869], [100, 171.939]]},
+  {"mode": "reference", "date": "2026-12-26", "signal": 200, "state": "curves and matrix, second run", "wait_s": null, "points": [[2, 193.392], [10, 193.463], [50, 193.917], [100, 194.018]]},
+  {"mode": "reference", "date": "2026-12-26", "signal": 200, "state": "curves and matrix, third run", "wait_s": null, "points": [[2, 192.232], [10, 192.334], [50, 192.647], [100, 192.818]]},
+  {"mode": "reference", "date": "2026-12-26", "signal": 200, "state": "curves and matrix, fourth run", "wait_s": null, "points": [[2, 187.742], [10, 187.914], [50, 188.329], [100, 188.47]]},
+  {"mode": "zoned", "date": "2026-12-26", "signal": 330, "state": "neutral tables, without the limit of the mode", "wait_s": null, "points": [[2, 157.194], [10, 241.96], [25, 287.803], [50, 274.371], [100, 158.185]]},
+  {"mode": "zoned", "date": "2026-12-26", "signal": 2000, "state": "neutral tables, without the limit of the mode", "wait_s": null, "points": [[2, 557.742], [10, 863.172], [25, 1025.614], [50, 641.499], [100, 366.626]]},
+  {"mode": "pleasing", "date": "2026-12-26", "signal": 600, "state": "look Lively, without calibration data", "wait_s": null, "points": [[2, 570.955], [10, 681.773], [25, 652.783], [100, 254.165]]},
+  {"mode": "pleasing", "date": "2026-12-26", "signal": 4000, "state": "look Lively, without calibration data", "wait_s": null, "points": [[10, 1062.115]]},
+  {"mode": "pleasing", "date": "2026-12-26", "signal": 600, "state": "look Lively, with its curve and first matrix", "wait_s": null, "points": [[2, 551.978], [10, 657.28], [25, 636.424], [100, 246.085]]},
+  {"mode": "pleasing", "date": "2026-12-26", "signal": 4000, "state": "look Lively, with its curve and first matrix", "wait_s": null, "points": [[10, 1017.979]]},
+  {"mode": "reference", "date": "2026-12-27", "signal": 4000, "state": "stored calibration", "wait_s": 6, "points": [[2, 323.082], [10, 323.254], [25, 323.427], [50, 323.568], [100, 323.709]]},
+  {"mode": "zoned", "date": "2026-12-27", "signal": 4000, "state": "stored calibration", "wait_s": 6, "points": [[2, 571.531], [10, 880.183], [25, 1048.044], [50, 655.877], [100, 374.476]]},
+  {"mode": "pleasing", "date": "2026-12-27", "signal": 4000, "state": "look Lively, stored calibration", "wait_s": 6, "points": [[2, 858.549], [10, 1007.886], [25, 904.156], [50, 496.756], [100, 365.527]]}
+ ]
+}

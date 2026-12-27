@@ -1,0 +1,488 @@
+{
+ "schema_version": 1,
+ "source": "reading of the DDC/CI dispatch code of each firmware",
+ "families": {
+  "ktc": {
+   "name": "KTC M27P20 Pro",
+   "mstar": true,
+   "dispatch": [
+    {
+     "stage": "opcode compare chain",
+     "address": "0x274f7c",
+     "what": "CC, F1, F0 (sfeqi/sfeqi/sfnei) all branch to 0x275177; then 03 (0x2751a3), 01 (0x2753ec), C6, C8, F3, F5, B1, 07 are tested in that order",
+     "tag": "C"
+    },
+    {
+     "stage": "call into vendor router",
+     "address": "0x275179",
+     "what": "jal 0x277aa6 with r3 = port index, r4 = opcode still in register",
+     "tag": "C"
+    },
+    {
+     "stage": "router",
+     "address": "0x277aa6",
+     "what": "opcode CC (r4==0xcc) -> the sub-command tiers below; any other opcode here (F0 or F1) -> return 0 at once",
+     "tag": "C"
+    },
+    {
+     "stage": "sub-command byte",
+     "address": "0x4e4870 + port*0x80, byte [2]",
+     "what": "sub = buf[2]; args from buf[3..]; reply written back into the same buffer (buf[0] = length, buf[1..] data); return value r3 = reply length",
+     "tag": "C"
+    },
+    {
+     "stage": "tier 1 membership list A",
+     "address": "0x33C4D8 (42 B) via 0x276b04",
+     "what": "30 31 34 35 3b 3c 3e 36 3f 37 38 8e 90 a7 a8 a9 8d ac 3a fa f0 8f d0 d1 d2 f1 f2 f3 f4 f5 f6 f7 ff f8 f9 fa fb fc fd fe d3 ff",
+     "tag": "C"
+    },
+    {
+     "stage": "tier 1 jump table",
+     "address": "0x33C198, 208 slots, slot = sub-0x30 (check \">0xcf\" -> return 0), entered at 0x276d95",
+     "what": "39 distinct handlers, 0x32 0x33 0x39 0x3d 0x40.. 0x8c 0x91.. 0xa6 0xaa 0xab 0xad.. 0xcf 0xd4.. 0xef 0xfc point to the do-nothing return 0x276e14",
+     "tag": "C"
+    },
+    {
+     "stage": "tier 2 membership list B",
+     "address": "0x2C1574 (39 B) via 0x204059",
+     "what": "40 32 33 39 42 44 50 51 60 71 80 84 86 98 99 41 52 53 9a 5a 5b 5c 5d 5e 5f 59 57 58 9d 9e 94 95 96 97 90 91 92 93 56",
+     "tag": "C"
+    },
+    {
+     "stage": "tier 2 jump table",
+     "address": "0x2C13B8, slot = sub-0x32, 105 slots, entered at 0x204ece",
+     "what": "19 distinct handlers (32 33 39 42 52 53 56 57 58 59 5a 5b 5c 5d 5e 5f 80 84 9a); the rest (and 40, 44) go to \"reply 0\"",
+     "tag": "C"
+    },
+    {
+     "stage": "tier 3 membership list C",
+     "address": "0x2C1F5C (11 B) via 0x234e3e",
+     "what": "a0 a1 a2 a3 a4 a5 a6 aa ab b0 b1",
+     "tag": "C"
+    },
+    {
+     "stage": "tier 3 handler",
+     "address": "0x234e3a",
+     "what": "stub: movi r3,0 ; return (accepted, no effect)",
+     "tag": "C"
+    }
+   ],
+   "sub_commands": 69
+  },
+  "gp27u": {
+   "name": "Cooler Master GP27U",
+   "mstar": true,
+   "dispatch": [
+    {
+     "stage": "opcode compare chain",
+     "address": "0x27c98a",
+     "what": "same CC/F1/F0 triple, branches to 0x27cad0 -> jal 0x27f688 (router)",
+     "tag": "C"
+    },
+    {
+     "stage": "router",
+     "address": "0x27f688",
+     "what": "CC -> tiers (any other opcode, F0 or F1, -> return 0): list A at 0x344674 (0x27e6e6) -> tier 1 handler 0x27e977 (table 0x3442C0, sub 0x30 at slot 29; slots 0..28 are another small table that is not reached from this router) ; list B 0x2C9AC0 (39 B, identical bytes to KTC) -> 0x2049c8 (binary compare tree, no jump table); list C 0x2CA4A8 (11 B) -> stub 0x2341ff",
+     "tag": "C"
+    }
+   ],
+   "sub_commands": 69
+  },
+  "dough": {
+   "name": "Dough ES07D03 v108",
+   "mstar": true,
+   "dispatch": [
+    {
+     "stage": "opcode compare chain",
+     "address": "0x26bf62",
+     "what": "same triple, branches to 0x26c136 -> jal 0x26f026 (router)",
+     "tag": "C"
+    },
+    {
+     "stage": "router",
+     "address": "0x26f026",
+     "what": "CC -> tiers (any other opcode, F0 or F1, -> return 0): list A 0x3285F0 (42 B) via 0x26e087 -> tier 1 handler 0x26e318 (table 0x3282B0, slot = sub-0x30); list B 0x2AED5C (41 B) -> 0x205bd8 (table 0x2AEB58, slot = sub-0x32, 109 slots, entries 32 33 39 40 41 42 44 52 53 56..5f 84 9a 9b 9c 9d 9e); list C 0x2AF6FC (12 B) -> stub 0x235207",
+     "tag": "C"
+    }
+   ],
+   "sub_commands": 74
+  },
+  "lg": {
+   "name": "LG 28MQ780",
+   "mstar": true,
+   "dispatch": [
+    {
+     "stage": "opcode compare chain",
+     "address": "0x261bef",
+     "what": "same triple, branches to 0x261d35 -> jal 0x2644bf (router)",
+     "tag": "C"
+    },
+    {
+     "stage": "router",
+     "address": "0x2644bf",
+     "what": "CC -> tiers (any other opcode, F0 or F1, -> return 0): list A 0x3A00E8 (40 B) via 0x2637cd -> tier 1 handler 0x263a68 (table 0x39FD6C, slot = sub-0x20, 223 slots); list B 0x328B18 (25 B) -> 0x204f1a (compare tree); list C 0x329598 (13 B) -> 0x2376c4 (REAL table 0x329510, index (sub+0x61)&0xff, 34 slots, subs 9f a0..a6 aa ab b0 b1 c0)",
+     "tag": "C"
+    }
+   ],
+   "sub_commands": 47
+  },
+  "dell": {
+   "name": "Dell UP2718Q",
+   "mstar": false,
+   "dispatch": [
+    {
+     "stage": "opcode compare chain",
+     "address": "0x278242 (and 0x27823b)",
+     "what": "compare chain CC, F1, F0, F3 ... as in the others; vendor path is 0x272e50",
+     "tag": "C"
+    },
+    {
+     "stage": "router",
+     "address": "0x272e50 (r3 = opcode, r4 = port)",
+     "what": "opcode CC -> 0x272e8f (own sub-command tier via lists at 0x363904 etc, handler 0x27276f, others 0x208bdf/0x23588b); (opcode+0x10)&0xff <= 1 i.e. F0 or F1 -> jal 0x20c0be with r3 = opcode kept; other opcodes -> return 0",
+     "tag": "C"
+    },
+    {
+     "stage": "sub dispatcher",
+     "address": "0x20c0be; table 0x2E8894; sub = buf[2] at 0x4878e2 + port*0x40",
+     "what": "\"sfgtui r7,0xb5\" so only subs <= 0xb5 are dispatched; the table slots 0xb6..0xeb (the \"92 handlers\" count includes them) belong to two other small tables used by 0x20d9f6 and similar and are not DDC sub-commands; handlers receive the opcode in r3 and test it",
+     "tag": "C"
+    }
+   ],
+   "sub_commands": 39
+  }
+ },
+ "cross_matrix": {
+  "30": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "win gamma LUT load (opcode-agnostic write)",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "31": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "window gamma LUT enable/load (F0 sets)",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "34": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "read u16 RAM",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "35": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "LUT load",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "36": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "LUT/float",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "37": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "gamma LUT enable+load",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "38": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "3a": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "3b": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "3c": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "3e": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "absent",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "3f": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "absent",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "8d": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "absent",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "8e": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "8f": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "90": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "present, DIFFERENT semantics/shape",
+   "dell": "ACE hue set (F0)",
+   "dell_relation": "DIFFERENT (number overlap only)"
+  },
+  "a7": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "a8": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "a9": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "ac": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "absent",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "d0": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "d1": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "d2": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "d3": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "absent",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f0": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f1": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f2": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f3": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f4": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f5": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f6": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f7": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f8": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "f9": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "fa": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "fb": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "fd": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "fe": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "same call shape as KTC",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "ff": {
+   "ktc": "present",
+   "gp27u": "same (identical flow, only address bases differ)",
+   "dough": "same (identical flow; 0x3c lacks one call, 0xd2/0xf7 minor)",
+   "lg": "absent",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  },
+  "20/21": {
+   "ktc": "absent",
+   "gp27u": "absent",
+   "dough": "absent",
+   "lg": "present (pattern engine A)",
+   "dell": "absent",
+   "dell_relation": "n/a"
+  }
+ },
+ "f0_f1": {
+  "mstar": "On the MStar vendor path (KTC, GP27U, Dough, LG) the router starts `sfnei r4,0xcc` / `bnf`: CC enters the sub-command tiers and F0 and F1 return 0 at once (emulator on KTC, GP27U and LG 28MQ780, `CC 3A` gets a reply, `F0 3A` and `F1 3A` get the null message; Dough read statically only [I]). The vendor sub-commands are therefore reached with CC, and only the sub-command number decides whether one writes [C].",
+  "dell": "The Dell is the opposite: the sub dispatcher is handed the opcode and the handlers test it. F0 takes the set path for the gated sub-commands (04 08 10 12 16 17 18 31 40 79 7a 7b 8a 90 9a 9b 9c), F1-only handlers return 0 for F0 (44 50 71 75), F0-only handlers return 0 for F1 (70 72 74), and some ignore the opcode (02 14 30..37 73 b0..b5; the LUT sub-commands write whichever opcode is used). Only the first compare of each handler was extracted [C]; exact read/write meaning is [U].",
+  "note": "A Mac-tool 'get' can be a write on this monitor: on the Dell F0 writes and F1 reads only where gated."
+ },
+ "safety_classes": {
+  "read-only": "the handler only loads RAM/constant data into the reply buffer (per handler body, not a guarantee about the DDC layer)",
+  "writes-state": "writes volatile state: RAM variables, staging buffers, video/backlight registers, LUTs, or a calibration record",
+  "dangerous": "arbitrary register write, SPI flash erase/program, or watchdog reset",
+  "unclassified": "not classified [U]"
+ }
+}

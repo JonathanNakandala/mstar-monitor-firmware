@@ -1,0 +1,24 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "lg-28mq780",
+  "profile": "emulator-rs/data/boards/lg-28mq780.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "inherits": {
+    "board": "dell-up2718q",
+    "groups": [
+      "memory_map",
+      "link",
+      "abi",
+      "stock_link",
+      "compiler_evidence"
+    ],
+    "state": "inherited-unverified",
+    "reason": "Dell-layout board; layout assumed, not measured here"
+  },
+  "confidence": {
+    "evidence": "inherited",
+    "inherit_from": "dell-up2718q",
+    "notes": "no tiers of its own yet; the tier file's boards.lg-28mq780 section, when present, overrides this"
+  }
+}

@@ -1,0 +1,108 @@
+still_dot20@default	fed	1
+still_dot20@default	sums	10 2050 0 0
+still_dot20@tuned	fed	1
+still_dot20@tuned	sums	99789 19271145 0 0
+still_dot100@default	fed	1
+still_dot100@default	sums	526 107830 0 0
+still_dot100@tuned	fed	1
+still_dot100@tuned	sums	99789 19271145 0 0
+still_window1@default	fed	1
+still_window1@default	sums	3204 616770 0 0
+still_window1@tuned	fed	1
+still_window1@tuned	sums	99744 19200720 0 0
+still_window10@default	fed	1
+still_window10@default	sums	66482 12820561 0 0
+still_window10@tuned	fed	1
+still_window10@tuned	sums	99712 19194560 0 0
+still_subtitle@default	fed	1
+still_subtitle@default	sums	1491 498172 0 0
+still_subtitle@tuned	fed	1
+still_subtitle@tuned	sums	99792 20117160 0 0
+still_subtitle_dark@default	fed	1
+still_subtitle_dark@default	sums	189748 36083821 0 0
+still_subtitle_dark@tuned	fed	1
+still_subtitle_dark@tuned	sums	99840 19219200 0 0
+still_starfield@default	fed	1
+still_starfield@default	sums	0 0 0 0
+still_starfield@tuned	fed	1
+still_starfield@tuned	sums	99840 19219200 0 0
+still_midgrey_spot@default	fed	1
+still_midgrey_spot@default	sums	189833 36664517 0 0
+still_midgrey_spot@tuned	fed	1
+still_midgrey_spot@tuned	sums	99840 19219200 0 0
+scn_step@default	fed	303
+scn_step@default	sums	2863174 115680379222 58 4991
+scn_step@tuned	fed	303
+scn_step@tuned	sums	30241012 1759406570044 0 0
+scn_fast@default	fed	160
+scn_fast@default	sums	1808986 62095019681 20 2181
+scn_fast@tuned	fed	160
+scn_fast@tuned	sums	15970251 490601125202 0 0
+scn_slow@default	fed	160
+scn_slow@default	sums	1767045 59751386080 16 1569
+scn_slow@tuned	fed	160
+scn_slow@tuned	sums	15971066 490633855103 0 0
+scn_small@default	fed	160
+scn_small@default	sums	284372 9801552124 0 0
+scn_small@tuned	fed	160
+scn_small@tuned	sums	15969010 490552117321 0 0
+scn_sparks@default	fed	138
+scn_sparks@default	sums	25467264 693876600000 0 0
+scn_sparks@tuned	fed	138
+scn_sparks@tuned	sums	13419643 363300228619 0 0
+scn_cut@default	fed	272
+scn_cut@default	sums	51644570 2697521811178 0 0
+scn_cut@tuned	fed	272
+scn_cut@tuned	sums	24319016 1257389403651 0 0
+scn_fade_up@default	fed	180
+scn_fade_up@default	sums	5541384 307454961924 17 2582
+scn_fade_up@tuned	fed	180
+scn_fade_up@tuned	sums	17968020 620924729034 0 0
+scn_subtitles@default	fed	210
+scn_subtitles@default	sums	39855516 1607903839605 1 3
+scn_subtitles@tuned	fed	210
+scn_subtitles@tuned	sums	20819671 845036869796 0 0
+scn_stars@default	fed	170
+scn_stars@default	sums	12174 376717985 0 0
+scn_stars@tuned	fed	170
+scn_stars@tuned	sums	14216857 464755805788 0 0
+scn_blink@default	fed	250
+scn_blink@default	sums	21186128 899433974288 17 1251
+scn_blink@tuned	fed	250
+scn_blink@tuned	sums	24838605 1197953935593 0 0
+vid_highlight@default	fed	90
+vid_highlight@default	sums	11418295 233013164595 0 0
+vid_highlight@tuned	fed	90
+vid_highlight@tuned	sums	8982393 155313658476 0 0
+vid_starfield@default	fed	80
+vid_starfield@default	sums	59893 1096407619 0 0
+vid_starfield@tuned	fed	80
+vid_starfield@tuned	sums	7631877 121015671989 0 0
+vid_subtitles@default	fed	120
+vid_subtitles@default	sums	22616267 524819982737 0 0
+vid_subtitles@tuned	fed	120
+vid_subtitles@tuned	sums	11924778 275865289892 0 0
+vid_game_hud@default	fed	120
+vid_game_hud@default	sums	22786504 524906946832 0 0
+vid_game_hud@tuned	fed	120
+vid_game_hud@tuned	sums	11790293 275434970849 0 0
+vid_fades@default	fed	180
+vid_fades@default	sums	33013745 1133484864565 3 310
+vid_fades@tuned	fed	180
+vid_fades@tuned	sums	17678576 618121956881 0 0
+vid_cuts@default	fed	210
+vid_cuts@default	sums	38051917 1602701526862 15 1045
+vid_cuts@tuned	fed	210
+vid_cuts@tuned	sums	20959939 845139834471 0 0
+vid_desktop@default	fed	120
+vid_desktop@default	sums	22786941 525015979219 0 0
+vid_desktop@tuned	fed	120
+vid_desktop@tuned	sums	11686643 274712204939 0 0
+vid_bright_day@default	fed	60
+vid_bright_day@default	sums	11393326 131260102709 0 0
+vid_bright_day@tuned	fed	60
+vid_bright_day@tuned	sums	5528391 66272481933 0 0
+vid_blink@default	fed	120
+vid_blink@default	sums	10990951 194532831931 0 0
+vid_blink@tuned	fed	120
+vid_blink@tuned	sums	11846721 275498903373 0 0

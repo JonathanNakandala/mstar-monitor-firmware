@@ -1,0 +1,463 @@
+{
+ "schema": "emu.osd.map/1",
+ "board": "ktc-m27p20p",
+ "status": "applied",
+ "notes": "the pictures (window, emu keys --osd-render) come from the stores into the scaler OSD engine (banks 0x101c-0x101e) and need only state.* from this map; canvas and the hooks below serve the geometry log and emu-session. Second rule family (hardware graphics windows). draw is the window geometry setter (rectangle left, right, top, bottom), show is the item focus setter; use emu keys --osd-render, not the draw-primitive hooks. Hook pcs and roles from (grades in the family block); text source.",
+ "draw": {
+  "dc_reg": 4,
+  "kind_reg": 5,
+  "pc": "0x288667",
+  "record_bytes": 16,
+  "record_reg": 3,
+  "rect_reg": 6,
+  "rect_order": "ltrb"
+ },
+ "show": {
+  "hwnd_reg": 3,
+  "on_reg": 5,
+  "pc": "0x25dadf"
+ },
+ "family": {
+  "focus": {
+   "entry_reg": 4,
+   "entry_stride": "0x30",
+   "focus_byte": "0x4418a5",
+   "grade": {
+    "evidence": "44 calls with an index and a 0x30-byte entry; static score 10; the first of 1 ranked",
+    "grade": "I"
+   },
+   "index_reg": 3,
+   "pc": "0x25dadf"
+  },
+  "geom": {
+   "grade": {
+    "evidence": "24 calls, none while idle, 75% carry a (left, right, top, bottom) record behind r6",
+    "grade": "C"
+   },
+   "pc": "0x288667",
+   "type_reg": 5
+  },
+  "name": "gop-windows",
+  "rect_halfwords": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "rect_order": "ltrb",
+  "regw": {
+   "bank_mask": "0xff00",
+   "device_reg": 3,
+   "grade": {
+    "evidence": "366 calls, 366 to the 0x1f bank (device in r3, register in r4, value r5, mask r6)",
+    "grade": "C"
+   },
+   "mask_reg": 6,
+   "pc": "0x28b62d",
+   "register_reg": 4,
+   "value_reg": 5,
+   "window_bank": "0x1f00"
+  }
+ },
+ "state": {
+  "ui_state": "0x4418a4",
+  "focus_byte": "0x4418a5",
+  "idle_ui": 6,
+  "reads": "idle_ui 6: source present and settled, OSD closed [I]"
+ },
+ "canvas": {
+  "height": 2160,
+  "width": 3840,
+  "reads": "[I] smallest standard plane holding the window edges seen; the panel size is not read"
+ },
+ "text_source": {
+  "cell": {
+   "h": 18,
+   "w": 12
+  },
+  "distinct_glyph_ids_used": 700,
+  "encoding": {
+   "end_of_string": 0,
+   "glyph_id": "page * 256 + code byte",
+   "page_escape": "0xff then a byte (low nibble is the page)"
+  },
+  "glyph_ids_beyond_table": 0,
+  "glyphs": {
+   "blank": 23,
+   "count": 1067,
+   "header_matches_ink": 1044,
+   "offsets_at": "0x3a4c56",
+   "records_at": "0x39e3f8"
+  },
+  "kind": "application-glyph-cells",
+  "page_tables": [
+   {
+    "at": "0x33be58",
+    "entries": 45,
+    "states": [
+     {
+      "table": "0x3a832c",
+      "ui_state": 2
+     },
+     {
+      "table": "0x3a80b4",
+      "ui_state": 3
+     },
+     {
+      "table": "0x3a83e4",
+      "ui_state": 4
+     },
+     {
+      "table": "0x3a8550",
+      "ui_state": 5
+     },
+     {
+      "table": "0x3a5c78",
+      "ui_state": 8
+     },
+     {
+      "table": "0x3a8550",
+      "ui_state": 10
+     },
+     {
+      "table": "0x3a5888",
+      "ui_state": 12
+     },
+     {
+      "table": "0x3a655c",
+      "ui_state": 13
+     },
+     {
+      "table": "0x3a6a28",
+      "ui_state": 14
+     },
+     {
+      "table": "0x3a71dc",
+      "ui_state": 15
+     },
+     {
+      "table": "0x3a988c",
+      "ui_state": 16
+     },
+     {
+      "table": "0x3a5c78",
+      "ui_state": 17
+     },
+     {
+      "table": "0x3a8f7c",
+      "ui_state": 18
+     },
+     {
+      "table": "0x3a655c",
+      "ui_state": 19
+     },
+     {
+      "table": "0x3a655c",
+      "ui_state": 20
+     },
+     {
+      "table": "0x3a8f7c",
+      "ui_state": 21
+     },
+     {
+      "table": "0x3a8f7c",
+      "ui_state": 22
+     },
+     {
+      "table": "0x3a988c",
+      "ui_state": 23
+     },
+     {
+      "table": "0x3a5c78",
+      "ui_state": 24
+     },
+     {
+      "table": "0x3a655c",
+      "ui_state": 25
+     },
+     {
+      "table": "0x3a655c",
+      "ui_state": 26
+     },
+     {
+      "table": "0x3a988c",
+      "ui_state": 27
+     },
+     {
+      "table": "0x3a71dc",
+      "ui_state": 28
+     },
+     {
+      "table": "0x3a71dc",
+      "ui_state": 29
+     },
+     {
+      "table": "0x3a71dc",
+      "ui_state": 30
+     },
+     {
+      "table": "0x3a71dc",
+      "ui_state": 31
+     },
+     {
+      "table": "0x3aa244",
+      "ui_state": 35
+     },
+     {
+      "table": "0x3aa730",
+      "ui_state": 36
+     },
+     {
+      "table": "0x3aa730",
+      "ui_state": 37
+     },
+     {
+      "table": "0x3aa730",
+      "ui_state": 38
+     },
+     {
+      "table": "0x3a988c",
+      "ui_state": 39
+     }
+    ]
+   }
+  ],
+  "string_tables": [
+   {
+    "at": "0x3a5888",
+    "bytes": 985,
+    "languages": 9,
+    "strings_per_language": [
+     13
+    ]
+   },
+   {
+    "at": "0x3a5c78",
+    "bytes": 934,
+    "languages": 9,
+    "strings_per_language": [
+     17
+    ]
+   },
+   {
+    "at": "0x3a655c",
+    "bytes": 2203,
+    "languages": 9,
+    "strings_per_language": [
+     34
+    ]
+   },
+   {
+    "at": "0x3a6a28",
+    "bytes": 1155,
+    "languages": 9,
+    "strings_per_language": [
+     20
+    ]
+   },
+   {
+    "at": "0x3a71dc",
+    "bytes": 1899,
+    "languages": 9,
+    "strings_per_language": [
+     31
+    ]
+   },
+   {
+    "at": "0x3a7544",
+    "bytes": 799,
+    "languages": 8,
+    "strings_per_language": [
+     15
+    ]
+   },
+   {
+    "at": "0x3a7c50",
+    "bytes": 1737,
+    "languages": 8,
+    "strings_per_language": [
+     26
+    ]
+   },
+   {
+    "at": "0x3a7fe4",
+    "bytes": 849,
+    "languages": 8,
+    "strings_per_language": [
+     12
+    ]
+   },
+   {
+    "at": "0x3a80b4",
+    "bytes": 142,
+    "languages": 9,
+    "strings_per_language": [
+     1
+    ]
+   },
+   {
+    "at": "0x3a832c",
+    "bytes": 559,
+    "languages": 9,
+    "strings_per_language": [
+     3
+    ]
+   },
+   {
+    "at": "0x3a83e4",
+    "bytes": 112,
+    "languages": 9,
+    "strings_per_language": [
+     1
+    ]
+   },
+   {
+    "at": "0x3a8498",
+    "bytes": 105,
+    "languages": 9,
+    "strings_per_language": [
+     1
+    ]
+   },
+   {
+    "at": "0x3a8550",
+    "bytes": 111,
+    "languages": 9,
+    "strings_per_language": [
+     1
+    ]
+   },
+   {
+    "at": "0x3a8604",
+    "bytes": 108,
+    "languages": 9,
+    "strings_per_language": [
+     1
+    ]
+   },
+   {
+    "at": "0x3a8f7c",
+    "bytes": 2350,
+    "languages": 9,
+    "strings_per_language": [
+     31
+    ]
+   },
+   {
+    "at": "0x3a988c",
+    "bytes": 2245,
+    "languages": 9,
+    "strings_per_language": [
+     34
+    ]
+   },
+   {
+    "at": "0x3aa244",
+    "bytes": 2415,
+    "languages": 9,
+    "strings_per_language": [
+     16
+    ]
+   },
+   {
+    "at": "0x3aa730",
+    "bytes": 1188,
+    "languages": 9,
+    "strings_per_language": [
+     5
+    ]
+   },
+   {
+    "at": "0x3aaab4",
+    "bytes": 826,
+    "languages": 14,
+    "strings_per_language": [
+     7
+    ]
+   },
+   {
+    "at": "0x3aae88",
+    "bytes": 868,
+    "languages": 14,
+    "strings_per_language": [
+     7
+    ]
+   },
+   {
+    "at": "0x3ab478",
+    "bytes": 1408,
+    "languages": 9,
+    "strings_per_language": [
+     16
+    ]
+   }
+  ],
+  "language": {
+   "english_index": 0,
+   "grade": "I",
+   "evidence": "Glyph ids decode to Latin letters with id 12..37 = A..Z, 38..63 = a..z, 1 = space (checked on the words of the input, picture and settings pages); blob 0 of every string table of the exit/input page reads as English (e.g. 'Auto Select', 'No Signal', 'Input'); other blobs read as other languages. The order of the other blobs differs between tables and is not claimed.",
+   "order": "inferred, not claimed beyond index 0",
+   "byte": "0x43b20d",
+   "byte_grade": "I"
+  },
+  "zoom": {
+   "value": 4,
+   "grade": "I",
+   "evidence": "Items sit on cell rows 5, 7, 9, 11 (step 2) and column 8; the page windows are 1350 wide and 1040 or 1360 high. 4 is the largest integer zoom of a 12 x 18 cell at which every item row of every walked page fits the 1040 high window (page rows reach 13 of 14.4); 3 would fill 62 percent, 5 does not fit. No register of the window bank (0x1f00) was found that carries a zoom."
+  },
+  "layout": {
+   "grade": "I",
+   "rule": "the page's strings go to the page's text items (focus-setter entries with a handler) in item order, at the entry's cell column and row, in the largest window set while the page opened; the firmware's own item to string mapping (per-language tile tables) is not decoded"
+  },
+  "colours": {
+   "grade": "U",
+   "evidence": "icon and palette blobs are not decoded: text is drawn in placeholder colours"
+  }
+ },
+ "grades": {
+  "canvas": {
+   "evidence": "smallest standard plane holding the largest right/bottom edges seen (1550, 1920); the panel size is not read",
+   "grade": "I"
+  },
+  "draw.dc_reg": {
+   "evidence": "unused by the geometry setter (r4 is the item index and stays 0)",
+   "grade": "I"
+  },
+  "draw.kind_reg": {
+   "evidence": "rectangle r6, window type r5 (few small values), context r3 (one pointer)",
+   "grade": "C"
+  },
+  "draw.pc": {
+   "evidence": "24 calls, none while idle, 75% carry a (left, right, top, bottom) record behind r6",
+   "grade": "C"
+  },
+  "draw.record_bytes": {
+   "evidence": "the hook reads 16 bytes behind the rectangle pointer (no record layout)",
+   "grade": "I"
+  },
+  "draw.record_reg": {
+   "evidence": "rectangle r6, window type r5 (few small values), context r3 (one pointer)",
+   "grade": "C"
+  },
+  "draw.rect_reg": {
+   "evidence": "rectangle r6, window type r5 (few small values), context r3 (one pointer)",
+   "grade": "C"
+  },
+  "show.hwnd_reg": {
+   "evidence": "item index of the focus setter (not a window id)",
+   "grade": "I"
+  },
+  "show.on_reg": {
+   "evidence": "state mask word of the focus setter (not a show flag)",
+   "grade": "I"
+  },
+  "show.pc": {
+   "evidence": "44 calls with an index and a 0x30-byte entry; static score 10; the first of 1 ranked",
+   "grade": "I"
+  },
+  "state.ui_state": {
+   "evidence": "changes in 4 key phases, values [6, 18, 6, 1b, 6, 1c, 0], 103 code references",
+   "grade": "I"
+  }
+ }
+}

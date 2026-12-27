@@ -1,0 +1,495 @@
+{
+  "schema": "mstarfw.report/1",
+  "command": "strings import",
+  "title": "language pack for <TMP>/in.bin",
+  "subject": "<TMP>/in.bin",
+  "exit_code": 1,
+  "worst": "fail",
+  "result": "",
+  "findings": [
+    {
+      "severity": "fail",
+      "code": "rebuild",
+      "message": "rebuild refused: new stream needs 176 bytes (stream + u32 size + BE EF + CRC-16), the slot is 152; use --allow-resize",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "info",
+      "code": "grew",
+      "message": "1 entries are longer than before (the partition budget decides; see rebuild)",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "fail",
+      "code": "over-budget",
+      "message": "0820: the import needs 176 bytes, the slot is 152 (over by 24); in file order the first edit that no longer fits is 4 lang0",
+      "evidence": "[C]",
+      "location": "0820"
+    },
+    {
+      "severity": "info",
+      "code": "drop",
+      "message": "0820: dropping these edits fits: 4 lang0 (31 B)",
+      "evidence": "[C]",
+      "location": "0820"
+    },
+    {
+      "severity": "info",
+      "code": "slot-growth",
+      "message": "0820: 0 free bytes after the slot (next partition d000); needs 24 more bytes; a resize would move d000; preflight after a resize: no failure",
+      "evidence": "[I]",
+      "location": "0820"
+    },
+    {
+      "severity": "fail",
+      "code": "blocked",
+      "message": "nothing written: fix the problems above",
+      "evidence": "[C]",
+      "location": ""
+    }
+  ],
+  "sections": [
+    {
+      "title": "Coverage before",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "language",
+            "ids",
+            "own text",
+            "alias",
+            "empty",
+            "glyph-missing texts",
+            "missing chars"
+          ],
+          "rows": [
+            [
+              "lang0",
+              5,
+              4,
+              0,
+              1,
+              "n/a (no --font)",
+              ""
+            ],
+            [
+              "lang1",
+              5,
+              4,
+              0,
+              1,
+              "n/a (no --font)",
+              ""
+            ]
+          ],
+          "caption": "per language, as the image is"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Coverage after",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "language",
+            "ids",
+            "own text",
+            "alias",
+            "empty",
+            "glyph-missing texts",
+            "missing chars"
+          ],
+          "rows": [
+            [
+              "lang0",
+              5,
+              4,
+              0,
+              1,
+              "n/a (no --font)",
+              ""
+            ],
+            [
+              "lang1",
+              5,
+              4,
+              0,
+              1,
+              "n/a (no --font)",
+              ""
+            ]
+          ],
+          "caption": "per language, after the import"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Slot budget",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "partition",
+            "slot",
+            "stock stream",
+            "free before",
+            "all edits cost",
+            "sum of single costs",
+            "interaction",
+            "need after",
+            "headroom after",
+            "fits"
+          ],
+          "rows": [
+            [
+              "0820",
+              152,
+              137,
+              7,
+              31,
+              31,
+              0,
+              176,
+              -24,
+              "no"
+            ]
+          ],
+          "caption": "bytes; stream + 8 bytes (size, BE EF, CRC-16) must fit the slot; alone = size(with this edit only) - size(stock); together = all edits; interaction = together - sum(alone) (deflate window matches and per-block Huffman tables)"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Cost per edit",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "partition",
+            "id",
+            "language",
+            "old text bytes",
+            "new text bytes",
+            "compressed cost",
+            "over alone",
+            "method"
+          ],
+          "rows": [
+            [
+              "0820",
+              "4",
+              "lang0",
+              8,
+              8002,
+              31,
+              "yes",
+              ""
+            ]
+          ],
+          "caption": "marginal compressed bytes of each edit applied alone"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Equivalent encodings 0820",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "encoder",
+            "size",
+            "stock"
+          ],
+          "rows": [
+            [
+              "zlib level 9 mem 8 filtered",
+              157,
+              false
+            ],
+            [
+              "zlib level 9 mem 9 filtered",
+              157,
+              false
+            ],
+            [
+              "zlib level 6 mem 8 filtered",
+              157,
+              false
+            ],
+            [
+              "zlib level 6 mem 9 filtered",
+              157,
+              false
+            ],
+            [
+              "gzip133 -9 (stock)",
+              168,
+              true
+            ],
+            [
+              "zlib level 9 mem 8 default",
+              168,
+              false
+            ]
+          ],
+          "caption": "only gzip133 -9 is stock; other streams are valid DEFLATE but firmware acceptance is [U]; use --encoder smallest to opt in"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Edits",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "language",
+            "texts changed"
+          ],
+          "rows": [
+            [
+              "lang0",
+              1
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "notes": [],
+  "data": {
+    "changed": 1,
+    "unchanged": 7,
+    "cells_to_change": 1,
+    "issues": [
+      {
+        "severity": "info",
+        "kind": "grew",
+        "column": "lang0",
+        "key": "4",
+        "message": "entry grows by 7994 bytes"
+      }
+    ],
+    "missing_languages": [],
+    "blockers": [
+      "rebuild refused: new stream needs 176 bytes (stream + u32 size + BE EF + CRC-16), the slot is 152; use --allow-resize"
+    ],
+    "partition_changes": [],
+    "written": null,
+    "cost": {
+      "groups": {
+        "0820": {
+          "slot": 152,
+          "stored_stream": 137,
+          "base_stream": 137,
+          "need_before": 145,
+          "free_before": 7,
+          "together_stream": 168,
+          "together_cost": 31,
+          "sum_of_alone": 31,
+          "interaction": 0,
+          "need_after": 176,
+          "headroom_after": -24,
+          "over": true,
+          "edits": 1,
+          "first_over_edit": {
+            "index": 0,
+            "id": "4",
+            "language": "lang0"
+          },
+          "reproduces_stored": true
+        }
+      },
+      "edits": [
+        {
+          "id": "4",
+          "language": "lang0",
+          "group": "0820",
+          "old_bytes": 8,
+          "new_bytes": 8002,
+          "alone_cost": 31,
+          "method": "gzip133",
+          "alone_over": true
+        }
+      ],
+      "method_note": "alone = size(with this edit only) - size(stock); together = all edits; interaction = together - sum(alone) (deflate window matches and per-block Huffman tables)"
+    },
+    "suggestions": {
+      "0820": {
+        "candidates": [],
+        "chosen": [],
+        "fits_with_chosen": false,
+        "need_with_chosen": 176,
+        "headroom_with_chosen": -24,
+        "drop_instead": [
+          {
+            "id": "4",
+            "language": "lang0",
+            "cost": 31
+          }
+        ]
+      }
+    },
+    "slot_growth": {
+      "0820": {
+        "slot": 152,
+        "next_partition": "d000",
+        "free_after_slot": 0,
+        "needs": 176,
+        "growth": 24,
+        "moved": [
+          "d000"
+        ],
+        "image_size_change": 24,
+        "preflight": [
+          {
+            "id": "opaque-partitions",
+            "status": "SKIP",
+            "detail": "needs --reference"
+          },
+          {
+            "id": "write-plan",
+            "status": "SKIP",
+            "detail": "needs --reference (the plan is the sector diff against the original)"
+          },
+          {
+            "id": "signature",
+            "status": "SKIP",
+            "detail": "needs --reference"
+          }
+        ]
+      }
+    },
+    "encoders": {
+      "0820": [
+        {
+          "encoder": "zlib level 9 mem 8 filtered",
+          "size": 157,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 9 mem 9 filtered",
+          "size": 157,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 6 mem 8 filtered",
+          "size": 157,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 6 mem 9 filtered",
+          "size": 157,
+          "stock": false
+        },
+        {
+          "encoder": "gzip133 -9 (stock)",
+          "size": 168,
+          "stock": true
+        },
+        {
+          "encoder": "zlib level 9 mem 8 default",
+          "size": 168,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 9 mem 9 default",
+          "size": 168,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 6 mem 8 default",
+          "size": 168,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 6 mem 9 default",
+          "size": 168,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 1 mem 9 default",
+          "size": 203,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 1 mem 9 filtered",
+          "size": 203,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 1 mem 8 default",
+          "size": 206,
+          "stock": false
+        },
+        {
+          "encoder": "zlib level 1 mem 8 filtered",
+          "size": 206,
+          "stock": false
+        }
+      ]
+    },
+    "dropped": [],
+    "coverage_before": [
+      {
+        "language": "lang0",
+        "ids": 5,
+        "with_reference_text": 4,
+        "own": 4,
+        "alias": 0,
+        "empty": 1,
+        "broken": 0,
+        "font": false,
+        "glyph_missing_texts": null,
+        "missing_chars": ""
+      },
+      {
+        "language": "lang1",
+        "ids": 5,
+        "with_reference_text": 4,
+        "own": 4,
+        "alias": 0,
+        "empty": 1,
+        "broken": 0,
+        "font": false,
+        "glyph_missing_texts": null,
+        "missing_chars": ""
+      }
+    ],
+    "coverage_after": [
+      {
+        "language": "lang0",
+        "ids": 5,
+        "with_reference_text": 4,
+        "own": 4,
+        "alias": 0,
+        "empty": 1,
+        "broken": 0,
+        "font": false,
+        "glyph_missing_texts": null,
+        "missing_chars": ""
+      },
+      {
+        "language": "lang1",
+        "ids": 5,
+        "with_reference_text": 4,
+        "own": 4,
+        "alias": 0,
+        "empty": 1,
+        "broken": 0,
+        "font": false,
+        "glyph_missing_texts": null,
+        "missing_chars": ""
+      }
+    ]
+  }
+}

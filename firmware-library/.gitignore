@@ -1,0 +1,8 @@
+# Drop your firmware files into this folder. Git ignores everything here except the files named below, which hold no firmware.
+*
+!/.gitignore
+!/README.md
+!/FIRMWARE_SOURCES.md
+!/catalog.json
+!/sources.json
+!/monitors_manual.json

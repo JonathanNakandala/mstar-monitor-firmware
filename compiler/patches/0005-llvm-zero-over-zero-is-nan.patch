@@ -1,0 +1,27 @@
+Not about AEON: LLVM turned 0.0 / x into 0 even when x can be 0, where the result is a NaN.
+
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp b/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp
+index 26f5fb01a..5c7ab9715 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemanded.cpp
+@@ -2796,12 +2796,18 @@ Value *InstCombinerImpl::SimplifyDemandedUseFPClass(Instruction *I,
+         SimplifyDemandedFPClass(I, 1, RHSDemandedMask, KnownRHS, SQ, Depth + 1))
+       return I;
+ 
++    // 0 / 0 is a nan: the two folds below need a nan result to be unused, or a
++    // divisor that is never zero.
++    bool ZeroOverRHSNotNan = (DemandedMask & fcNan) == fcNone ||
++                             KnownRHS.isKnownNeverLogicalZero(Mode);
++
+     // nsz [+-]0 / x -> 0
+     if (FMF.noSignedZeros() && KnownLHS.isKnownAlways(fcZero) &&
+-        KnownRHS.isKnownNeverNaN())
++        KnownRHS.isKnownNeverNaN() && ZeroOverRHSNotNan)
+       return ConstantFP::getZero(VTy);
+ 
+-    if (KnownLHS.isKnownAlways(fcPosZero) && KnownRHS.isKnownNeverNaN()) {
++    if (KnownLHS.isKnownAlways(fcPosZero) && KnownRHS.isKnownNeverNaN() &&
++        ZeroOverRHSNotNan) {
+       IRBuilderBase::InsertPointGuard Guard(Builder);
+       Builder.SetInsertPoint(I);
+ 

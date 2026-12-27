@@ -1,0 +1,96 @@
+{
+ "schema": "emu.board/1",
+ "id": "generic-mstar",
+ "name": "Unknown MStar AEON board (chip guesses only, not a monitor)",
+ "family": "generic-mstar",
+ "soc": "MST9U",
+ "monitor": "none",
+ "notes": "Chosen only with --board generic-mstar. Every value is a guess from facts that hold on the boards seen so far; nothing here is established for the image it is run on, and no result of such a run is a fact about that monitor. Hooks are empty. The table and descriptor places are replaced by the image's own when it has them. The flashing tool has no profile for it.",
+ "identify": {
+  "status": "guess",
+  "descriptor_offset": "0x10000",
+  "partition_table_offset": "0x32080",
+  "checks": []
+ },
+ "flash": {
+  "status": "guess",
+  "size": 16777216,
+  "present": 262144,
+  "fill": "0xff"
+ },
+ "registers": {
+  "status": "guess",
+  "table": "registers/generic-mstar.registers.json",
+  "provenance": "empty: a strict run stops at the first unknown register; emu boot and emu learn record them instead"
+ },
+ "boot": {
+  "status": "guess",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4"
+ },
+ "interrupt": {
+  "status": "guess",
+  "handler": null,
+  "tick_word": null,
+  "sr_mask": "0x2",
+  "instructions_per_tick": 2000,
+  "return_address": "0xffffff0",
+  "budget": 100000
+ },
+ "hooks": {
+  "status": "guess",
+  "delay_busy": null,
+  "delay_ms": null,
+  "assert": null,
+  "flash_read": null,
+  "main_loop": null,
+  "standby": null,
+  "pm_read": null,
+  "pm_key_xdata": null,
+  "module_load": null
+ },
+ "dma": {
+  "status": "guess",
+  "noop_modes": [],
+  "withheld": [],
+  "withheld_partitions": [
+   "0107",
+   "0109",
+   "010a",
+   "010f",
+   "0810",
+   "0811",
+   "0816",
+   "0817",
+   "0820",
+   "0821",
+   "0826",
+   "0827"
+  ],
+  "boot_blob_partition": "none"
+ },
+ "fixed_reads": {
+  "status": "guess",
+  "entries": [
+   {
+    "addr": "0xa0005844",
+    "value": "0x1",
+    "role": "delay timer done bit"
+   },
+   {
+    "addr": "0xa0202400",
+    "value": "0x8000",
+    "role": "DRAM controller status, bit 15"
+   },
+   {
+    "addr": "0xa02026f0",
+    "value": "0x8000",
+    "role": "DRAM controller status, bit 15"
+   }
+  ]
+ },
+ "devices": []
+}

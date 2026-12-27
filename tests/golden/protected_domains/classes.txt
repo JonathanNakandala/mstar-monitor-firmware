@@ -1,0 +1,300 @@
+cooler-master-gp27u|*|partition-class|010f|G6|general|REL-9
+cooler-master-gp27u|cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin|0817|1401768|1407192|G5|general|REL-7
+cooler-master-gp27u|cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin|0827|1407192|1408840|G5|general|REL-7
+cooler-master-gp27u|cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin|010f|1408840|2162512|G6|general|REL-9
+cooler-master-gp27u|cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin|pm-bank0-key-range|65955|66372|P1|protected|None
+cooler-master-gp27u|cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin|fald-config-struct|1679300|1679380|G3|general|BASE-1
+cooler-master-gp27u|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+cooler-master-gp27u|*|secure-r2-release|1052288|1052289|P3|protected|None
+cooler-master-gp27u|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+cooler-master-gp27u|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+cooler-master-gp27u|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+dell-s718ql|*|partition-class|c100|G5|general|REL-5
+dell-s718ql|*|partition-class|c500|G5|general|REL-5
+dell-s718ql|dell-s718ql_unversioned_update-image_0e752afa5440.bin|0107|695552|761096|P2|protected|None
+dell-s718ql|dell-s718ql_unversioned_update-image_0e752afa5440.bin|pm-code-span-unresolved|65792|104128|P1|protected|None
+dell-s718ql|dell-s718ql_M0R006_update-image_f5d3d1094704.bin|0107|708744|774288|P2|protected|None
+dell-s718ql|dell-s718ql_M0R006_update-image_f5d3d1094704.bin|pm-code-span-unresolved|65792|104128|P1|protected|None
+dell-s718ql|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+dell-s718ql|*|secure-r2-release|1052288|1052289|P3|protected|None
+dell-s718ql|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+dell-s718ql|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+dell-s718ql|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+dell-up2718q|*|partition-class|0810|G5|general|REL-1
+dell-up2718q|*|partition-class|0820|G5|general|REL-1
+dell-up2718q|*|partition-class|0880|G5|general|REL-1
+dell-up2718q|full 16 MiB flash dump, stock M2T102|0109|1434744|1565824|P2|protected|None
+dell-up2718q|full 16 MiB flash dump, stock M2T102|pm-bank0-key-range|75112|75529|P1|protected|None
+dell-up2718q|full 16 MiB flash dump, stock M2T102|pm-bank1-key-range|140648|141065|P1|protected|None
+dell-up2718q|full 16 MiB flash dump, stock M2T102|pm-key-range-documented|75168|75472|P1|protected|None
+dell-up2718q|full 16 MiB flash dump, stock M2T102|pm-key-range-documented|140704|141008|P1|protected|None
+dell-up2718q|full 16 MiB flash dump, stock M2T102|fald-config-struct|1812332|1812404|G3|general|BASE-1
+dell-up2718q|full 16 MiB flash dump, stock M2T102|led-start-up-frames|1812408|1813260|G3|general|BASE-1
+dell-up2718q|full 16 MiB flash dump, stock M2T102|zone-channel-map|1814254|1815022|G3|general|BASE-1
+dell-up2718q|full 16 MiB flash dump, stock M2T102|led-device-table|1815024|1815120|G3|general|BASE-1
+dell-up2718q|full 16 MiB flash dump, stock M2T102|led-driver-init-table|1815120|1815154|G3|general|BASE-1
+dell-up2718q|full 16 MiB flash dump, stock M2T102|led-level-budget-pwm-words|1815156|1815166|G3|general|BASE-1
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|0109|1434744|1565824|P2|protected|None
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|pm-bank0-key-range|75112|75529|P1|protected|None
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|pm-bank1-key-range|140648|141065|P1|protected|None
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|pm-key-range-documented|75168|75472|P1|protected|None
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|pm-key-range-documented|140704|141008|P1|protected|None
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|fald-config-struct|1812332|1812404|G3|general|BASE-1
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|led-start-up-frames|1812408|1813260|G3|general|BASE-1
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|zone-channel-map|1814254|1815022|G3|general|BASE-1
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|led-device-table|1815024|1815120|G3|general|BASE-1
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|led-driver-init-table|1815120|1815154|G3|general|BASE-1
+dell-up2718q|dell-up2718q_M2T102_update-image_8c11000b63e1.dat|led-level-budget-pwm-words|1815156|1815166|G3|general|BASE-1
+dell-up2718q|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+dell-up2718q|*|secure-r2-release|1052288|1052289|P3|protected|None
+dell-up2718q|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+dell-up2718q|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+dell-up2718q|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+dell-up2718q|*|hdcp-mailbox-send|2304968|2305252|G1|protected|None
+dell-up2718q|*|hdcp-mailbox-send-common|2304224|2304540|G1|protected|None
+dell-up2718q|*|mailbox slot busy check|2304651|2304754|G1|protected|None
+dell-up2718q|*|mailbox slot argument address|2304754|2304861|G1|protected|None
+dell-up2718q|*|mailbox slot argument size|2304861|2304968|G1|protected|None
+dell-up2718q|*|Secure R2 partition loader|2728952|2729307|G1|protected|None
+dell-up2718q|*|backlight setter|2339570|2339628|G1|general|BASE-1
+dell-up2718q|*|brightness curve|2493053|2493323|G1|general|BASE-1
+dell-up2718q|*|level16 conversion|2602210|2602242|G1|general|BASE-1
+dell-up2718q|*|level store|2335434|2335468|G1|general|BASE-1
+dell-up2718q|*|LED send handshake|2348125|2348467|G1|general|BASE-1
+dell-up2718q|*|LED send chip select|2348125|2348467|G1|general|BASE-1
+dell-up2718q|*|LED driver timer side|2350411|2350773|G1|general|BASE-1
+dell-up2718q|*|LED driver set-up|2334819|2334987|G1|general|BASE-1
+dell-up2718q|*|LED driver set-up|2331397|2331457|G1|general|BASE-1
+dell-up2718q|*|LED driver set-up|2332095|2333427|G1|general|BASE-1
+dell-up2718q|*|LED driver set-up|2336553|2336918|G1|general|BASE-1
+dell-up2718q|*|LED driver set-up|2336125|2336265|G1|general|BASE-1
+dell-up2718q|*|panel link training|2197462|2199043|G1|general|BASE-1
+dell-up2718q|*|output timing writer|2199806|2199982|G1|general|BASE-1
+dell-up2718q|*|output timing writer|2219161|2219816|G1|general|BASE-1
+dell-up2718q|*|output timing writer (mode 8)|2227182|2230414|G1|general|BASE-1
+dell-up2718q|*|output vtotal writer|2222071|2222501|G1|general|BASE-1
+dell-up2718q|*|backlight_set_hdr_mode|2598530|2598996|G1|general|BASE-1
+dell-up2718q|*|backlight_thermal_fallback|2598996|2599404|G1|general|BASE-1
+dell-up3218k|*|partition-class|0811|G5|general|REL-6
+dell-up3218k|*|partition-class|0821|G5|general|REL-6
+dell-up3218k|*|partition-class|0881|G5|general|REL-10
+dell-up3218k|dell-up3218k_M2T204_update-image_dc25f35062a5.bin|0109|756456|887536|P2|protected|None
+dell-up3218k|dell-up3218k_M2T204_update-image_dc25f35062a5.bin|pm-bank0-key-range|75098|75542|P1|protected|None
+dell-up3218k|dell-up3218k_M2T204_update-image_dc25f35062a5.bin|pm-key-range-documented|75168|75472|P1|protected|None
+dell-up3218k|dell-up3218k_M2T204_update-image_dc25f35062a5.bin|pm-bank1-key-range|140634|141078|P1|protected|None
+dell-up3218k|dell-up3218k_M2T204_update-image_dc25f35062a5.bin|pm-key-range-documented|140704|141008|P1|protected|None
+dell-up3218k|dell-up3218k_M2T204_update-image_dc25f35062a5.bin|Secure R2 partition loader|2643702|2644057|G1|protected|None
+dell-up3218k|dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin|0109|754432|885512|P2|protected|None
+dell-up3218k|dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin|pm-bank0-key-range|75042|75485|P1|protected|None
+dell-up3218k|dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin|pm-key-range-documented|75168|75472|P1|protected|None
+dell-up3218k|dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin|pm-bank1-key-range|140578|141021|P1|protected|None
+dell-up3218k|dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin|pm-key-range-documented|140704|141008|P1|protected|None
+dell-up3218k|dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin|Secure R2 partition loader|2640647|2641002|G1|protected|None
+dell-up3218k|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+dell-up3218k|*|secure-r2-release|1052288|1052289|P3|protected|None
+dell-up3218k|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+dell-up3218k|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+dell-up3218k|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+dell-xps2720|dell-xps2720_a00_firmware-image_7762d235e50a.bin|whole-image-unresolved|0|393216|U|protected|None
+dell-xps2720|*|any-image-of-this-family|0|None|U|protected|None
+dough-spectrum-one|*|partition-class|010f|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d02-101_update-image_5f0a7bf92119.bin|0109|1148720|1279800|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d02-101_update-image_5f0a7bf92119.bin|0817|1286880|1292304|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d02-101_update-image_5f0a7bf92119.bin|0827|1292304|1293952|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d02-101_update-image_5f0a7bf92119.bin|010f|1293952|2014856|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d02-101_update-image_5f0a7bf92119.bin|fald-config-struct|1399976|1400048|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d02-Beta01-rev1167_update-image_e319da9490df.bin|0109|1148720|1279800|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d02-Beta01-rev1167_update-image_e319da9490df.bin|0817|1286880|1292304|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d02-Beta01-rev1167_update-image_e319da9490df.bin|0827|1292304|1293952|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d02-Beta01-rev1167_update-image_e319da9490df.bin|010f|1293952|2014856|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d02-Beta01-rev1167_update-image_e319da9490df.bin|fald-config-struct|1399976|1400048|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-102_update-image_d0fecef0580f.bin|0109|1201264|1332344|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-102_update-image_d0fecef0580f.bin|0817|1339424|1344848|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-102_update-image_d0fecef0580f.bin|0827|1344848|1346496|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-102_update-image_d0fecef0580f.bin|010f|1346496|2067400|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-102_update-image_d0fecef0580f.bin|fald-config-struct|1785772|1785844|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-104_update-image_62027f7e2b1f.bin|0109|1188408|1319488|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-104_update-image_62027f7e2b1f.bin|0817|1326568|1331992|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-104_update-image_62027f7e2b1f.bin|0827|1331992|1333640|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-104_update-image_62027f7e2b1f.bin|010f|1333640|2054544|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-104_update-image_62027f7e2b1f.bin|fald-config-struct|1761192|1761264|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-105_update-image_536d94f761d8.bin|0109|1189872|1320952|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-105_update-image_536d94f761d8.bin|0817|1328032|1333456|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-105_update-image_536d94f761d8.bin|0827|1333456|1335104|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-105_update-image_536d94f761d8.bin|010f|1335104|2056008|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-105_update-image_536d94f761d8.bin|fald-config-struct|1761192|1761264|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-106_update-image_199bb51c3d31.bin|0109|1190240|1321320|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-106_update-image_199bb51c3d31.bin|0817|1328400|1333824|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-106_update-image_199bb51c3d31.bin|0827|1333824|1335472|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-106_update-image_199bb51c3d31.bin|010f|1335472|2056376|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-106_update-image_199bb51c3d31.bin|fald-config-struct|1761192|1761264|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-107_update-image_ccf83898548c.bin|0109|1190216|1321296|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-107_update-image_ccf83898548c.bin|0817|1328376|1333800|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-107_update-image_ccf83898548c.bin|0827|1333800|1335448|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-107_update-image_ccf83898548c.bin|010f|1335448|2056352|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-107_update-image_ccf83898548c.bin|fald-config-struct|1761192|1761264|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-108_update-image_136d982c65f8.bin|0109|1202912|1333992|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-108_update-image_136d982c65f8.bin|0817|1341072|1346496|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-108_update-image_136d982c65f8.bin|0827|1346496|1348144|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-108_update-image_136d982c65f8.bin|010f|1348144|2069048|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-108_update-image_136d982c65f8.bin|fald-config-struct|1769384|1769456|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta-03_update-image_d9be1e1c7aad.bin|0109|1199384|1330464|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta-03_update-image_d9be1e1c7aad.bin|0817|1337544|1342968|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta-03_update-image_d9be1e1c7aad.bin|0827|1342968|1344616|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta-03_update-image_d9be1e1c7aad.bin|fald-config-struct|1769384|1769456|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta01-rev1149_update-image_bf394e15b209.bin|0109|1202736|1333816|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta01-rev1149_update-image_bf394e15b209.bin|0817|1340896|1346320|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta01-rev1149_update-image_bf394e15b209.bin|0827|1346320|1347968|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta01-rev1149_update-image_bf394e15b209.bin|010f|1347968|2068872|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta01-rev1149_update-image_bf394e15b209.bin|fald-config-struct|1769384|1769456|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta02-rev1169_update-image_ac2299e193b0.bin|0109|1199528|1330608|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta02-rev1169_update-image_ac2299e193b0.bin|0817|1337688|1343112|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta02-rev1169_update-image_ac2299e193b0.bin|0827|1343112|1344760|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07d03-Beta02-rev1169_update-image_ac2299e193b0.bin|fald-config-struct|1761192|1761264|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07dc9-100_update-image_435b473e32b2.bin|0109|1190208|1321288|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07dc9-100_update-image_435b473e32b2.bin|0817|1328368|1333792|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07dc9-100_update-image_435b473e32b2.bin|0827|1333792|1335440|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07dc9-100_update-image_435b473e32b2.bin|010f|1335440|2056344|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07dc9-100_update-image_435b473e32b2.bin|fald-config-struct|1761192|1761264|G3|general|BASE-1
+dough-spectrum-one|dough-spectrum-one_es07dc9-101_update-image_0b5d8350af99.bin|0109|1202912|1333992|P2|protected|None
+dough-spectrum-one|dough-spectrum-one_es07dc9-101_update-image_0b5d8350af99.bin|0817|1341072|1346496|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07dc9-101_update-image_0b5d8350af99.bin|0827|1346496|1348144|G5|general|REL-7
+dough-spectrum-one|dough-spectrum-one_es07dc9-101_update-image_0b5d8350af99.bin|010f|1348144|2069048|G6|general|REL-9
+dough-spectrum-one|dough-spectrum-one_es07dc9-101_update-image_0b5d8350af99.bin|fald-config-struct|1769384|1769456|G3|general|BASE-1
+dough-spectrum-one|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+dough-spectrum-one|*|secure-r2-release|1052288|1052289|P3|protected|None
+dough-spectrum-one|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+dough-spectrum-one|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+dough-spectrum-one|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+hp-u28|*|partition-class|b001|G5|general|REL-1
+hp-u28|*|partition-class|b003|G5|general|REL-1
+hp-u28|*|partition-class|b005|G5|general|REL-1
+hp-u28|*|partition-class|b007|G5|general|REL-1
+hp-u28|*|partition-class|c002|G6|provisional|REL-4
+hp-u28|hp-u28-4k-hdr_1.0.4.0_update-image_4034a08de61c.bin|0109|1466120|1597200|P2|protected|None
+hp-u28|hp-u28-4k-hdr_1.0.4.0_update-image_4034a08de61c.bin|pm-bank0-key-range|78391|78825|P1|protected|None
+hp-u28|hp-u28-4k-hdr_1.0.4.0_update-image_4034a08de61c.bin|pm-bank0-key-range|83803|84617|P1|protected|None
+hp-u28|hp-u28-4k-hdr_1.0.4.0_update-image_4034a08de61c.bin|pm-bank1-key-range|139730|140183|P1|protected|None
+hp-u28|hp-u28-4k-hdr_1.0.4.0_update-image_4034a08de61c.bin|fald-config-struct|1775048|1775120|G3|general|BASE-1
+hp-u28|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+hp-u28|*|secure-r2-release|1052288|1052289|P3|protected|None
+hp-u28|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+hp-u28|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+hp-u28|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+ktc-m27p20p|*|partition-class|010f|G6|general|REL-9
+ktc-m27p20p|ktc-m27p20p_M2720-2.0.3A_update-image_e1c8ae48a9ad.bin|0817|1228968|1234392|G5|general|REL-7
+ktc-m27p20p|ktc-m27p20p_M2720-2.0.3A_update-image_e1c8ae48a9ad.bin|0827|1234392|1236040|G5|general|REL-7
+ktc-m27p20p|ktc-m27p20p_M2720-2.0.3A_update-image_e1c8ae48a9ad.bin|010f|1236040|1989712|G6|general|REL-9
+ktc-m27p20p|ktc-m27p20p_M2720-2.0.3A_update-image_e1c8ae48a9ad.bin|pm-bank0-key-range|65955|66372|P1|protected|None
+ktc-m27p20p|ktc-m27p20p_M2720-2.0.3A_update-image_e1c8ae48a9ad.bin|fald-config-struct|1638372|None|G3|general|BASE-1
+ktc-m27p20p|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+ktc-m27p20p|*|secure-r2-release|1052288|1052289|P3|protected|None
+ktc-m27p20p|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+ktc-m27p20p|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+ktc-m27p20p|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+ktc-m27p20p|*|reduction ld_downscale|2845218|2847162|G1|general|BASE-1
+ktc-m27p20p|*|output curve|2836844|2836973|G1|general|BASE-1
+ktc-m27p20p|*|strength stage|2847415|None|G1|general|BASE-1
+ktc-m27p20p|*|ring spatial filter|2842152|2844438|G1|general|BASE-1
+ktc-m27p20p|*|temporal filter|2844549|2845218|G1|general|BASE-1
+ktc-m27p20p|*|statistics set-up|2851616|None|G1|general|BASE-1
+ktc-m27p20p|*|grid buffers|2849254|None|G1|general|BASE-1
+lg-27gl850|third-party dump, first 2 MiB (not in the library)|010a|1703944|1769488|P2|protected|None
+lg-27gl850|third-party dump, first 2 MiB (not in the library)|0817|1776568|1978424|U|protected|None
+lg-27gl850|third-party dump, first 2 MiB (not in the library)|0827|1978424|1980072|P1|protected|None
+lg-27gl850|third-party dump, first 2 MiB (not in the library)|fald-config-struct|1878416|1878488|G3|general|BASE-1
+lg-27gl850|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+lg-27gl850|*|secure-r2-release|1052288|1052289|P3|protected|None
+lg-27gl850|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+lg-27gl850|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+lg-27gl850|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+lg-28mq780|*|partition-class|0819|G5|general|REL-1
+lg-28mq780|*|partition-class|0827|G5|general|REL-2
+lg-28mq780|lg-28mq780_3.03_update-image_966b3b38e7a1.bin|0109|1769480|1900560|P2|protected|None
+lg-28mq780|lg-28mq780_3.03_update-image_966b3b38e7a1.bin|0827|2621432|2623080|G5|general|REL-2
+lg-28mq780|lg-28mq780_3.03_update-image_966b3b38e7a1.bin|pm-bank0-key-range|79141|79558|P1|protected|None
+lg-28mq780|lg-28mq780_3.03_update-image_966b3b38e7a1.bin|pm-bank1-key-range|144677|145094|P1|protected|None
+lg-28mq780|lg-28mq780_3.03_update-image_966b3b38e7a1.bin|fald-config-struct|2080136|2080208|G3|general|BASE-1
+lg-28mq780|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+lg-28mq780|*|secure-r2-release|1052288|1052289|P3|protected|None
+lg-28mq780|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+lg-28mq780|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+lg-28mq780|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None
+samsung-odyssey-g5|*|partition-class|0816|G5|general|REL-1
+samsung-odyssey-g5|*|partition-class|0826|G5|general|REL-1
+samsung-odyssey-g5|*|partition-class|0110|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0111|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0112|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0113|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0120|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0121|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0122|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0123|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0130|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0131|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0132|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0133|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0140|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0141|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0142|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0143|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0150|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0151|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0152|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0153|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0160|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0161|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0162|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0163|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0170|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0171|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0172|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0173|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0180|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0181|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0182|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0183|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0190|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0191|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0192|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0193|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01a0|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01a1|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01a2|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01a3|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01b0|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01b1|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01b2|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01b3|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01c0|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01c1|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01c2|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01c3|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01d0|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01d1|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01d2|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01d3|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01e0|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01e1|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01e2|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01e3|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01f0|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01f1|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01f2|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|01f3|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0200|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0201|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0202|G5|general|REL-8
+samsung-odyssey-g5|*|partition-class|0203|G5|general|REL-8
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1005.3_update-image_2b4d48988693.bin|0109|1443848|1574928|P2|protected|None
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1005.3_update-image_2b4d48988693.bin|0816|2001272|2760272|G5|general|REL-1
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1005.3_update-image_2b4d48988693.bin|0826|2760272|2883000|G5|general|REL-1
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1012.1_update-image_08085c409172.bin|0109|1446640|1577720|P2|protected|None
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1012.1_update-image_08085c409172.bin|0816|2045368|2804368|G5|general|REL-1
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1012.1_update-image_08085c409172.bin|0826|2804368|2932800|G5|general|REL-1
+samsung-odyssey-g5|samsung-odyssey-g5-lc34g55t_1012.1_update-image_08085c409172.bin|fald-config-struct|1836156|1836228|G3|general|BASE-1
+samsung-odyssey-g5|*|hdcp-mailbox-bank|1061632|1061888|P3|protected|None
+samsung-odyssey-g5|*|secure-r2-release|1052288|1052289|P3|protected|None
+samsung-odyssey-g5|*|secure-r2-doorbell|1049924|1049925|P3|protected|None
+samsung-odyssey-g5|*|secure-r2-interrupt|1049932|1049933|P3|protected|None
+samsung-odyssey-g5|*|hdmi-dp-hdcp-engines|None|None|P3|protected|None

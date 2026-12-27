@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1084" width="900" height="1084" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Firmware files compared</title><desc>Dell UP2718Q (M2T102): start code 7 % · program 42 % · menu data 46 % · signature 542 B · protected 5 % · empty 70 B; Dell UP3218K (M2T204): start code 9 % · program 23 % · menu data 59 % · protected 6 % · empty 3 %; Dell U2718Q (M2B102): start code 22 % · program 69 % · protected 10 % · unknown 12 B · empty 1 B; Dell S718QL projector (M0R006): start code 10 % · program 38 % · protected 4 % · unknown 48 % · empty 3 B; KTC M27P20P (2.0.3A): start code 11 % · program 51 % · menu data 14 KiB · input chip firmware 38 % · protected 3,399 B · empty 2 B; Cooler Master GP27U (1.45): start code 10 % · program 55 % · menu data 14 KiB · input chip firmware 35 % · protected 3,623 B · empty 2 B; Dough Spectrum One (es07d03 108): start code 10 % · program 48 % · menu data 14 KiB · input chip firmware 35 % · protected 7 % · empty 6 B; LG 28MQ780 (3.03): start code 8 % · program 56 % · menu data 28 % · protected 5 % · unknown 8 B · empty 4 %; LG 27GP950 (4.4.0): start code 3 % · program 19 % · menu data 75 % · protected 2 % · unknown 8 B · empty 1 %; Samsung Odyssey G5 (1012.1): start code 7 % · program 42 % · menu data 46 % · protected 4 % · empty 1 B; HP U28 (1.0.4.0): start code 14 % · program 60 % · signature 1,042 B · protected 7 % · unknown 19 % · empty 7 B</desc>
+<defs><pattern id="protected" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#5c5c5c"/><rect width="2" height="6" fill="#d0d0d0"/></pattern><pattern id="unknown" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d9d9d9"/><circle cx="3" cy="3" r="1.3" fill="#6b6b6b"/></pattern></defs>
+<rect width="900" height="1084" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Firmware files compared</text>
+<text x="20.0" y="48.0" font-size="13" fill="#4d4d4d" text-anchor="start">Each bar is one whole file, from its first byte to its last.</text>
+<rect x="20.0" y="62" width="14" height="14" fill="#f2a600" stroke="#767676" stroke-width="0.75"/>
+<text x="39.0" y="74.0" font-size="13" fill="#191919" text-anchor="start">start code</text>
+<rect x="128.0" y="62" width="14" height="14" fill="#257de0" stroke="#767676" stroke-width="0.75"/>
+<text x="147.0" y="74.0" font-size="13" fill="#191919" text-anchor="start">program</text>
+<rect x="214.4" y="62" width="14" height="14" fill="#f47230" stroke="#767676" stroke-width="0.75"/>
+<text x="233.4" y="74.0" font-size="13" fill="#191919" text-anchor="start">menu data</text>
+<rect x="315.2" y="62" width="14" height="14" fill="#00b894" stroke="#767676" stroke-width="0.75"/>
+<text x="334.2" y="74.0" font-size="13" fill="#191919" text-anchor="start">input chip firmware</text>
+<rect x="488.0" y="62" width="14" height="14" fill="#6a4ce2" stroke="#767676" stroke-width="0.75"/>
+<text x="507.0" y="74.0" font-size="13" fill="#191919" text-anchor="start">signature</text>
+<rect x="588.8" y="62" width="14" height="14" fill="url(#protected)" stroke="#767676" stroke-width="0.75"/>
+<text x="607.8" y="74.0" font-size="13" fill="#191919" text-anchor="start">protected</text>
+<rect x="689.6" y="62" width="14" height="14" fill="url(#unknown)" stroke="#767676" stroke-width="0.75"/>
+<text x="708.6" y="74.0" font-size="13" fill="#191919" text-anchor="start">unknown</text>
+<rect x="20.0" y="82" width="14" height="14" fill="#ffffff" stroke="#767676" stroke-width="0.75"/>
+<text x="39.0" y="94.0" font-size="13" fill="#191919" text-anchor="start">empty (all 00 or FF)</text>
+<rect x="200.0" y="82" width="14" height="14" fill="#191919" stroke="#767676" stroke-width="0.75"/>
+<text x="219.0" y="94.0" font-size="13" fill="#191919" text-anchor="start">checksum, end marker</text>
+<text x="20.0" y="116.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Dell UP2718Q (M2T102)</text>
+<text x="880.0" y="116.0" font-size="14" fill="#4d4d4d" text-anchor="end">2,892,996 B</text>
+<rect x="20.00" y="124.0" width="62.75" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 211,072 B</title></rect>
+<rect x="82.75" y="124.0" width="363.76" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x33880, 1,223,668 B</title></rect>
+<rect x="446.50" y="124.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x15e474, 4 B</title></rect>
+<rect x="485.47" y="124.0" width="19.76" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>fonts: 0x17e480, 66,464 B</title></rect>
+<rect x="505.23" y="124.0" width="24.28" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0x18e820, 81,688 B</title></rect>
+<rect x="529.51" y="124.0" width="6.93" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>texts: 0x1a2738, 23,312 B</title></rect>
+<rect x="536.44" y="124.0" width="343.37" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0x1a8248, 1,155,088 B</title></rect>
+<rect x="879.82" y="124.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x2c2258, 12 B</title></rect>
+<rect x="879.98" y="124.0" width="0.02" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x2c2482, 66 B</title></rect>
+<rect x="446.51" y="124.0" width="38.97" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x15e478, 131,080 B</title></rect>
+<rect x="877.50" y="124.0" width="2.50" height="30" fill="#6a4ce2" stroke="#ffffff" stroke-width="0"><title>signature: 0x2c2264, 542 B</title></rect>
+<rect x="234.0" y="130.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="264.6" y="143.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="673.7" y="130.0" width="68.8" height="18" rx="3" fill="#ffffff"/>
+<text x="708.1" y="143.5" font-size="13" fill="#191919" text-anchor="middle">pictures</text>
+<rect x="20" y="124.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="172.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 7 % · program 42 % · menu data 46 % · signature 542 B · protected 5 % · empty 70 B</text>
+<text x="20.0" y="204.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Dell UP3218K (M2T204)</text>
+<text x="880.0" y="204.0" font-size="14" fill="#4d4d4d" text-anchor="end">2,334,756 B</text>
+<rect x="20.00" y="212.0" width="77.75" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 211,072 B</title></rect>
+<rect x="97.75" y="212.0" width="200.89" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x33880, 545,377 B</title></rect>
+<rect x="298.64" y="212.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0xb8ae1, 7 B</title></rect>
+<rect x="346.92" y="212.0" width="29.52" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>fonts: 0xd8af0, 80,144 B</title></rect>
+<rect x="376.44" y="212.0" width="44.64" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0xec400, 121,200 B</title></rect>
+<rect x="421.09" y="212.0" width="9.17" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>texts: 0x109d70, 24,896 B</title></rect>
+<rect x="430.26" y="212.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x10feb0, 12 B</title></rect>
+<rect x="430.26" y="212.0" width="24.26" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="1"><title>empty: 0x10febc, 65,860 B</title></rect>
+<rect x="454.52" y="212.0" width="425.48" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0x120000, 1,155,104 B</title></rect>
+<rect x="880.00" y="212.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x23a020, 4 B</title></rect>
+<rect x="298.64" y="212.0" width="48.28" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0xb8ae8, 131,080 B</title></rect>
+<rect x="167.6" y="218.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="198.2" y="231.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="632.9" y="218.0" width="68.8" height="18" rx="3" fill="#ffffff"/>
+<text x="667.3" y="231.5" font-size="13" fill="#191919" text-anchor="middle">pictures</text>
+<rect x="20" y="212.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="260.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 9 % · program 23 % · menu data 59 % · protected 6 % · empty 3 %</text>
+<text x="20.0" y="292.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Dell U2718Q (M2B102)</text>
+<text x="880.0" y="292.0" font-size="14" fill="#4d4d4d" text-anchor="end">674,808 B</text>
+<rect x="20.00" y="300.0" width="185.48" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 145,536 B</title></rect>
+<rect x="205.48" y="300.0" width="590.96" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x23880, 463,703 B</title></rect>
+<rect x="796.44" y="300.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x94bd7, 1 B</title></rect>
+<rect x="879.97" y="300.0" width="0.02" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0xa4be0, 12 B</title></rect>
+<rect x="879.98" y="300.0" width="0.02" height="30" fill="url(#unknown)" stroke="#ffffff" stroke-width="0"><title>unknown: 0xa4bec, 12 B</title></rect>
+<rect x="796.44" y="300.0" width="83.53" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x94bd8, 65,544 B</title></rect>
+<rect x="70.7" y="306.0" width="84.0" height="18" rx="3" fill="#ffffff"/>
+<text x="112.7" y="319.5" font-size="13" fill="#191919" text-anchor="middle">start code</text>
+<rect x="470.4" y="306.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="501.0" y="319.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="800.0" y="306.0" width="76.4" height="18" rx="3" fill="#ffffff"/>
+<text x="838.2" y="319.5" font-size="13" fill="#191919" text-anchor="middle">protected</text>
+<rect x="20" y="300.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="348.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 22 % · program 69 % · protected 10 % · unknown 12 B · empty 1 B</text>
+<text x="20.0" y="380.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Dell S718QL projector (M0R006)</text>
+<text x="880.0" y="380.0" font-size="14" fill="#4d4d4d" text-anchor="end">1,486,260 B</text>
+<rect x="20.00" y="388.0" width="84.21" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 145,536 B</title></rect>
+<rect x="104.21" y="388.0" width="325.89" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x23880, 563,205 B</title></rect>
+<rect x="430.10" y="388.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0xad085, 3 B</title></rect>
+<rect x="468.03" y="388.0" width="411.96" height="30" fill="url(#unknown)" stroke="#ffffff" stroke-width="1"><title>unknown: 0xbd090, 711,960 B</title></rect>
+<rect x="879.99" y="388.0" width="0.01" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x16ada8, 12 B</title></rect>
+<rect x="430.10" y="388.0" width="37.93" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0xad088, 65,544 B</title></rect>
+<rect x="236.6" y="394.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="267.2" y="407.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="643.4" y="394.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="674.0" y="407.5" font-size="13" fill="#191919" text-anchor="middle">unknown</text>
+<rect x="20" y="388.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="436.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 10 % · program 38 % · protected 4 % · unknown 48 % · empty 3 B</text>
+<text x="20.0" y="468.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">KTC M27P20P (2.0.3A)</text>
+<text x="880.0" y="468.0" font-size="14" fill="#4d4d4d" text-anchor="end">1,989,724 B</text>
+<rect x="20.00" y="476.0" width="91.23" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 211,072 B</title></rect>
+<rect x="111.23" y="476.0" width="436.89" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x33880, 1,010,814 B</title></rect>
+<rect x="548.12" y="476.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x12a4fe, 2 B</title></rect>
+<rect x="548.13" y="476.0" width="3.06" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>fonts: 0x12a500, 7,080 B</title></rect>
+<rect x="551.19" y="476.0" width="2.34" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>pictures: 0x12c0a8, 5,424 B</title></rect>
+<rect x="553.53" y="476.0" width="0.71" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>texts: 0x12d5d8, 1,648 B</title></rect>
+<rect x="554.24" y="476.0" width="22.46" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x12dc48, 51,968 B</title></rect>
+<rect x="577.02" y="476.0" width="103.41" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x13aa1f, 239,257 B</title></rect>
+<rect x="680.54" y="476.0" width="91.46" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1751b8, 211,600 B</title></rect>
+<rect x="772.12" y="476.0" width="73.46" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1a8d68, 169,968 B</title></rect>
+<rect x="845.70" y="476.0" width="3.40" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1d2658, 7,856 B</title></rect>
+<rect x="849.73" y="476.0" width="1.79" height="30" fill="#00b894" stroke="#ffffff" stroke-width="0"><title>input chip firmware: 0x1d4ac8, 4,144 B</title></rect>
+<rect x="851.69" y="476.0" width="28.30" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1d5c88, 65,480 B</title></rect>
+<rect x="879.99" y="476.0" width="0.01" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x1e5c50, 12 B</title></rect>
+<rect x="576.70" y="476.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x13a748, 727 B</title></rect>
+<rect x="680.43" y="476.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1750b8, 256 B</title></rect>
+<rect x="772.00" y="476.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1a8c48, 288 B</title></rect>
+<rect x="845.59" y="476.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1d2558, 256 B</title></rect>
+<rect x="849.09" y="476.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1d4508, 1,472 B</title></rect>
+<rect x="851.52" y="476.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1d5af8, 400 B</title></rect>
+<rect x="23.6" y="482.0" width="84.0" height="18" rx="3" fill="#ffffff"/>
+<text x="65.6" y="495.5" font-size="13" fill="#191919" text-anchor="middle">start code</text>
+<rect x="299.1" y="482.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="329.7" y="495.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="20" y="476.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="524.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 11 % · program 51 % · menu data 14 KiB · input chip firmware 38 % · protected 3,399 B · empty 2 B</text>
+<text x="20.0" y="556.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Cooler Master GP27U (1.45)</text>
+<text x="880.0" y="556.0" font-size="14" fill="#4d4d4d" text-anchor="end">2,162,524 B</text>
+<rect x="20.00" y="564.0" width="83.94" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 211,072 B</title></rect>
+<rect x="103.94" y="564.0" width="470.70" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x33880, 1,183,614 B</title></rect>
+<rect x="574.64" y="564.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x1547fe, 2 B</title></rect>
+<rect x="574.64" y="564.0" width="2.82" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>fonts: 0x154800, 7,080 B</title></rect>
+<rect x="577.46" y="564.0" width="2.16" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>pictures: 0x1563a8, 5,424 B</title></rect>
+<rect x="579.62" y="564.0" width="0.66" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>texts: 0x1578d8, 1,648 B</title></rect>
+<rect x="580.27" y="564.0" width="20.82" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x157f48, 52,352 B</title></rect>
+<rect x="601.38" y="564.0" width="95.15" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x164e9f, 239,273 B</title></rect>
+<rect x="696.64" y="564.0" width="43.94" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x19f648, 110,480 B</title></rect>
+<rect x="740.68" y="564.0" width="40.11" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1ba6d8, 100,864 B</title></rect>
+<rect x="780.89" y="564.0" width="67.45" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1d31d8, 169,600 B</title></rect>
+<rect x="848.44" y="564.0" width="3.12" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1fc958, 7,856 B</title></rect>
+<rect x="852.15" y="564.0" width="1.65" height="30" fill="#00b894" stroke="#ffffff" stroke-width="0"><title>input chip firmware: 0x1fedc8, 4,144 B</title></rect>
+<rect x="853.95" y="564.0" width="26.04" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1fff88, 65,480 B</title></rect>
+<rect x="880.00" y="564.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x20ff50, 12 B</title></rect>
+<rect x="601.09" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x164bc8, 727 B</title></rect>
+<rect x="696.54" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x19f548, 256 B</title></rect>
+<rect x="740.57" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1ba5d8, 256 B</title></rect>
+<rect x="780.79" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1d30d8, 256 B</title></rect>
+<rect x="848.34" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1fc858, 256 B</title></rect>
+<rect x="851.56" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1fe808, 1,472 B</title></rect>
+<rect x="853.80" y="564.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1ffdf8, 400 B</title></rect>
+<rect x="308.7" y="570.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="339.3" y="583.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="20" y="564.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="612.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 10 % · program 55 % · menu data 14 KiB · input chip firmware 35 % · protected 3,623 B · empty 2 B</text>
+<text x="20.0" y="644.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Dough Spectrum One (es07d03 108)</text>
+<text x="880.0" y="644.0" font-size="14" fill="#4d4d4d" text-anchor="end">2,069,060 B</text>
+<rect x="20.00" y="652.0" width="87.73" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 211,072 B</title></rect>
+<rect x="107.73" y="652.0" width="412.25" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x33880, 991,834 B</title></rect>
+<rect x="519.99" y="652.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x125ada, 6 B</title></rect>
+<rect x="574.47" y="652.0" width="2.94" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>fonts: 0x145ae8, 7,080 B</title></rect>
+<rect x="577.41" y="652.0" width="2.25" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>pictures: 0x147690, 5,424 B</title></rect>
+<rect x="579.67" y="652.0" width="0.68" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>texts: 0x148bc0, 1,648 B</title></rect>
+<rect x="580.35" y="652.0" width="19.91" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x149230, 47,911 B</title></rect>
+<rect x="600.40" y="652.0" width="10.04" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x154e9f, 24,145 B</title></rect>
+<rect x="610.89" y="652.0" width="64.70" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x15b123, 155,661 B</title></rect>
+<rect x="675.69" y="652.0" width="12.73" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x181230, 30,624 B</title></rect>
+<rect x="688.53" y="652.0" width="55.45" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x188ad0, 133,408 B</title></rect>
+<rect x="744.10" y="652.0" width="43.72" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1a9510, 105,184 B</title></rect>
+<rect x="787.93" y="652.0" width="62.59" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1c3100, 150,576 B</title></rect>
+<rect x="851.14" y="652.0" width="1.48" height="30" fill="#00b894" stroke="#ffffff" stroke-width="0"><title>input chip firmware: 0x1e8300, 3,568 B</title></rect>
+<rect x="852.79" y="652.0" width="27.21" height="30" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>input chip firmware: 0x1e9280, 65,464 B</title></rect>
+<rect x="880.00" y="652.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x1f9238, 12 B</title></rect>
+<rect x="519.99" y="652.0" width="54.48" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x125ae0, 131,080 B</title></rect>
+<rect x="600.27" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x154d57, 328 B</title></rect>
+<rect x="610.44" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x15acf0, 1,075 B</title></rect>
+<rect x="675.59" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x181130, 256 B</title></rect>
+<rect x="688.42" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1889d0, 256 B</title></rect>
+<rect x="743.98" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1a93f0, 288 B</title></rect>
+<rect x="787.82" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1c2ff0, 272 B</title></rect>
+<rect x="850.52" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1e7d30, 1,488 B</title></rect>
+<rect x="852.62" y="652.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x1e90f0, 400 B</title></rect>
+<rect x="283.3" y="658.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="313.9" y="671.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="20" y="652.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="700.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 10 % · program 48 % · menu data 14 KiB · input chip firmware 35 % · protected 7 % · empty 6 B</text>
+<text x="20.0" y="732.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">LG 28MQ780 (3.03)</text>
+<text x="880.0" y="732.0" font-size="14" fill="#4d4d4d" text-anchor="end">2,623,092 B</text>
+<rect x="20.00" y="740.0" width="70.54" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 215,168 B</title></rect>
+<rect x="90.54" y="740.0" width="478.33" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x34880, 1,458,956 B</title></rect>
+<rect x="568.87" y="740.0" width="31.26" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="1"><title>empty: 0x198b8c, 95,348 B</title></rect>
+<rect x="600.13" y="740.0" width="0.00" height="30" fill="url(#unknown)" stroke="#ffffff" stroke-width="0"><title>unknown: 0x1b0000, 8 B</title></rect>
+<rect x="643.11" y="740.0" width="187.65" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>fonts: 0x1d0010, 572,344 B</title></rect>
+<rect x="830.76" y="740.0" width="48.70" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0x25bbc8, 148,528 B</title></rect>
+<rect x="879.46" y="740.0" width="0.54" height="30" fill="#f47230" stroke="#ffffff" stroke-width="0"><title>texts: 0x27fff8, 1,648 B</title></rect>
+<rect x="880.00" y="740.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x280668, 12 B</title></rect>
+<rect x="600.14" y="740.0" width="42.98" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x1b0008, 131,080 B</title></rect>
+<rect x="299.1" y="746.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="329.7" y="759.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="713.9" y="746.0" width="46.0" height="18" rx="3" fill="#ffffff"/>
+<text x="736.9" y="759.5" font-size="13" fill="#191919" text-anchor="middle">fonts</text>
+<rect x="20" y="740.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="788.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 8 % · program 56 % · menu data 28 % · protected 5 % · unknown 8 B · empty 4 %</text>
+<text x="20.0" y="820.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">LG 27GP950 (4.4.0)</text>
+<text x="880.0" y="820.0" font-size="14" fill="#4d4d4d" text-anchor="end">7,547,460 B</text>
+<rect x="20.00" y="828.0" width="24.52" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 215,168 B</title></rect>
+<rect x="44.52" y="828.0" width="164.83" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x34880, 1,446,602 B</title></rect>
+<rect x="209.35" y="828.0" width="12.27" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="1"><title>empty: 0x195b4a, 107,702 B</title></rect>
+<rect x="221.62" y="828.0" width="0.00" height="30" fill="url(#unknown)" stroke="#ffffff" stroke-width="0"><title>unknown: 0x1b0000, 8 B</title></rect>
+<rect x="236.56" y="828.0" width="40.22" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>fonts: 0x1d0010, 352,992 B</title></rect>
+<rect x="276.78" y="828.0" width="603.03" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0x2262f0, 5,292,248 B</title></rect>
+<rect x="880.00" y="828.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x732a38, 12 B</title></rect>
+<rect x="221.62" y="828.0" width="14.94" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x1b0008, 131,080 B</title></rect>
+<rect x="877.50" y="828.0" width="2.50" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="0"><title>protected: 0x7323c8, 1,648 B</title></rect>
+<rect x="96.3" y="834.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="126.9" y="847.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="543.9" y="834.0" width="68.8" height="18" rx="3" fill="#ffffff"/>
+<text x="578.3" y="847.5" font-size="13" fill="#191919" text-anchor="middle">pictures</text>
+<rect x="20" y="828.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="876.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 3 % · program 19 % · menu data 75 % · protected 2 % · unknown 8 B · empty 1 %</text>
+<text x="20.0" y="908.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Samsung Odyssey G5 (1012.1)</text>
+<text x="880.0" y="908.0" font-size="14" fill="#4d4d4d" text-anchor="end">2,932,812 B</text>
+<rect x="20.00" y="916.0" width="63.09" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 215,168 B</title></rect>
+<rect x="83.09" y="916.0" width="361.11" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x34880, 1,231,471 B</title></rect>
+<rect x="444.20" y="916.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x1612ef, 1 B</title></rect>
+<rect x="482.64" y="916.0" width="137.13" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>fonts: 0x1812f8, 467,648 B</title></rect>
+<rect x="619.77" y="916.0" width="222.56" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>pictures: 0x1f35b8, 759,000 B</title></rect>
+<rect x="842.34" y="916.0" width="37.66" height="30" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>texts: 0x2aca90, 128,432 B</title></rect>
+<rect x="880.00" y="916.0" width="0.00" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x2cc040, 12 B</title></rect>
+<rect x="444.20" y="916.0" width="38.44" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x1612f0, 131,080 B</title></rect>
+<rect x="233.0" y="922.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="263.6" y="935.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="528.2" y="922.0" width="46.0" height="18" rx="3" fill="#ffffff"/>
+<text x="551.2" y="935.5" font-size="13" fill="#191919" text-anchor="middle">fonts</text>
+<rect x="696.7" y="922.0" width="68.8" height="18" rx="3" fill="#ffffff"/>
+<text x="731.1" y="935.5" font-size="13" fill="#191919" text-anchor="middle">pictures</text>
+<rect x="20" y="916.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="964.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 7 % · program 42 % · menu data 46 % · protected 4 % · empty 1 B</text>
+<text x="20.0" y="996.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">HP U28 (1.0.4.0)</text>
+<text x="880.0" y="996.0" font-size="14" fill="#4d4d4d" text-anchor="end">1,970,238 B</text>
+<rect x="20.00" y="1004.0" width="120.74" height="30" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>start code: 0x0, 276,608 B</title></rect>
+<rect x="140.74" y="1004.0" width="519.21" height="30" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>program: 0x43880, 1,189,505 B</title></rect>
+<rect x="659.95" y="1004.0" width="0.00" height="30" fill="#ffffff" stroke="#ffffff" stroke-width="0"><title>empty: 0x165f01, 7 B</title></rect>
+<rect x="717.17" y="1004.0" width="162.37" height="30" fill="url(#unknown)" stroke="#ffffff" stroke-width="1"><title>unknown: 0x185f10, 371,984 B</title></rect>
+<rect x="879.54" y="1004.0" width="0.01" height="30" fill="#191919" stroke="#ffffff" stroke-width="0"><title>checksum, end marker: 0x1e0c20, 12 B</title></rect>
+<rect x="659.95" y="1004.0" width="57.22" height="30" fill="url(#protected)" stroke="#ffffff" stroke-width="1"><title>protected: 0x165f08, 131,080 B</title></rect>
+<rect x="877.50" y="1004.0" width="2.50" height="30" fill="#6a4ce2" stroke="#ffffff" stroke-width="0"><title>signature: 0x1e0c2c, 1,042 B</title></rect>
+<rect x="38.4" y="1010.0" width="84.0" height="18" rx="3" fill="#ffffff"/>
+<text x="80.4" y="1023.5" font-size="13" fill="#191919" text-anchor="middle">start code</text>
+<rect x="369.7" y="1010.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="400.3" y="1023.5" font-size="13" fill="#191919" text-anchor="middle">program</text>
+<rect x="767.8" y="1010.0" width="61.2" height="18" rx="3" fill="#ffffff"/>
+<text x="798.4" y="1023.5" font-size="13" fill="#191919" text-anchor="middle">unknown</text>
+<rect x="20" y="1004.0" width="860" height="30" fill="none" stroke="#767676"/>
+<text x="20.0" y="1052.0" font-size="13" fill="#4d4d4d" text-anchor="start">start code 14 % · program 60 % · signature 1,042 B · protected 7 % · unknown 19 % · empty 7 B</text>
+</svg>

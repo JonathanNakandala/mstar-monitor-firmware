@@ -1,0 +1,8 @@
+#!/bin/sh
+# Checks the message and the two email addresses of a commit (see README.md here).
+set -eu
+email() { git var "$1" | sed 's/^.*<\(.*\)>.*$/\1/'; }
+if ! "$(dirname "$0")/check-commit" "$1" "$(email GIT_AUTHOR_IDENT)" "$(email GIT_COMMITTER_IDENT)"; then
+    echo "commit-msg: not committed. The message is kept in $1" >&2
+    exit 1
+fi

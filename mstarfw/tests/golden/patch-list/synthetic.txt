@@ -1,0 +1,9 @@
+exit=0
+--stdout--
+1 patch file(s) in <TMP>
+
+Patches
+file    name     evidence  edits  requires        state
+p.toml  t-patch  [C]       2      self-contained  applicable
+
+--stderr--

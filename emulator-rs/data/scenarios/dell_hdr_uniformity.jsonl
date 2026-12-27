@@ -1,0 +1,37 @@
+{"scenario": "dell-hdr_uniformity", "description": "Display > Uniformity Compensation > Calibrated, then the source starts sending HDR10: the HDR handler switches Uniformity off (the branch recipe t4 removes); DP 4K60, strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "picture"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 2: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 45, "digest": "daef07b5780943116e6c2cb25dd372bec3827fd65c490287e624291cb790225e", "name": "step 3: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "d6be5b644e50741e3b54574f157f54082295a49e29c4981de54658e2213bf31e", "name": "step 4: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 63, "digest": "69a9ae4c64113c08933cc033c848a767ad0d86b36d347da72b458e75dc9192d9", "name": "step 5: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 72, "digest": "71fa82ae82325b6c66bc84a3f9d20cde3825afdfd287b6412b25126ba1f40631", "name": "step 6: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 176, "digest": "0a1771b4481e051108c6d45f9c9fa9a72744c75dd0e8071ab4b7cde1e5b2dc39", "name": "step 7: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 178, "digest": "56459de34fa144484169a3568f23e2da3a7c815075e77bc03d2a4fcf1dfad80c", "name": "step 8: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 180, "digest": "3b0dcd1d76144aa6e6f8ec184adeedba92b10c058db7124b6062df729e0e33d4", "name": "step 9: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 182, "digest": "af590a8b0daa9a76253033beff0e112de0a34d4b47313bd8af9072dfb1cd08e1", "name": "step 10: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 420, "digest": "14607d11957dd311ff70fa3363b9ab2d89aed65730d346100eba55e897a61f04", "name": "step 11: ok"}
+{"op": "key", "key": "up", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 417, "digest": "9766000412e2c78d4e9a3ed0678b3a3744d9f7f37cbc9e4dcb052823ac70c55d", "name": "step 12: up"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 28, "page": 1, "focus": 182, "digest": "0184637dfab980eb08742e7f6c97d2e077345bf31b78b67ef670022e8dc12ccf", "name": "step 13: ok"}
+{"expect": "memory", "address": "0x4ee89f", "size": 1, "equals": 66, "name": "Uniformity on (settings +0xc3f bit 6)"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}, "hdr": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "hdr"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "HDR picture"}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "HDR state byte 0x473650 is 1"}
+{"expect": "memory", "address": "0x4ee89f", "size": 1, "equals": 2, "name": "HDR entry switched Uniformity off (stock)"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

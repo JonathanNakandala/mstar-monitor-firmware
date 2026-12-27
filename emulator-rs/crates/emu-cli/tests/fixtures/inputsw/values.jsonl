@@ -1,0 +1,101 @@
+{"scenario": "values", "description": "Set 0x60: other values ignored, high byte not looked at, back-to-back sets end at the last one.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03600000", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0x0: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0x0: ignored"}
+{"op": "ddc", "payload": "03600001", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0x1: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0x1: ignored"}
+{"op": "ddc", "payload": "0360000e", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0xe: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0xe: ignored"}
+{"op": "ddc", "payload": "03600013", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0x13: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0x13: ignored"}
+{"op": "ddc", "payload": "0360001b", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0x1b: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0x1b: ignored"}
+{"op": "ddc", "payload": "036000ff", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0xff: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0xff: ignored"}
+{"op": "ddc", "payload": "03600f00", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "00", "name": "set 0xf00: no choice"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "set 0xf00: ignored"}
+{"op": "ddc", "payload": "03600111", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "0x0111: only the low byte counts"}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "back"}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600012", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "0360000f", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600012", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "0360000f", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600012", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "0360000f", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 50}
+{"op": "run", "ticks": 60000}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "back-to-back sets end at the last"}
+{"op": "mem", "address": 4645000, "length": 1}
+{"expect": "result", "path": "hex", "equals": "10", "name": "picture"}

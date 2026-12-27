@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "doc": "Per-family trust data for `mstarfw trust-map`: static facts only (checker, algorithm, failure, evidence). Ranges and stored values are computed from the image. Read from the Dell loader and the HP stage 2 code. No key bytes are held here. Tags: [C] confirmed, [I] inferred, [U] unknown.",
+  "default": "dell-up2718q",
+  "neutral": {
+    "name": "mstar-generic",
+    "label": "Shared MStar layout, not recognised as a Dell UP2718Q: who checks what is not characterised for this image",
+    "note": "The ranges, stored values and states are computed from this image. The checker and failure columns are what is known from the Dell UP2718Q, not verified for this image [U].",
+    "source": "analysed on another model (Dell UP2718Q), not on this image",
+    "checks": {
+      "partition-crc16": {"tag": "[U]", "on_failure": "not known for this image"},
+      "trailer-crc32": {"checker": "unknown", "tag": "[U]", "on_failure": "not known for this image"},
+      "boot-crc32": {"tag": "[I]", "on_failure": "probably no boot, as on the Dell UP2718Q"},
+      "second-slot": {"tag": "[U]", "on_failure": "not known for this image"},
+      "unchecked-prefix": {"tag": "[I]"},
+      "end-marker": {"tag": "[U]", "on_failure": "not known for this image"},
+      "sum16": {"title": "16-bit byte sum of the file", "checker": "unknown", "tag": "[U]", "on_failure": "not known: it depends on the maker's updater"},
+      "signature-tail": {"title": "signature-like string after the trailer CRC-32", "algorithm": "unknown", "checker": "unknown", "tag": "[U]", "on_failure": "not known: it depends on the maker's updater"}
+    }
+  },
+  "families": {
+    "dell-up2718q": {
+      "label": "Dell UP2718Q shape: one loader CRC-32, no boot-side signature check; ECDSA P-521 checked by the vendor updater only",
+      "note": "Used for every image without the HP RSA tail, including KTC, GP27U, LG and Dough images, which are not characterised separately [U].",
+      "checks": [
+        {"kind": "unchecked-prefix", "id": "pre-boot", "title": "stage 1/2, stub, descriptor sector, PM banks, pad", "algorithm": "none", "checker": "nobody", "tag": "[C]",
+         "on_failure": "executes as read: no boot or a hang if the bytes are bad", "source": "read from the loader and application code"},
+        {"kind": "boot-crc32", "id": "boot-crc32", "title": "boot-range CRC-32 (prefix, partition table, application stream)", "algorithm": "CRC-32 poly 04C11DB7, seed 0, MSB first, little-endian word at descriptor+0x14",
+         "checker": "stage 2", "tag": "[C]", "on_failure": "reload descriptor and recompute forever: no boot (watchdog reset [U])", "source": "read from the loader and application code"},
+        {"kind": "second-slot", "id": "second-slot", "title": "second slot at descriptor+0x18", "algorithm": "range checks, magics 55aaabcd and 55aa5678, CRC-32 over the slot", "checker": "stage 2", "tag": "[C]",
+         "on_failure": "falls back to the primary slot", "source": "read from the loader and application code"},
+        {"kind": "partition-crc16", "id": "partition-crc16", "title": "partition CRC-16", "algorithm": "CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them", "checker": "nobody", "tag": "[I]",
+         "on_failure": "none: partition_load does not compute it; no other reader found", "source": "read from the loader and application code"},
+        {"kind": "opaque-partition", "id": "opaque", "title": "opaque partition (Secure R2 0109, HDCP 0817/0827): never opened", "algorithm": "unknown", "checker": "unknown", "tag": "[U]",
+         "on_failure": "unknown; off limits", "source": "read from the loader and application code"},
+        {"kind": "end-marker", "id": "d000", "title": "d000 end marker", "algorithm": "none", "checker": "nobody", "tag": "[I]", "on_failure": "none: no use of id 0xd000 found", "source": "read from the loader and application code"},
+        {"kind": "trailer-crc32", "id": "trailer-crc32", "title": "trailer CRC-32 over the whole image before it", "algorithm": "CRC-32 poly 04C11DB7, seed 0, big-endian word after the last partition",
+         "checker": "nobody", "tag": "[C]", "on_failure": "none on the device: the loader never reads it (searched forms), the application has no reader [I]", "source": "read from the loader and application code"},
+        {"kind": "sum16", "id": "updater-sum16", "title": "16-bit byte sum of the file (file versus chip read-back)", "algorithm": "sum of all bytes mod 65536, not stored in the image", "checker": "updater", "tag": "[C]",
+         "on_failure": "the vendor updater refuses or reports a mismatch", "source": "read from the loader and application code"},
+        {"kind": "signature-tail", "id": "ecdsa-tail", "title": "signature tail (ECDSA P-521 over [0, trailer+4))", "algorithm": "ECDSA P-521, ASCII hex tail after the trailer CRC", "checker": "updater", "tag": "[C]",
+         "on_failure": "the vendor updater refuses to flash; nothing on the device verifies it [C for the boot scan, I for the application]", "source": "read from the loader and application code"}
+      ]
+    },
+    "hp-rsa2048": {
+      "label": "HP U28 shape: RSA-2048/SHA-256 slot check in stage 2, whole-slot CRC-32 in stage 1",
+      "note": "Recognised by the 1,042-byte tail (256-byte signature, 786-byte key block). Only offsets, lengths and a hash prefix of the signature are shown; the verifier skips the RSA check when register 0xa020303c is non-zero (its value on a shipped unit is [U]).",
+      "checks": [
+        {"kind": "trailer-crc32", "id": "trailer-crc32", "title": "whole-slot CRC-32 (residual zero over data plus trailer)", "algorithm": "CRC-32 poly 04C11DB7, seed 0, MSB first, big-endian word after the last partition",
+         "checker": "stage 1", "tag": "[C]", "on_failure": "the other slot is taken with no check", "source": "read from the HP stage 2 code"},
+        {"kind": "rsa-slot", "id": "rsa2048-sha256", "title": "slot signature: RSA-2048 PKCS#1 v1.5 over SHA-256 of [0, trailer+4)", "algorithm": "RSA-2048 / SHA-256; 256-byte signature, then the 786-byte key block (read from the image itself)",
+         "checker": "stage 2", "tag": "[C]", "on_failure": "other slot, verify again; a second failure parks the CPU in a loop with no message; skipped when register 0xa020303c is non-zero [U on a shipped unit]", "source": "read from the HP stage 2 code"},
+        {"kind": "boot-crc32", "id": "boot-crc32", "title": "application-range CRC-32 against the header CRC word", "algorithm": "CRC-32 poly 04C11DB7, seed 0, MSB first, little-endian word at descriptor+0x14",
+         "checker": "stage 2", "tag": "[C]", "on_failure": "falls back to the loader application", "source": "read from the HP stage 2 code"},
+        {"kind": "partition-crc16", "id": "partition-crc16", "title": "partition CRC-16", "algorithm": "CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them", "checker": "nobody", "tag": "[U]",
+         "on_failure": "no reader found on the Dell; not examined on the HP", "source": "read from the Dell code; no partition CRC-16 reader was found on the HP"},
+        {"kind": "opaque-partition", "id": "opaque", "title": "opaque partition (Secure R2 0109, HDCP 0817/0827): never opened", "algorithm": "unknown", "checker": "unknown", "tag": "[U]",
+         "on_failure": "unknown; off limits", "source": "read from the loader and application code"},
+        {"kind": "end-marker", "id": "d000", "title": "d000 end marker", "algorithm": "none", "checker": "nobody", "tag": "[I]", "on_failure": "none known", "source": "read from the loader and application code"},
+        {"kind": "sum16", "id": "updater-sum16", "title": "16-bit byte sum of the file", "algorithm": "sum of all bytes mod 65536, not stored in the image", "checker": "updater", "tag": "[U]",
+         "on_failure": "Dell updater behaviour; the HP updater is not analysed", "source": "read from the HP stage 2 code"}
+      ]
+    }
+  }
+}

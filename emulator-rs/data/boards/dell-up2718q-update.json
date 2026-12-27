@@ -1,0 +1,19 @@
+{
+ "schema": "emu.board/1",
+ "extends": "dell-up2718q",
+ "same_program": true,
+ "id": "dell-up2718q-update",
+ "name": "Dell UP2718Q (update image, a flash prefix)",
+ "family": "dell-up2718q",
+ "soc": "MST9U4",
+ "monitor": "dell-up2718q",
+ "notes": "The Dell profile for the library's M2T102 update image (the .dat, 2,892,996 bytes): the first bytes of a flash image, boot code and PM program included, padded with 0xff in memory. Everything is inherited from dell-up2718q, the events too: the packed application is the same bytes as in the flash dump of M2T102 (compared), which same_program states. Only the accepted image lengths differ. prefix_only keeps a full 16 MiB dump out of this profile, so the two never both match.",
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 2883584,
+  "fill": "0xff",
+  "prefix_only": true,
+  "notes": "the held update image is 2,892,996 bytes; the Dell profile itself keeps present = 16 MiB so every old API still refuses a short image"
+ }
+}

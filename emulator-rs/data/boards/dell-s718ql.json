@@ -1,0 +1,201 @@
+{
+ "schema": "emu.board/1",
+ "id": "dell-s718ql",
+ "name": "Dell S718QL projector (MERGE.BIN update image)",
+ "family": "dell-s718ql",
+ "soc": "MST9U3",
+ "monitor": "dell-s718ql",
+ "notes": "A different SoC (MST9U3) from the other boards, so it extends nothing. Application load address 0x180000 (descriptor word 1), prefix entry 0x180100, application entry 0x20e903 (the prefix jump at 0x1801c4; written literally because boot.app_entry_from_prefix assumes a 0x200000 prefix). Emulator only: reaching the main loop says nothing about a real projector. No key path, no events, no OSD map. The addresses here are those of M0R005; M0R006 has its own in builds.",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x10000",
+  "partition_table_offset": "0x22080",
+  "checks": [
+   {
+    "at": "0x10000",
+    "hex": "8000020000001800"
+   },
+   {
+    "at": "0x22080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553320"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4a756e2032392032303137"
+   }
+  ],
+  "evidence": "descriptor words 0 and 1 (prefix flash offset 0x20080, load address 0x180000), partition table magic at 0x22080, 'MST9U3 ' at 0xff00, stage 1 build date 'Jun 29 2017' at 0xffc0"
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 1473068,
+  "fill": "0xff",
+  "notes": "a USB update image (flash prefix), not a full dump; the rest of the chip reads as blank"
+ },
+ "registers": {
+  "status": "learned",
+  "table": "registers/dell-s718ql.registers.json",
+  "provenance": "emu discover then repeated emu learn on this image from an empty table, the last run 2,000,000 virtual ticks past the main loop; values are latches, none checked on hardware"
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x180100",
+  "app_entry": "0x20e903",
+  "evidence": "emu boot: stage 2 at instruction 1,087,003, prefix at 38,376,622, application entry at 38,481,746"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x2224fc",
+  "tick_word": "0x309044",
+  "sr_mask": "0x2",
+  "instructions_per_tick": 2000,
+  "return_address": "0xffffff0",
+  "budget": 100000,
+  "notes": "handler: the dispatcher that reads SPR 0x4802, find-first-set and calls a table entry (same shape as the other boards); tick_word: what the tick reader 0x21ac11 returns (from the code); in a run every step of the word was written by this handler, one at a time"
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": "0x21abeb",
+  "delay_ms": "0x21ae0b",
+  "assert": "0x222d58",
+  "flash_read": null,
+  "main_loop": "0x1f3a7f",
+  "standby": null,
+  "pm_read": null,
+  "pm_key_xdata": null,
+  "module_load": null,
+  "notes": "the release register 0xa0201d00 has a write-only row, logged by the release-log device; the mailbox rows are reviewed latches. read from the listing. main_loop is the head of the endless loop of the function 0x1f386c, which the startup calls last (0x20e9e5); first reached at instruction 467,749,137 assert 0x222d58 [I]: same instruction fingerprint and shape as the UP2718Q assert (print, then self-loop); 3 jal callers."
+ },
+ "dma": {
+  "status": "proposed",
+  "noop_modes": [],
+  "withheld": [
+   [
+    "0x10100",
+    "0x196c0"
+   ]
+  ],
+  "withheld_partitions": [
+   "0107"
+  ],
+  "boot_blob_partition": "0107",
+  "notes": "0107 is the Secure R2 slot and 0x10100..0x196c0 the PM code whose key extent is unknown (protected_domains/dell-s718ql.json): a flash-to-DRAM copy sees zeros there"
+ },
+ "fixed_reads": {
+  "status": "proposed",
+  "entries": [
+   {
+    "addr": "0xa0005844",
+    "value": "0x1",
+    "role": "delay timer: always expired (same address and role as on the MST9U4 boards [I])"
+   },
+   {
+    "addr": "0xa0207509",
+    "value": "0x40",
+    "role": "status the application polls in its bridge read routines; the value is the Dell one [I]"
+   },
+   {
+    "addr": "0xa0207505",
+    "value": "0x10",
+    "role": "status the application polls in its bridge read routines; the value is the Dell one [I]"
+   },
+   {
+    "addr": "0xa0201328",
+    "value": "0x60",
+    "role": "line status of a 16550-style serial port at 0xa0201300: transmitter empty [I], as on the LG 28MQ780"
+   },
+   {
+    "addr": "0xa0000864",
+    "value": "0x1",
+    "role": "assumption: a GPIO input the routine 0x1bbb21 waits for (3000 x 1 ms timeout) before talking I2C to device 0x34 [I]; see quirks"
+   }
+  ]
+ },
+ "devices": [
+  {
+   "id": "tick-interrupt",
+   "kind": "interrupt",
+   "present": true,
+   "model": "emu-machine::tick (nested handler call)",
+   "status": "proposed"
+  },
+  {
+   "id": "r2-release-log",
+   "kind": "release-log",
+   "base": "0xa0201d00",
+   "present": true,
+   "model": "emu-devices::release_log: the release write is recorded; nothing is released, run or answered",
+   "status": "proposed"
+  },
+  {
+   "id": "secure-r2",
+   "kind": "secure-coprocessor",
+   "present": true,
+   "component": "cpu",
+   "model": "none: bytes withheld",
+   "status": "proposed"
+  }
+ ],
+ "memory_windows": [
+  {
+   "base": "0x90000000",
+   "size": "0x100",
+   "fill": "0x60",
+   "role": "stage 1 uses a 16550-style UART here (it stopped on 0x90000002 without the window); every byte reads 0x60 until written, so line status shows transmitter empty [I], as on the Dough"
+  },
+  {
+   "base": "0xe0000000",
+   "size": "0x100",
+   "fill": "0x60",
+   "role": "a second 16550-style UART the application initialises at 0x219d55 (offset 1 = 0, 2 = 0xc7, 3 = 3) [I]; nothing receives the bytes"
+  }
+ ],
+ "quirks": {
+  "status": "proposed",
+  "entries": [
+   {
+    "id": "light-engine-absent",
+    "kind": "note",
+    "evidence": "nothing on the far side of the I2C buses is modelled (device 0x34, read by the application before its main loop, is probably the light-engine controller [U]). The fixed read 0xa0000864 = 1 stands for its ready line; without it the same main loop is reached after about 2.4 G instructions instead of 0.47 G, through the timeouts. "
+   }
+  ]
+ },
+ "builds": [
+  {
+   "id": "m0r006",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "969ed885"
+    }
+   ],
+   "application": {"at": "0x23880", "len": "0x89805", "crc32": "0x2e36df96"},
+   "boot": {
+    "status": "measured",
+    "app_entry": "0x20ed77",
+    "evidence": "emu boot reaches it, after stage 2 and the prefix at the same places as M0R005"
+   },
+   "interrupt": {
+    "status": "proposed",
+    "handler": "0x222970",
+    "tick_word": "0x30a314",
+    "notes": "found by the instructions of the M0R005 routines, which occur once in each program; the tick word is read out of the tick reader 0x21b085"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x21b05f",
+    "delay_ms": "0x21b27f",
+    "assert": "0x2231cc",
+    "main_loop": "0x1f3de9",
+    "notes": "each found by the first 60 instructions of the M0R005 routine with the addresses in them left open: one match in each program. main_loop is the head of the endless loop of the function 0x1f3bd6, which the start-up calls last (0x20ee59)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "emu.osd.cellstate/1",
+ "board": "dough-spectrum-one",
+ "notes": "Boards whose menu picture comes from the scaler OSD engine alone (emu_osd::cell): no hooks. ui_state is the application's UI state byte per build (from dough_walks) [C run]; the meaning of its values is not named [U]. idle_ui is the value after start-up with no menu open [I]. timeout_ui is the value after the menu time-out, after which MENU may not reopen it [C run on all 13 builds].",
+ "idle_ui": 6,
+ "timeout_ui": 4,
+ "builds": {
+  "es07d02-101": "0x3fe184",
+  "es07d02-Beta01-rev1167": "0x3fe184",
+  "es07d03-102": "0x458824",
+  "es07d03-104": "0x452628",
+  "es07d03-105": "0x45269c",
+  "es07d03-106": "0x45282c",
+  "es07d03-107": "0x45282c",
+  "es07d03-108": "0x457894",
+  "es07d03-Beta-03": "0x457854",
+  "es07d03-Beta01-rev1149": "0x457894",
+  "es07d03-Beta02-rev1169": "0x455864",
+  "es07dc9-100": "0x45282c",
+  "es07dc9-101": "0x457894"
+ }
+}

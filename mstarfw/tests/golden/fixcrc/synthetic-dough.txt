@@ -1,0 +1,19 @@
+exit=0
+--stdout--
+<TMP>/synthetic-dough.bin: 8 checksum fields, 0 stale
+  [OK  ] no-change: every checksum field is consistent; nothing to change [C]
+signatures, Secure R2 and opaque partitions are never read, recomputed or changed
+
+Fields
+values as read, before any fix
+field            where           offset   stored    computed  state
+partition-crc16  partition 0110  0x54074  c26f      c26f      ok
+partition-crc16  partition 0111  0x54094  c26f      c26f      ok
+partition-crc16  partition 0112  0x5428c  4055      4055      ok
+partition-crc16  partition 0120  0x542ac  c26f      c26f      ok
+partition-crc16  partition 0121  0x542cc  c26f      c26f      ok
+partition-crc16  partition 0122  0x54414  b62f      b62f      ok
+boot-crc32       descriptor      0x10014  344b07bc  344b07bc  ok
+trailer-crc32    trailer         0x55636  94d0dbd0  94d0dbd0  ok
+
+--stderr--

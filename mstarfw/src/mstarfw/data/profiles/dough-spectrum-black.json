@@ -1,0 +1,18 @@
+{
+  "schema": "mstarfw.family/1",
+  "id": "dough-spectrum-black",
+  "name": "Dough Spectrum Black 27",
+  "soc": "Realtek RTD2739 [I]",
+  "evidence": "read from the image: not MStar",
+  "detect": {"descriptor_at": null, "table_at": null, "signature_family": null},
+  "layout_policy": null,
+  "field_table": null,
+  "trust_map": null,
+  "signature": {"family": null, "checked_by": "unknown", "policy": "none"},
+  "chip": {"jedec": null, "flash_bytes": null, "source": "unknown [U]"},
+  "transport": "unknown",
+  "image_kind": "update image (not an MStar layout)",
+  "second_slot": "none",
+  "levels_allowed": ["L0"],
+  "levels_note": "outside MStar: fingerprint only, no field table"
+}

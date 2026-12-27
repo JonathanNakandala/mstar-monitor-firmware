@@ -1,0 +1,6 @@
+{
+ "schema": "emu.recipe/1",
+ "name": "data-read",
+ "description": "A planted mistake for gate.py (data only): 'type(lcd)' of the DDC capability string becomes 'type(lce)'. The byte is read and replies differ: gate.py must report it.",
+ "edits": [{"offset": "0x1e2ded", "old": "64", "new": "65"}]
+}

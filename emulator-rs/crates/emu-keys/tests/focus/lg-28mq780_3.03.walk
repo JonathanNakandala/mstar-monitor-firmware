@@ -1,0 +1,138 @@
+# LG 28MQ780 3.03 focus walk. POKE-ASSISTED: the window system is opened on page 1 by a poke at the UI init
+# (flag 0x5376f8 bit 0 set, page argument 1), and the firmware's own page-event dispatcher 0x2652f0 is called with the event
+# number (3 up, 4 down, 5 left, 6 right; the roles are inferred from the navigation slot the firmware reads). No key press is
+# involved: real key ids with the page open (1..40 swept once, nine in the ignored test) leave the focus word 0x40987c untouched (see the report).
+# `jump TARGET FOCUS` is an assisted jump: the firmware's SetFocus 0x26cfac called on window TARGET; it refuses a window that is
+# hidden or disabled on the open page and settles on another one (FOCUS), state the static decoder cannot see.
+# Format: step EVENT VK FOCUS_AFTER.
+mode poke-assisted-dispatch
+page 1
+open 16
+jump 16 16
+step 5 19 16
+step 6 21 16
+step 3 14 34
+step 3 14 31
+step 3 14 28
+step 3 14 25
+step 3 14 22
+step 3 14 19
+jump 55 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+step 3 14 57
+jump 84 57
+step 5 19 57
+step 6 21 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+jump 96 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+jump 115 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+jump 138 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+jump 169 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+jump 192 57
+step 5 19 57
+step 6 21 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+jump 200 57
+step 5 19 57
+step 6 21 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+jump 233 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+jump 239 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 4 18 59
+jump 252 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+jump 265 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+jump 284 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+jump 312 57
+step 5 19 57
+step 6 21 57
+step 3 14 55
+jump 318 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+jump 335 59
+step 5 19 59
+step 6 21 59
+step 3 14 57
+step 3 14 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+jump 348 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+step 3 14 57
+step 3 14 55
+jump 357 55
+step 5 19 55
+step 6 21 55
+step 3 14 59
+step 3 14 57
+step 3 14 55

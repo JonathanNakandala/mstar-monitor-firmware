@@ -1,0 +1,42 @@
+exit=1
+--stdout--
+t: dry run on <TMP>/shifted.bin: preflight NO-GO
+  [WARN] trailer-crc32: any content edit recomputes the trailer CRC-32 in the sector at 0x2c2000 (Dell); the USB flasher refuses that sector, so this image cannot be written over USB (preflight write-plan FAILs against the original) and needs an external programmer [C] (0x2c2000) [C]
+  [INFO] reason: r (evidence [C]) [C]
+  [INFO] boot-range: the application lies inside the boot-checked range: the descriptor CRC-32 was recomputed by the writer, and preflight boot-range compares that range byte for byte with the original, so it FAILs for any application edit [I] [I]
+  [OK  ] preflight:partition-table: PASS: 6 partitions packed from 0x3405c, trailer at 0x548cc [C]
+  [OK  ] preflight:partition-crc16: PASS: 4 compressed partitions have a good CRC-16 [C]
+  [OK  ] preflight:partition-streams: PASS: application and 4 compressed partitions inflate; size fields and BE EF good [C]
+  [OK  ] preflight:trailer-crc32: PASS: over [0, 0x548cc) = 0xeec633f8 matches [C]
+  [FAIL] preflight:boot-range: FAIL: boot-checked bytes differ from the reference (cand [0x30080, 0x34058) sha 651acd0d083e, ref [0x30080, 0x34053) sha 18c1c84821a6); the application changed, so the one boot check rests on a recomputed CRC [C]
+  [OK  ] preflight:opaque-partitions: PASS: opaque partitions 0109, d000 byte-identical to the reference [C]
+  [FAIL] preflight:write-plan: FAIL: sector 0x10000 is below 0x30000; trailer sector 0x54000 is in the write plan (the USB flasher refuses it) [C]
+  [FAIL] preflight:sizes: FAIL: over the reference's budget: application end 0x34053 -> 0x34058 [C]
+  [OK  ] preflight:signature: PASS: 64 bytes after the trailer CRC-32 identical to the reference [I]
+16-bit byte sum (the Dell updater's file sum): 0xe206 -> 0xefa9
+preflight ran against the original image; run `mstarfw preflight OUT --reference ORIGINAL` for the full table
+IMPORTANT: any content edit recomputes the trailer CRC-32 in the sector at 0x2c2000 (Dell); the USB flasher refuses that sector, so this image cannot be written over USB (preflight write-plan FAILs against the original) and needs an external programmer [C]
+dry run: nothing was written; nothing was sent to any monitor
+
+Patch anchoring
+stored offset did not hold the old bytes for these edit(s); shingle anchor relocation was attempted (image/shingle.py)
+#  target  stored offset  found offset  score  rebased  reason
+1  app     0xc8           0xe6          1.00   yes      relocated by anchor (score 1.00)
+
+Applies to
+check   result  detail
+family  ok      image MST9U4, patch MST9U4
+
+Edits
+offsets are in the decoded target; hex shown is from the patch file, never from the image
+#  target  offset  bytes  old sha256    new sha256    old       new       evidence
+1  app     0xe6    4      257134a34ca9  1736003f8d9c  cdbef0f3  ccbff1f2  [C]
+
+Checksum fix-ups
+stored values changed in the written image (partition CRC-16, descriptor boot CRC-32, trailer CRC-32)
+field          where       file offset  old         new
+boot-crc32     descriptor  0x10014      0x949cad8e  0x02f27ce7
+trailer-crc32  trailer     0x548cc      0xdd1b2460  0xeec633f8
+result: preflight NO-GO
+
+--stderr--

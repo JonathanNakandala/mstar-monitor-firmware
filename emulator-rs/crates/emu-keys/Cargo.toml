@@ -1,0 +1,19 @@
+[package]
+name = "emu-keys"
+description = "Key-script session driver: key commands in, emu.events/1 events on the existing machinery, virtual-tick slices out"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-core.workspace = true
+emu-aeon-decode.workspace = true
+emu-machine.workspace = true
+
+[dev-dependencies]
+emu-testkit.workspace = true
+
+[lints]
+workspace = true

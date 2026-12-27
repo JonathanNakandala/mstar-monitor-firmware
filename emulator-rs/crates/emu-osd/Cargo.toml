@@ -1,0 +1,25 @@
+[package]
+name = "emu-osd"
+description = "OSD observer and renderer: hooks at the stock draw primitive and ShowWindow, the emu.osd.log/1 log, and a renderer from the 0810/0820/font partitions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-core.workspace = true
+emu-aeon-exec.workspace = true
+emu-deflate.workspace = true
+emu-devices.workspace = true
+emu-machine.workspace = true
+mstar-image.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+emu-keys = { path = "../emu-keys" }
+emu-testkit.workspace = true
+
+[lints]
+workspace = true

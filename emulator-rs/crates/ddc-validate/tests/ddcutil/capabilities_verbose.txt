@@ -1,0 +1,13 @@
+Output level:              Verbose
+Unparsed capabilities string: (prot(monitor)type(lcd)model(ACME 27)cmds(01 02 03 07 0C E3 F3)vcp(04 10 12 14(05 08 0B) 60(0F 11) 62)mccs_ver(2.1))
+Model: ACME 27
+MCCS version: 2.1
+Commands:
+   Op Code: 01 (VCP Request)
+   Op Code: 02 (VCP Response)
+VCP Features:
+   Feature: 04 (Restore factory defaults)
+   Feature: 10 (Brightness)
+   Feature: 14 (Select color preset)
+      Values:
+         05: 6500 K

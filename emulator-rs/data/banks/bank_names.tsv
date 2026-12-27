@@ -1,0 +1,67 @@
+# Names of register banks: bank = (physical address - 0xa0000000) >> 9, so bank 0x1130 is handle 0x1130xx. Naming only.
+# tag: C = the firmware's use of the bank confirms the name; I = the firmware's use fits, not proven; U = not confirmed or not decoded.
+# basis: what the name rests on. "driver code" is driver code for another MStar chip, not found in a monitor.
+# seen_in: families whose firmware accesses a bank this row names; - = none in it.
+# Narrowest range wins. The first five columns are what `hw-census regs --banks` reads. Columns: first bank, last bank, name, tag, basis, seen_in.
+0x0004	0x0004	gpio_bitbang_i2c_and_pins	C	emu-devices gpio_i2c.rs (base 0xa0000840); panel power pins 0x434/0x436 are in this bank	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x0005	0x0005	pwm_channels_0_9	I	Dell pwm_set_frequency/pwm_write_duty_count/pwm_set_polarity_or_mode (0x23d45d, 0x23d237, 0x23d1a3): handles 0x580-0x5af	dell,ktc,gp27u,samsung
+0x0008	0x0008	spi_flash_controller	C	emu-devices spi_flash.rs	dell,samsung
+0x002c	0x002c	timer_status	C	emu-devices status.rs	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x0030	0x0030	watchdog_and_timers	C	emu-devices/src/ddc.rs WATCHDOG_BANK	-
+0x003a	0x003a	sar_adc	C	emu-devices sar_adc.rs	dell,ktc,gp27u,samsung,lg28mq780
+0x003e	0x003e	ddc_engine_and_edid_sram	C	emu-devices/src/edid_sram.rs (registers are handles of bank 0x3E)	dell,ktc,gp27u,samsung,lg28mq780
+0x1005	0x1005	inter_cpu_interrupt	C	fire bits at 0x100544, 0x10054c	-
+0x1009	0x1009	bdma	C	emu-devices bdma.rs	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x1010	0x1010	ldm_dma_led_data	C	emu-devices ldm_dma.rs	dell,ktc,gp27u,samsung,lg28mq780
+0x1011	0x1011	mspi_led_chip_select	C	emu-devices mspi.rs	dell,ktc,gp27u,samsung,lg28mq780
+0x1018	0x1018	hw_semaphore_bank	C	0x10181a: write, read back, release	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x1019	0x1019	interrupt_controller	C	Dell accessor and dispatchers	dell,ktc,gp27u,samsung,lg28mq780
+0x101c	0x101d	osd_engine	C	KTC and GP27U cell menus; Dell uses 0x101c as an indexed port	dell,ktc,gp27u,samsung,lg28mq780
+0x101e	0x101e	chip_id_and_revision	C	Dell function at listing 0x21d728 reads 0x101ef2/0x101ef4	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x101f	0x101f	clock_and_input_source_select	I	Dell: switches cleared at start, clock select per window, source select per capture pipe (0x101f8d); rows in register_meanings.tsv	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x1028	0x1028	ge_2d_engine	I	name from driver code; the firmware draws the menu through it (emu-devices/src/ge)	dell,samsung,lg28mq780
+0x102b	0x102b	xc_second_window	C	use in the monitor firmware	dell,ktc,gp27u,samsung,lg28mq780
+0x102d	0x102d	xc_window_bit3	I	menuload_bank_code returns 8 for it	dell,ktc,gp27u,samsung,lg28mq780
+0x102f	0x102f	xc_scaler_sub_banked	C	emu-bus/src/xc.rs	dell,ktc,gp27u,samsung,lg28mq780
+0x1031	0x1031	xc_window_bit1	I	menuload_bank_code returns 2 for it	dell,ktc,gp27u,samsung,lg28mq780
+0x1033	0x1033	mailbox_front_end_and_secure	C	mailbox bank 0x1033	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x103d	0x103d	pwm_channels_10_15	C	Dell pwm_set_frequency/pwm_boot_init (0x23d45d, 0x23e152): 3 registers per channel from 0x103cc8, 12 MHz clock	dell,ktc,gp27u,samsung,lg28mq780
+0x1106	0x1106	dp_tx_bank1106	C	panel_dp_tx_bank1106_init	dell,ktc,gp27u,samsung,lg28mq780
+0x1115	0x1115	output_pixel_clock_pll	C	Dell output_pixel_clock_set (label 0x21fa2d): the written word matches 533.28 MHz in an emulator run; emulator-rs/data/boards/dell-up2718q/register_meanings.tsv	dell
+0x1116	0x1117	output_stage_and_phy	I	Dell output_stage_block_switch (0x21dc17) and output_phy_clock_mode_set (0x21dc99)	dell
+0x111a	0x111d	dp_tx_port_phy_rate	C	panel_dptx_rate_synth_*: 0x111a46/48/5a + port*0x100	dell,ktc,gp27u,samsung,lg28mq780
+0x111e	0x1121	dp_tx_port_aux	C	panel_dp_aux_reply_status_read: 0x111e12 + port*0x100	dell,ktc,gp27u,samsung,lg28mq780
+0x1122	0x1125	dp_tx_port_block_unmapped	U	touched by every family that brings up the panel link, no function names it	dell,ktc,gp27u,samsung,lg28mq780,hp
+0x112a	0x112d	audio_blocks	I	audio_coef_table_load, audio_input_select, audio_volume_restore, audio_volume_mute, audio_output_mode_apply; not the panel output clock (that is 0x1115)	dell,ktc,gp27u,samsung,lg28mq780
+0x112e	0x112f	dp_tx_training_and_status	C	panel_dp_tx_training_pattern_set (0x112e01), panel_dp_status_read_port (0x112e0c)	dell,ktc,gp27u,lg28mq780
+0x1130	0x1131	dp_tx_main_stream_timing_and_link	C	FUN_002190fe (main-stream timing at 0x113008), dp_tx_set_lane_count (0x113001)	dell,ktc,gp27u,lg28mq780
+0x1132	0x1133	dp_tx_block_next	U	written by KTC/GP27U/at link init, not decoded	dell,ktc,gp27u,lg28mq780
+0x1134	0x1134	dp_tx_hotplug_irq_port0_or_per_port_timing	C	FUN_0021a4c9 (0x1134a0..ae + port*0x300); Samsung timing writer	dell,ktc,gp27u,samsung,lg28mq780
+0x1136	0x1136	dp_tx_pattern_regs_port0	C	panel_dptx_pattern_regs_fill (0x1136c2, four blocks 0x300 apart)	dell,ktc,gp27u,samsung,lg28mq780
+0x1137	0x1137	dp_tx_hotplug_irq_port1_or_per_port_timing	C	same, port 1	ktc,gp27u,samsung
+0x1139	0x1139	dp_tx_pattern_regs_port1	C	use in the monitor firmware	dell,ktc,gp27u,samsung,lg28mq780
+0x113a	0x113a	dp_tx_hotplug_irq_port2	C	same, port 2	dell,ktc,gp27u,samsung
+0x113c	0x113c	dp_tx_pattern_regs_port2	C	use in the monitor firmware	dell,ktc,gp27u,samsung,lg28mq780
+0x113d	0x113d	dp_tx_hotplug_irq_port3	C	same, port 3	ktc,gp27u,samsung,lg28mq780
+0x113f	0x113f	dp_tx_pattern_regs_port3	C	use in the monitor firmware	dell,ktc,gp27u,samsung,lg28mq780
+0x1202	0x120d	osd_layers	C	layer address, size, position and format (emu-devices/src/gop)	dell,ktc,gp27u,samsung,lg28mq780
+0x1302	0x1302	capture_window	C	emu-devices capture_window.rs	dell,ktc,gp27u,samsung,lg28mq780
+0x1304	0x1304	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x1306	0x1306	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x130a	0x130a	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x130c	0x130c	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x130e	0x130e	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x1310	0x1310	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x1312	0x1312	capture_unit_window	I	Dell capture-unit base table (run address 0x21eca4: unit type to bank base, then +8/+0xc/+0x24/+0x28 reads); not shown to equal a sub-bank of 0x102f	dell,ktc,gp27u,samsung,lg28mq780
+0x1702	0x1703	hdmi_rx_phy_port0	C	PHY, clock, EQ	dell,ktc,gp27u,lg28mq780
+0x1710	0x1710	hdmi_rx_dtop_port0	C	use in the monitor firmware	dell,ktc,gp27u,lg28mq780
+0x1712	0x1712	hdmi_rx_port0_mode_status_hdcp_adjacent	C	HDMI-mode bit at 0x171202	dell,ktc,gp27u,lg28mq780
+0x1713	0x1713	hdmi_rx_dtop_port1	U	name from driver code alone; the firmware uses the bank, its role was not read	dell,ktc,gp27u,samsung,lg28mq780
+0x1718	0x1718	hdmi_rx_dtop_port2	I	the port layout of the Dell firmware; driver code has another bank here	ktc,gp27u,lg28mq780
+0x171b	0x171b	hdmi_rx_dtop_port3	I	the port layout of the Dell firmware; driver code has another bank here	ktc,gp27u,lg28mq780
+0x172c	0x172d	dp_tx_phy_pll_extra_ktc_gp27u	C	55 write-only handles, KTC and GP27U only	ktc,gp27u
+0x1730	0x1730	hdmi_rx_packet	C	use in the monitor firmware	dell,ktc,gp27u,lg28mq780
+0x1731	0x1731	hdmi_rx_packet2_drm	C	use in the monitor firmware	dell,ktc,gp27u,lg28mq780
+0x1739	0x1739	hdmi_rx_audio_events_gp_top	C	use in the monitor firmware	dell,ktc,gp27u,samsung,lg28mq780
+0x7800	0x7800	i2c_master_hw	C	emu-devices i2c_master.rs	-
+0x7808	0x7808	pwm	C	emu-devices pwm.rs	-

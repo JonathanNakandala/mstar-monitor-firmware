@@ -1,0 +1,83 @@
+exit=0
+--stdout--
+{
+  "kind": "mstar-image",
+  "size": 346369,
+  "sha256": "58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d",
+  "length": 346369,
+  "descriptor_at": 65536,
+  "prefix": 196736,
+  "table_at": 204928,
+  "end": 213065,
+  "app_stream": {
+    "offset": 211072,
+    "length": 1987,
+    "inflated": 6000
+  },
+  "checks": {
+    "descriptor_crc32": true,
+    "trailer_crc32": true,
+    "descriptor_trailer_position": true
+  },
+  "partitions": [
+    {
+      "id": "0109",
+      "address": 213069,
+      "length": 131080,
+      "flags": 0,
+      "compressed": false,
+      "opaque": "Secure R2 CPU firmware (off limits)",
+      "inflated": null
+    },
+    {
+      "id": "0110",
+      "address": 344149,
+      "length": 40,
+      "flags": 4,
+      "compressed": true,
+      "opaque": null,
+      "inflated": 134
+    },
+    {
+      "id": "0111",
+      "address": 344189,
+      "length": 1656,
+      "flags": 4,
+      "compressed": true,
+      "opaque": null,
+      "inflated": 1694
+    },
+    {
+      "id": "0810",
+      "address": 345845,
+      "length": 320,
+      "flags": 4,
+      "compressed": true,
+      "opaque": null,
+      "inflated": 350
+    },
+    {
+      "id": "0820",
+      "address": 346165,
+      "length": 128,
+      "flags": 4,
+      "compressed": true,
+      "opaque": null,
+      "inflated": 240
+    },
+    {
+      "id": "d000",
+      "address": 346293,
+      "length": 8,
+      "flags": 0,
+      "compressed": false,
+      "opaque": "end marker, 8 raw bytes",
+      "inflated": null
+    }
+  ],
+  "package": "update-package"
+}
+
+--stderr--
+
+(advice)

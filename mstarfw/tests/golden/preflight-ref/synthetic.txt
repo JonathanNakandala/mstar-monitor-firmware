@@ -1,0 +1,41 @@
+exit=0
+--stdout--
+<TMP>/synthetic.bin: GO (9 checks, 0 failed), 346369 bytes, sha256 58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d
+  [OK  ] partition-table: PASS: 6 partitions packed from 0x3404d, trailer at 0x548bd [C]
+  [OK  ] partition-crc16: PASS: 4 compressed partitions have a good CRC-16 [C]
+  [OK  ] partition-streams: PASS: application and 4 compressed partitions inflate; size fields and BE EF good [C]
+  [OK  ] trailer-crc32: PASS: over [0, 0x548bd) = 0x4d818b14 matches [C]
+  [OK  ] boot-range: PASS: [0x30080, 0x34049) byte-identical to the reference, CRC-32 0x42e2ed0d matches [C]
+  [OK  ] opaque-partitions: PASS: opaque partitions 0109, d000 byte-identical to the reference [C]
+  [OK  ] write-plan: PASS: 0 changed sectors, none below 0x30000 and none holding the trailer CRC-32 [C]
+  [OK  ] sizes: PASS: every partition and the application fit the reference layout; image 346369 bytes [C]
+  [OK  ] signature: PASS: 64 bytes after the trailer CRC-32 identical to the reference [I]
+base (--reference) sha256 58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d
+preflight reads two files and prints offsets, lengths and short hashes only; nothing was written or contacted
+
+Checks
+check              status  detail
+partition-table    PASS    6 partitions packed from 0x3404d, trailer at 0x548bd
+partition-crc16    PASS    4 compressed partitions have a good CRC-16
+partition-streams  PASS    application and 4 compressed partitions inflate; size fields and BE EF good
+trailer-crc32      PASS    over [0, 0x548bd) = 0x4d818b14 matches
+boot-range         PASS    [0x30080, 0x34049) byte-identical to the reference, CRC-32 0x42e2ed0d matches
+opaque-partitions  PASS    opaque partitions 0109, d000 byte-identical to the reference
+write-plan         PASS    0 changed sectors, none below 0x30000 and none holding the trailer CRC-32
+sizes              PASS    every partition and the application fit the reference layout; image 346369 bytes
+signature          PASS    64 bytes after the trailer CRC-32 identical to the reference
+
+What each check protects against
+check              protects against
+partition-table    A damaged or inconsistent table, descriptor, packing or trailer position: the loader or updater would misplace or reject partitions.
+partition-crc16    A compressed partition whose CRC-16 is wrong: the application can treat it as corrupt data [I].
+partition-streams  A stream that does not inflate, a wrong size field or a missing BE EF marker; the loader jumps into a bad application anyway [C].
+trailer-crc32      A stale CRC-32 over [0, trailer position). The loader ignores it [C]; the application may not [U].
+boot-range         The one boot-time check: CRC-32 over [prefix, application end) must match the descriptor, or the loader loops forever and the monitor does not boot [C]. With a reference the range must also be byte-identical.
+opaque-partitions  Any change to 0109 (Secure R2), 0817/0827 (HDCP key material) or d000 versus the reference; they must be carried through byte-identical [C].
+write-plan         The USB flasher refuses the trailer sector (0x2c2000 on Dell) and everything below 0x30000; a plan touching them cannot be written over USB and needs an external programmer [C].
+sizes              An image larger than the 16 MiB flash, or a partition or application larger than in the reference, which moves everything after it off the fixed flash map [C].
+signature          Any change to the string after the trailer CRC-32 (probably the Dell ECDSA signature [I]); it is never recomputed, so a change can only break it.
+result: GO
+
+--stderr--

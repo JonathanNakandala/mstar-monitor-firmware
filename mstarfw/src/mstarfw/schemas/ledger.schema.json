@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mstarfw.ledger/1",
+  "title": "mstarfw capability ledger",
+  "description": "Per-unit record of what was proven on your own units: hashes, UTC times, experiment ids and fixed-vocabulary outcomes only. Lives in a git-ignored directory inside the repo (default <repo>/.mstarfw/ledger/ledger.json, override MSTARFW_LEDGER_DIR); only this schema and ledger.example.json are committed. Never a serial number, MAC, EDID serial or free hex run: unit labels are your own words ([a-z0-9-]{1,32}), the only hex allowed is a sha256 (64) or a JEDEC id (6). A missing or invalid ledger grants nothing (fail closed).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "units"],
+  "properties": {
+    "schema": {"const": "mstarfw.ledger/1"},
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "family", "jedec", "size", "records"],
+        "properties": {
+          "label": {"type": "string", "pattern": "^[a-z0-9-]{1,32}$"},
+          "family": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+          "jedec": {"type": "string", "pattern": "^[0-9a-f]{6}$"},
+          "size": {"type": "integer", "minimum": 1},
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["experiment", "outcome", "at", "session_sha256"],
+              "properties": {
+                "experiment": {"type": "string", "pattern": "^E[0-9]{1,2}$"},
+                "outcome": {"enum": ["pass", "fail", "aborted", "recovered"]},
+                "at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+                "session_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

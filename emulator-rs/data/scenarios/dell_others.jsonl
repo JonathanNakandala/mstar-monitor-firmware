@@ -1,0 +1,421 @@
+{"scenario": "dell-others", "description": "Every row of the others page of the main menu: each list entry chosen, sliders stepped both ways, lower levels entered; DP 4K60 and HDMI 1080p60, strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"h1": {"kind": "pc", "link": "hdmi"}, "dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp", "hdmi1": "h1"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}, {"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "picture"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 2: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 45, "digest": "daef07b5780943116e6c2cb25dd372bec3827fd65c490287e624291cb790225e", "name": "step 3: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "d6be5b644e50741e3b54574f157f54082295a49e29c4981de54658e2213bf31e", "name": "step 4: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 63, "digest": "69a9ae4c64113c08933cc033c848a767ad0d86b36d347da72b458e75dc9192d9", "name": "step 5: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 72, "digest": "71fa82ae82325b6c66bc84a3f9d20cde3825afdfd287b6412b25126ba1f40631", "name": "step 6: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 81, "digest": "332701ecb0ce2f3cc41ec6b1d7b9af8648f263a4bc3bbda7f3c2ec1a67f5b28a", "name": "step 7: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 90, "digest": "54efa889f1b8d8818d0b49b89e1d99823cd9aa89dfa945371a663027234d3765", "name": "step 8: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 99, "digest": "96d33fa829d9da1b4d01f99acfbfaf3269575d2b3c063d645aaad2e051c0c105", "name": "step 9: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 108, "digest": "6f5075118abe8be67e2b652f65721a3683afd28440792558d92d34e9df7e1bd7", "name": "step 10: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 11: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 12: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 13: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 14: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "30183aa8f805d733cdd3ef1a437f46589f84dea990d5f53420bc1e284f813915", "name": "step 15: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "ee4bbc461bb60bb63362538b42bfa881f921ca3f0fa94f5c767d18636f68528a", "name": "step 16: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "bf462309a9656456ee3b89280cbd569a7e13b694e7110617b6309719975a99a7", "name": "step 17: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 292, "digest": "5bfdbbd882816ecbe34710fa721081f5bda53c67e92f391bf2a099fb97874284", "name": "step 18: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 294, "digest": "cc61a305e6005630e80a8212f923a69825ef084a6e6c42d3a56a0b142461f86f", "name": "step 19: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 20: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 21: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 22: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 735, "digest": "b665c23ff5e6b8a06666dfc498ba6fb3568381c08a65e66a92cf315527e7a5db", "name": "step 23: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 735, "digest": "b665c23ff5e6b8a06666dfc498ba6fb3568381c08a65e66a92cf315527e7a5db", "name": "step 24: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 25: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 26: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 27: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 735, "digest": "b665c23ff5e6b8a06666dfc498ba6fb3568381c08a65e66a92cf315527e7a5db", "name": "step 28: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 29: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 30: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 31: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 32: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 630, "digest": "f53a3a12d16223d259a933af8632bb34672e24b082826c6ed0c3e8bcace2ba0c", "name": "step 33: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 633, "digest": "b999293c8072d7e253e105c5fdf67d0b10c50bf54a63cbfd75ad9ab3e1de537b", "name": "step 34: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 630, "digest": "f53a3a12d16223d259a933af8632bb34672e24b082826c6ed0c3e8bcace2ba0c", "name": "step 35: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 36: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 37: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 38: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 39: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 630, "digest": "f53a3a12d16223d259a933af8632bb34672e24b082826c6ed0c3e8bcace2ba0c", "name": "step 40: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 41: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 42: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 43: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 44: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 630, "digest": "f53a3a12d16223d259a933af8632bb34672e24b082826c6ed0c3e8bcace2ba0c", "name": "step 45: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 633, "digest": "b999293c8072d7e253e105c5fdf67d0b10c50bf54a63cbfd75ad9ab3e1de537b", "name": "step 46: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 47: ok"}
+{"op": "run", "ticks": 10000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "after 633"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 49: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "ee508d7853300030b449964dfe05160485d8ec1a5f1a02f0cbcf0fc325476929", "name": "step 50: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "6425a6281dbb3b8e974548388ea9162eea976d4b226643bb72f46d3591c1b42d", "name": "step 51: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "10e69ff2d031b471221183b0f1976b2213ad1d0e64fc78c538e8f93a21eab684", "name": "step 52: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 53: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 54: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 640, "digest": "eb52f9604ecb7226c053ebcf70e5ca10ce264f3f4b54b483fa287f9aa0fabfee", "name": "step 55: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 56: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 57: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "ee508d7853300030b449964dfe05160485d8ec1a5f1a02f0cbcf0fc325476929", "name": "step 58: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "6425a6281dbb3b8e974548388ea9162eea976d4b226643bb72f46d3591c1b42d", "name": "step 59: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "10e69ff2d031b471221183b0f1976b2213ad1d0e64fc78c538e8f93a21eab684", "name": "step 60: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 61: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 62: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 63: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "ee508d7853300030b449964dfe05160485d8ec1a5f1a02f0cbcf0fc325476929", "name": "step 64: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "6425a6281dbb3b8e974548388ea9162eea976d4b226643bb72f46d3591c1b42d", "name": "step 65: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "10e69ff2d031b471221183b0f1976b2213ad1d0e64fc78c538e8f93a21eab684", "name": "step 66: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 67: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 68: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 640, "digest": "eb52f9604ecb7226c053ebcf70e5ca10ce264f3f4b54b483fa287f9aa0fabfee", "name": "step 69: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1109, "digest": "b693da02c1297091a4aab28f5a1c94aa8af8f1a6d8a83cad9e56c384ac16b437", "name": "step 70: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1110, "digest": "9dfd54dba9b29178ad238777fefbce584c107212e4d9034dde7209a931cc928e", "name": "step 71: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1109, "digest": "b693da02c1297091a4aab28f5a1c94aa8af8f1a6d8a83cad9e56c384ac16b437", "name": "step 72: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 73: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "ee508d7853300030b449964dfe05160485d8ec1a5f1a02f0cbcf0fc325476929", "name": "step 74: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "6425a6281dbb3b8e974548388ea9162eea976d4b226643bb72f46d3591c1b42d", "name": "step 75: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "10e69ff2d031b471221183b0f1976b2213ad1d0e64fc78c538e8f93a21eab684", "name": "step 76: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 77: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 78: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 640, "digest": "eb52f9604ecb7226c053ebcf70e5ca10ce264f3f4b54b483fa287f9aa0fabfee", "name": "step 79: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1109, "digest": "b693da02c1297091a4aab28f5a1c94aa8af8f1a6d8a83cad9e56c384ac16b437", "name": "step 80: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 81: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "ee508d7853300030b449964dfe05160485d8ec1a5f1a02f0cbcf0fc325476929", "name": "step 82: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "6425a6281dbb3b8e974548388ea9162eea976d4b226643bb72f46d3591c1b42d", "name": "step 83: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "10e69ff2d031b471221183b0f1976b2213ad1d0e64fc78c538e8f93a21eab684", "name": "step 84: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "5ed36cb52964af4a4d4d3ebc959050187a9aa7b1cf0922a613d1fa7cdf9698b4", "name": "step 85: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 86: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 640, "digest": "eb52f9604ecb7226c053ebcf70e5ca10ce264f3f4b54b483fa287f9aa0fabfee", "name": "step 87: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1109, "digest": "b693da02c1297091a4aab28f5a1c94aa8af8f1a6d8a83cad9e56c384ac16b437", "name": "step 88: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1110, "digest": "9dfd54dba9b29178ad238777fefbce584c107212e4d9034dde7209a931cc928e", "name": "step 89: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 90: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 91: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 92: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 93: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 94: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 95: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 647, "digest": "81dd547e464849149de93253ad1c26c50142ec6ff5327db6d4e0f2b6f54e9a2a", "name": "step 96: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 644, "digest": "ccf7def909c58531d6a9eceb35e056d1f4e55c5642573322328a7f756d0e2804", "name": "step 97: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 647, "digest": "81dd547e464849149de93253ad1c26c50142ec6ff5327db6d4e0f2b6f54e9a2a", "name": "step 98: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 99: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 100: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 101: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 102: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 103: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 104: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 647, "digest": "81dd547e464849149de93253ad1c26c50142ec6ff5327db6d4e0f2b6f54e9a2a", "name": "step 105: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 106: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 107: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 108: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 109: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 110: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 111: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 647, "digest": "81dd547e464849149de93253ad1c26c50142ec6ff5327db6d4e0f2b6f54e9a2a", "name": "step 112: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 644, "digest": "ccf7def909c58531d6a9eceb35e056d1f4e55c5642573322328a7f756d0e2804", "name": "step 113: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 55, "page": 1, "focus": 1125, "digest": "be8c1df350be2f0b22eb249d75bac57465c965dd3438c2fa3e418e6ce6718e65", "name": "step 114: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 55, "page": 1, "focus": 1125, "digest": "be8c1df350be2f0b22eb249d75bac57465c965dd3438c2fa3e418e6ce6718e65", "name": "step 115: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 116: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 117: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 118: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 119: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 120: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 121: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 647, "digest": "81dd547e464849149de93253ad1c26c50142ec6ff5327db6d4e0f2b6f54e9a2a", "name": "step 122: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 644, "digest": "ccf7def909c58531d6a9eceb35e056d1f4e55c5642573322328a7f756d0e2804", "name": "step 123: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 55, "page": 1, "focus": 1125, "digest": "be8c1df350be2f0b22eb249d75bac57465c965dd3438c2fa3e418e6ce6718e65", "name": "step 124: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 55, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 125: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 126: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 127: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 128: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 129: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 130: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "bfef40b8784036b5a97169c61de49f2427ab6412c55911e83230942c6f0a6593", "name": "step 131: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "bfef40b8784036b5a97169c61de49f2427ab6412c55911e83230942c6f0a6593", "name": "step 132: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 133: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 134: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 135: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 136: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 137: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "bfef40b8784036b5a97169c61de49f2427ab6412c55911e83230942c6f0a6593", "name": "step 138: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "7603f811d0fba984e542e32743c1f8840b6f6c1415d209f2b3a89a3816bee590", "name": "step 139: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 651, "digest": "4065c7b0793318f09a2dc2d25a509ed652fdb9650b6b7c262b4fdd98b011a352", "name": "step 140: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 654, "digest": "1a2529cb006640f8cfd70e5599eb86052fd16c06f71799a0c41c7f1521200f30", "name": "step 141: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 651, "digest": "4065c7b0793318f09a2dc2d25a509ed652fdb9650b6b7c262b4fdd98b011a352", "name": "step 142: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "7603f811d0fba984e542e32743c1f8840b6f6c1415d209f2b3a89a3816bee590", "name": "step 143: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 144: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 145: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 146: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 147: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 148: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "bfef40b8784036b5a97169c61de49f2427ab6412c55911e83230942c6f0a6593", "name": "step 149: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "7603f811d0fba984e542e32743c1f8840b6f6c1415d209f2b3a89a3816bee590", "name": "step 150: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 651, "digest": "4065c7b0793318f09a2dc2d25a509ed652fdb9650b6b7c262b4fdd98b011a352", "name": "step 151: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "7603f811d0fba984e542e32743c1f8840b6f6c1415d209f2b3a89a3816bee590", "name": "step 152: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "89bab51dba41b5b3678ca25f7779115317b42f9e61b3440833463a87e7b6bf8b", "name": "step 153: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "bb58f62f2c22525ed1e59c27f0d8c52d9b07ca04ace4ff47cc41c03feb6cca9b", "name": "step 154: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "2b11d9d41fa7f4a7b9502091d1e703e62506b992204403b0ffa817e46c0f28a5", "name": "step 155: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "d9c61e30342c83d6840068aeda47df5c117ee422d2d8bf3ef37c8f6b77ce6cb9", "name": "step 156: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "65d82ba7d4bb24896d199c8e93f31f6387876e2cdd8a95681d726ca7b562b187", "name": "step 157: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "bfef40b8784036b5a97169c61de49f2427ab6412c55911e83230942c6f0a6593", "name": "step 158: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "7603f811d0fba984e542e32743c1f8840b6f6c1415d209f2b3a89a3816bee590", "name": "step 159: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 651, "digest": "4065c7b0793318f09a2dc2d25a509ed652fdb9650b6b7c262b4fdd98b011a352", "name": "step 160: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 654, "digest": "1a2529cb006640f8cfd70e5599eb86052fd16c06f71799a0c41c7f1521200f30", "name": "step 161: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "747dec8dee62978a393310d215f472d7b663a077762a584aa63e67a2a8e25775", "name": "step 162: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "8df14017a34d4cb0bce18f49d4773864c648f3560bb61fb849b460b6480e693c", "name": "step 163: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "a12d67a6182823d3cef2ef7a364cfcd7a627243c8d6b2a052205ef791a4c8c2d", "name": "step 164: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "e7f7a82a041b85ee2033243b7ded06845524ec95fad45d71e0441fdcfda7542b", "name": "step 165: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "33a85f3e47f430070e77f4eb96fcec2942c14657ea7556cd5defc7a127ef5a9a", "name": "step 166: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "8c7f8fb47fec4f8d27abd1cddf70184ef3d01b11728c276b66042657adab027d", "name": "step 167: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "74fd4a2702d8343d472f7001b766126b6a2e7d6bfc5b961077b3aa65bf216111", "name": "step 168: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "747dec8dee62978a393310d215f472d7b663a077762a584aa63e67a2a8e25775", "name": "step 169: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 292, "digest": "65dbba01873797db3512fb44432aeb7780bc4bc1a86932101bda0bc0acdf8f79", "name": "step 170: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 292, "digest": "5bfdbbd882816ecbe34710fa721081f5bda53c67e92f391bf2a099fb97874284", "name": "step 171: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 172: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 173: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 174: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 175: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "30183aa8f805d733cdd3ef1a437f46589f84dea990d5f53420bc1e284f813915", "name": "step 176: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "ee4bbc461bb60bb63362538b42bfa881f921ca3f0fa94f5c767d18636f68528a", "name": "step 177: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "bf462309a9656456ee3b89280cbd569a7e13b694e7110617b6309719975a99a7", "name": "step 178: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 292, "digest": "5bfdbbd882816ecbe34710fa721081f5bda53c67e92f391bf2a099fb97874284", "name": "step 179: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 294, "digest": "cc61a305e6005630e80a8212f923a69825ef084a6e6c42d3a56a0b142461f86f", "name": "step 180: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 1093, "digest": "3930511a32e7a236f5dde2b2bead2df6e444a5656b6cdc6f6de8901a8d27d2c8", "name": "step 181: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 1094, "digest": "20dbc615c4558e73c1087761a7f430aadeb233d6ae52724ed76f054fa8aa4b59", "name": "step 182: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 1093, "digest": "3930511a32e7a236f5dde2b2bead2df6e444a5656b6cdc6f6de8901a8d27d2c8", "name": "step 183: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 294, "digest": "cc61a305e6005630e80a8212f923a69825ef084a6e6c42d3a56a0b142461f86f", "name": "step 184: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 185: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 186: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 187: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 188: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "30183aa8f805d733cdd3ef1a437f46589f84dea990d5f53420bc1e284f813915", "name": "step 189: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "ee4bbc461bb60bb63362538b42bfa881f921ca3f0fa94f5c767d18636f68528a", "name": "step 190: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "bf462309a9656456ee3b89280cbd569a7e13b694e7110617b6309719975a99a7", "name": "step 191: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 292, "digest": "5bfdbbd882816ecbe34710fa721081f5bda53c67e92f391bf2a099fb97874284", "name": "step 192: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 294, "digest": "cc61a305e6005630e80a8212f923a69825ef084a6e6c42d3a56a0b142461f86f", "name": "step 193: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 1093, "digest": "3930511a32e7a236f5dde2b2bead2df6e444a5656b6cdc6f6de8901a8d27d2c8", "name": "step 194: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 294, "digest": "cc61a305e6005630e80a8212f923a69825ef084a6e6c42d3a56a0b142461f86f", "name": "step 195: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 196: back"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 197: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 198: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 199: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 286, "digest": "30183aa8f805d733cdd3ef1a437f46589f84dea990d5f53420bc1e284f813915", "name": "step 200: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 288, "digest": "ee4bbc461bb60bb63362538b42bfa881f921ca3f0fa94f5c767d18636f68528a", "name": "step 201: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 290, "digest": "bf462309a9656456ee3b89280cbd569a7e13b694e7110617b6309719975a99a7", "name": "step 202: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 292, "digest": "5bfdbbd882816ecbe34710fa721081f5bda53c67e92f391bf2a099fb97874284", "name": "step 203: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 294, "digest": "cc61a305e6005630e80a8212f923a69825ef084a6e6c42d3a56a0b142461f86f", "name": "step 204: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 1093, "digest": "3930511a32e7a236f5dde2b2bead2df6e444a5656b6cdc6f6de8901a8d27d2c8", "name": "step 205: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 57, "page": 1, "focus": 1094, "digest": "20dbc615c4558e73c1087761a7f430aadeb233d6ae52724ed76f054fa8aa4b59", "name": "step 206: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 207: ok"}
+{"op": "run", "ticks": 10000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "after 1094"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

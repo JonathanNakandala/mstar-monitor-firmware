@@ -1,0 +1,22 @@
+register 0x173002: 2 sites in 2 firmwares
+facts only: sites are constants built in the firmware listings; the access direction and per-port offsets added at run time are not known [I]
+vendor names are not used; bit names are this project's
+
+Named bits (names from this project)
+handle    register           width  access  bits  field       meaning         tag
+0x173002  hdmi.rx_pkt_flags  16     W1C     0     rx_mpeg_if  InfoFrame seen  C
+
+Dell bring-up sequence steps that name it
+register           sequence  function    operation
+hdmi.rx_pkt_flags  SEQ-x     0x00213826  read
+
+Per firmware
+family        firmware  sites  accessor functions  handles
+Dell UP2718Q  dell      1      1                   1
+KTC           ktc       1      0                   1
+
+Sites
+2 of 2 sites; `site` is the instruction that builds the constant, `accessor` the function called next [C]
+firmware  handle    site   kind   accessor  args
+dell      0x173002  0x100  const  0x2000    r4=0x1;r5=0x2
+ktc       0x173002  0x200  const  -         -

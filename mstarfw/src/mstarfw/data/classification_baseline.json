@@ -1,0 +1,116 @@
+{
+ "schema": "mstarfw.classification-baseline/1",
+ "policy": "Family-neutral classes for regions that every family has and that the tools already read. Anything not named here and not in a family file is class U, state protected.",
+ "structural": [
+  {
+   "id": "boot-area",
+   "classification": {
+    "class": "S3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "structural",
+      "source": "layout: [0, prefix) holds boot code, the descriptor and the PM banks",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "contains the PM key window and unknown PM bank 1: readable only through the masked pm view, never as a whole"
+   }
+  },
+  {
+   "id": "aeon-head-and-table",
+   "classification": {
+    "class": "S2",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "structural",
+      "source": "layout.scan: AEON head, partition table and descriptor words at prefix..prefix+0x3800",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "every tool already reads this region; protection covers the listed hdcp ranges only."
+   }
+  },
+  {
+   "id": "application-and-gap",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "structural",
+      "source": "layout.scan: inflated AEON application between the head and the first partition; decoded by mstarfw",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "every tool already reads this region; protection covers the listed hdcp ranges only."
+   }
+  },
+  {
+   "id": "trailer-and-tail",
+   "classification": {
+    "class": "S1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "structural",
+      "source": "layout and trust-map: after the last partition come the CRC-32 trailer and, on signed families, the signature text (sigfamily); a published value, integrity-critical",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "legacy baseline: read-only operations are open; modification is gated by the trust map and the layout policy"
+   }
+  }
+ ],
+ "partition_ids": [
+  {
+   "first": "0x0110",
+   "last": "0x0203",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "structural",
+      "source": "mstarfw formats decode partitions 0110..0203 (fonts, strings, tables) and their CRC-16 trailers check",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "every tool already reads this region; protection covers the listed hdcp ranges only."
+   }
+  },
+  {
+   "first": "0xd000",
+   "last": "0xd000",
+   "classification": {
+    "class": "S2",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "metadata",
+      "source": "table: 8 bytes, flags 0, last entry, on every catalogued image",
+      "grade": "[C]"
+     },
+     {
+      "kind": "consumer",
+      "source": "no code compares id 0xd000: constants scan of the Dell, KTC, GP27U, LG, Dough, S718QL listings (hits are register values)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "constant end marker with CRC-16 0xbbb7",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-3",
+    "notes": "table end marker, not secret; released by record REL-3 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  }
+ ]
+}

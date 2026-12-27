@@ -1,0 +1,113 @@
+# Hand-edited overrides of the generated instruction confidence tiers (schema aeon.insn_confidence/1).
+# Read only by compiler/confidence/gen_tiers.py; the Rust loader sees the generated JSON.
+#
+# A ban means "never emit regardless of tier". It is independent of the tier and is lifted only by
+# deleting the row in a reviewed change that states why (so the exception is visible in git).
+# A downgrade lowers a form's tier below what the evidence gives; the generator refuses a row that
+# would RAISE a tier. Names are the vendor binutils names (policy).
+
+[[ban]]
+mnemonic = "bg.bf"
+reason = "23-bit far branch; stock never emits it, width and condition [U] on hardware"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.bnf"
+reason = "23-bit far branch; stock never emits it"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bn.mulu"
+reason = "high-word multiply: mul_sets_high gap, never executed in stock"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.muli"
+reason = "multiply immediate: not in the stock application"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.mfspr1"
+reason = "compiler-only SPR form, not in stock"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.mtspr1"
+reason = "SPR store form that two emulators read differently, hand assembly only"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bn.ror"
+reason = "rotate: compiler-only (use -mno-ror)"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bn.rori"
+reason = "rotate immediate: compiler-only (use -mno-ror)"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bn.clz"
+reason = "count leading zeros: compiler-only (use -mno-clz)"
+ref = "compiler-corpus"
+
+# vendor extension forms (Quirks::ext_insn in the Rust emulator, default off); bn.msw is among
+# them although the Dell survey counts one use of that name (a decode of data inside a function).
+[[ban]]
+mnemonic = "bn.fl1"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bt.push"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bt.pop"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bn.msw"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bn.mlwz"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.divl"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.divlr"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.divlu"
+reason = "ext form"
+ref = "compiler-corpus"
+
+[[ban]]
+mnemonic = "bg.divlru"
+reason = "ext form"
+ref = "compiler-corpus"
+
+# floating point: every bn.* name ending in sf or df, plus the conversions (FPU rule)
+[[ban_rule]]
+prefix = "bn."
+suffixes = ["sf", "df"]
+names = ["bn.i2sf", "bn.sf2i", "bn.i2df", "bn.df2i", "bn.sf2df", "bn.df2sf"]
+reason = "floating point"
+ref = "compiler-corpus"
+
+# [[downgrade]]
+# mnemonic = "bn.example"
+# tier = "T3"
+# reason = "..."
+# ref = "..."

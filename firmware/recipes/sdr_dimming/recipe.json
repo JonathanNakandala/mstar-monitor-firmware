@@ -1,0 +1,22 @@
+{
+"schema": "emu.recipe/1",
+"name": "sdr-dimming",
+"description": "SDR local dimming (build patch.toml with patch.py first). Mode word unset: stock. Set: zones away from content dim or go off, never above stock",
+"pokes_file": ".mstarfw/patchkit/out/sdr-dimming/pokes.json",
+"scenarios": [
+  {"name": "sdr_dimming", "kind": "python", "module": "sdr_dimming/scenario.py"},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "sdr_dimming/accurate/to_black/last_off", "stock": 0, "patched": 384},
+    {"key": "sdr_dimming/deep/to_black/last_off", "stock": 0, "patched": 384}
+  ],
+  "may_differ": [
+    "sdr_dimming/accurate/*",
+    "sdr_dimming/deep/*",
+    "sdr_dimming/probe*:mmio/*",
+    "*:mmio/0xa0201214"
+  ]
+}
+}

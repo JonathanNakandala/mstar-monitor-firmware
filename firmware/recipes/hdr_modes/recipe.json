@@ -1,0 +1,15 @@
+{
+"schema": "emu.recipe/1",
+"name": "hdr-modes",
+"description": "HDR modes: with none selected, everything but VCP code E7 behaves as stock",
+"pokes_file": ".mstarfw/patchkit/out/hdr-modes/pokes.json",
+"scenarios": [
+  {"name": "hdr_modes_codes", "kind": "serve", "file": "firmware/recipes/hdr_modes/codes.jsonl"},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "hdr_modes_codes/*:ddc"}
+  ]
+}
+}

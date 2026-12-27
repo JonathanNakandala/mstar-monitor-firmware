@@ -1,0 +1,18 @@
+{
+  "schema": "mstarfw.family/1",
+  "id": "hp-u28",
+  "name": "HP U28 4K HDR",
+  "soc": "MST9U4",
+  "evidence": "read from the images; boot-time RSA check [C]",
+  "detect": {"descriptor_at": "0x20000", "table_at": "0x42080", "signature_family": "rsa2048-786"},
+  "layout_policy": null,
+  "field_table": null,
+  "trust_map": null,
+  "signature": {"family": "rsa2048-786", "checked_by": "boot", "policy": "read-only"},
+  "chip": {"jedec": null, "flash_bytes": null, "source": "unknown [U]"},
+  "transport": "unknown",
+  "image_kind": "update-image with a 1042-byte tail (256-byte signature + 786-byte key text block)",
+  "second_slot": "hp-dual-chunk",
+  "levels_allowed": ["L0"],
+  "levels_note": "permanently read-only: the boot stage 2 checks the RSA-2048 signature, so a changed byte makes the slot fail the check. The tail shape is detected and reported; it is never recomputed, stripped or forged, and no write path exists"
+}

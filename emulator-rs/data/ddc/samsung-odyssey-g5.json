@@ -1,0 +1,16 @@
+{
+ "board": "samsung-odyssey-g5",
+ "status": "proposed",
+ "note": "single-buffer receiver; the application parks in its standby routine, so the poll routine is called directly after a fixed boot; found by static read",
+ "main_loop": "0x212ea5",
+ "server": "0x212ea5",
+ "boot_steps": 440000000,
+ "buffers": "0x4ec618",
+ "buffer_size": 0,
+ "lengths": "0x4c92fc",
+ "states": "0x4c19da",
+ "complete": 5,
+ "parser": "0x270eb3",
+ "checksummed": "0x212ceb",
+ "pass_limit": 600000000
+}

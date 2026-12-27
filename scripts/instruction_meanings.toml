@@ -1,0 +1,680 @@
+# The plain-language meaning of every instruction, for docs/chip/instruction-reference.md.
+# Read by scripts/gen_instruction_reference.py. One entry per instruction of compiler/isa/isa_facts.json.
+#
+# Meanings are written from what the emulator does (emulator-rs/crates/emu-aeon-exec), never from a name. A formula is
+# Python: tests/test_instruction_reference.py runs it and compares the result with the emulator.
+# Which section an instruction lands in is decided by the data, not here. A [[row]] for an instruction the data does not
+# support is refused.
+
+[[row]]
+group = "constants"
+forms = ["bt.movi"]
+text = "Put a small constant into a register."
+formula = "rD = k"
+
+[[row]]
+group = "constants"
+forms = ["bt.movhi", "bn.movhi", "bg.movhi"]
+text = "Put a constant into the upper half of a register. The lower bits become 0. An OR or an add then fills the lower half."
+formula = "rD = k << 16"
+
+[[row]]
+group = "constants"
+forms = ["bt.mov"]
+text = "Copy a register."
+formula = "rD = rA"
+
+[[row]]
+group = "constants"
+forms = ["bn.cmov"]
+text = "Choose one of two registers by the flag."
+formula = "rD = rA if flag else rB"
+
+[[row]]
+group = "constants"
+forms = ["bn.cmovri"]
+text = "Choose a register or a constant by the flag."
+formula = "rD = rA if flag else k"
+
+[[row]]
+group = "constants"
+forms = ["bn.cmovir"]
+text = "Choose a constant or a register by the flag."
+formula = "rD = k if flag else rB"
+
+[[row]]
+group = "constants"
+forms = ["bn.cmovii"]
+text = "Choose one of two constants by the flag."
+formula = "rD = k1 if flag else k2"
+
+[[row]]
+group = "arithmetic"
+forms = ["bt.add", "bn.add"]
+text = "Add two registers. Also sets the carry. The 2-byte form adds into its first register."
+formula = "carry = rA + rB > 0xffffffff; rD = rA + rB"
+other = { "bt.add" = "carry = rD + rA > 0xffffffff; rD = rD + rA" }
+
+[[row]]
+group = "arithmetic"
+forms = ["bt.addi", "bn.addi", "bg.addi"]
+text = "Add a constant. Also sets the carry. The 2-byte form adds into its own register."
+formula = "carry = rA + u32(k) > 0xffffffff; rD = rA + k"
+other = { "bt.addi" = "carry = rD + u32(k) > 0xffffffff; rD = rD + k" }
+
+[[row]]
+group = "arithmetic"
+forms = ["bn.sub"]
+text = "Subtract. The carry records a borrow."
+formula = "carry = rA < rB; rD = rA - rB"
+
+[[row]]
+group = "arithmetic"
+forms = ["bn.addc"]
+text = "Add with carry: the second half of a 64-bit addition."
+formula = "total = rA + rB + carry; rD = total; carry = total > 0xffffffff"
+
+[[row]]
+group = "arithmetic"
+forms = ["bn.subb"]
+text = "Subtract with borrow: the second half of a 64-bit subtraction."
+formula = "total = rA - rB - carry; rD = total; carry = total < 0"
+
+[[row]]
+group = "arithmetic"
+forms = ["bg.addic"]
+text = "Add a constant and the carry. Also records a signed overflow. It is the only instruction that does."
+formula = "overflow = not fits_signed(signed(rA) + k + carry); total = rA + u32(k) + carry; rD = total; carry = total > 0xffffffff"
+
+[[row]]
+group = "logic"
+forms = ["bn.and"]
+text = "Bitwise AND."
+formula = "rD = rA & rB"
+
+[[row]]
+group = "logic"
+forms = ["bn.andi", "bg.andi"]
+text = "Bitwise AND with a constant that is never negative. Keeps the chosen low bits."
+formula = "rD = rA & k"
+
+[[row]]
+group = "logic"
+forms = ["bn.or"]
+text = "Bitwise OR."
+formula = "rD = rA | rB"
+
+[[row]]
+group = "logic"
+forms = ["bn.ori", "bg.ori"]
+text = "Bitwise OR with a constant that is never negative."
+formula = "rD = rA | k"
+
+[[row]]
+group = "logic"
+forms = ["bn.xor"]
+text = "Bitwise exclusive OR."
+formula = "rD = rA ^ rB"
+
+[[row]]
+group = "logic"
+forms = ["bn.xori", "bg.xori"]
+text = "Exclusive OR with a signed constant: a negative one flips the upper bits too."
+formula = "rD = rA ^ u32(k)"
+
+[[row]]
+group = "logic"
+forms = ["bn.nand"]
+text = "Bitwise NOT AND. With the same register twice it flips every bit."
+formula = "rD = ~(rA & rB)"
+
+[[row]]
+group = "logic"
+forms = ["bn.sll"]
+text = "Shift left. Only the low 5 bits of the second register count."
+formula = "rD = rA << (rB & 31)"
+
+[[row]]
+group = "logic"
+forms = ["bn.slli"]
+text = "Shift left by a constant."
+formula = "rD = rA << k"
+
+[[row]]
+group = "logic"
+forms = ["bn.srl"]
+text = "Shift right, filling with zeros."
+formula = "rD = rA >> (rB & 31)"
+
+[[row]]
+group = "logic"
+forms = ["bn.srli"]
+text = "Shift right by a constant, filling with zeros."
+formula = "rD = rA >> k"
+
+[[row]]
+group = "logic"
+forms = ["bn.sra"]
+text = "Shift right, keeping the sign."
+formula = "rD = signed(rA) >> (rB & 31)"
+
+[[row]]
+group = "logic"
+forms = ["bn.srai"]
+text = "Shift right by a constant, keeping the sign."
+formula = "rD = signed(rA) >> k"
+
+[[row]]
+group = "logic"
+forms = ["bn.ror"]
+text = "Rotate right: bits that leave at the bottom come back at the top."
+formula = "rD = ror(rA, rB & 31)"
+
+[[row]]
+group = "logic"
+forms = ["bn.rori"]
+text = "Rotate right by a constant."
+formula = "rD = ror(rA, k)"
+
+[[row]]
+group = "logic"
+forms = ["bn.extbz"]
+text = "Keep the low byte and clear the rest."
+formula = "rD = rA & 0xff"
+
+[[row]]
+group = "logic"
+forms = ["bn.extbs"]
+text = "Take the low byte as a signed number."
+formula = "rD = sext(rA, 8)"
+
+[[row]]
+group = "logic"
+forms = ["bn.exthz"]
+text = "Keep the low 16 bits and clear the rest."
+formula = "rD = rA & 0xffff"
+
+[[row]]
+group = "logic"
+forms = ["bn.exths"]
+text = "Take the low 16 bits as a signed number."
+formula = "rD = sext(rA, 16)"
+
+[[row]]
+group = "logic"
+forms = ["bn.ff1"]
+text = "Find the lowest bit that is 1. The lowest bit of all counts as 1. The result is 0 if no bit is set."
+formula = "rD = first_one(rA)"
+
+[[row]]
+group = "logic"
+forms = ["bn.clz"]
+text = "Count the zero bits above the highest 1. For 0 the result is -1, not 32."
+formula = "rD = leading_zeros(rA) if rA else -1"
+
+[[row]]
+group = "muldiv"
+forms = ["bn.mul"]
+text = "Multiply. The register gets the low 32 bits. Special register 0x2808 gets the high 32 bits of the signed product."
+formula = "special[0x2808] = (signed(rA) * signed(rB)) >> 32; rD = rA * rB"
+
+[[row]]
+group = "muldiv"
+forms = ["bn.mulu"]
+text = "The same, with the high 32 bits of the unsigned product."
+formula = "special[0x2808] = (rA * rB) >> 32; rD = rA * rB"
+
+[[row]]
+group = "muldiv"
+forms = ["bg.muli"]
+text = "Multiply by a signed constant. The high half is kept as for `bn.mul`; that part rests on little evidence."
+formula = "special[0x2808] = (signed(rA) * k) >> 32; rD = rA * k"
+
+[[row]]
+group = "muldiv"
+forms = ["bn.div"]
+text = "Signed division, rounded toward zero. The most negative number divided by -1 stays the most negative number."
+formula = "rD = quotient(signed(rA), signed(rB))"
+
+[[row]]
+group = "muldiv"
+forms = ["bn.divu"]
+text = "Unsigned division."
+formula = "rD = quotient(rA, rB)"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfeq"]
+text = "Set the flag if the first register is equal to the second."
+formula = "flag = rA == rB"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfeqi", "bg.sfeqi"]
+text = "Set the flag if the register is equal to the constant."
+formula = "flag = rA == u32(k)"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfne"]
+text = "Set the flag if the first register is different from the second."
+formula = "flag = rA != rB"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfnei", "bg.sfnei"]
+text = "Set the flag if the register is different from the constant."
+formula = "flag = rA != u32(k)"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfgts"]
+text = "Set the flag if the first register is greater than, signed the second."
+formula = "flag = signed(rA) > signed(rB)"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfgtsi", "bg.sfgtsi"]
+text = "Set the flag if the register is greater than, signed the constant."
+formula = "flag = signed(rA) > k"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfgtu"]
+text = "Set the flag if the first register is greater than, unsigned the second."
+formula = "flag = rA > rB"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfgtui", "bg.sfgtui"]
+text = "Set the flag if the register is greater than, unsigned the constant. The constant is widened with its sign first, then read as unsigned."
+formula = "flag = rA > u32(k)"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfles"]
+text = "Set the flag if the first register is less than or equal to, signed the second."
+formula = "flag = signed(rA) <= signed(rB)"
+
+[[row]]
+group = "compare"
+forms = ["bn.sflesi", "bg.sflesi"]
+text = "Set the flag if the register is less than or equal to, signed the constant."
+formula = "flag = signed(rA) <= k"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfleu"]
+text = "Set the flag if the first register is less than or equal to, unsigned the second."
+formula = "flag = rA <= rB"
+
+[[row]]
+group = "compare"
+forms = ["bn.sfleui", "bg.sfleui"]
+text = "Set the flag if the register is less than or equal to, unsigned the constant. The constant is widened with its sign first, then read as unsigned."
+formula = "flag = rA <= u32(k)"
+
+[[row]]
+group = "compare"
+forms = ["bt.sfgtsi_minus32769"]
+text = "Compare with the fixed number -32769 (signed). It has no constant of its own."
+formula = "flag = signed(rA) > -32769"
+
+[[row]]
+group = "compare"
+forms = ["bt.sflesi_minus32769"]
+text = "Compare with the fixed number -32769 (signed). It has no constant of its own."
+formula = "flag = signed(rA) <= -32769"
+
+[[row]]
+group = "compare"
+forms = ["bt.sfgtui_minus32769"]
+text = "Compare with the fixed number -32769 (unsigned). It has no constant of its own."
+formula = "flag = rA > u32(-32769)"
+
+[[row]]
+group = "compare"
+forms = ["bt.sfleui_minus32769"]
+text = "Compare with the fixed number -32769 (unsigned). It has no constant of its own."
+formula = "flag = rA <= u32(-32769)"
+
+[[row]]
+group = "branches"
+forms = ["bn.bf"]
+text = "Branch if the flag is set."
+formula = "if flag: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.bnf"]
+text = "Branch if the flag is clear."
+formula = "if not flag: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.beqi", "bg.beqi"]
+text = "Branch if the register equals the constant. The flag is not used or changed."
+formula = "if rA == u32(k): pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bg.beq"]
+text = "Branch if the first register equals the second. The flag is not used or changed."
+formula = "if rA == rB: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.bnei", "bg.bnei"]
+text = "Branch if the register differs from the constant. The flag is not used or changed."
+formula = "if rA != u32(k): pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bg.bne"]
+text = "Branch if the first register differs from the second. The flag is not used or changed."
+formula = "if rA != rB: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.bgtsi", "bg.bgtsi"]
+text = "Branch if the register is greater than (signed) the constant. The flag is not used or changed."
+formula = "if signed(rA) > k: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bg.bgts"]
+text = "Branch if the first register is greater than (signed) the second. The flag is not used or changed."
+formula = "if signed(rA) > signed(rB): pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.bgtui", "bg.bgtui"]
+text = "Branch if the register is greater than (unsigned) the constant. The flag is not used or changed."
+formula = "if rA > u32(k): pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bg.bgtu"]
+text = "Branch if the first register is greater than (unsigned) the second. The flag is not used or changed."
+formula = "if rA > rB: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.blesi", "bg.blesi"]
+text = "Branch if the register is at most (signed) the constant. The flag is not used or changed."
+formula = "if signed(rA) <= k: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bg.bles"]
+text = "Branch if the first register is at most (signed) the second. The flag is not used or changed."
+formula = "if signed(rA) <= signed(rB): pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.bleui", "bg.bleui"]
+text = "Branch if the register is at most (unsigned) the constant. The flag is not used or changed."
+formula = "if rA <= u32(k): pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bg.bleu"]
+text = "Branch if the first register is at most (unsigned) the second. The flag is not used or changed."
+formula = "if rA <= rB: pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bt.j", "bn.j", "bg.j"]
+text = "Jump."
+formula = "pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bn.jal", "bg.jal"]
+text = "Call: jump and keep the address of the next instruction in r9."
+formula = "r9 = next; pc = target"
+
+[[row]]
+group = "branches"
+forms = ["bt.jr"]
+text = "Jump to the address in a register. With r9 this returns from a function."
+formula = "pc = rA"
+
+[[row]]
+group = "branches"
+forms = ["bt.jalr"]
+text = "Call the function whose address is in a register."
+formula = "r9 = next; pc = rA"
+
+[[row]]
+group = "memory"
+forms = ["bn.lbz", "bg.lbz"]
+text = "Load a byte. The upper bits become 0."
+formula = "rD = mem8[rA + off]"
+
+[[row]]
+group = "memory"
+forms = ["bn.lbs", "bg.lbs"]
+text = "Load a byte as a signed number."
+formula = "rD = sext(mem8[rA + off], 8)"
+
+[[row]]
+group = "memory"
+forms = ["bn.lhz", "bg.lhz"]
+text = "Load 16 bits. The upper bits become 0."
+formula = "rD = mem16[rA + off]"
+
+[[row]]
+group = "memory"
+forms = ["bn.lhs", "bg.lhs"]
+text = "Load 16 bits as a signed number."
+formula = "rD = sext(mem16[rA + off], 16)"
+
+[[row]]
+group = "memory"
+forms = ["bn.lwz", "bg.lwz"]
+text = "Load 32 bits."
+formula = "rD = mem32[rA + off]"
+
+[[row]]
+group = "memory"
+forms = ["bn.sb", "bg.sb"]
+text = "Store the low byte of a register."
+formula = "mem8[rA + off] = rB"
+
+[[row]]
+group = "memory"
+forms = ["bn.sh", "bg.sh"]
+text = "Store the low 16 bits of a register."
+formula = "mem16[rA + off] = rB"
+
+[[row]]
+group = "memory"
+forms = ["bn.sw", "bg.sw"]
+text = "Store all 32 bits."
+formula = "mem32[rA + off] = rB"
+
+[[row]]
+group = "special"
+forms = ["bg.mfspr"]
+text = "Read a special register. Its number is rA + k. Here r0 counts as 0."
+formula = "rD = special[rA + k]"
+
+[[row]]
+group = "special"
+forms = ["bg.mtspr"]
+text = "Write a special register. Here r0 counts as 0. Writing number 0x11 also sets the flag and the carry."
+formula = "special[rA + k] = rB"
+
+[[row]]
+group = "other"
+forms = ["bt.nop"]
+text = "Do nothing. The constant has no effect."
+formula = ""
+
+# Two sources give different meanings: what it is, what differs
+[disagree]
+"bg.bf" = ["Branch if the flag is set, 4-byte form.", "The vendor's table gives the offset 23 bits; the public Ghidra module read 13. Both give the same target within 4,096 bytes. The emulator uses 23 bits."]
+"bg.bnf" = ["Branch if the flag is clear, 4-byte form (the vendor's name).", "The vendor's table says it tests the flag. The older reading (Ghidra module, former Python emulator) compared two registers: branch if rD == rA. The emulator follows the vendor unless switched."]
+"bg.mtspr1" = ["Write the special register with a constant number.", "The emulator writes the special register. An older emulator stored the value to memory at that address."]
+
+# Run only with the emulator's ext_insn switch: what it then does, what the name suggests
+[switch]
+"bn.fl1" = ["rD = the place of the highest 1 bit of rA, counted from 1; 0 if rA is 0", "find the last 1"]
+"bt.push" = ["lowers r1 by 4 and stores the register there (the direction is inferred)", "push onto the stack"]
+"bt.pop" = ["loads the register from the address in r1 and raises r1 by 4 (the direction is inferred)", "take from the stack"]
+"bn.msw" = ["stores k + 2 registers, from rB upward, as 32-bit words from rA + off", "store several words"]
+"bn.mlwz" = ["loads k + 2 words from rA + off into the registers from rD upward", "load several words"]
+"bg.divl" = ["rD = (rA shifted left by k) / rB, signed; the high part goes to special register 0x2808", "long division"]
+"bg.divlr" = ["as `bg.divl`, after adding half the divisor, to round", "long division, rounded"]
+"bg.divlu" = ["as `bg.divl`, unsigned", "long division, unsigned"]
+"bg.divlru" = ["as `bg.divlr`, unsigned", "long division, unsigned and rounded"]
+
+# The emulator acts on them, but the data holds no check: what it does, what the name suggests
+[model]
+"bt.rfe" = ["jumps to the saved address and restores the saved status register", "return from an exception or interrupt"]
+"bt.ei" = ["sets two bits of the status register that let interrupts through (taken from the vendor's simulator)", "enable interrupts"]
+"bt.di" = ["clears the same two bits (taken from the vendor's simulator)", "disable interrupts"]
+"bg.mfspr1" = ["reads the special register with a constant number", "move from special register"]
+"bn.nop" = ["nothing; `bn.nop 0` is also used as padding", "no operation"]
+
+# The emulator steps over these (no cache is modelled): what the name suggests
+[nothing]
+"bg.prefetch" = "fetch into the cache ahead of use"
+"bg.flush" = "write cached data back to memory"
+"bg.invalidate" = "throw cached data away"
+"bg.flush_invalidate" = "write back, then throw away"
+"bg.flush_line" = "write one cache line back"
+"bg.invalidate_line" = "throw one cache line away"
+"bg.flush_invalidate_line" = "write back and throw away one cache line"
+"bg.syncwritebuffer" = "wait until pending writes have reached memory"
+
+# No meaning at all: what the name suggests. A guess, or "" for none.
+[guess]
+"bt.trap" = "raise an exception on purpose"
+"bt.stack" = "something about the stack frame"
+"bt.sys" = "system call"
+"bt.wait" = "wait for an interrupt"
+"bt.synci" = "synchronise instructions"
+"bt.syncd" = "synchronise data"
+"bt.syncp" = "synchronise the processor"
+"bt.return" = "return from a function"
+"bt.add16" = "something about adding with 16"
+"bt.mov16" = "something about moving with 16"
+"bt.dm" = ""
+"bt.em" = ""
+"bn.pclwz" = "load a word from near the current address"
+"bg.pclwz" = "load a word from near the current address"
+"bn.flb" = "find the last 1 or the leading bit"
+"bn.andn" = "AND with the second value inverted"
+"bn.cnreti" = "return from a function, conditional or compressed"
+"bn.creti" = "return from a function, conditional"
+"bn.exp" = "count redundant sign bits, or an exponent"
+"bn.exp16" = "the same on 16 bits"
+"bn.sgn" = "sign of a number (-1, 0 or 1)"
+"bn.sgnz1" = "sign, with zero counted as 1"
+"bn.sgnz_1" = "sign, with zero counted as -1"
+"bn.sgnp" = "sign, for a pair"
+"bn.sgnpz1" = "sign of a pair, zero as 1"
+"bn.sgnpz_1" = "sign of a pair, zero as -1"
+"bn.entri" = "enter a function: make room on the stack"
+"bn.reti" = "release the stack and return"
+"bn.rtnei" = "release the stack and return"
+"bn.srlri" = "shift right and round, unsigned"
+"bn.srari" = "shift right and round, signed"
+"bn.srarzi" = "shift right and round toward zero"
+"bn.bsl" = "bit-field select or shift"
+"bg.dma_op" = "start or control a memory copy engine"
+"bg.getpcofs" = "get an address relative to the current one"
+"bg.addpcofs" = "add to the current address"
+"bg.chk_lu" = "bounds check"
+"bg.chk_ll" = "bounds check"
+"bg.ldww" = "load two words"
+"bg.ldwwx" = "load two words, another addressing"
+"bg.ldww2" = "load two words"
+"bg.ldww2x" = "load two words, another addressing"
+"bg.dummy1" = ""
+"bg.dummy3" = ""
+"bg.btb" = "something about the branch target buffer"
+"bg.loop" = "hardware loop"
+"bg.loopi" = "hardware loop with a constant count"
+"bg.lhq" = "load several 16-bit values"
+"bg.lhqq" = "load several 16-bit values"
+"bg.ext" = "extract a bit field, signed"
+"bg.extu" = "extract a bit field, unsigned"
+"bg.exti" = "extract a bit field, position given as a constant"
+"bg.extui" = "the same, unsigned"
+"bg.extr" = "extract, another form"
+"bg.extru" = "extract, another form, unsigned"
+"bg.extri" = "extract, another form, constant"
+"bg.extrui" = "the same, unsigned"
+"bg.dep" = "put a bit field into a register"
+"bg.depi" = "the same with a constant"
+"bg.depr" = "deposit, another form"
+"bg.depri" = "deposit, another form, constant"
+"bg.minui" = "smaller of two, unsigned constant"
+"bg.maxi" = "larger of two, constant"
+"bg.mini" = "smaller of two, constant"
+"bg.maxui" = "larger of two, unsigned constant"
+"bg.minu" = "smaller of two, unsigned"
+"bg.max" = "larger of two"
+"bg.min" = "smaller of two"
+"bg.maxu" = "larger of two, unsigned"
+"bg.fft" = "a step of a Fourier transform"
+"bg.fftr" = "a step of a Fourier transform, another form"
+"bg.ifft" = "a step of the inverse transform"
+"bg.ifftr" = "a step of the inverse transform, another form"
+
+# The large groups are guessed about as a whole.
+[group_guess]
+vector = "work on several small numbers at once, in separate registers v0 and up: `add`, `sub`, `avg` (average), `min`, `max`, shifts, compares, `ld`/`sd` (load, store)"
+mac = "multiply and add up into wide totals: `mul`, `mac` (add the product), `msb` (subtract it), with `ll`, `hl` and so on for which halves are used"
+dsp = "arithmetic for signal processing: `_s` for results that stick at the limit, `sat` (limit), `crc`, complex numbers, bit reversal"
+fpu = "floating-point arithmetic and conversions: `sf` for 32-bit numbers, `df` for 64-bit ones. No firmware read uses floating point"
+lwq = "add or subtract with several loads in one instruction"
+
+[group_members]
+vector = [
+    "mv.add", "mv.addu", "mv.add.b", "mv.addu.b", "mv.sad.b", "mv.sub", "mv.subu", "mv.sub.b", "mv.subu.b", "mv.avg", "mv.avgu", "mv.avg.b",
+    "mv.avgu.b", "mv.avg0", "mv.avg0u", "mv.avg0.b", "mv.avg0u.b", "mv.abs", "mv.saddl", "mv.saddh", "mv.mulu.b", "mv.sra", "mv.srl",
+    "mv.sll", "mv.and", "mv.or", "mv.xor", "mv.seq", "mv.seq.b", "mv.slt", "mv.sltu", "mv.slt.b", "mv.sltu.b", "mv.textnz", "mv.lzc",
+    "mv.rand", "mv.ror", "mv.min", "mv.minu", "mv.max", "mv.maxu", "mv.clip3u", "mv.clip3", "mv.dup", "mv.upckl", "mv.upckh", "mv.cat",
+    "mv.mfv", "mv.mfvu", "mv.mfv.b", "mv.mfvu.b", "mv.mfvw", "mv.mtv", "mv.mtvw", "mv.mmk", "mv.pckx", "mv.sacc", "mv.rnd", "mv.rndu",
+    "mv.rnd.b", "mv.rndu.b", "mv.opt", "mv.opc", "mv.opv", "mv.opm", "mv.ldv", "mv.sdv", "mv.ldw", "mv.sdw",
+]
+mac = [
+    "bg.amacr", "bg.amacr_ex", "bg.amacr_exr", "bg.amacr40_32", "bg.amacr40_32r", "bg.amacr40r_32", "bg.amacr40r_32r", "bg.amacr40_16",
+    "bg.amacr40_16r", "bg.amacr40r_16", "bg.amacr40r_16r", "bg.amacrc40_16", "bg.amacrc40_16r", "bg.amacrc40r_16", "bg.amacrc40r_16r",
+    "bg.amacrq", "bg.amacwq", "bg.amacwqaddr", "bg.amacwqaddr_length", "bg.amacwq2", "bg.amacwq2addr", "bg.pamacrq", "bg.pamacwq",
+    "bg.pamacwqaddr", "bg.pamacwqaddr_length", "bg.pamacwq2", "bg.pamacwq2addr", "bg.pamac", "bg.amulq", "bg.amacq", "bg.amsbq", "bg.amul",
+    "bg.amul16c", "bg.amul16cn", "bg.amulqq", "bg.amul16qq", "bg.amul16cqq", "bg.amul16cnqq", "bg.amul16q", "bg.amul16cq", "bg.amul16cnq",
+    "bg.amuldq", "bg.amul16dq", "bg.amul16cdq", "bg.amul16cndq", "bg.amul_lwqq", "bg.amul16_lhqq", "bg.amul16c_lwqq", "bg.amul16cn_lwqq",
+    "bg.amul_lwq", "bg.amul16_lhq", "bg.amul16c_lwq", "bg.amul16cn_lwq", "bg.amul_lwdq", "bg.amul16_lhdq", "bg.amul16c_lwdq",
+    "bg.amul16cn_lwdq", "bg.amac", "bg.amac16c", "bg.amac16cn", "bg.amacqq", "bg.amac16qq", "bg.amac16cqq", "bg.amac16cnqq", "bg.amac16q",
+    "bg.amac16cq", "bg.amac16cnq", "bg.amacdq", "bg.amac16dq", "bg.amac16cdq", "bg.amac16cndq", "bg.amac_lwqq", "bg.amac16_lhqq",
+    "bg.amac16c_lwqq", "bg.amac16cn_lwqq", "bg.amac_lwq", "bg.amac16_lhq", "bg.amac16c_lwq", "bg.amac16cn_lwq", "bg.amac_lwdq",
+    "bg.amac16_lhdq", "bg.amac16c_lwdq", "bg.amac16cn_lwdq", "bg.amsb", "bg.amsb16c", "bg.amsb16cn", "bg.amsbqq", "bg.amsb16qq",
+    "bg.amsb16cqq", "bg.amsb16cnqq", "bg.amsb16q", "bg.amsb16cq", "bg.amsb16cnq", "bg.amsbdq", "bg.amsb16dq", "bg.amsb16cdq",
+    "bg.amsb16cndq", "bg.amsb_lwqq", "bg.amsb16_lhqq", "bg.amsb16c_lwqq", "bg.amsb16cn_lwqq", "bg.amsb_lwq", "bg.amsb16_lhq",
+    "bg.amsb16c_lwq", "bg.amsb16cn_lwq", "bg.amsb_lwdq", "bg.amsb16_lhdq", "bg.amsb16c_lwdq", "bg.amsb16cn_lwdq", "bg.amacw", "bg.amulqu",
+    "bg.amacqu", "bg.amsbqu", "bg.amulu", "bg.amacu", "bg.amsbu", "bg.amadd", "bg.amulq_wl", "bg.amacq_wl", "bg.amsbq_wl", "bg.amul_wl",
+    "bg.amac_wl", "bg.amsb_wl", "bg.amsub", "bg.amulq_ll", "bg.amacq_ll", "bg.amsbq_ll", "bg.amul_ll", "bg.amac_ll", "bg.amsb_ll",
+    "bg.amulq_hl", "bg.amacq_hl", "bg.amsbq_hl", "bg.amul_hl", "bg.amac_hl", "bg.amsb_hl", "bg.amulq_wh", "bg.amacq_wh", "bg.amsbq_wh",
+    "bg.amul_wh", "bg.amac_wh", "bg.amsb_wh", "bg.amulq_lh", "bg.amacq_lh", "bg.amsbq_lh", "bg.amul_lh", "bg.amac_lh", "bg.amsb_lh",
+    "bg.amulq_hh", "bg.amacq_hh", "bg.amsbq_hh", "bg.amul_hh", "bg.amac_hh", "bg.amsb_hh",
+]
+dsp = [
+    "bn.sub_s", "bn.add_s", "bn.swab", "bn.bitrev", "bn.count1", "bn.addcqq_s", "bn.subcqq_s", "bn.addcnqq_s", "bn.subcnqq_s", "bn.dsl",
+    "bn.dsr", "bn.bsa", "bn.bsa_s", "bn.crc_le", "bn.conjc", "bn.pack_s", "bn.dsli", "bn.dsri", "bn.muladdh", "bn.muladdhx", "bn.mulsubh",
+    "bn.mulsubhx", "bn.addp_s", "bn.subp_s", "bn.addcn_s", "bn.subcn_s", "bn.sat", "bn.satu", "bn.satsu", "bn.satus", "bg.satdep",
+    "bg.satdepu", "bg.satdepi", "bg.satdepui", "bg.abs", "bg.absc",
+]
+fpu = [
+    "bn.sf2df", "bn.df2sf", "bn.addsf", "bn.subsf", "bn.i2sf", "bn.sf2i", "bn.mulsf", "bn.maddsf", "bn.divsf", "bn.remsf", "bn.sfeqsf",
+    "bn.sflesf", "bn.sfeqdf", "bn.sfledf", "bn.sfnesf", "bn.sfgtsf", "bn.sfnedf", "bn.sfgtdf", "bn.adddf", "bn.subdf", "bn.i2df", "bn.df2i",
+    "bn.muldf", "bn.madddf", "bn.divdf", "bn.remdf",
+]
+lwq = [
+    "bn.addc_s_lwq", "bn.subc_s_lwq", "bn.addcn_s_lwq", "bn.subcn_s_lwq", "bn.addc_s_lwqq", "bn.subc_s_lwqq", "bn.addcn_s_lwqq",
+    "bn.subcn_s_lwqq", "bg.lwq", "bg.lwqq",
+]

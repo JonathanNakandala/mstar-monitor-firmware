@@ -1,0 +1,1110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 1221" width="772" height="1221" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>67 control codes on 7 monitors</title>
+<rect width="772" height="1221" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="18" text-anchor="start" fill="#191919" font-weight="600">67 control codes on 7 monitors</text>
+<text x="16.0" y="48.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">In each group, codes that many monitors have come first, and those of a single monitor last.</text>
+<rect x="17.5" y="63.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="46.0" y="77.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">framed and shaded: in the monitor's own list</text>
+<path d="M400.0 65.0L407.0 72.0L400.0 79.0L393.0 72.0Z" fill="#191919"/>
+<text x="418.0" y="77.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">read or set on a real monitor</text>
+<circle cx="28.0" cy="95.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<text x="46.0" y="100.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">gives a value in the emulator</text>
+<path d="M400.0 90.0L406.0 100.0H394.0Z" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="418.0" y="100.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">no value when read, but can be set (emulator or code)</text>
+<line x1="24.0" y1="118.0" x2="32.0" y2="118.0" stroke="#767676" stroke-width="1.5"/>
+<text x="46.0" y="123.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">asked in the emulator: no value</text>
+<text x="400.0" y="123.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="418.0" y="123.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">not checked</text>
+<text x="233.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 233.0 275.0)">Dell UP2718Q</text>
+<text x="257.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 257.0 275.0)">Cooler Master GP27U</text>
+<text x="281.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 281.0 275.0)">Dell UP3218K</text>
+<text x="305.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 305.0 275.0)">Dough Spectrum One</text>
+<text x="329.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 329.0 275.0)">KTC M27P20P</text>
+<text x="353.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 353.0 275.0)">LG 28MQ780</text>
+<text x="377.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 377.0 275.0)">Samsung Odyssey G5</text>
+<text x="16.0" y="298.0" font-size="13" text-anchor="start" fill="#191919" font-weight="600">In every monitor's own list</text>
+<text x="16" y="320" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">02</text>
+<text x="40.0" y="320.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">New control value</text>
+<rect x="217.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="320.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="306.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="320.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="340" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">04</text>
+<text x="40.0" y="340.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Factory reset</text>
+<rect x="217.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="340.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="326.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="340.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="360" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">05</text>
+<text x="40.0" y="360.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Reset brightness and contrast</text>
+<rect x="217.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="360.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="346.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="360.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="380" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">08</text>
+<text x="40.0" y="380.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Reset colour</text>
+<rect x="217.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="380.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="366.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="380.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="400" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10</text>
+<text x="40.0" y="400.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Brightness</text>
+<rect x="217.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 388.0L235.0 395.0L228.0 402.0L221.0 395.0Z" fill="#191919"/>
+<rect x="241.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="400.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="386.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="372.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<text x="16" y="420" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">12</text>
+<text x="40.0" y="420.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Contrast</text>
+<rect x="217.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 408.0L235.0 415.0L228.0 422.0L221.0 415.0Z" fill="#191919"/>
+<rect x="241.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="420.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="406.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="420.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="440" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">14</text>
+<text x="40.0" y="440.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Colour preset</text>
+<rect x="217.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 428.0L235.0 435.0L228.0 442.0L221.0 435.0Z" fill="#191919"/>
+<rect x="241.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="440.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="426.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="440.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="460" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">16</text>
+<text x="40.0" y="460.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Red gain</text>
+<rect x="217.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 448.0L235.0 455.0L228.0 462.0L221.0 455.0Z" fill="#191919"/>
+<rect x="241.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="460.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="446.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="460.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="480" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">18</text>
+<text x="40.0" y="480.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Green gain</text>
+<rect x="217.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 468.0L235.0 475.0L228.0 482.0L221.0 475.0Z" fill="#191919"/>
+<rect x="241.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="480.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="466.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="480.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="500" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1A</text>
+<text x="40.0" y="500.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Blue gain</text>
+<rect x="217.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 488.0L235.0 495.0L228.0 502.0L221.0 495.0Z" fill="#191919"/>
+<rect x="241.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="500.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="486.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="500.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="520" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">52</text>
+<text x="40.0" y="520.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Which control changed</text>
+<rect x="217.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="520.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="506.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="520.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="540" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">60</text>
+<text x="40.0" y="540.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Input</text>
+<rect x="217.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 528.0L235.0 535.0L228.0 542.0L221.0 535.0Z" fill="#191919"/>
+<rect x="241.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="540.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="526.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="372.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<text x="16" y="560" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AC</text>
+<text x="40.0" y="560.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Horizontal frequency</text>
+<rect x="217.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="560.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="546.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="560.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="580" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AE</text>
+<text x="40.0" y="580.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Vertical frequency</text>
+<rect x="217.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="580.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="566.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="580.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="600" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B2</text>
+<text x="40.0" y="600.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Sub-pixel layout</text>
+<rect x="217.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="600.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="586.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="600.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="620" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B6</text>
+<text x="40.0" y="620.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Panel type</text>
+<rect x="217.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="620.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="606.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="620.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="640" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C6</text>
+<text x="40.0" y="640.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Application enable key</text>
+<rect x="217.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="640.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="626.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="640.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="660" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C8</text>
+<text x="40.0" y="660.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Scaler type</text>
+<rect x="217.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="655.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="655.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="655.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="655.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="655.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="660.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="646.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="660.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="680" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C9</text>
+<text x="40.0" y="680.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Firmware version</text>
+<rect x="217.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 668.0L235.0 675.0L228.0 682.0L221.0 675.0Z" fill="#191919"/>
+<rect x="241.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="675.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="675.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="675.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="675.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="680.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="666.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="680.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="700" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D6</text>
+<text x="40.0" y="700.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Power mode</text>
+<rect x="217.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="695.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="695.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="695.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="695.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="695.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="700.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="686.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="700.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="720" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">DC</text>
+<text x="40.0" y="720.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Picture mode</text>
+<rect x="217.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M228.0 708.0L235.0 715.0L228.0 722.0L221.0 715.0Z" fill="#191919"/>
+<rect x="241.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="715.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="715.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="715.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="715.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="720.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="706.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="720.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="740" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">DF</text>
+<text x="40.0" y="740.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">MCCS version</text>
+<rect x="217.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="735.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="735.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="735.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="735.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="735.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="740.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="726.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="740.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="760" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FD</text>
+<text x="40.0" y="760.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="217.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="755.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="252.0" cy="755.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="265.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="755.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="755.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="324.0" cy="755.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="337.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="348.0" y="760.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="746.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="760.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16.0" y="786.0" font-size="13" text-anchor="start" fill="#191919" font-weight="600">In some lists</text>
+<text x="16" y="808" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AA</text>
+<text x="40.0" y="808.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Screen orientation</text>
+<rect x="217.5" y="794.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="228.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="248.0" y1="803.0" x2="256.0" y2="803.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="265.5" y="794.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="276.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="794.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="320.0" y1="803.0" x2="328.0" y2="803.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="337.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="348.0" y="808.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="794.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<text x="372.0" y="808.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16" y="828" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">62</text>
+<text x="40.0" y="828.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Volume</text>
+<rect x="217.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="228.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="241.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="248.0" y1="823.0" x2="256.0" y2="823.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="265.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="276.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="289.5" y="814.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="300.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="313.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="320.0" y1="823.0" x2="328.0" y2="823.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="337.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="348.0" y="828.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="361.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="372.0" y="828.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="609.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 609.0 275.0)">Dell UP2718Q</text>
+<text x="633.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 633.0 275.0)">Cooler Master GP27U</text>
+<text x="657.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 657.0 275.0)">Dell UP3218K</text>
+<text x="681.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 681.0 275.0)">Dough Spectrum One</text>
+<text x="705.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 705.0 275.0)">KTC M27P20P</text>
+<text x="729.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 729.0 275.0)">LG 28MQ780</text>
+<text x="753.0" y="275.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal" transform="rotate(-90 753.0 275.0)">Samsung Odyssey G5</text>
+<text x="392.0" y="298.0" font-size="13" text-anchor="start" fill="#191919" font-weight="600">In no list</text>
+<text x="392" y="320" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">06</text>
+<text x="416.0" y="320.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Reset picture position and size</text>
+<rect x="593.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="315.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="320.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="306.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="320.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="340" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0B</text>
+<text x="416.0" y="340.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Colour temperature step</text>
+<rect x="593.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="335.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="340.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="326.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="340.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="360" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0C</text>
+<text x="416.0" y="360.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Colour temperature request</text>
+<rect x="593.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="355.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="360.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="346.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="360.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="380" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0E</text>
+<text x="416.0" y="380.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Analogue clock</text>
+<rect x="593.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="375.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="380.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="366.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="380.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="400" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1E</text>
+<text x="416.0" y="400.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Automatic setup</text>
+<rect x="593.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="395.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="400.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="386.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="400.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="420" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">20</text>
+<text x="416.0" y="420.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Horizontal position</text>
+<rect x="593.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="415.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="420.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="406.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="420.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="440" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">30</text>
+<text x="416.0" y="440.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Vertical position</text>
+<rect x="593.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="435.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="440.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="426.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="440.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="460" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3E</text>
+<text x="416.0" y="460.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Analogue clock phase</text>
+<rect x="593.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="455.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="460.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="446.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="460.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="480" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6C</text>
+<text x="416.0" y="480.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Red black level</text>
+<rect x="593.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M604.0 468.0L611.0 475.0L604.0 482.0L597.0 475.0Z" fill="#191919"/>
+<rect x="617.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="475.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="480.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="466.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="480.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="500" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6E</text>
+<text x="416.0" y="500.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Green black level</text>
+<rect x="593.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M604.0 488.0L611.0 495.0L604.0 502.0L597.0 495.0Z" fill="#191919"/>
+<rect x="617.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="495.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="500.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="486.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="500.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="520" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">70</text>
+<text x="416.0" y="520.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Blue black level</text>
+<rect x="593.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M604.0 508.0L611.0 515.0L604.0 522.0L597.0 515.0Z" fill="#191919"/>
+<rect x="617.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="515.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="520.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="506.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="520.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="540" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A8</text>
+<text x="416.0" y="540.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="535.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="540.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="526.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="540.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="560" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B4</text>
+<text x="416.0" y="560.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Source timing mode</text>
+<rect x="593.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="555.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="560.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="546.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="560.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="580" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C0</text>
+<text x="416.0" y="580.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Hours used</text>
+<rect x="593.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M604.0 568.0L611.0 575.0L604.0 582.0L597.0 575.0Z" fill="#191919"/>
+<rect x="617.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="575.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="580.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="566.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="580.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="600" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">CA</text>
+<text x="416.0" y="600.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Menu and button lock</text>
+<rect x="593.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="595.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="600.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="586.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="600.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="620" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">68</text>
+<text x="416.0" y="620.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="615.0" x2="608.0" y2="615.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="615.0" x2="656.0" y2="615.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="615.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="620.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="606.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="620.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="640" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">CC</text>
+<text x="416.0" y="640.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">Menu language</text>
+<rect x="593.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="635.0" x2="608.0" y2="635.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="635.0" x2="656.0" y2="635.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="635.0" x2="680.0" y2="635.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="635.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="640.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="626.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="640.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="660" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">17</text>
+<text x="416.0" y="660.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="655.0" x2="608.0" y2="655.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="655.0" x2="632.0" y2="655.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="655.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="655.0" x2="680.0" y2="655.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="655.0" x2="704.0" y2="655.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="660.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="646.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="660.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="680" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1B</text>
+<text x="416.0" y="680.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="675.0" x2="608.0" y2="675.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="675.0" x2="632.0" y2="675.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="675.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="675.0" x2="680.0" y2="675.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="675.0" x2="704.0" y2="675.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="680.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="666.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="680.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="700" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1D</text>
+<text x="416.0" y="700.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="695.0" x2="608.0" y2="695.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="695.0" x2="632.0" y2="695.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="695.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="695.0" x2="680.0" y2="695.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="695.0" x2="704.0" y2="695.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="700.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="686.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="700.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="720" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">37</text>
+<text x="416.0" y="720.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="715.0" x2="608.0" y2="715.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="715.0" x2="632.0" y2="715.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="715.0" x2="656.0" y2="715.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="715.0" x2="680.0" y2="715.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M700.0 710.0L706.0 720.0H694.0Z" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<rect x="713.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="720.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="706.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="720.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="740" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5F</text>
+<text x="416.0" y="740.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="735.0" x2="608.0" y2="735.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="735.0" x2="632.0" y2="735.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="735.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="735.0" x2="680.0" y2="735.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="735.0" x2="704.0" y2="735.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="740.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="726.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="740.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="760" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">7B</text>
+<text x="416.0" y="760.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">no standard name</text>
+<rect x="593.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="755.0" x2="608.0" y2="755.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="755.0" x2="632.0" y2="755.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="755.0" x2="656.0" y2="755.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="755.0" x2="680.0" y2="755.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M700.0 750.0L706.0 760.0H694.0Z" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<rect x="713.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="760.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="746.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="760.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392.0" y="786.0" font-size="13" text-anchor="start" fill="#191919" font-weight="600">The maker's own: E0 and up</text>
+<text x="392" y="808" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E3</text>
+<text x="416.0" y="808.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="803.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="808.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="794.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="808.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="828" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FA</text>
+<text x="416.0" y="828.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="823.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="828.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="814.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="828.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="848" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">FF</text>
+<text x="416.0" y="848.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="604.0" cy="843.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="628.0" cy="843.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="641.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="843.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="843.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="700.0" cy="843.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="713.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="848.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="834.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="848.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="868" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E0</text>
+<text x="416.0" y="868.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="854.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M604.0 856.0L611.0 863.0L604.0 870.0L597.0 863.0Z" fill="#191919"/>
+<rect x="617.5" y="854.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="863.0" x2="632.0" y2="863.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="854.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="863.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="854.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="863.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="854.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="863.0" x2="704.0" y2="863.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="854.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="868.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="854.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="868.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="888" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E1</text>
+<text x="416.0" y="888.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="874.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="604.0" cy="883.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="874.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="883.0" x2="632.0" y2="883.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="874.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="883.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="874.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="883.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="874.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="883.0" x2="704.0" y2="883.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="874.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="888.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="874.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="888.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="908" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E2</text>
+<text x="416.0" y="908.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="894.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M604.0 896.0L611.0 903.0L604.0 910.0L597.0 903.0Z" fill="#191919"/>
+<rect x="617.5" y="894.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="903.0" x2="632.0" y2="903.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="894.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="903.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="894.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="903.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="894.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="903.0" x2="704.0" y2="903.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="894.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="908.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="894.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="908.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="928" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E4</text>
+<text x="416.0" y="928.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="914.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M604.0 916.0L611.0 923.0L604.0 930.0L597.0 923.0Z" fill="#191919"/>
+<rect x="617.5" y="914.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="923.0" x2="632.0" y2="923.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="914.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="923.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="914.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="923.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="914.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="923.0" x2="704.0" y2="923.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="914.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="928.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="914.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="928.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="948" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E5</text>
+<text x="416.0" y="948.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="934.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="604.0" cy="943.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="934.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="943.0" x2="632.0" y2="943.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="934.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="943.0" x2="656.0" y2="943.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="934.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="943.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="934.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="943.0" x2="704.0" y2="943.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="934.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="948.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="934.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="948.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="968" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E7</text>
+<text x="416.0" y="968.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="954.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="604.0" cy="963.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="954.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="963.0" x2="632.0" y2="963.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="954.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="963.0" x2="656.0" y2="963.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="954.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="963.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="954.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="963.0" x2="704.0" y2="963.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="954.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="968.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="954.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="968.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="988" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E8</text>
+<text x="416.0" y="988.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="974.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="604.0" cy="983.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="974.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="983.0" x2="632.0" y2="983.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="974.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="983.0" x2="656.0" y2="983.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="974.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="983.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="974.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="983.0" x2="704.0" y2="983.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="974.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="988.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="974.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="988.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1008" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E9</text>
+<text x="416.0" y="1008.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="994.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M604.0 996.0L611.0 1003.0L604.0 1010.0L597.0 1003.0Z" fill="#191919"/>
+<rect x="617.5" y="994.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1003.0" x2="632.0" y2="1003.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="994.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="1003.0" x2="656.0" y2="1003.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="994.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="676.0" cy="1003.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="994.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1003.0" x2="704.0" y2="1003.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="994.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1008.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="994.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1008.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1028" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">F0</text>
+<text x="416.0" y="1028.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1014.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M604.0 1016.0L611.0 1023.0L604.0 1030.0L597.0 1023.0Z" fill="#191919"/>
+<rect x="617.5" y="1014.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1023.0" x2="632.0" y2="1023.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1014.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="1023.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="1014.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="1023.0" x2="680.0" y2="1023.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="1014.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1023.0" x2="704.0" y2="1023.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1014.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1028.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1014.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1028.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1048" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">F1</text>
+<text x="416.0" y="1048.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1034.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="604.0" cy="1043.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="1034.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1043.0" x2="632.0" y2="1043.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1034.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="1043.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="1034.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="1043.0" x2="680.0" y2="1043.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="1034.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1043.0" x2="704.0" y2="1043.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1034.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1048.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1034.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1048.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1068" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">F2</text>
+<text x="416.0" y="1068.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1054.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="604.0" cy="1063.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="617.5" y="1054.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1063.0" x2="632.0" y2="1063.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1054.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<circle cx="652.0" cy="1063.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="1054.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="1063.0" x2="680.0" y2="1063.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="1054.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1063.0" x2="704.0" y2="1063.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1054.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1068.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1054.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1068.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1088" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">F4</text>
+<text x="416.0" y="1088.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M604.0 1078.0L610.0 1088.0H598.0Z" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<rect x="617.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1083.0" x2="632.0" y2="1083.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="1083.0" x2="656.0" y2="1083.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="1083.0" x2="680.0" y2="1083.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<path d="M700.0 1078.0L706.0 1088.0H694.0Z" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<rect x="713.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1088.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1074.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1088.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1108" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E6</text>
+<text x="416.0" y="1108.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="1103.0" x2="608.0" y2="1103.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1103.0" x2="632.0" y2="1103.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="1103.0" x2="656.0" y2="1103.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="1103.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1103.0" x2="704.0" y2="1103.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1108.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1094.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1108.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1128" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">EA</text>
+<text x="416.0" y="1128.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1114.5" width="21.0" height="17.0" fill="#cfe2fb" stroke="#33618f"/>
+<path d="M604.0 1116.0L611.0 1123.0L604.0 1130.0L597.0 1123.0Z" fill="#191919"/>
+<rect x="617.5" y="1114.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1123.0" x2="632.0" y2="1123.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1114.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="1123.0" x2="656.0" y2="1123.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="1114.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="1123.0" x2="680.0" y2="1123.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="1114.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1123.0" x2="704.0" y2="1123.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1114.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1128.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1114.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1128.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1148" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">EB</text>
+<text x="416.0" y="1148.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="1143.0" x2="608.0" y2="1143.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1143.0" x2="632.0" y2="1143.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="652.0" cy="1143.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="665.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="672.0" y1="1143.0" x2="680.0" y2="1143.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="689.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1143.0" x2="704.0" y2="1143.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1148.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1134.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1148.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="392" y="1168" font-size="13" fill="#191919" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ED</text>
+<text x="416.0" y="1168.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">maker's own</text>
+<rect x="593.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="600.0" y1="1163.0" x2="608.0" y2="1163.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="617.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="624.0" y1="1163.0" x2="632.0" y2="1163.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="641.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="648.0" y1="1163.0" x2="656.0" y2="1163.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="665.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<circle cx="676.0" cy="1163.0" r="4.5" fill="#257de0" stroke="#191919" stroke-width="1"/>
+<rect x="689.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<line x1="696.0" y1="1163.0" x2="704.0" y2="1163.0" stroke="#767676" stroke-width="1.5"/>
+<rect x="713.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="724.0" y="1168.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<rect x="737.5" y="1154.5" width="21.0" height="17.0" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="748.0" y="1168.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">?</text>
+<text x="16.0" y="1195.0" font-size="13" text-anchor="start" fill="#191919" font-weight="600">Nothing here says that a code is safe to try, or that it means the same on two monitors.</text>
+<text x="16.0" y="1212.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">What each code does on a monitor, and which ones do harm, is on that monitor's page.</text>
+</svg>

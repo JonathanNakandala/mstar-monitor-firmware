@@ -1,0 +1,23 @@
+# KTC/GP27U menu walk (the walk's timing: settle 9000, idle 6000, hold 4000, gap 6000): a marker while each key is held, one after
+plug
+wait 9000
+wait 6000
+mark idle
+press raw_02
+wait 4000
+mark raw_02_held
+release
+wait 6000
+mark raw_02_after
+press raw_04
+wait 4000
+mark raw_04_held
+release
+wait 6000
+mark raw_04_after
+press raw_08
+wait 4000
+mark raw_08_held
+release
+wait 6000
+mark raw_08_after

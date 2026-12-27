@@ -1,0 +1,32 @@
+{"scenario": "ddc-new-codes-stock-codes", "description": "Stock codes with the patch: every reply and effect must be the stock one."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0112"}
+{"op": "ddc", "payload": "0114"}
+{"op": "ddc", "payload": "0160"}
+{"op": "ddc", "payload": "01d6"}
+{"op": "ddc", "payload": "01dc"}
+{"op": "ddc", "payload": "01df"}
+{"op": "ddc", "payload": "01e4"}
+{"op": "ddc", "payload": "01ea"}
+{"op": "ddc", "payload": "01f2"}
+{"op": "ddc", "payload": "01c9"}
+{"op": "ddc", "payload": "01ca"}
+{"op": "ddc", "payload": "0104"}
+{"op": "ddc", "payload": "0103"}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "f30000"}
+{"op": "ddc", "payload": "07"}
+{"op": "ddc", "payload": "03100032", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0312002d", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "03030001", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "03ef0001", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0112"}
+{"op": "state"}

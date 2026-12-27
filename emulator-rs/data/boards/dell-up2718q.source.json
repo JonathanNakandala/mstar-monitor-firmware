@@ -1,0 +1,54 @@
+{
+ "schema": "emu.source-map/1",
+ "board": "dell-up2718q",
+ "notes": "The only board whose receiver block is located to register level (section 3.1). Events are the existing events of dell-up2718q.json; the plug event attaches the fixed 4K60 rows.",
+ "ports": {
+  "dp0": {
+   "class": "dp",
+   "label": "DP",
+   "rx": 0,
+   "capture_base": "0xA0260400",
+   "status": "located",
+   "cable": { "events": ["cable_unplug_dp0", "cable_plug_dp0"] },
+   "lock": { "events": ["lane_lock_lost_dp0", "lane_lock_regained_dp0"] },
+   "source": {
+    "events": [
+     "source_plug_dp1",
+     "source_unplug_dp1"
+    ],
+    "fixed_timing": "cta:97",
+    "rows": "dp_msa"
+   },
+   "reads": "firmware port 5, receiver 0x212da5(0x2114d8(5)) = 0 [C: run]; rows of emu-source dp_rows_on at receiver 0 and capture bank 0xA0260400. The firmware names this input DP (port handle 5, port record 0, DDC 60 value 0x0F, EDID SRAM blocks 0x10/0x11, HPD write at 0x11ad bit 4); that the silkscreened full-size socket is wired to it is [I]."
+  },
+  "dp1": {
+   "class": "dp",
+   "label": "mDP",
+   "rx": 1,
+   "capture_base": "0xA0260800",
+   "status": "located",
+   "cable": { "events": ["cable_unplug_dp1", "cable_plug_dp1"] },
+   "lock": { "events": ["lane_lock_lost_dp1", "lane_lock_regained_dp1"] },
+   "source": { "events": ["source_plug_dp1", "source_unplug_dp1"], "fixed_timing": "cta:97", "rows": "dp_msa" },
+   "reads": "The firmware names this input mDP (port handle 6, port record 1, DDC 60 value 0x10, EDID SRAM blocks 0x14/0x15, DPCD window 0x2900, HPD write at 0x12ad bit 4) [C]; that the silkscreened Mini DisplayPort socket is wired to it is [I].; report (cable detect 0x21749e, dp_lanes_trained 0x2168aa, video-valid poller 0x213f74); inputsignal.rs rows"
+  },
+  "hdmi1": {
+   "class": "hdmi",
+   "label": "HDMI 1",
+   "rx": 0,
+   "capture_base": "0xA0261400",
+   "status": "located",
+   "source": { "events": ["source_plug_dp1", "source_unplug_dp1"], "rows": "hdmi", "attach": "lock" },
+   "reads": "hdmi_input_spec.json ports; A source here locks the firmware (UI 0x10, port record state 4) through the rows `hdmi_rows` computes plus the armed latch bits as level rows (the event word 0x170264 reads 0x8888 on every read, the capture h total and h period registers carry the timing); no EEPROM input selection is needed, the window scan reaches the port"
+  },
+  "hdmi2": {
+   "class": "hdmi",
+   "label": "HDMI 2",
+   "rx": 1,
+   "capture_base": "0xA0261800",
+   "status": "located",
+   "source": { "events": ["source_plug_dp1", "source_unplug_dp1"], "rows": "hdmi", "attach": "lock" },
+   "reads": "hdmi_input_spec.json ports; A source here locks the firmware (UI 0x10, port record state 4) through the rows `hdmi_rows` computes plus the armed latch bits as level rows (the event word 0x170264 reads 0x8888 on every read, the capture h total and h period registers carry the timing); no EEPROM input selection is needed, the window scan reaches the port"
+  }
+ }
+}

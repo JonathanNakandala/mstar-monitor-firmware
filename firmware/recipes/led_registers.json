@@ -1,0 +1,4 @@
+{
+  "0xa0202010": {"access":"rw","phase":"app","assumed_zero":true},
+  "0xa020237c": {"access":"rw","phase":"app","assumed_zero":true}
+}

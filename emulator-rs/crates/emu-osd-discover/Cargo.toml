@@ -1,0 +1,26 @@
+[package]
+name = "emu-osd-discover"
+description = "OSD map discovery: static candidates, a key-walk probe and a candidate emu.osd.map/1 with per-field evidence grades, for images that have no hand-made map"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "osd-discover"
+path = "src/main.rs"
+
+[dependencies]
+emu-core.workspace = true
+emu-aeon-decode.workspace = true
+emu-aeon-exec.workspace = true
+emu-machine.workspace = true
+emu-keys = { path = "../emu-keys" }
+emu-osd = { path = "../emu-osd" }
+hw-census = { path = "../hw-census" }
+mstar-image.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

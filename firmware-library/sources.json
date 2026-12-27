@@ -1,0 +1,24 @@
+{
+ "schema": "mstarfw.library-sources/1",
+ "_doc": "Settings of `mstarfw library scan`. `roots`: folders or files read when you name none. `excluded`: never read. `rules`: facts about files by path; the first rule that sets a fact wins. Paths are from the top of the repository, and * also matches /.",
+ "roots": [
+  "firmware-library"
+ ],
+ "excluded": [
+  {
+   "path": "firmware-library/private",
+   "reason": "your own notes and backups, never read"
+  }
+ ],
+ "groups": [],
+ "rules": [
+  {
+   "glob": "firmware-library/UP2718Q-full-*.bin",
+   "vendor": "Dell",
+   "model": "UP2718Q",
+   "obtained": "own-device-read",
+   "source": "read from your own monitor",
+   "sensitive": "holds this monitor's calibration, serial number and keys: never share it, nor its checksum"
+  }
+ ]
+}

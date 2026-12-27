@@ -1,0 +1,92 @@
+{"scenario": "menu_and_ddc", "description": "Input selection by the menu and by Set VCP 0x60 leaves the same choice and window source; Get 0x60 reports the active input from ports 0 to 3.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "snapshot", "name": "s0"}
+{"op": "ddc", "payload": "0160", "port": 0}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "start, port 0"}
+{"op": "ddc", "payload": "0160", "port": 1}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "start, port 1"}
+{"op": "ddc", "payload": "0160", "port": 2}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "start, port 2"}
+{"op": "ddc", "payload": "0160", "port": 3}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "start, port 3"}
+{"op": "restore", "name": "s0"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "up", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 30000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "01", "name": "menu 0xf: choice"}
+{"op": "mem", "address": 5171382, "length": 6}
+{"expect": "result", "path": "hex", "equals": "000000000000", "name": "menu 0xf: layout and sources"}
+{"op": "restore", "name": "s0"}
+{"op": "ddc", "payload": "0360000f", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "01", "name": "ddc 0xf: choice"}
+{"op": "mem", "address": 5171382, "length": 6}
+{"expect": "result", "path": "hex", "equals": "000000000000", "name": "ddc 0xf: layout and sources"}
+{"op": "ddc", "payload": "0160", "port": 0}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f0fda", "name": "set 0xf, port 0"}
+{"op": "ddc", "payload": "0160", "port": 1}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f0fda", "name": "set 0xf, port 1"}
+{"op": "ddc", "payload": "0160", "port": 2}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f0fda", "name": "set 0xf, port 2"}
+{"op": "ddc", "payload": "0160", "port": 3}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f0fda", "name": "set 0xf, port 3"}
+{"op": "restore", "name": "s0"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 30000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "03", "name": "menu 0x11: choice"}
+{"op": "mem", "address": 5171382, "length": 6}
+{"expect": "result", "path": "hex", "equals": "000002000000", "name": "menu 0x11: layout and sources"}
+{"op": "restore", "name": "s0"}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "03", "name": "ddc 0x11: choice"}
+{"op": "mem", "address": 5171382, "length": 6}
+{"expect": "result", "path": "hex", "equals": "000002000000", "name": "ddc 0x11: layout and sources"}
+{"op": "ddc", "payload": "0160", "port": 0}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "set 0x11, port 0"}
+{"op": "ddc", "payload": "0160", "port": 1}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "set 0x11, port 1"}
+{"op": "ddc", "payload": "0160", "port": 2}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "set 0x11, port 2"}
+{"op": "ddc", "payload": "0160", "port": 3}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "set 0x11, port 3"}
+{"op": "restore", "name": "s0"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 30000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "04", "name": "menu 0x12: choice"}
+{"op": "mem", "address": 5171382, "length": 6}
+{"expect": "result", "path": "hex", "equals": "000003000000", "name": "menu 0x12: layout and sources"}
+{"op": "restore", "name": "s0"}
+{"op": "ddc", "payload": "03600012", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171364, "length": 1}
+{"expect": "result", "path": "hex", "equals": "04", "name": "ddc 0x12: choice"}
+{"op": "mem", "address": 5171382, "length": 6}
+{"expect": "result", "path": "hex", "equals": "000003000000", "name": "ddc 0x12: layout and sources"}
+{"op": "ddc", "payload": "0160", "port": 0}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f12c7", "name": "set 0x12, port 0"}
+{"op": "ddc", "payload": "0160", "port": 1}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f12c7", "name": "set 0x12, port 1"}
+{"op": "ddc", "payload": "0160", "port": 2}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f12c7", "name": "set 0x12, port 2"}
+{"op": "ddc", "payload": "0160", "port": 3}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f12c7", "name": "set 0x12, port 3"}

@@ -1,0 +1,22 @@
+[package]
+name = "emu-devices"
+description = "One module per device: UART, timers, DDC, flash, EEPROM, signal model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-core.workspace = true
+emu-bus.workspace = true
+mstar-checksums.workspace = true
+# Parses the HDMI/input spec JSON at load time: the spec is the one source of the scenario register tables.
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+emu-testkit.workspace = true

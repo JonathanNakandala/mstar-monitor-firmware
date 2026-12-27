@@ -1,0 +1,18 @@
+{
+  "schema": "mstarfw.family/1",
+  "id": "dell-up2718q",
+  "name": "Dell UP2718Q",
+  "soc": "MST9U4",
+  "evidence": "read from the image; chip identity from the live ISP read [C]",
+  "detect": {"descriptor_at": "0x10000", "table_at": "0x32080", "signature_family": "ecdsa-p521-132"},
+  "layout_policy": "dell-up2718q.json",
+  "field_table": "dell-up2718q",
+  "trust_map": "dell-up2718q",
+  "signature": {"family": "ecdsa-p521-132", "checked_by": "vendor-updater", "policy": "carry-stale"},
+  "chip": {"jedec": "c22018", "flash_bytes": 16777216, "source": "live read [C]"},
+  "transport": "hid-bridge-dell",
+  "image_kind": "full-dump or update-package (image + 0x260 trailer)",
+  "second_slot": "dell-desc+0x18",
+  "levels_allowed": ["L0", "L1", "L2", "L3", "L4", "L5"],
+  "levels_note": "an upper bound, not a statement of evidence; each level still needs its ledger records"
+}

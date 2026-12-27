@@ -1,0 +1,589 @@
+{
+ "spec_version": "1.0.0",
+ "firmware": {
+  "image": "Dell UP2718Q application (label = run-time - 0x3800)",
+  "soc": "MStar MST9U4 (AEON R2) + 8051 PM",
+  "scope_exclusions": "HDCP keys and blobs, Secure R2 (0109): not read"
+ },
+ "addressing": {
+  "riu_base": "0xA0000000",
+  "handle_to_byte": "0xA0000000 + 2*h - (h & 1)",
+  "gpio_helper": "label 0x23ed6b (run-time 0x24256b) riu_update_bits_u8_locked(handle, set, mask): takes the RIU lock byte 0xA0203034, read-modify-writes one byte, releases the lock",
+  "pointer": "RIU base pointer is RAM 0x46a4f4 (the code reads 0x848(ptr), 0x858(ptr) directly)"
+ },
+ "scope_note": "The firmware never addresses the USB5734 hub chip (no register, no I2C address, no control transfer). What it touches is five GPIO pins around the hub and the host-detect inputs. Hub-internal registers are listed under off_firmware_registers for a hub device model only.",
+ "registers": [
+  {
+   "id": "gpio.in_424",
+   "handle": "0x424",
+   "byte": "0xA0000848",
+   "width_bits": 8,
+   "access": "R",
+   "tag": "C",
+   "readers": [
+    "0x278c2d usb_detect_sample",
+    "0x278e7b",
+    "0x283e0f item state rows 0xce/0x104",
+    "PM 0x6fba",
+    "0x244cd3 EEPROM bus-free check"
+   ],
+   "summary": "GPIO input level. Bits 0 and 1 are the upstream host-detect inputs (set = host present, code meaning [C], electrical polarity [U]). Bits 4 and 5 are the EEPROM I2C clock and data lines read by the bit-banged EEPROM driver.",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "host_a_detect",
+     "tag": "C"
+    },
+    {
+     "bits": "1",
+     "name": "host_b_detect",
+     "tag": "C"
+    },
+    {
+     "bits": "4",
+     "name": "eeprom_scl_in",
+     "tag": "C"
+    },
+    {
+     "bits": "5",
+     "name": "eeprom_sda_in",
+     "tag": "C"
+    }
+   ],
+   "observed": "read 4,229 times in the existing boot + 2,000 ticks + 4 menu presses, always 0 (no EEPROM model, no host). emulator GpioI2c owns this byte when an EEPROM is attached and returns only bits 4 and 5, so bits 0 and 1 are never set there.",
+   "expected_values": {
+    "no_device_eeprom_idle": "0x30",
+    "host_a": "0x31",
+    "host_b": "0x32",
+    "both": "0x33"
+   }
+  },
+  {
+   "id": "gpio.out_42c",
+   "handle": "0x42c",
+   "byte": "0xA0000858",
+   "width_bits": 8,
+   "access": "RW (read-modify-write by the helper; 0x278dd8/0x278d35 also read it directly)",
+   "tag": "C",
+   "writers": [
+    "AP 0x278c86 bits 5,2",
+    "AP 0x278d35/0x278dd8 bits 1,7,4",
+    "AP 0x278e7b bit 4",
+    "PM 0x6fba bits 5,2,7",
+    "AP EEPROM write-protect code bit 0 (and bit 3)"
+   ],
+   "summary": "GPIO output latch of the hub pins. Written together with a clear of the matching bit in 0x42e (output enable, 0 = drive).",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "eeprom_wp_or_other",
+     "tag": "I",
+     "meaning": "factory item 'EEPROMWP' path; not a hub pin"
+    },
+    {
+     "bits": "1",
+     "name": "upstream_port_select",
+     "tag": "C",
+     "meaning": "1 = port A (detect bit 0), 0 = port B (detect bit 1). Read back by the route code to decide whether to pulse bit 7."
+    },
+    {
+     "bits": "2",
+     "name": "hub_power_b",
+     "tag": "C",
+     "meaning": "driven low in power state 2 and high otherwise (0x278c86); which pin it feeds is [U]"
+    },
+    {
+     "bits": "4",
+     "name": "upstream_switch_disable",
+     "tag": "C",
+     "meaning": "0 when a host is routed, 1 when no host (or the shown input is assigned to neither port). Active-low enable is [I]."
+    },
+    {
+     "bits": "5",
+     "name": "hub_power_a",
+     "tag": "C",
+     "meaning": "as bit 2"
+    },
+    {
+     "bits": "7",
+     "name": "hub_reset_or_vbus_det_pulse",
+     "tag": "C",
+     "meaning": "driven low, delay(15), driven high when bit 1 changes (and by PM 0x6fba after power-on). Reset versus VBUS_DET is [I]."
+    }
+   ],
+   "observed": "after the stock boot to the main loop + 2,000 ticks the latch holds 0x35 (bits 0,2,4,5) and 0x42e holds 0x0",
+   "expected_values": {
+    "no_host_power_on": "0x35 (bit4=1, bits 2/5=1, bit1 unchanged)",
+    "host_a": "bit1=1, bit4=0",
+    "host_b": "bit1=0, bit4=0",
+    "power_state_2": "bits 5 and 2 = 0"
+   }
+  },
+  {
+   "id": "gpio.oen_42e",
+   "handle": "0x42e",
+   "byte": "0xA000085C",
+   "width_bits": 8,
+   "access": "W (read by the helper)",
+   "tag": "C",
+   "summary": "Output enable, 0 = drive. The code clears the same mask it just wrote in 0x42c every time; the stub left every bit set at power-on. Observed 0x00 after boot."
+  },
+  {
+   "id": "riu.lock_203034",
+   "handle": "0x101a1a",
+   "byte": "0xA0203034",
+   "width_bits": 8,
+   "access": "RW",
+   "tag": "C",
+   "summary": "Hardware semaphore around every GPIO read-modify-write: write 1, poll until it reads 1, do the access, write 0 (0x24256b). 1,824 write+read pairs in one PIP apply. A latch that reads back the written value is enough; a model that returns 0 forever hangs at 0x2425ce."
+  },
+  {
+   "id": "ram.timer_delay_46bb76",
+   "handle": "-",
+   "byte": "RAM 0x46bb76/0x46bb78",
+   "width_bits": 16,
+   "access": "RW",
+   "tag": "C",
+   "summary": "The delay at label 0x242265 (run-time 0x245a65) stores the count in RAM 0x46bb76 and the busy byte 0x46bb78 = 1, then spins until the timer interrupt clears the byte (loop at 0x245a7a). It is a timer-ISR delay, not a calibrated loop."
+  }
+ ],
+ "off_firmware_registers": [
+  {
+   "id": "hub.usb2_vidpid_3000",
+   "address": "0x3000..0x3003",
+   "access": "USB control read 0xC1/0x04 (AN1997)",
+   "tag": "I",
+   "expected": "24 04 34 27",
+   "note": "not served by this firmware; for a hub model only"
+  },
+  {
+   "id": "hub.revision_0800",
+   "address": "0x0800",
+   "tag": "C (datasheet)",
+   "expected": "A0, A1 or B0"
+  },
+  {
+   "id": "hub.hfc_vidpid_42d6",
+   "address": "0x42d6..0x42d9",
+   "tag": "I",
+   "expected": "24 04 4c 27"
+  },
+  {
+   "id": "hub.smbus_slave_2d",
+   "address": "I2C 0x2D",
+   "tag": "C (datasheet) / I (not served here)",
+   "note": "excluded while the I2C bridge mode is active; do not scan"
+  }
+ ],
+ "state_vars": [
+  {
+   "id": "usb_cache",
+   "address": "0x46bb3e",
+   "size": 1,
+   "tag": "C",
+   "meaning": "result of the last route: 0 none, 1 port A, 2 port B"
+  },
+  {
+   "id": "usb_detect_sample",
+   "address": "0x46bb3f",
+   "size": 1,
+   "tag": "C",
+   "meaning": "bit 0 and bit 1 copies of the detect inputs (0x278c2d)"
+  },
+  {
+   "id": "usb_host_state",
+   "address": "0x46bb40",
+   "size": 1,
+   "tag": "C/U",
+   "meaning": "set to 1, 2 or 3 by the poll on connect/disconnect transitions; consumer not decoded"
+  },
+  {
+   "id": "usb_boot_flag",
+   "address": "0x46bb41",
+   "size": 1,
+   "tag": "C",
+   "meaning": "set by 0x240cc8; makes the poll route once after boot"
+  },
+  {
+   "id": "usb_follows_sub",
+   "address": "0x46e0e1",
+   "size": 1,
+   "tag": "C",
+   "meaning": "1 = USB follows the sub window input; toggled by 0x278bd9, cleared whenever PIP/PBP is off"
+  },
+  {
+   "id": "power_state",
+   "address": "0x46bae0",
+   "size": 4,
+   "tag": "C",
+   "meaning": "AP power state; 2 turns bits 5,2 off (0x278c86). Value 0 at the booted main loop."
+  },
+  {
+   "id": "power_gpio_latch",
+   "address": "0x3e6747",
+   "size": 1,
+   "tag": "C",
+   "meaning": "remembers that the power pins were driven, so 0x278c86 only acts on a change; 1 after boot"
+  },
+  {
+   "id": "S+0xce9",
+   "address": "S+0xce9",
+   "size": 1,
+   "tag": "C",
+   "meaning": "input assigned to port A (0 DP, 1 mDP, 2 HDMI 1, 3 HDMI 2); factory default 0"
+  },
+  {
+   "id": "S+0xcea",
+   "address": "S+0xcea",
+   "size": 1,
+   "tag": "C",
+   "meaning": "input assigned to port B; factory default 2"
+  },
+  {
+   "id": "S+0xc3f.bit3",
+   "address": "S+0xc3f",
+   "size": 1,
+   "tag": "C",
+   "meaning": "USB during Standby; feeds the PM flag word bit 1 (copy to PM XDATA 0x5560 not traced)"
+  },
+  {
+   "id": "pm.xdata_5535",
+   "address": "PM XDATA 0x5535",
+   "tag": "C",
+   "meaning": "PM power mode: 0 running (0x6fba does nothing), 1 standby (conditional power), 2 off (force bits 5,2 off)"
+  },
+  {
+   "id": "pm.xdata_5560",
+   "address": "PM XDATA 0x5560",
+   "tag": "C/I",
+   "meaning": "bit 1 = keep hub power in standby with no host"
+  }
+ ],
+ "sequences": [
+  {
+   "id": "SEQ-route",
+   "fn": "0x278e7b usb_upstream_route",
+   "tag": "C",
+   "steps": [
+    "read detect (0x848): bit0 A, bit1 B",
+    "none -> set bit4 (0x42c) and clear 0x42e bit4; cache=0; nothing else",
+    "A only -> 0x278dd8; B only -> 0x278d35",
+    "both -> look at the main input S+0xc58 (S+0xc59 when 0x46e0e1==1 and PIP/PBP on): == S+0xce9 -> A; == S+0xcea -> B; else behave as none",
+    "0x278dd8 (A): return if cache==1; cache=1; if 0x42c bit1 already set only clear bit4; else set bit1, pulse bit7 low, delay(15), bit7 high, then clear bit4",
+    "0x278d35 (B): mirror image, cache=2, clears bit1"
+   ]
+  },
+  {
+   "id": "SEQ-poll",
+   "fn": "0x278f3e usb_upstream_poll (main loop)",
+   "tag": "C",
+   "steps": [
+    "first pass after boot (0x46bb41) or whenever the sampled detect byte changes: sample (0x278c2d), update 0x46bb40, call the route, then send UI event 0x18 when a window source test passes"
+   ]
+  },
+  {
+   "id": "SEQ-power",
+   "fn": "0x278c86 update_power_gpio",
+   "tag": "C",
+   "steps": [
+    "state 2 and latch!=0 -> drive bits 5,2 low, latch=0",
+    "state !=2 and latch==0 -> drive bits 5,2 high, latch=1"
+   ]
+  },
+  {
+   "id": "SEQ-select-toggle",
+   "fn": "0x278bd9 usb_select_toggle / 0x279079",
+   "tag": "C",
+   "steps": [
+    "only when PIP/PBP on (S+0xc56 != 0) and both detect bits set: flip 0x46e0e1, return 1",
+    "0x279079 then reroutes through 0x278e7b; otherwise returns 0 and nothing changes"
+   ]
+  },
+  {
+   "id": "SEQ-standby-PM",
+   "fn": "PM 0x6fba",
+   "tag": "C code, I meaning",
+   "steps": [
+    "mode 1: host on 0x424 bits 0/1 -> bits 5,2 on and bit7 pulse; no host -> keep only if 5560 bit1",
+    "mode 2: bits 5,2 off; mode 0: nothing"
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "usb_no_device",
+   "status": "proposed",
+   "description": "No upstream host (boot default).",
+   "precondition": "detect=0, PIP off",
+   "sets": [
+    {
+     "reg": "gpio.in_424",
+     "value": "0x00 | eeprom bits"
+    }
+   ],
+   "expected_ui": "USB Selection rows and USB Select Switch greyed or no effect; nothing visible",
+   "expected_records": "0x42c bit4=1, cache 0, no bit7 pulse; already true in the existing boot (route runs at boot, label 0x278e7b executed)",
+   "tag": "C",
+   "emulated_expect": {
+    "bit1": 0,
+    "bit4": 1,
+    "pulse_on_bit7": false,
+    "cache_0x46bb3e": 0
+   }
+  },
+  {
+   "id": "usb_host_A_only",
+   "status": "proposed",
+   "description": "Host on port A only.",
+   "sets": [
+    {
+     "reg": "gpio.in_424",
+     "value": "bit0=1"
+    }
+   ],
+   "expected_records": "bit1=1, bit4=0, bit7 low for delay(15) then high, cache 1",
+   "tag": "C (code run)",
+   "emulated_expect": {
+    "bit1": 1,
+    "bit4": 0,
+    "pulse_on_bit7": true,
+    "cache_0x46bb3e": 1
+   }
+  },
+  {
+   "id": "usb_host_B_only",
+   "status": "proposed",
+   "description": "Host on port B only (from a latch where bit1 was 1 a pulse occurs; row route_B_after_A).",
+   "sets": [
+    {
+     "reg": "gpio.in_424",
+     "value": "bit1=1"
+    }
+   ],
+   "expected_records": "bit1=0, bit4=0, cache 2, pulse only if bit1 was 1 before",
+   "tag": "C (code run)",
+   "emulated_expect": {
+    "bit1": 0,
+    "bit4": 0,
+    "pulse_on_bit7": false,
+    "cache_0x46bb3e": 2
+   }
+  },
+  {
+   "id": "usb_both_hosts_input_on_B",
+   "status": "proposed",
+   "description": "Two hosts, shown input (HDMI 1 = 2) assigned to port B.",
+   "sets": [
+    {
+     "reg": "gpio.in_424",
+     "value": "0x03"
+    },
+    {
+     "reg": "S+0xc58",
+     "value": "2"
+    }
+   ],
+   "expected_records": "bit1=0, bit4=0, cache 2",
+   "tag": "C (code run)",
+   "emulated_expect": {
+    "bit1": 0,
+    "bit4": 0,
+    "pulse_on_bit7": false,
+    "cache_0x46bb3e": 2
+   }
+  },
+  {
+   "id": "usb_both_hosts_input_unassigned",
+   "status": "proposed",
+   "description": "Two hosts, shown input assigned to neither port.",
+   "sets": [
+    {
+     "reg": "gpio.in_424",
+     "value": "0x03"
+    },
+    {
+     "reg": "S+0xc58",
+     "value": "1"
+    }
+   ],
+   "expected_records": "bit4=1 (no host connected, [I]), cache 0, bit1 unchanged",
+   "tag": "C code, I hardware meaning",
+   "emulated_expect": {
+    "bit1": 0,
+    "bit4": 1,
+    "pulse_on_bit7": false,
+    "cache_0x46bb3e": 0
+   }
+  },
+  {
+   "id": "usb_pbp_follows_main",
+   "status": "proposed",
+   "description": "PBP, two hosts, 0x46e0e1=0.",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "2"
+    },
+    {
+     "reg": "gpio.in_424",
+     "value": "0x03"
+    }
+   ],
+   "expected_records": "uses S+0xc58 -> port A in the run",
+   "tag": "C (code run)",
+   "emulated_expect": {
+    "bit1": 1,
+    "bit4": 0,
+    "pulse_on_bit7": true,
+    "cache_0x46bb3e": 1
+   }
+  },
+  {
+   "id": "usb_select_switch_sub_window",
+   "status": "proposed",
+   "description": "PBP, two hosts, after USB Select Switch (0x46e0e1=1): the sub input S+0xc59 decides.",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "2"
+    },
+    {
+     "reg": "ram.0x46e0e1",
+     "value": "1"
+    }
+   ],
+   "expected_records": "uses S+0xc59 (2 -> port B in the run): bit1=0, cache 2",
+   "tag": "C (code run)",
+   "emulated_expect": {
+    "bit1": 0,
+    "bit4": 0,
+    "pulse_on_bit7": false,
+    "cache_0x46bb3e": 2
+   }
+  },
+  {
+   "id": "usb_select_switch_toggle_pbp_both",
+   "status": "proposed",
+   "description": "OSD row 0xce / DDC E7=FF00: toggle",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "2"
+    },
+    {
+     "reg": "gpio.in_424",
+     "value": "0x03"
+    }
+   ],
+   "expected_records": "0x278bd9 returns 1 and 0x46e0e1 becomes 1 (probe run); 0x279079 then routes: 0x42c bit1 follows the sub input",
+   "expected_ui": "row 0xce enabled only with PIP/PBP on and both detect bits (0x283e0f)",
+   "tag": "C (run)"
+  },
+  {
+   "id": "usb_select_switch_toggle_pip_off",
+   "status": "proposed",
+   "description": "same, PIP off or one host",
+   "expected_records": "returns 0, nothing changes (probe run, three variants)",
+   "expected_ui": "row greyed (item state 2)",
+   "tag": "C (run)"
+  },
+  {
+   "id": "usb_hotplug_A_to_none",
+   "status": "proposed",
+   "description": "Host A cable pulled while routed to A",
+   "sets": [
+    {
+     "reg": "gpio.in_424",
+     "value": "0x01 then 0x00"
+    }
+   ],
+   "expected_records": "poll sees the sampled byte change, route with none: bit4=1, cache=0; bit1 stays 1 (no pulse)",
+   "tag": "C code, not run end to end"
+  },
+  {
+   "id": "usb_power_state_2",
+   "status": "proposed",
+   "description": "AP power state 2 (standby entry)",
+   "sets": [
+    {
+     "reg": "ram.0x46bae0",
+     "value": "2"
+    }
+   ],
+   "expected_records": "0x42c bits 5 and 2 driven low once (latch 0x3e6747 cleared); high again when the state leaves 2",
+   "tag": "C"
+  },
+  {
+   "id": "usb_pm_standby_modes",
+   "status": "proposed",
+   "description": "PM 0x6fba modes 0/1/2 (pm.py)",
+   "expected_records": "mode 1 with a host: bits 5,2 on + bit7 pulse; no host and 5560 bit1 clear: off; mode 2: off",
+   "tag": "C (documented emulation)"
+  }
+ ],
+ "strict_stops_expected": [
+  {
+   "addr": "0xA0000858 / 0xA000085C",
+   "when": "none for a stock registers.json table: both are listed rw (learned at boot)",
+   "tag": "C"
+  },
+  {
+   "addr": "pc 0x245a7a (RAM 0x46bb78 busy byte)",
+   "when": "first host-present route (bit1 change) in a harness that does not deliver the timer interrupt: the delay(15) spins and the run stops as 'N instructions without reaching' (hit in this research when the stub address was wrong)",
+   "tag": "C (observed)"
+  },
+  {
+   "addr": "0xA0000848 bits 0,1",
+   "when": "not a stop but a silent no-op: GpioI2c.read returns only bits 4,5, so a host can never appear while an EEPROM is attached",
+   "tag": "C (code read)"
+  }
+ ],
+ "cannot_derive": [
+  {
+   "id": "U1",
+   "what": "electrical polarity of detect bits 0 and 1 and which socket is A or B",
+   "cheapest_measurement": "read 0x424 (handle) with a host on each socket (read-only debug-port read, framing check first)"
+  },
+  {
+   "id": "U2",
+   "what": "whether bit 4 high really disconnects both upstream ports, and which pin bit 7 is (hub RESET_N vs VBUS_DET)",
+   "cheapest_measurement": "scope or read-back while pulling the shown input off both ports"
+  },
+  {
+   "id": "U3",
+   "what": "duration of delay(15) (ms assumed from the ISR tick) and hub re-enumeration time",
+   "cheapest_measurement": "log timestamps of the HID bridge dropping and returning"
+  },
+  {
+   "id": "U4",
+   "what": "how the PM copy of 'USB during Standby' reaches PM XDATA 0x5560 (block copy not traced)",
+   "cheapest_measurement": "log 0x5560 while toggling the setting (needs the PM debug read)"
+  },
+  {
+   "id": "U5",
+   "what": "meaning of 0x46bb40 values 1/2/3 and who reads them",
+   "cheapest_measurement": "static: list readers of RAM 0x46bb40"
+  },
+  {
+   "id": "U6",
+   "what": "all hub-internal registers (strap/OTP config, FlexConnect); no firmware path exists",
+   "cheapest_measurement": "hub_reg_probe.py read-only, never run; needs approval"
+  },
+  {
+   "id": "U7",
+   "what": "whether a real 0x848 read has other bits set (bits 2,3,6,7) that the firmware masks",
+   "cheapest_measurement": "one read of handle 0x424 on a running unit"
+  }
+ ],
+ "executed_in_existing_runs": {
+  "usb_detect_sample 0x278c2d": true,
+  "usb_upstream_poll 0x278f3e": true,
+  "usb_upstream_route 0x278e7b": true,
+  "route A 0x278dd8": false,
+  "route B 0x278d35": false,
+  "usb_select_toggle 0x278bd9": false,
+  "update_power_gpio 0x278c86": true,
+  "window_source_check 0x23c494": true,
+  "usb_toggle_reroute 0x279079": false
+ }
+}

@@ -1,0 +1,22 @@
+[package]
+name = "emu-discover"
+description = "Discovery tooling: finds the unknown register reads that stop or steer a boot, classifies them, proposes table rows and hook candidates with evidence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-core.workspace = true
+emu-bus.workspace = true
+emu-aeon-decode.workspace = true
+emu-machine.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+emu-aeon-exec.workspace = true
+emu-testkit.workspace = true
+
+[lints]
+workspace = true

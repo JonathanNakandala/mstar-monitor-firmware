@@ -1,0 +1,27 @@
+exit=1
+--stdout--
+<TMP>/synthetic-dough.bin: 349754 bytes, sha256 a40a46c2ee0fdce6a3fcbd821fe413548f813f5da2df15ab6f61a485d642a6a6
+  [OK  ] table-magic: partition table magic at 0x32080 (prefix 0x30080), 11 entries [C]
+  [INFO] image-size: image is 349754 bytes, smaller than the 16 MiB flash (an update package or a trimmed image; a flash dump is 16777216 bytes) [C]
+  [INFO] sum16: 16-bit byte sum of the file = 0x625c [C]
+  [OK  ] boot-crc32: boot CRC-32 over [0x30080, 0x34049) = 0x344b07bc matches the descriptor [C]
+  [INFO] boot-range: boot-checked range is [0x30080, 0x34049) [C]
+  [OK  ] app-inflate: application inflates (1987 -> 6000 bytes) and its size field matches [C]
+  [WARN] part-0109: partition 0109 (opaque): CRC-16 does not match (raw partitions are not all CRC-terminated [U]) [U]
+  [OK  ] part-0110: partition 0110: stream, size field, BE EF and CRC-16 all good (128 bytes inflated) [C]
+  [OK  ] part-0111: partition 0111: stream, size field, BE EF and CRC-16 all good (128 bytes inflated) [C]
+  [OK  ] part-0112: partition 0112: stream, size field, BE EF and CRC-16 all good (589 bytes inflated) [C]
+  [OK  ] part-0120: partition 0120: stream, size field, BE EF and CRC-16 all good (128 bytes inflated) [C]
+  [OK  ] part-0121: partition 0121: stream, size field, BE EF and CRC-16 all good (128 bytes inflated) [C]
+  [OK  ] part-0122: partition 0122: stream, size field, BE EF and CRC-16 all good (415 bytes inflated) [C]
+  [OK  ] part-0817: partition 0817 (opaque): CRC-16 good [C]
+  [OK  ] part-0827: partition 0827 (opaque): CRC-16 good [C]
+  [WARN] part-010f: partition 010f (raw): CRC-16 does not match (raw partitions are not all CRC-terminated [U]) [U]
+  [OK  ] part-d000: partition d000 (opaque): CRC-16 good [C]
+  [OK  ] trailer-crc32: trailer CRC-32 over [0, 0x55636) = 0x94d0dbd0 matches [C]
+  [INFO] update-package: update package: the file ends at the trailer CRC-32 and no signature-like string follows. Whether its updater verifies anything beyond the CRCs is [U] [C] layout, [U] updater
+result: warnings
+
+--stderr--
+
+(advice)

@@ -1,0 +1,62 @@
+exit=0
+--stdout--
+10 checks, 6 stored values recomputed, 0 stale; family hp-rsa2048
+  [OK  ] recomputed: all 6 stored checksum values match their recomputation [C]
+HP U28 shape: RSA-2048/SHA-256 slot check in stage 2, whole-slot CRC-32 in stage 1
+Recognised by the 1,042-byte tail (256-byte signature, 786-byte key block). Only offsets, lengths and a hash prefix of the signature are shown; the verifier skips the RSA check when register 0xa020303c is non-zero (its value on a shipped unit is [U]).
+signatures are shown as offset, length and a hash prefix only; opaque partitions (0109, 0817, 0827) as offset and length only; no key bytes are read or printed
+
+Checks
+check                 range            algorithm                                                                                         stored at  stored    computed  state      checker  enforced
+trailer-crc32         0x0-0x548bd      CRC-32 poly 04C11DB7, seed 0, MSB first, big-endian word after the last partition                 0x548bd    4d818b14  4d818b14  ok         stage 1  device
+rsa2048-sha256        0x0-0x548c1      RSA-2048 / SHA-256; 256-byte signature, then the 786-byte key block (read from the image itself)  -          -         -         present    stage 2  device
+boot-crc32            0x30080-0x34049  CRC-32 poly 04C11DB7, seed 0, MSB first, little-endian word at descriptor+0x14                    0x10014    42e2ed0d  42e2ed0d  ok         stage 2  device
+partition-crc16:0110  0x54055-0x5407b  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them              0x5407b    4fb9      4fb9      ok         nobody   none
+partition-crc16:0111  0x5407d-0x546f3  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them              0x546f3    e006      e006      ok         nobody   none
+partition-crc16:0810  0x546f5-0x54833  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them              0x54833    1b8a      1b8a      ok         nobody   none
+partition-crc16:0820  0x54835-0x548b3  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them              0x548b3    cc96      cc96      ok         nobody   none
+opaque:0109           0x3404d-0x54055  unknown                                                                                           -          -         -         opaque     unknown  unknown
+d000                  0x548b5-0x548bd  none                                                                                              -          -         -         unchecked  nobody   none
+updater-sum16         0x0-0x54cd3      sum of all bytes mod 65536, not stored in the image                                               -          -         e36b      info       updater  host
+
+Failure and evidence
+check                 what it is                                                           on failure                                                                                                                                              tag  source
+trailer-crc32         whole-slot CRC-32 (residual zero over data plus trailer)             the other slot is taken with no check                                                                                                                   [C]  read from the HP stage 2 code
+rsa2048-sha256        slot signature: RSA-2048 PKCS#1 v1.5 over SHA-256 of [0, trailer+4)  other slot, verify again; a second failure parks the CPU in a loop with no message; skipped when register 0xa020303c is non-zero [U on a shipped unit]  [C]  read from the HP stage 2 code
+boot-crc32            application-range CRC-32 against the header CRC word                 falls back to the loader application                                                                                                                    [C]  read from the HP stage 2 code
+partition-crc16:0110  partition CRC-16                                                     no reader found on the Dell; not examined on the HP                                                                                                     [U]  read from the Dell code; no partition CRC-16 reader was found on the HP
+partition-crc16:0111  partition CRC-16                                                     no reader found on the Dell; not examined on the HP                                                                                                     [U]  read from the Dell code; no partition CRC-16 reader was found on the HP
+partition-crc16:0810  partition CRC-16                                                     no reader found on the Dell; not examined on the HP                                                                                                     [U]  read from the Dell code; no partition CRC-16 reader was found on the HP
+partition-crc16:0820  partition CRC-16                                                     no reader found on the Dell; not examined on the HP                                                                                                     [U]  read from the Dell code; no partition CRC-16 reader was found on the HP
+opaque:0109           opaque partition (Secure R2 0109, HDCP 0817/0827): never opened      unknown; off limits                                                                                                                                     [U]  read from the loader and application code
+d000                  d000 end marker                                                      none known                                                                                                                                              [I]  read from the loader and application code
+updater-sum16         16-bit byte sum of the file                                          Dell updater behaviour; the HP updater is not analysed                                                                                                  [U]  read from the HP stage 2 code
+
+What an edit invalidates
+an edit anywhere in the zone; also edits of a stored value itself invalidate its own check
+zone                                  range            checks that read it                                        stored values left stale (nothing reads them)
+stage 1/2 and stub                    0x0-0x10000      trailer-crc32, rsa2048-sha256, updater-sum16               -
+descriptor                            0x10000-0x10080  trailer-crc32, rsa2048-sha256, boot-crc32, updater-sum16   -
+PM banks and pad                      0x10080-0x30080  trailer-crc32, rsa2048-sha256, updater-sum16               -
+prefix, partition table, application  0x30080-0x34049  trailer-crc32, rsa2048-sha256, boot-crc32, updater-sum16   -
+gap                                   0x34049-0x3404d  trailer-crc32, rsa2048-sha256, updater-sum16               -
+partition 0109                        0x3404d-0x54055  trailer-crc32, rsa2048-sha256, opaque:0109, updater-sum16  -
+partition 0110                        0x54055-0x5407d  trailer-crc32, rsa2048-sha256, updater-sum16               partition-crc16:0110
+partition 0111                        0x5407d-0x546f5  trailer-crc32, rsa2048-sha256, updater-sum16               partition-crc16:0111
+partition 0810                        0x546f5-0x54835  trailer-crc32, rsa2048-sha256, updater-sum16               partition-crc16:0810
+partition 0820                        0x54835-0x548b5  trailer-crc32, rsa2048-sha256, updater-sum16               partition-crc16:0820
+partition d000                        0x548b5-0x548bd  trailer-crc32, rsa2048-sha256, updater-sum16               -
+trailer CRC-32                        0x548bd-0x548c1  trailer-crc32, rsa2048-sha256, updater-sum16               -
+signature tail                        0x548c1-0x54cd3  updater-sum16                                              -
+
+Your edits
+edit       checks that read it                                        stored values left stale
+0x40000+1  trailer-crc32, rsa2048-sha256, opaque:0109, updater-sum16  -
+
+Bytes no check reads
+image size 0x54cd3
+enforced by                    bytes  gaps
+device code                    1042   0x548c1-0x54cd3
+device code or vendor updater  0      none
+
+--stderr--

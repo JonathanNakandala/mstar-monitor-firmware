@@ -1,0 +1,47 @@
+# One selectable row at the end of the Display list, with the menu helper in compiler/patchkit/menu/. Emulator only.
+name = "example-menu-row"
+description = "a selectable toggle row under Reset Display: relocated page 1 tables, show, move, paint and action hooks"
+sources = ["row.c", "../../compiler/patchkit/menu/osd_row.c"]
+
+[[wrap]]
+function = "main_menu_open" # page 1 opener: loads the table pointers
+before = "osd_row_open"
+proto = "void (void)"
+
+[[wrap]]
+function = "window_show"
+after = "osd_row_shown"
+proto = "uint32_t (uint32_t id, uint32_t on)"
+
+[[wrap]]
+function = "window_move"
+after = "osd_row_moved"
+proto = "uint32_t (uint32_t id, uint32_t x, uint32_t y)"
+
+[[wrap]]
+function = "zui_state_text_win_proc"
+after = "osd_row_paint"
+proto = "uint32_t (uint32_t id, const uint32_t *message)"
+
+[[wrap]]
+function = "osd_main_menu_action_dispatcher"
+around = "osd_row_action"
+proto = "uint32_t (uint32_t action)"
+
+[check]
+behaviour = "differs"
+result = "differs"   # the action on our row returns 1; check.py judges the others
+script = "check.py"
+walk = "differs"
+
+[lint]
+# The row is shown and moved with the hooked stock calls; the hooks act only on other ids, so the depth is one.
+reentry = ["window_show", "window_move"]
+# Stock variables of page 1 that the menu helper writes (osd_row.c).
+writes = [
+    { addr = 0x3fe22c, len = 2, why = "focused window id" },
+    { addr = 0x3efff0, len = 4, why = "page 1 window table pointer" },
+    { addr = 0x3effec, len = 2, why = "page 1 window count" },
+    { addr = 0x3f67a8, len = 4, why = "page 1 position table pointer" },
+    { addr = 0x3fb690, len = 4, why = "page 1 style table pointer" },
+]

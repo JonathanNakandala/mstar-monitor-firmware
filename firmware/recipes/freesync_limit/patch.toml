@@ -1,0 +1,87 @@
+# A source that signals FreeSync/Adaptive-Sync is followed only from 49 to 62 Hz and within the panel
+# link rate. Frame sync mode 8 is exempt from the 58-62 Hz test, has no minimum rate and its output clock has no limit.
+# Tried in the emulator only. ../fixes holds the same two blocks: keep them equal.
+name = "freesync-limit"
+description = "FreeSync sources: below 49 Hz, above 62 Hz or above the panel link rate, frame sync as for any other source; clock limit 576 MHz"
+
+# Frame sync routine (0x2233ee), before it first looks at the requested mode (r11). r10 = window, r14 = that window's input,
+# r15 = 0x480000. For mode 8 on window 1 only, drop to mode 0 when either
+#   - the input rate, computed and rounded as the routine does, is below 49 Hz or above 62 Hz, or
+#   - the line rate would need more than 576 MHz: clock = line rate x 4000 x 2160 / (input height / i), so
+#     3 * i * L > 2 * height, L = line rate in 100 Hz units, i = 2 for interlaced. This also covers a variable source that
+#     is slow at this moment but has the line timing of a faster one.
+# The rates are those at the moment the mode is chosen; a source that lengthens or shortens its frames later is not watched.
+# Everything after this point then runs as for a mode 0 request, the stock treatment of a source outside 58-62 Hz. It has
+# to be here: further on the routine has already written one register differently for a mode 8 request. A record with a
+# zero figure is left as stock.
+[[instructions]]
+at = 0x22345a
+expect = "bg.beqi r11,0x5,223dab"
+clobbers = ["r11"]          # the routine's requested mode (saved by its prologue); writing it is the change
+asm = """
+.set fs_mode5, 0x223dab
+bg.bnei r10,0x1,.Ldone
+bg.bnei r11,0x8,.Ldone
+bn.ori r7,r0,0x60
+bn.mul r7,r14,r7
+bg.movhi r5,0x3c
+bg.addi r5,r5,-0x10ec
+bt.add r7,r5                # signal record
+bn.lhz r5,0x1e(r7)          # line period
+bn.lhz r6,0x20(r7)          # vertical total
+bn.beqi r5,0x0,.Ldone
+bn.beqi r6,0x0,.Ldone
+bn.lbz r7,0x1c(r7)
+bn.andi r7,r7,0x10
+bn.sfeqi r7,0x0
+bn.cmovii r7,0x1,0x2        # i
+bn.srli r4,r5,0x1
+bt.movhi r8,0x1
+bg.ori r8,r8,0xd4c0         # 120000
+bt.add r4,r8
+bn.divu r4,r4,r5            # L
+bg.lhz r8,0x7d32(r15)       # input height of window 1
+bn.beqi r8,0x0,.Lrate
+bn.mul r5,r4,r7
+bn.slli r23,r5,0x1
+bt.add r5,r23               # 3 * i * L
+bn.slli r8,r8,0x1
+bg.bleu r5,r8,.Lrate
+bt.movi r11,0x0
+.Lrate:
+bg.ori r8,r0,0x3e8
+bn.mul r4,r4,r8
+bn.srli r5,r6,0x1
+bt.add r4,r5
+bn.divu r4,r4,r6
+bt.addi r4,0x5
+bt.movi r5,0xa
+bn.divu r4,r4,r5
+bn.mul r4,r4,r7             # rate in Hz
+bg.addi r4,r4,-0x31         # 49, the floor
+bg.ori r5,r0,0xd            # 62 - 49; 62 is the top of the stock lock window
+bg.bleu r4,r5,.Ldone        # unsigned: a rate below 49 wraps and is outside too
+bt.movi r11,0x0
+.Ldone:
+bg.bnei r11,0x5,.Lnot5      # the replaced branch
+bg.j fs_mode5
+.Lnot5:
+"""
+
+# Mode 8's own clock request: never more than 576000 kHz (17.28 Gbit/s of panel link at 30 bits a pixel), also when the
+# measured figures the routine uses differ from the signal record read above. r10 is the routine's copy of the clock.
+[[instructions]]
+at = 0x223f93
+expect = "bt.mov r10,r3\nbg.jal 22322d"
+asm = """
+bg.movhi r4,0x8
+bg.ori r4,r4,0xca00         # 576000
+bn.sfgtu r3,r4
+bn.cmov r3,r4,r3
+bt.mov r10,r3
+bg.jal stock_output_pixel_clock_set
+"""
+
+[check]
+behaviour = "differs"       # FreeSync outside 49-62 Hz or above the link rate; prove.py shows that the rest is equal
+script = "check.py"

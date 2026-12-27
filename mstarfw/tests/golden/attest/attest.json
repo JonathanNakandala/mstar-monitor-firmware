@@ -1,0 +1,729 @@
+{
+ "attest_sha256": "49c3130b44d5a6b9752336f6d39c9ab643a0072d6c6dd54752946bf82f3b36b1",
+ "attest_version": 1,
+ "computed": [
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "little",
+   "id": "load-end",
+   "inputs": [],
+   "offset": "0x10008",
+   "placed": "00203fc9",
+   "recomputed": false,
+   "spec": "load-end",
+   "value": "00203fc9",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "app-inflated-size"
+   ],
+   "endian": "little",
+   "id": "image-end",
+   "inputs": [],
+   "offset": "0x1000c",
+   "placed": "00034049",
+   "recomputed": false,
+   "spec": "image-end",
+   "value": "00034049",
+   "width": 4
+  },
+  {
+   "algorithm": "crc32-0x04C11DB7-seed0",
+   "deps": [
+    "table-address:0109",
+    "table-address:0110",
+    "table-address:0111",
+    "table-address:0810",
+    "table-address:0820",
+    "table-address:0817",
+    "table-address:d000",
+    "length-word",
+    "pointer-word",
+    "app-inflated-size"
+   ],
+   "endian": "little",
+   "id": "boot-crc32",
+   "inputs": [
+    [
+     "0x30080",
+     "0x34049"
+    ]
+   ],
+   "offset": "0x10014",
+   "placed": "608d53da",
+   "recomputed": false,
+   "spec": "boot-crc32",
+   "value": "608d53da",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "table-address:0109",
+    "table-address:0110",
+    "table-address:0111",
+    "table-address:0810",
+    "table-address:0820",
+    "table-address:0817",
+    "table-address:d000"
+   ],
+   "endian": "little",
+   "id": "trailer-position",
+   "inputs": [],
+   "offset": "0x10020",
+   "placed": "00054901",
+   "recomputed": false,
+   "spec": "trailer-position",
+   "value": "00054901",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "little",
+   "id": "length-word",
+   "inputs": [],
+   "offset": "0x311ca",
+   "placed": "00003fc9",
+   "recomputed": false,
+   "spec": "length-word",
+   "value": "00003fc9",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [],
+   "endian": "little",
+   "id": "pointer-word",
+   "inputs": [],
+   "offset": "0x311ce",
+   "placed": "00003800",
+   "recomputed": false,
+   "spec": "pointer-word",
+   "value": "00003800",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:0109",
+   "inputs": [],
+   "offset": "0x32090",
+   "placed": "0003404d",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "0003404d",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:0110",
+   "inputs": [],
+   "offset": "0x3209b",
+   "placed": "00054055",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "00054055",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:0111",
+   "inputs": [],
+   "offset": "0x320a6",
+   "placed": "0005407d",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "0005407d",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:0810",
+   "inputs": [],
+   "offset": "0x320b1",
+   "placed": "000546f5",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "000546f5",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:0820",
+   "inputs": [],
+   "offset": "0x320bc",
+   "placed": "00054835",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "00054835",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:0817",
+   "inputs": [],
+   "offset": "0x320c7",
+   "placed": "000548b5",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "000548b5",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [
+    "image-end"
+   ],
+   "endian": "big",
+   "id": "table-address:d000",
+   "inputs": [],
+   "offset": "0x320d2",
+   "placed": "000548f9",
+   "recomputed": false,
+   "spec": "table-address",
+   "value": "000548f9",
+   "width": 4
+  },
+  {
+   "algorithm": "u32-expr",
+   "deps": [],
+   "endian": "little",
+   "id": "app-inflated-size",
+   "inputs": [],
+   "offset": "0x34043",
+   "placed": "00001770",
+   "recomputed": false,
+   "spec": "app-inflated-size",
+   "value": "00001770",
+   "width": 4
+  },
+  {
+   "algorithm": "crc16-0x8005",
+   "deps": [],
+   "endian": "big",
+   "id": "partition-crc16:0110",
+   "inputs": [
+    [
+     "0x54055",
+     "0x5407b"
+    ]
+   ],
+   "offset": "0x5407b",
+   "placed": "4fb9",
+   "recomputed": false,
+   "spec": "partition-crc16",
+   "value": "4fb9",
+   "width": 2
+  },
+  {
+   "algorithm": "crc16-0x8005",
+   "deps": [],
+   "endian": "big",
+   "id": "partition-crc16:0111",
+   "inputs": [
+    [
+     "0x5407d",
+     "0x546f3"
+    ]
+   ],
+   "offset": "0x546f3",
+   "placed": "e006",
+   "recomputed": false,
+   "spec": "partition-crc16",
+   "value": "e006",
+   "width": 2
+  },
+  {
+   "algorithm": "crc16-0x8005",
+   "deps": [],
+   "endian": "big",
+   "id": "partition-crc16:0810",
+   "inputs": [
+    [
+     "0x546f5",
+     "0x54833"
+    ]
+   ],
+   "offset": "0x54833",
+   "placed": "1b8a",
+   "recomputed": false,
+   "spec": "partition-crc16",
+   "value": "1b8a",
+   "width": 2
+  },
+  {
+   "algorithm": "crc16-0x8005",
+   "deps": [],
+   "endian": "big",
+   "id": "partition-crc16:0820",
+   "inputs": [
+    [
+     "0x54835",
+     "0x548b3"
+    ]
+   ],
+   "offset": "0x548b3",
+   "placed": "cc96",
+   "recomputed": false,
+   "spec": "partition-crc16",
+   "value": "cc96",
+   "width": 2
+  },
+  {
+   "algorithm": "crc16-0x8005",
+   "deps": [],
+   "endian": "big",
+   "id": "d000-crc16:d000",
+   "inputs": [
+    [
+     "0x548f9",
+     "0x548ff"
+    ]
+   ],
+   "offset": "0x548ff",
+   "placed": "bbb7",
+   "recomputed": false,
+   "spec": "d000-crc16",
+   "value": "bbb7",
+   "width": 2
+  },
+  {
+   "algorithm": "crc32-0x04C11DB7-seed0",
+   "deps": [
+    "app-inflated-size",
+    "image-end",
+    "load-end",
+    "length-word",
+    "pointer-word",
+    "table-address:0109",
+    "table-address:0110",
+    "table-address:0111",
+    "table-address:0810",
+    "table-address:0820",
+    "table-address:0817",
+    "table-address:d000",
+    "trailer-position",
+    "boot-crc32",
+    "partition-crc16:0110",
+    "partition-crc16:0111",
+    "partition-crc16:0810",
+    "partition-crc16:0820",
+    "d000-crc16:d000"
+   ],
+   "endian": "big",
+   "id": "trailer-crc32",
+   "inputs": [
+    [
+     "0x0",
+     "0x54901"
+    ]
+   ],
+   "offset": "0x54901",
+   "placed": "00000000",
+   "recomputed": true,
+   "spec": "trailer-crc32",
+   "value": "228ff2c8",
+   "width": 4
+  }
+ ],
+ "footprint": {
+  "expect": {
+   "changed_sectors": 0
+  },
+  "offsets": [],
+  "sectors": 0
+ },
+ "inputs": {
+  "base": {
+   "family_id": "dell-up2718q",
+   "library_id": "unregistered",
+   "sha256": "4de9f8e98e312cad4871a6eade96433591d4f9284f033310f0ce4874096b75bd",
+   "size": 346661,
+   "version": "unversioned"
+  },
+  "computed": [
+   {
+    "id": "partition-d000",
+    "init": "55aaabcd0000bbb7",
+    "length": "0x8",
+    "start": "0x548f9"
+   },
+   {
+    "id": "trailer-crc32",
+    "init": "",
+    "length": "0x4",
+    "start": "0x54901"
+   }
+  ],
+  "expect": {
+   "changed_sectors": 0
+  },
+  "family": "dell-up2718q",
+  "fill": [
+   {
+    "byte": "0x0",
+    "end": "0x54a25",
+    "start": "0x54a05"
+   }
+  ],
+  "flash_bytes": "0x54a25",
+  "manifest_sha256": "4a9cf35e80aa690d78832dd220e85895cef95f92036f49e1ed4b89de2fbc7953",
+  "payload": [
+   {
+    "id": "prefix-app",
+    "length": "0x3fcd",
+    "pad": "none",
+    "placed_sha256": "fb80e03532d14aa89a9b39b5a7b3b4b27ebf39f47f53dd5a4f3045588aad716b",
+    "slot": "keep",
+    "source": "base",
+    "source_sha256": "fb80e03532d14aa89a9b39b5a7b3b4b27ebf39f47f53dd5a4f3045588aad716b",
+    "start": "0x30080"
+   },
+   {
+    "id": "partition-0110",
+    "length": "0x28",
+    "pad": "none",
+    "placed_sha256": "e4a389d7c33fd6e8acbbd451b6302d958d9d4394a8b3f57132f4e4b328ab70e5",
+    "slot": "keep",
+    "source": "base",
+    "source_sha256": "e4a389d7c33fd6e8acbbd451b6302d958d9d4394a8b3f57132f4e4b328ab70e5",
+    "start": "0x54055"
+   },
+   {
+    "id": "partition-0111",
+    "length": "0x678",
+    "pad": "none",
+    "placed_sha256": "91e5e2a5c6b864097509574331240a1f901b9a289ed18427ff577805f0ae072e",
+    "slot": "keep",
+    "source": "base",
+    "source_sha256": "91e5e2a5c6b864097509574331240a1f901b9a289ed18427ff577805f0ae072e",
+    "start": "0x5407d"
+   },
+   {
+    "id": "partition-0810",
+    "length": "0x140",
+    "pad": "none",
+    "placed_sha256": "b186ae3843f8962316d48fce2f16c710b4d91c278afd81646ace0ae687b46c24",
+    "slot": "keep",
+    "source": "base",
+    "source_sha256": "b186ae3843f8962316d48fce2f16c710b4d91c278afd81646ace0ae687b46c24",
+    "start": "0x546f5"
+   },
+   {
+    "id": "partition-0820",
+    "length": "0x80",
+    "pad": "none",
+    "placed_sha256": "a7934e86b340b09632eb16980072ae906a8f9568064f0ebf094b7196e17c359b",
+    "slot": "keep",
+    "source": "base",
+    "source_sha256": "a7934e86b340b09632eb16980072ae906a8f9568064f0ebf094b7196e17c359b",
+    "start": "0x54835"
+   }
+  ],
+  "sealed": [
+   {
+    "hash": "sha256:40301aa9a8eea14c265625b4f5b67032e7867d81e73f4e6acc1af2baddf1208f",
+    "id": "boot",
+    "length": "0x30080",
+    "overlay": [
+     {
+      "at": "0x1000c",
+      "field": "image-end",
+      "width": 4
+     },
+     {
+      "at": "0x10008",
+      "field": "load-end",
+      "width": 4
+     },
+     {
+      "at": "0x10020",
+      "field": "trailer-position",
+      "width": 4
+     },
+     {
+      "at": "0x10014",
+      "field": "boot-crc32",
+      "width": 4
+     }
+    ],
+    "start": "0x0"
+   },
+   {
+    "hash": "sha256:2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6",
+    "id": "partition-0109",
+    "length": "0x20008",
+    "overlay": [],
+    "start": "0x3404d"
+   },
+   {
+    "hash": "sha256:1b790f074ff610be7afc4c508831411957fa174a38259c4b741d59f3999042a3",
+    "id": "partition-0817",
+    "length": "0x44",
+    "overlay": [],
+    "start": "0x548b5"
+   },
+   {
+    "hash": "sha256:2f8ab27c794db6afcc4f795f819f1d1c0d90fe357d0584cb0c38710838013aa5",
+    "id": "trailer-text",
+    "length": "0x100",
+    "overlay": [],
+    "start": "0x54905"
+   }
+  ]
+ },
+ "invariants": {
+  "I1": "ok",
+  "I2": "ok",
+  "I3": "ok",
+  "I5": "ok (report shows hashes only)"
+ },
+ "name": "synthetic-stock",
+ "notes": [],
+ "output": {
+  "regions": [
+   {
+    "id": "boot",
+    "kind": "sealed",
+    "length": "0x30080",
+    "sha256": "40301aa9a8eea14c265625b4f5b67032e7867d81e73f4e6acc1af2baddf1208f",
+    "start": "0x0"
+   },
+   {
+    "id": "prefix-app",
+    "kind": "payload",
+    "length": "0x3fcd",
+    "sha256": "fb80e03532d14aa89a9b39b5a7b3b4b27ebf39f47f53dd5a4f3045588aad716b",
+    "start": "0x30080"
+   },
+   {
+    "id": "partition-0109",
+    "kind": "sealed",
+    "length": "0x20008",
+    "sha256": "2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6",
+    "start": "0x3404d"
+   },
+   {
+    "id": "partition-0110",
+    "kind": "payload",
+    "length": "0x28",
+    "sha256": "e4a389d7c33fd6e8acbbd451b6302d958d9d4394a8b3f57132f4e4b328ab70e5",
+    "start": "0x54055"
+   },
+   {
+    "id": "partition-0111",
+    "kind": "payload",
+    "length": "0x678",
+    "sha256": "91e5e2a5c6b864097509574331240a1f901b9a289ed18427ff577805f0ae072e",
+    "start": "0x5407d"
+   },
+   {
+    "id": "partition-0810",
+    "kind": "payload",
+    "length": "0x140",
+    "sha256": "b186ae3843f8962316d48fce2f16c710b4d91c278afd81646ace0ae687b46c24",
+    "start": "0x546f5"
+   },
+   {
+    "id": "partition-0820",
+    "kind": "payload",
+    "length": "0x80",
+    "sha256": "a7934e86b340b09632eb16980072ae906a8f9568064f0ebf094b7196e17c359b",
+    "start": "0x54835"
+   },
+   {
+    "id": "partition-0817",
+    "kind": "sealed",
+    "length": "0x44",
+    "sha256": "1b790f074ff610be7afc4c508831411957fa174a38259c4b741d59f3999042a3",
+    "start": "0x548b5"
+   },
+   {
+    "id": "partition-d000",
+    "kind": "computed",
+    "length": "0x8",
+    "sha256": "a9bc3293a8964169ff9efb36352bc584719fa80edc7fbd181487b6842563fef6",
+    "start": "0x548f9"
+   },
+   {
+    "id": "trailer-crc32",
+    "kind": "computed",
+    "length": "0x4",
+    "sha256": "715e32b0c8c330d29091cffc186e74c8f4db6fb4aad1288247cc8d2579225ca0",
+    "start": "0x54901"
+   },
+   {
+    "id": "trailer-text",
+    "kind": "sealed",
+    "length": "0x100",
+    "sha256": "2f8ab27c794db6afcc4f795f819f1d1c0d90fe357d0584cb0c38710838013aa5",
+    "start": "0x54905"
+   },
+   {
+    "id": "fill-54a05",
+    "kind": "fill",
+    "length": "0x20",
+    "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+    "start": "0x54a05"
+   }
+  ],
+  "sha256": "4de9f8e98e312cad4871a6eade96433591d4f9284f033310f0ce4874096b75bd",
+  "size": 346661
+ },
+ "schema": "mstarfw.attest/1",
+ "signature": [
+  {
+   "carried": "sealed:2f8ab27c",
+   "region": "trailer-text",
+   "signed_range": [
+    "0x0",
+    "0x54905"
+   ],
+   "status": "unchanged"
+  }
+ ],
+ "toolchain": {
+  "build_schema": "mstarfw.build/1",
+  "field_table": "dell-up2718q/1",
+  "tables": {
+   "field_table": {
+    "file": "data/fieldtables/dell-up2718q.json",
+    "sha256": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   },
+   "layout_policy": {
+    "file": "data/layout_policy/dell-up2718q.json",
+    "sha256": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   },
+   "trust_map": {
+    "file": "data/trustmap/dell-up2718q.json",
+    "sha256": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   }
+  },
+  "verifier_schema": "mstarfw.verify-report/1",
+  "verifier_version": 1
+ },
+ "verifiers": {
+  "checks": [
+   {
+    "evidence_sha16": "a40fc7bd0c475862",
+    "id": "V01-structure",
+    "status": "pass",
+    "summary": "7 partitions packed, descriptor words consistent",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "1430b0e9c36897cc",
+    "id": "V02-fields",
+    "status": "pass",
+    "summary": "all 20 fields agree",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "cd70ec474ab00ad2",
+    "id": "V03-crc-cross",
+    "status": "pass",
+    "summary": "2 CRC-32 and 5 CRC-16 inputs agree across formulations",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "569acd5e45cf7b49",
+    "id": "V04-refuse-ranges",
+    "status": "pass",
+    "summary": "all 3 refuse ranges equal stock",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "225fad6474f8208c",
+    "id": "V05-trust-classes",
+    "status": "pass",
+    "summary": "image equals stock",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "84c657693057e048",
+    "id": "V06-signature",
+    "status": "pass",
+    "summary": "no signature tail of a known shape; CRC-32 and sum tags only. Nothing to carry or recompute",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "14637c1e47bc40bc",
+    "id": "V08-manifest",
+    "status": "pass",
+    "summary": "manifest and report agree with the image",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "454b096357f9a3d3",
+    "id": "V09-sealed",
+    "status": "pass",
+    "summary": "4 sealed region fingerprint(s) match",
+    "tag": "[C]"
+   },
+   {
+    "evidence_sha16": "f0aa5061ff5e7c13",
+    "id": "V10-boot-judge",
+    "status": "skip",
+    "summary": "no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately",
+    "tag": "[C]"
+   }
+  ],
+  "complete": false,
+  "ran": [
+   "V01-structure",
+   "V02-fields",
+   "V03-crc-cross",
+   "V04-refuse-ranges",
+   "V05-trust-classes",
+   "V06-signature",
+   "V08-manifest",
+   "V09-sealed"
+  ],
+  "report_sha256": "1afea1ddb5b8054bab55f8c93fe27bda923d155fbb43788c14df5b71b64d3548",
+  "skipped": [
+   {
+    "id": "V10-boot-judge",
+    "reason": "no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately"
+   }
+  ],
+  "summary": {
+   "fail": 0,
+   "pass": 8,
+   "skip": 1,
+   "warn": 0
+  },
+  "target": "usb",
+  "verdict": "pass"
+ }
+}

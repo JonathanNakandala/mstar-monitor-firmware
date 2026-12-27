@@ -1,0 +1,40 @@
+[package]
+name = "mstar-py"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.98"
+description = "PyO3 bridge for the shared MStar image code"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Own workspace: mstar-py is NOT a member of emulator-rs and keeps its own Cargo.lock.
+[workspace]
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "=0.30.1", features = ["extension-module"] }
+emu-aeon-decode = { version = "0.1.0", path = "../emulator-rs/crates/emu-aeon-decode" }
+emu-core = { version = "0.1.0", path = "../emulator-rs/crates/emu-core" }
+fald-core = { version = "0.1.0", path = "../emulator-rs/crates/fald-core" }
+mstar-flashfit = { version = "0.1.0", path = "../emulator-rs/crates/mstar-flashfit" }
+mstar-bulk = { version = "0.1.0", path = "../emulator-rs/crates/mstar-bulk" }
+mstar-checksums = { version = "0.1.0", path = "../emulator-rs/crates/mstar-checksums" }
+mstar-codescan = { version = "0.1.0", path = "../emulator-rs/crates/mstar-codescan" }
+mstar-gzip133 = { version = "0.1.0", path = "../emulator-rs/crates/mstar-gzip133" }
+mstar-image = { version = "0.1.0", path = "../emulator-rs/crates/mstar-image" }
+mstar-listing = { version = "0.1.0", path = "../emulator-rs/crates/mstar-listing" }
+mstar-match = { version = "0.1.0", path = "../emulator-rs/crates/mstar-match" }
+mstar-pmscan = { version = "0.1.0", path = "../emulator-rs/crates/mstar-pmscan" }
+
+[features]
+# Stable-ABI builds (selected by maturin --features). Default is a version-specific build.
+abi3 = ["pyo3/abi3-py312"]
+abi3t = ["pyo3/abi3-py312", "pyo3/abi3t-py315"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

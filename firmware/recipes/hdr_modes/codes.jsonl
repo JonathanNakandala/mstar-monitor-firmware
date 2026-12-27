@@ -1,0 +1,26 @@
+{"scenario": "hdr-modes-codes", "description": "VCP E7 and EF: Get, Set of each value, refused values, and stock codes beside them."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "01e7"}
+{"op": "ddc", "payload": "03e70001", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e7"}
+{"op": "ddc", "payload": "03e70002", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e7"}
+{"op": "ddc", "payload": "03e70003", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e7"}
+{"op": "ddc", "payload": "03e70100", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e7"}
+{"op": "ddc", "payload": "03e70000", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e7"}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0112"}
+{"op": "ddc", "payload": "01dc"}
+{"op": "ddc", "payload": "01ea"}
+{"op": "ddc", "payload": "f30000"}

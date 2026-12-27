@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>A blue sky of 200, 400 and 600 cd/m2 on a screen that gives 330: two ways to fit it</title>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">A blue sky on a screen that gives 330 cd/m2 per channel</text>
+<text x="16.0" y="74.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">Asked for</text>
+<rect x="16.0" y="86.0" width="120.0" height="48.0" fill="#9cd5ff"/>
+<text x="242.0" y="80.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">red</text>
+<rect x="250.0" y="66.0" width="116.7" height="18.0" fill="#ec4647"/>
+<text x="374.7" y="80.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">200</text>
+<text x="242.0" y="106.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">green</text>
+<rect x="250.0" y="92.0" width="233.3" height="18.0" fill="#008a17"/>
+<text x="491.3" y="106.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">400</text>
+<text x="242.0" y="132.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">blue</text>
+<rect x="250.0" y="118.0" width="350.0" height="18.0" fill="#257de0"/>
+<text x="608.0" y="132.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">600</text>
+<text x="16.0" y="178.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">Each channel cut off alone</text>
+<rect x="16.0" y="190.0" width="120.0" height="48.0" fill="#9cc4c4"/>
+<text x="242.0" y="184.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">red</text>
+<rect x="250.0" y="170.0" width="116.7" height="18.0" fill="#ec4647"/>
+<text x="374.7" y="184.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">200</text>
+<text x="242.0" y="210.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">green</text>
+<rect x="250.0" y="196.0" width="192.5" height="18.0" fill="#008a17"/>
+<text x="450.5" y="210.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">330</text>
+<text x="242.0" y="236.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">blue</text>
+<rect x="250.0" y="222.0" width="192.5" height="18.0" fill="#257de0"/>
+<text x="450.5" y="236.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">330</text>
+<text x="16.0" y="282.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">All three scaled alike</text>
+<rect x="16.0" y="294.0" width="120.0" height="48.0" fill="#77a3c4"/>
+<text x="242.0" y="288.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">red</text>
+<rect x="250.0" y="274.0" width="64.2" height="18.0" fill="#ec4647"/>
+<text x="322.2" y="288.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">110</text>
+<text x="242.0" y="314.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">green</text>
+<rect x="250.0" y="300.0" width="128.3" height="18.0" fill="#008a17"/>
+<text x="386.3" y="314.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">220</text>
+<text x="242.0" y="340.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">blue</text>
+<rect x="250.0" y="326.0" width="192.5" height="18.0" fill="#257de0"/>
+<text x="450.5" y="340.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">330</text>
+<line x1="442.5" y1="52.0" x2="442.5" y2="350.0" stroke="#191919" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="442.5" y="368.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">screen's limit, 330</text>
+<text x="16.0" y="390.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Swatches: the colour of each set, all drawn to one scale (600 = the brightest your screen shows).</text>
+</svg>

@@ -1,0 +1,20 @@
+exit=0
+--stdout--
+1 sectors differ in 1 runs; 1 erases, 16 page programs
+
+runs (flash offsets):
+  0x02a000-0x02afff     1 sectors  below 0x30000
+
+touches: boot_checked=no, partition_table=no, trailer=no, secure_r2_0109=no, descriptor_sector_0x10000=no, below_0x30000=YES
+
+route per sector group:
+  USB HID bridge, ordinary:     0 sectors (fwtool flash; sectors outside the boot-checked range)
+  USB, boot-critical:           0 sectors (fwtool needs --boot-critical; the recovery plan says do not write these unless a second recovery route is proven. The monitor is not to be opened, so NOT attempted)
+  EXTERNAL SPI PROGRAMMER ONLY: 1 sectors (below 0x30000, 0109, or the trailer area; fwtool refuses them)
+  -> the programmer-only sectors cannot be written over USB. Only the USB-eligible sectors could be written alone, leaving the others as in the original (the result is then a different image from the one planned; check what the skipped sectors held).
+
+time if all USB-writable sectors were written: write 0 s to 0 s, plus chip read-back sessions 0 s to 0 s; total 0 s to 0 s
+basis: erase 30 ms [C datasheet]; page 25-50 ms, byte 20-45 ms [I from 1-2 ms/report]; reads 564 s/pass x2-3 [C]; excludes retries; 4 KB erase 0x20 over the bridge [U]
+This is a plan only. Nothing was written and nothing was contacted.
+
+--stderr--

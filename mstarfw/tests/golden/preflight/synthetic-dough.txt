@@ -1,0 +1,41 @@
+exit=0
+--stdout--
+<TMP>/synthetic-dough.bin: GO (9 checks, 0 failed), 349754 bytes, sha256 a40a46c2ee0fdce6a3fcbd821fe413548f813f5da2df15ab6f61a485d642a6a6
+  [OK  ] partition-table: PASS: 11 partitions packed from 0x3404e, trailer at 0x55636 [C]
+  [OK  ] partition-crc16: PASS: 6 compressed partitions have a good CRC-16 [C]
+  [OK  ] partition-streams: PASS: application and 6 compressed partitions inflate; size fields and BE EF good [C]
+  [OK  ] trailer-crc32: PASS: over [0, 0x55636) = 0x94d0dbd0 matches [C]
+  [OK  ] boot-range: PASS: CRC-32 over [0x30080, 0x34049) = 0x344b07bc matches the descriptor; no reference to compare bytes with [C]
+  [INFO] opaque-partitions: SKIP: needs --reference [C]
+  [INFO] write-plan: SKIP: needs --reference (the plan is the sector diff against the original) [C]
+  [OK  ] sizes: PASS: image is 349754 bytes, within the 16777216-byte flash; no reference for partition budgets [C]
+  [INFO] signature: SKIP: needs --reference [I]
+no --reference: opaque-partition, write-plan and signature checks were skipped and size budgets are not compared; pass the original image for a full preflight
+preflight reads two files and prints offsets, lengths and short hashes only; nothing was written or contacted
+
+Checks
+check              status  detail
+partition-table    PASS    11 partitions packed from 0x3404e, trailer at 0x55636
+partition-crc16    PASS    6 compressed partitions have a good CRC-16
+partition-streams  PASS    application and 6 compressed partitions inflate; size fields and BE EF good
+trailer-crc32      PASS    over [0, 0x55636) = 0x94d0dbd0 matches
+boot-range         PASS    CRC-32 over [0x30080, 0x34049) = 0x344b07bc matches the descriptor; no reference to compare bytes with
+opaque-partitions  SKIP    needs --reference
+write-plan         SKIP    needs --reference (the plan is the sector diff against the original)
+sizes              PASS    image is 349754 bytes, within the 16777216-byte flash; no reference for partition budgets
+signature          SKIP    needs --reference
+
+What each check protects against
+check              protects against
+partition-table    A damaged or inconsistent table, descriptor, packing or trailer position: the loader or updater would misplace or reject partitions.
+partition-crc16    A compressed partition whose CRC-16 is wrong: the application can treat it as corrupt data [I].
+partition-streams  A stream that does not inflate, a wrong size field or a missing BE EF marker; the loader jumps into a bad application anyway [C].
+trailer-crc32      A stale CRC-32 over [0, trailer position). The loader ignores it [C]; the application may not [U].
+boot-range         The one boot-time check: CRC-32 over [prefix, application end) must match the descriptor, or the loader loops forever and the monitor does not boot [C]. With a reference the range must also be byte-identical.
+opaque-partitions  Any change to 0109 (Secure R2), 0817/0827 (HDCP key material) or d000 versus the reference; they must be carried through byte-identical [C].
+write-plan         The USB flasher refuses the trailer sector (0x2c2000 on Dell) and everything below 0x30000; a plan touching them cannot be written over USB and needs an external programmer [C].
+sizes              An image larger than the 16 MiB flash, or a partition or application larger than in the reference, which moves everything after it off the fixed flash map [C].
+signature          Any change to the string after the trailer CRC-32 (probably the Dell ECDSA signature [I]); it is never recomputed, so a change can only break it.
+result: GO
+
+--stderr--

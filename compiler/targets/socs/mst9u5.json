@@ -1,0 +1,34 @@
+{
+  "schema": "aeon.target.soc/1",
+  "id": "mst9u5",
+  "name": "MST9U5",
+  "core": "aeon-r2",
+  "core_tag": "I",
+  "core_version_register": null,
+  "features": {
+    "hard_mul": {"state": "unknown", "tag": "U", "evidence": "no toolchain evidence for this SoC; the 27GL850 image decodes as AEON R2 code"},
+    "hard_div": {"state": "unknown", "tag": "U"},
+    "mul_high_spr": {"state": "unknown", "tag": "U"},
+    "ror": {"state": "unknown", "tag": "U"},
+    "clz": {"state": "unknown", "tag": "U"},
+    "mac": {"state": "unknown", "tag": "U"},
+    "dsp": {"state": "unknown", "tag": "U"},
+    "fpu": {"state": "unknown", "tag": "U"},
+    "simd": {"state": "unknown", "tag": "U"},
+    "ext_insn": {"state": "unknown", "tag": "U"}
+  },
+  "cache": null,
+  "mmu": null,
+  "peripheral_map": "docs/chip/registers.md",
+  "interrupt_controller": null,
+  "dma_engines": null,
+  "tier_inheritance": {
+    "cross_soc_max_tier": "T1",
+    "family_ids": ["mst9u5"],
+    "note": "never inherits T0 from MST9U4 boards"
+  },
+  "notes": "One board (lg-27gl850). Only the boot string and image layout differ from MST9U4 in the evidence held; everything else is unknown until traces exist.",
+  "mmio_windows": [
+    {"id": "register-space", "kind": "register-space", "base": "0xa0000000", "size": null, "upper_bound": "0xb0000000", "tag": "I", "evidence": "lg-27gl850 register table holds only 0xa0xxxxxx addresses; extent unknown; upper_bound is a scan limit, as for mst9u4"}
+  ]
+}

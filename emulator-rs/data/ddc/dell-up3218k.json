@@ -1,0 +1,14 @@
+{
+ "board": "dell-up3218k",
+ "status": "proposed",
+ "note": "Applied. Found by instruction match against the Dell UP2718Q receiver (receive handler 0x2105e1 ~ 0x20f60d, parser 0x2781d2, checksummed reply 0x210429, register read 0x242402, main loop head 0x264bc1), grade [I] by match; [C] by run: emu ddc --examples through this map gives get VCP 0x10, CC 3A and two CC A8 replies on M2T204; the fifth example hangs at the unclocked bank 0xa040bc90 as on the Dell. Read side only; no write path. Use: emu ddc --examples --ddc-map data/ddc/dell-up3218k.json (with the image and board).",
+ "main_loop": "0x25b194",
+ "buffers": "0x3796a2",
+ "buffer_size": 64,
+ "lengths": "0x36b346",
+ "states": "0x36b354",
+ "complete": 5,
+ "parser": "0x2679c6",
+ "checksummed": "0x20f455",
+ "register_read": "0x23a84e"
+}

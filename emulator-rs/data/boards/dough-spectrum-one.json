@@ -1,0 +1,806 @@
+{
+ "schema": "emu.board/1",
+ "extends": "dell-up2718q",
+ "id": "dough-spectrum-one",
+ "name": "Dough Spectrum One (13 update images)",
+ "family": "dough-spectrum-one",
+ "soc": "MST9U4",
+ "monitor": "dough-spectrum-one",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x10000",
+  "partition_table_offset": "0x32080",
+  "checks": [
+   {
+    "at": "0x10000",
+    "hex": "80000300"
+   },
+   {
+    "at": "0x32080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4f63742033302032303230"
+   }
+  ]
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 1245184,
+  "fill": "0xff"
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this board's own image (ES07DC9 1.0.1; the other 12 images take the same three steps): stage 2 at instruction 56,782, prefix at 59,539,827, application entry at 59,840,291"
+ },
+ "dma": {
+  "status": "measured",
+  "noop_modes": [],
+  "withheld": [],
+  "withheld_partitions": [
+   "0109",
+   "010f"
+  ],
+  "boot_blob_partition": "0109/010f"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": null,
+  "tick_word": null,
+  "notes": "handler and tick_word: found in the application, then watched in a run of each of the 13 images: every step of the clock word was written by this handler, one at a time. sr_mask, instructions_per_tick, return_address and budget are the emulator's own defaults."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": null,
+  "delay_ms": null,
+  "assert": null,
+  "flash_read": null,
+  "main_loop": null,
+  "standby": null,
+  "pm_read": null,
+  "pm_key_xdata": null,
+  "module_load": null
+ },
+ "builds": [
+  {
+   "id": "es07d02-101",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "43e388d7"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xe4ea9", "crc32": "0x6fbcd2ce"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2aa041",
+    "tick_word": "0x424574"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x27b075",
+    "delay_ms": "0x27b1ef",
+    "assert": "0x2aa885",
+    "flash_read": null,
+    "main_loop": "0x26461a"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "c0000004", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d02-Beta01-rev1167",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "fd2f6501"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xe4eaa", "crc32": "0x75477d54"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2aa081",
+    "tick_word": "0x424574"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x27b0b7",
+    "delay_ms": "0x27b231",
+    "assert": "0x2aa8c5",
+    "flash_read": null,
+    "main_loop": "0x264632"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "c0000004", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d03-102",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "5856a5bf"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xf1bec", "crc32": "0xe1ddda43"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2ac819",
+    "tick_word": "0x47ec0c"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x27d84e",
+    "delay_ms": "0x27d9c8",
+    "assert": "0x2ad088",
+    "flash_read": null,
+    "main_loop": "0x268a4c"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "b0000003", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d03-104",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "4870d895"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xee9b3", "crc32": "0x61a2a49a"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a57a9",
+    "tick_word": "0x478a14"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x2767dd",
+    "delay_ms": "0x276957",
+    "assert": "0x2a5fed",
+    "flash_read": null,
+    "main_loop": "0x26145e"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "b0000004", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d03-105",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "d26de8d1"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xeef69", "crc32": "0xbafb6d27"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a5ced",
+    "tick_word": "0x478a84"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x276d23",
+    "delay_ms": "0x276e9d",
+    "assert": "0x2a6531",
+    "flash_read": null,
+    "main_loop": "0x261973"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "b0000005", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d03-106",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "7ea385dc"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xef0df", "crc32": "0x6d14cee2"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a66f9",
+    "tick_word": "0x478c14"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x27772d",
+    "delay_ms": "0x2778a7",
+    "assert": "0x2a6f3d",
+    "flash_read": null,
+    "main_loop": "0x261d4a"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "b0000006", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d03-107",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "9bb393f7"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xef0c6", "crc32": "0xda654f72"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a69ed",
+    "tick_word": "0x478c14"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x277a20",
+    "delay_ms": "0x277b9a",
+    "assert": "0x2a7231",
+    "flash_read": null,
+    "main_loop": "0x261fea"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "b0000006", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07d03-108",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "443e61f3"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xf225a", "crc32": "0xbfe1d1fa"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a8c05",
+    "tick_word": "0x47dc84"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x279c3b",
+    "delay_ms": "0x279db5",
+    "assert": "0x2a9449",
+    "flash_read": null,
+    "main_loop": "0x263463"
+   }
+  },
+  {
+   "id": "es07d03-Beta-03",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "1741cd94"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xf1491", "crc32": "0xdce1d374"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a7a15",
+    "tick_word": "0x47dc44"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x278a4b",
+    "delay_ms": "0x278bc5",
+    "assert": "0x2a8259",
+    "flash_read": null,
+    "main_loop": "0x262105"
+   }
+  },
+  {
+   "id": "es07d03-Beta01-rev1149",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "5b7ac796"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xf21ad", "crc32": "0x71728383"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a8c49",
+    "tick_word": "0x47dc84"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x279c7d",
+    "delay_ms": "0x279df7",
+    "assert": "0x2a948d",
+    "flash_read": null,
+    "main_loop": "0x26347b"
+   }
+  },
+  {
+   "id": "es07d03-Beta02-rev1169",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "f32c4fed"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xf1521", "crc32": "0xb3d6ca5b"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a75ed",
+    "tick_word": "0x47bc54"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x278623",
+    "delay_ms": "0x27879d",
+    "assert": "0x2a7e31",
+    "flash_read": null,
+    "main_loop": "0x261e21"
+   }
+  },
+  {
+   "id": "es07dc9-100",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "621d8efc"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xef0b9", "crc32": "0x40afb4d9"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a6a01",
+    "tick_word": "0x478c14"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x277a37",
+    "delay_ms": "0x277bb1",
+    "assert": "0x2a7245",
+    "flash_read": null,
+    "main_loop": "0x262002"
+   },
+   "pm_peer": {"front_end": {"answers": [
+    {"class": "0x30", "command": "0xff", "payload": "00", "grade": "I", "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."},
+    {"class": "0x70", "command": "0xff", "payload": "b0000006", "grade": "I", "evidence": "the hello word this build's application expects (from its compare); that the real chip answers it is [I]."}
+   ]}}
+  },
+  {
+   "id": "es07dc9-101",
+   "checks": [
+    {
+     "at": "0x10014",
+     "hex": "1774ea68"
+    }
+   ],
+   "application": {"at": "0x33880", "len": "0xf225b", "crc32": "0xbc929d80"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2a8c25",
+    "tick_word": "0x47dc84"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x279c58",
+    "delay_ms": "0x279dd2",
+    "assert": "0x2a9469",
+    "flash_read": null,
+    "main_loop": "0x263481"
+   }
+  }
+ ],
+ "quirks": {
+  "status": "proposed",
+  "entries": [
+   {
+    "id": "r2-ready-wait",
+    "kind": "note",
+    "evidence": "Start-up waits for the Secure R2 coprocessor: an interrupt 0x31, a status word, one request (command 1, argument 0x131) and a second interrupt 0x31. The device secure-r2-stub answers exactly that; it replaced a RAM write for each build."
+   },
+   {
+    "id": "osd-layout-reload",
+    "kind": "osd_start",
+    "power_on": "key_release_all",
+    "settle_ticks": 5000,
+    "hold_ticks": 300,
+    "gap_ticks": 1500,
+    "keys": [
+     "code_df",
+     "code_df"
+    ],
+    "evidence": "Work-around: the menu's glyph layout (boundary 0x300) is left unloaded after the start-up screen; on a real unit a request from the second processor, not modelled, very likely restores it [I]. Switching an overlay off runs the layout function (es07d03-107 0x254de5) [C run], so a front end presses code_df twice from the idle screen (overlay on, then off). Key events only: no memory, register or second-processor data is supplied."
+   }
+  ]
+ },
+ "devices": [
+   {
+     "id": "release-log",
+     "kind": "release-log",
+     "base": "0xa0201d00",
+     "present": true,
+     "model": "emu-devices::release_log: the release write is recorded; nothing is released or run",
+     "status": "proposed",
+     "evidence": "Reviewed."
+   },
+   {
+     "id": "secure-r2-stub",
+     "kind": "r2-stub",
+     "present": true,
+     "component": "cpu",
+     "model": "emu-devices::stub_r2: ready signal and a bare completion interrupt for the start-up request; no R2 code, keys or data",
+     "status": "proposed",
+     "evidence": "es07dc9-101 0x20f498 waits for interrupt 0x31 (handler 0x270900), reads DONE at 0x103300 and OK at 0x10337a, sends command 1 with argument 0x131 and waits for a second interrupt 0x31 [C code]."
+   },
+   {
+     "id": "gop-table-busy",
+     "kind": "boot-stub",
+     "base": "0xa0205ec0",
+     "present": true,
+     "component": "scaler-window-port",
+     "model": "self-clear:0xa0205ec0,0xa0205fc0,0xa02056c0,0xa02057c0:0x08",
+     "status": "proposed",
+     "evidence": "es07d03-107 0x208aec..0x208b42 and 0x208d5c..0x208d86 set bit 3 of registers 0x60 and 0xe0 of banks 0x102f and 0x102b (the GOP register bases in the DRAM table at 0x47aa30) and poll it, up to 100 tries of 1 ms per table entry [C code]; a latch never clears it, and the boot then takes 2.9e9 instructions instead of under 6e8 [C run]. That hardware clears the bit is [I]."
+   }
+ ],
+ "events": {
+  "status": "proposed",
+  "notes": "Dough keys reach the AP through its own SAR ADC channel 1 and one GPIO bit, not through the PM XDATA window (no key scan in the PM). Decoded from es07dc9-101 (in the ladder's mode 1, the value at run time); the same five presses move the menu state on all 13 builds [C run, data/keymap/dough-spectrum-one.walks.json]. The coprocessor ready wait is answered by the device secure-r2-stub; key_release_all is not needed to reach the main loop. Button roles [U].",
+  "events": {
+   "key_press_code_fd": {
+    "what": "Press the key the ladder decodes as mask 0xfd (button role [U]).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 344,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 into an active-low key mask. The mode byte (+0xb4 of the settings block) is 1 at run time; in that branch 0x4c..0x60 gives mask 0xfd [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 4,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   },
+   "key_press_code_fb": {
+    "what": "Press the key the ladder decodes as mask 0xfb (button role [U]).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 180,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 into an active-low key mask. The mode byte (+0xb4 of the settings block) is 1 at run time; in that branch 0x23..0x37 gives mask 0xfb [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 4,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   },
+   "key_press_code_f7": {
+    "what": "Press the key the ladder decodes as mask 0xf7 (button role [U]).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 24,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 into an active-low key mask. The mode byte (+0xb4 of the settings block) is 1 at run time; in that branch 0x01..0x0b (0 too) gives mask 0xf7 [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 4,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   },
+   "key_press_code_ef": {
+    "what": "Press the key the ladder decodes as mask 0xef (button role [U]).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 512,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 into an active-low key mask. The mode byte (+0xb4 of the settings block) is 1 at run time; in that branch 0x76..0x8a gives mask 0xef [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 4,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   },
+   "key_press_code_df": {
+    "what": "Press the key the ladder decodes as mask 0xdf (button role [U]).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 672,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 into an active-low key mask. The mode byte (+0xb4 of the settings block) is 1 at run time; in that branch 0x9e..0xb2 gives mask 0xdf [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 4,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   },
+   "key_press_code_fe": {
+    "what": "Press the key on the GPIO line, mask 0xfe (button role [U]; possibly the power or joystick centre key).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 (mode byte +0xb4 of the settings block is 1 at run time) into an active-low key mask; a result of 0xff is outside every band, so no key [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 0,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   },
+   "key_release_all": {
+    "what": "No key held. Post it before the boot: the untouched registers read 0, which this decoder takes as two held keys.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder, channel 1 (16 bit at 0xa0007444, result >> 2): read by es07dc9-101 0x23e0b6 and decoded at 0x264bc4 (mode byte +0xb4 of the settings block is 1 at run time) into an active-low key mask; a result of 0xff is outside every band, so no key [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0000884",
+      "value": 4,
+      "width": 1,
+      "mode": "level",
+      "reads": "GPIO byte bit 2, tested at es07dc9-101 0x264bea after the ladder band check: clear means one more key (mask bit 0) is held [C code]."
+     }
+    ]
+   }
+  }
+ },
+ "notes": "Dough Spectrum One (MST9U4 ES07D02/D03/DC9 boards), 13 update images, one profile: stage 1, the boot milestones, the register table and the DMA rules are shared; the interrupt dispatcher, tick word and delay/assert routines move with every build and are listed under builds (selected by the descriptor CRC word). Dell-layout board: inherits the rest from dell-up2718q.",
+ "memory_windows": [
+  {
+   "base": "0x90000000",
+   "size": "0x100",
+   "fill": "0x60",
+   "role": "stage 1 programs a 16550-style UART here (FCR, LCR, divisor latch) and polls its line status; every byte reads 0x60 until written, so LSR shows transmitter empty. Identified from the code pattern, not from a document [I]"
+  }
+ ],
+ "fixed_reads": {
+  "status": "learned",
+  "add_entries": [
+   {
+    "addr": "0xa0202001",
+    "value": "0x0",
+    "role": "poll register: value found by a progress search (learn loop), role not decoded"
+   }
+  ]
+ },
+ "registers": {
+  "status": "learned",
+  "extra": [
+   "registers/dough-spectrum-one.registers.json"
+  ],
+  "provenance": "Dell table (inherited) plus a delta: emu learn on all 13 held builds from an empty table to 700 M instructions each (union), minus what the Dell table already allows; not hardware checked"
+ },
+ "pm_peer": {
+  "status": "proposed",
+  "pm_image": {
+   "flash_offset": {
+    "value": "0x10080",
+    "grade": "C",
+    "evidence": "Read from both Dough PM images: bank 0 flash = 0x10080 + code address."
+   },
+   "length": {
+    "value": "0xff80",
+    "grade": "C",
+    "evidence": "window_length 65408 of bank 0 in the same pm.json (both Dough images)."
+   },
+   "masked": [],
+   "no_key_range": "reviewed-no-key-range",
+   "image_sha12": [
+    "614504b1b8fb",
+    "8d0ced64085b"
+   ],
+   "fill": {
+    "value": "0xff",
+    "grade": "I",
+    "evidence": "Masked bytes and the tail of the 64 KiB code space read as erased flash, as in the pre-check."
+   },
+   "bank1_stub": {
+    "from": "0x0000",
+    "to": "0x4000",
+    "grade": "I",
+    "evidence": "interrupts arrive while bank 1 is selected (at 0x2d19) and the handlers lie above 0x2d40; with the old range 0x2800..0x2d40 the handler fetched RET, the interrupt stayed in service and the mailbox server stalled [C run]. 0x0000..0x4000 as a common area holds the vectors and handlers; its true size is [U]. the Dough far-call dispatchers are at 0x2800 (bank 0) and 0x2812 (bank 1) with the bank write 0/1/2 to XDATA 0x1019 in the 0x2d00, 0x2d10, 0x2d20 helpers; the range is a proposal and is run by the boot tests. Bank 1 is never opened."
+   }
+  },
+  "boot": {
+   "stop_pc": {
+    "value": "0x9574",
+    "grade": "I",
+    "evidence": "Main loop top of PM image 614504b1b8fb (ES07DC9 and 11 other builds): the function called by the start-up far call at 0x2918 (0x9562) ends in SJMP 0x9595 -> 0x9574. The ES07D02 image 8d0ced64085b has the same loop at 0x9592 (stop_pc_by_image). Reached in the boot tests."
+   },
+   "limit": {
+    "value": 1000000,
+    "grade": "I",
+    "evidence": "A bound for the boot window; not measured on Dough."
+   },
+   "stop_pc_by_image": {
+    "8d0ced64085b": {
+     "value": "0x9592",
+     "grade": "I",
+     "evidence": "Main loop top of the ES07D02 PM image (catalog 39 and 95): the JNB 21h.5 / JNB 20h.6 pair at 0x958c. Per-build entry of the images without a key range; boot test."
+    }
+   }
+  },
+  "timing": {
+   "osc_hz": {
+    "value": 12000000,
+    "grade": "I",
+    "evidence": "Same PM start-up constants as KTC and GP27U (S1CON 0x90, reload 0x03d9); crystal [U]."
+   },
+   "clocks_per_instruction": {
+    "value": 12,
+    "grade": "I",
+    "evidence": "Classic 8051 machine cycle; a wrong value only scales time."
+   },
+   "ap_instructions_per_pm_instruction": {
+    "value": 2,
+    "grade": "I",
+    "evidence": "Virtual time: the application's tick is 2000 instructions (interrupt.instructions_per_tick, taken as 1 ms) and the PM at 12 MHz / 12 clocks runs about 1000 instructions per ms. The hello needs about 330 thousand PM instructions (run), the application waits 1000 ticks for it."
+   }
+  },
+  "front_end": {
+   "ack_posted": [
+    {
+     "class": "0x60",
+     "command": "0x00",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. the application posts this request (payload 08, 03) during start-up; unanswered, the PM waits for the reply and later requests fail [C run]."
+    },
+    {
+     "class": "0x60",
+     "command": "0x10",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. the application posts this request (payload 07, 02) during start-up; unanswered, the PM waits for the reply and later requests fail [C run]."
+    },
+    {
+     "class": "0x60",
+     "command": "0x02",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. the application posts this request (payload 07, 01) during start-up; unanswered, the PM waits for the reply and later requests fail [C run]."
+    },
+    {
+     "class": "0x80",
+     "command": "0x04",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. the application posts this request (payload 0b 01) during start-up; unanswered, the PM waits for the reply and the hello fails [C run]."
+    },
+    {
+     "class": "0x20",
+     "command": "0x0e",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. the application posts this request (payload 07 01 02 8a) during start-up; unanswered, the PM waits for the reply and the hello fails [C run]."
+    },
+    {
+     "class": "0x60",
+     "command": "0x06",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. the application posts 0x60/0x06 (payload 07 01) before the hello; unanswered, the PM waits in its receive at PM pc 0x9a4f, the hello times out and the application halts at 0x239efb [C run]."
+    },
+    {
+     "class": "0x20",
+     "command": "0x0c",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. The Dough PM code sends this request; the front-end link itself is [C]."
+    },
+    {
+     "class": "0x20",
+     "command": "0x10",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. The Dough PM code sends this request; the front-end link itself is [C]."
+    },
+    {
+     "class": "0x40",
+     "command": "0x01",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. The Dough PM code sends this request; the front-end link itself is [C]."
+    },
+    {
+     "class": "0x20",
+     "command": "0x00",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown. The Dough PM code sends this request; the front-end link itself is [C]."
+    },
+    {
+     "class": "0x20",
+     "command": "0x03",
+     "grade": "I",
+     "evidence": "Dough [C] for the request: 0x20/0x03/0, function 0x4a29, input length 2, no reply buffer, sent three times before the link sequence . Empty acknowledgement is [I]; the real chip's answer is unknown."
+    }
+   ],
+   "answers": [
+    {
+     "class": "0x30",
+     "command": "0xff",
+     "payload": "00",
+     "grade": "I",
+     "evidence": "Assumption [I]: one zero byte. es07d03-107 0x2394b2 asks this with one data byte (seen: 01 and 08 hex) and takes one byte back, returning 0 on failure as well, so the value acts the same as no reply; unanswered, the PM waits for it and the later hello fails, which halts the application at 0x239dfd [C run]."
+    },
+    {
+     "class": "0x70",
+     "command": "0xff",
+     "payload": "b0000008",
+     "grade": "I",
+     "evidence": "the Dough application compares the four hello reply bytes, big-endian, with 0xb0000008 (es07dc9-101 0x239ab5..0x239abf, in 0x239a5e) [C code]; on a mismatch it downloads partition 010f to the front end and, if that fails, halts at 0x239efb [C run for the halt]. That the real chip answers this word is [I]: 010f is never opened."
+    }
+   ],
+   "status_codes": {
+    "accepted": {
+     "value": "0x10",
+     "grade": "C",
+     "evidence": "code of the PM program: the PM's forwarder returns 0x10 for a reply that echoes class, command and header."
+    },
+    "echo_mismatch": {
+     "value": "0x50",
+     "grade": "C",
+     "evidence": "code of the PM program: the forwarder returns 0x50 when the class byte of the reply differs."
+    }
+   }
+  }
+ }
+}

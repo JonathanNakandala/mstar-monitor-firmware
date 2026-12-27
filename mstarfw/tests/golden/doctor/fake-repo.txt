@@ -1,0 +1,23 @@
+Everything that is needed is here.
+
+Needed only for one part
+check               state     used for                                         detail
+Rust                not here  building the emulator                            not installed
+emu binary          ok        running firmware on this computer                <TMP>/emu (EMU_BIN)
+AEON compiler       not here  compiling C for the monitor                      not built yet
+Ghidra              not here  reading the firmware's machine code              not found
+SDCC                not here  compiling C for the standby processor (pm8051/)  not found
+7-Zip               not here  opening .7z update packages                      neither 7zz nor 7z found
+ArgyllCMS           not here  measuring colours with a colorimeter             spotread not found
+firmware for tests  not here  some tests                                       1 of 5 known files: Cooler Master GP27U
+
+How to get what is not here
+to get              do this
+Rust                install it from https://rustup.rs, then `rustup toolchain install 1.98.1`
+AEON compiler       docs/setup.md, "The AEON compiler": about half an hour, or name the folder of a built one in AEON_LLVM_BIN
+Ghidra              docs/setup.md, "Ghidra"; name its folder in GHIDRA_INSTALL_DIR if it is somewhere unusual
+SDCC                `brew install sdcc` (Debian, Ubuntu: `sudo apt install sdcc`); docs/standby/changing.md
+7-Zip               `brew install sevenzip`
+ArgyllCMS           version 3.5.0 from https://www.argyllcms.com, unpacked in the repository
+firmware for tests  only if you want to run those tests: docs/firmware-files.md
+result: ready; what is not here is used only by the parts named above

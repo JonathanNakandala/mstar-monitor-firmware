@@ -1,0 +1,26 @@
+{
+ "board": "dough-spectrum-one",
+ "status": "proposed",
+ "note": "One entry per firmware build; the fields are those of a single map. main_loop = the function that looks at the eight ports, called once per pass; checksummed = the routine called right after the checksum of the reply is stored.",
+ "evidence": "Beta 03: the message functions 0x26ad19 and 0x20cf68 were published in the dough_es07d03_firmware project (docs/firmware-map.md, section 6). The rest was read here. Each other build: found by the instructions of these functions in that build, the addresses taken from its own instructions, and then run: all 13 answer code 10 and the capabilities question.",
+ "common": {
+  "buffer_size": "0x80",
+  "complete": 5,
+  "pass_limit": 600000000
+ },
+ "builds": {
+  "es07d02-101": {"main_loop": "0x20d134", "buffers": "0x425470", "lengths": "0x3faa3c", "states": "0x3fa47c", "parser": "0x26d1bf", "checksummed": "0x20cd4e"},
+  "es07d02-Beta01-rev1167": {"main_loop": "0x20d134", "buffers": "0x425470", "lengths": "0x3faa3c", "states": "0x3fa484", "parser": "0x26d201", "checksummed": "0x20cd4e"},
+  "es07d03-102": {"main_loop": "0x20ce38", "buffers": "0x47fb08", "lengths": "0x4549cc", "states": "0x454414", "parser": "0x26fe8b", "checksummed": "0x20ca78"},
+  "es07d03-104": {"main_loop": "0x20d08f", "buffers": "0x479910", "lengths": "0x44eeec", "states": "0x44e92c", "parser": "0x268e69", "checksummed": "0x20cca9"},
+  "es07d03-105": {"main_loop": "0x20d093", "buffers": "0x479980", "lengths": "0x44ef5c", "states": "0x44e99c", "parser": "0x2693af", "checksummed": "0x20ccad"},
+  "es07d03-106": {"main_loop": "0x20d0a9", "buffers": "0x479b10", "lengths": "0x44f0ec", "states": "0x44eb2c", "parser": "0x269db9", "checksummed": "0x20ccc3"},
+  "es07d03-107": {"main_loop": "0x20d0a5", "buffers": "0x479b10", "lengths": "0x44f0ec", "states": "0x44eb2c", "parser": "0x26a0fd", "checksummed": "0x20ccbf"},
+  "es07d03-108": {"main_loop": "0x20d130", "buffers": "0x47eb80", "lengths": "0x45414c", "states": "0x453b94", "parser": "0x26bf09", "checksummed": "0x20cd4a"},
+  "es07d03-Beta-03": {"main_loop": "0x20d134", "buffers": "0x47eb40", "lengths": "0x45410c", "states": "0x453b4c", "parser": "0x26ad19", "checksummed": "0x20cd4e"},
+  "es07d03-Beta01-rev1149": {"main_loop": "0x20d130", "buffers": "0x47eb80", "lengths": "0x45414c", "states": "0x453b94", "parser": "0x26bf4b", "checksummed": "0x20cd4a"},
+  "es07d03-Beta02-rev1169": {"main_loop": "0x20d130", "buffers": "0x47cb50", "lengths": "0x45210c", "states": "0x451b4c", "parser": "0x26a8f1", "checksummed": "0x20cd4a"},
+  "es07dc9-100": {"main_loop": "0x20d0a5", "buffers": "0x479b10", "lengths": "0x44f0ec", "states": "0x44eb2c", "parser": "0x26a114", "checksummed": "0x20ccbf"},
+  "es07dc9-101": {"main_loop": "0x20d130", "buffers": "0x47eb80", "lengths": "0x45414c", "states": "0x453b94", "parser": "0x26bf26", "checksummed": "0x20cd4a"}
+ }
+}

@@ -1,0 +1,85 @@
+# Working file, not part of the release
+/PLAN.md
+
+.DS_Store
+.vscode/
+.idea/
+.claude/
+
+# Firmware, dumps, packages and anything made from them. The project's own small test files are
+# named one by one below.
+*.bin
+*.dat
+*.rom
+*.img
+*.hex
+*.fw
+*.upg
+*.pkg
+*.dmg
+*.exe
+*.dll
+*.dylib
+*.so
+*.zip
+*.7z
+*.rar
+*.gz
+*.pickle
+*.pkl
+*.pdf
+*.log
+*.elf
+!/emulator-rs/crates/emu-cli/tests/fixtures/bare/*.bin
+extracted/
+
+# Your own files: dumps, unpacked programs, settings memory, measurements of your unit
+/private/
+/out/
+/my-board/
+.mstarfw/
+.emu-cache/
+.test_cache/
+mstarfw/out/
+*.eeprom
+*.ccss
+*.icc
+*.icm
+
+# The folders and files that the examples and `mstarfw` suggest go into /out/. These are for a command without it, run here:
+# maker's pictures and texts, and reports about one file
+/*_extracted*/
+/*_menu*/
+/images*/
+/unpacked*/
+/osd-render*/
+/my-board*/
+/my-parts*/
+/*.html
+/*.png
+/*.gif
+/*.jpg
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Ghidra
+/ghidra-aeon/
+*.gpr
+*.rep/
+
+# Build output
+target/
+target-*/
+target_*/
+/calibration/patches/build/
+/toolchain-work/
+/site/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.cache/

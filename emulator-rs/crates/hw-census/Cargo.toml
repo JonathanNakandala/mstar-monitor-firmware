@@ -1,0 +1,18 @@
+[package]
+name = "hw-census"
+description = "Register census from an emulator bus trace, panel timing decode, string census and static panel-call census over a listing: std only"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "hw-census"
+path = "src/main.rs"
+
+[dependencies]
+emu-core.workspace = true
+
+[lints]
+workspace = true

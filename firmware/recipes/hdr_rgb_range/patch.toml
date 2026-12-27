@@ -1,0 +1,20 @@
+# HDR with an RGB signal honours limited range. Tried in the emulator only.
+#
+# Stock turns the input matrix off in the HDR block (0x2b95e1 writes 02:80 = 0) and never looks at the range of an RGB
+# source, so limited and full give identical registers. SDR RGB expands limited range with the input matrix (diagonal
+# 1196). After the stock HDR routine this does the same, by the same stock routine, when the window says RGB and limited.
+# The window words are those SDR uses: an unstated (default) range is full, as in SDR. Full range, YCbCr and SDR are stock.
+name = "hdr-rgb-range"
+description = "HDR, RGB, limited range: expand to full range with the input matrix, as SDR does"
+sources = ["range.c"]
+cave = 0x376800
+
+[[wrap]]
+function = 0x2b95e1  # HDR input conversion: window, enable
+after = "range_after"
+proto = "void (uint32_t window, uint32_t enable)"
+
+[check]
+behaviour = "differs"
+result = "same"
+script = "check.py"

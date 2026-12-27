@@ -1,0 +1,142 @@
+exit=1
+GhidraApply.java 4202 bfddac85c93e6f22
+aeon_main_app.bin 6000 5d965a18c9211fb6
+ghidra_plan.json 549 1f41c5425d14107b
+memory_map.json 3271 ff0b81bca717933b
+run_ghidra_headless.sh 681 b11b09162d18aaab
+--memory_map--
+{
+  "kind": "mstarfw.ghidra_memory_map",
+  "version": 1,
+  "language": "aeon:LE:32:default",
+  "image_file": "aeon_main_app.bin",
+  "image_base": 2111488,
+  "label_to_run": 14336,
+  "application": {
+    "flash_offset": 211072,
+    "size": 6000,
+    "code_end_offset": null
+  },
+  "blocks": [
+    {
+      "name": "code",
+      "start": 2111488,
+      "end": 2117488,
+      "executable": true
+    },
+    {
+      "name": "ram",
+      "start": 2117488,
+      "end": 6291456,
+      "initialised": false
+    },
+    {
+      "name": "riu",
+      "start": 2684354560,
+      "end": 2692743168,
+      "initialised": false,
+      "volatile": true
+    }
+  ],
+  "left_out": [],
+  "boot_prefix": {
+    "flash_offset": 196736,
+    "length": 14336,
+    "exported": false,
+    "why": "boot and PM area; the PM bank holds an HDCP key blob and is never exported here"
+  },
+  "partitions": [
+    {
+      "id": "0109",
+      "flash_offset": 213070,
+      "length": 131080,
+      "opaque": true,
+      "exported": false,
+      "why": "left out by mstarfw: precaution (known only by its number: on known monitors the firmware of the secure processor)",
+      "grade": "precaution"
+    },
+    {
+      "id": "0110",
+      "flash_offset": 344150,
+      "length": 32,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0111",
+      "flash_offset": 344182,
+      "length": 32,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0112",
+      "flash_offset": 344214,
+      "length": 504,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0120",
+      "flash_offset": 344718,
+      "length": 32,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0121",
+      "flash_offset": 344750,
+      "length": 32,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0122",
+      "flash_offset": 344782,
+      "length": 328,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0817",
+      "flash_offset": 345110,
+      "length": 320,
+      "opaque": true,
+      "exported": false,
+      "why": "left out by mstarfw: precaution (known only by its number: menu pictures on known monitors, called a key partition in one document)",
+      "grade": "precaution"
+    },
+    {
+      "id": "0827",
+      "flash_offset": 345430,
+      "length": 216,
+      "opaque": true,
+      "exported": false,
+      "why": "left out by mstarfw: precaution (known only by its number: menu texts on known monitors, called a key partition in one document)",
+      "grade": "precaution"
+    },
+    {
+      "id": "010f",
+      "flash_offset": 345646,
+      "length": 4096,
+      "opaque": true,
+      "exported": false,
+      "why": "left out by mstarfw: precaution (known only by its number: on known monitors the firmware of an input chip)",
+      "grade": "precaution"
+    },
+    {
+      "id": "d000",
+      "flash_offset": 349742,
+      "length": 8,
+      "opaque": true,
+      "exported": false,
+      "why": "end marker"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "aeon-forms"
+description = "Instruction generation from the AEON R2 decoder tables: operand corner words and seeded random streams"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "aeon_forms"
+
+[[bin]]
+name = "aeon-forms"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+emu-aeon-decode.workspace = true
+emu-core.workspace = true
+
+[lints]
+workspace = true

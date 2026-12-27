@@ -1,0 +1,111 @@
+{
+  "schema": "fald_sim.profile/1",
+  "id": "dell_up2718q",
+  "name": "Dell UP2718Q (384 zones)",
+  "sim": {
+    "id": "dell-up2718q",
+    "title": "Dell UP2718Q",
+    "zones": [
+      24,
+      16
+    ],
+    "uses_dell_curves": true,
+    "params": {
+      "blend": 0,
+      "input_curve": 0,
+      "output_curve": 2,
+      "spatial": "blur",
+      "weights": [
+        92,
+        48,
+        34,
+        0,
+        0
+      ],
+      "up": 246,
+      "down": 246,
+      "low_th": 20,
+      "high_th": 54,
+      "per_zone": false,
+      "max_speed": 0,
+      "strength": 255,
+      "min_clamp": 0,
+      "global_strength": 255,
+      "level16": 65535,
+      "budget": 190080
+    },
+    "modes": {
+      "normal": {},
+      "vivid": {
+        "blend": 8,
+        "output_curve": 1
+      }
+    },
+    "optics": {
+      "sigma": 0.6,
+      "tail_weight": 0.15,
+      "tail_sigma": 1.5,
+      "contrast": 1000,
+      "gamma": 2.2,
+      "peak": 1200
+    },
+    "sources": {
+      "zones": [
+        "firmware",
+        ""
+      ],
+      "statistics": [
+        "assumed",
+        "one average and one maximum per zone; what the hardware counts is assumed"
+      ],
+      "mode normal and vivid (blend, output curve)": [
+        "firmware",
+        ""
+      ],
+      "curves": [
+        "firmware",
+        "read from your own firmware file; without one there are none"
+      ],
+      "spatial, weights": [
+        "firmware",
+        ""
+      ],
+      "up 246, down 246": [
+        "firmware",
+        ""
+      ],
+      "thresholds 20/54, per_zone, max_speed": [
+        "firmware",
+        ""
+      ],
+      "strength, min_clamp, global_strength": [
+        "firmware",
+        ""
+      ],
+      "level16": [
+        "firmware",
+        "HDR mode"
+      ],
+      "power budget": [
+        "firmware",
+        "190080, the sum of all zone levels"
+      ],
+      "light spread (sigma, tail)": [
+        "assumed",
+        "never measured"
+      ],
+      "contrast, gamma": [
+        "assumed",
+        ""
+      ],
+      "peak": [
+        "assumed",
+        "from a published review"
+      ],
+      "delay of 1 update at 60 Hz": [
+        "assumed",
+        ""
+      ]
+    }
+  }
+}

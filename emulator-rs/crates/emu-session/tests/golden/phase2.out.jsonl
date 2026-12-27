@@ -1,0 +1,84 @@
+{"id":1,"ok":true,"op":"info","result":{"compatible":["emu.serve/1"],"load_fields":["image","board","cache","interrupt_delivery","pm_peer","osd","recorder_blocks","lang","settings","effects","osd_start","keep_eeprom","wake_cause","eeprom"],"loaded":false,"ops":["info","load","eeprom","run","key","event","events","source","state","mark","osd","mem","regs","snapshot","restore","report","unload","shutdown","run_until","break","watch","counter","trace","drain","write_mem","flash","host_read","edid_change","ddc","expect","stack","trust","dcache","effects"],"schema":"emu.serve/2"},"schema":"emu.serve/2"}
+{"id":2,"ok":true,"op":"load","result":{"board":"serve-fake","events":["key_release_all","poke"],"keys":["menu"],"main_loop":256,"osd":null,"phase":"stage1","record":{"focus":null,"icount":5,"key":0,"menu":null,"page":null,"tick":0,"ui":null}},"schema":"emu.serve/2"}
+{"id":3,"ok":true,"op":"break","result":{"breaks":[{"pc":264,"stop":true}]},"schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"0xb0000000: not a code address (unknown means protected)"},"id":4,"ok":false,"op":"break","schema":"emu.serve/2"}
+{"id":5,"ok":true,"op":"break","result":{"breaks":[{"pc":264,"stop":true}]},"schema":"emu.serve/2"}
+{"id":6,"ok":true,"op":"run_until","result":{"instructions":2,"pc":264,"reason":"break","record":{"focus":null,"icount":7,"key":0,"menu":null,"page":null,"tick":0,"ui":null},"ticks":0},"schema":"emu.serve/2"}
+{"id":7,"ok":true,"op":"run_until","result":{"instructions":5,"pc":264,"reason":"break","record":{"focus":null,"icount":12,"key":0,"menu":null,"page":null,"tick":1,"ui":null},"ticks":1},"schema":"emu.serve/2"}
+{"id":8,"ok":true,"op":"regs","result":{"icount":12,"pc":264,"phase":"stage1","r":[0,0,0,1515870812,2952790016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"schema":"emu.serve/2"}
+{"id":9,"ok":true,"op":"trace","result":{"capacity":8,"pending":2},"schema":"emu.serve/2"}
+{"id":10,"ok":true,"op":"drain","result":{"dropped":0,"events":[{"icount":7,"kind":"break","pc":264,"seq":1},{"icount":12,"kind":"break","pc":264,"seq":2}],"remaining":0,"truncated":false},"schema":"emu.serve/2"}
+{"id":11,"ok":true,"op":"drain","result":{"dropped":0,"events":[],"remaining":0,"truncated":false},"schema":"emu.serve/2"}
+{"id":12,"ok":true,"op":"break","result":{"breaks":[{"pc":264,"stop":false}]},"schema":"emu.serve/2"}
+{"id":13,"ok":true,"op":"run","result":{"posted":[],"record":{"focus":null,"icount":25,"key":0,"menu":null,"page":null,"tick":4,"ui":null}},"schema":"emu.serve/2"}
+{"id":14,"ok":true,"op":"drain","result":{"dropped":0,"events":[{"icount":17,"kind":"break","pc":264,"seq":3},{"icount":22,"kind":"break","pc":264,"seq":4}],"remaining":0,"truncated":false},"schema":"emu.serve/2"}
+{"id":15,"ok":true,"op":"drain","result":{"dropped":0,"events":[],"remaining":0,"truncated":false},"schema":"emu.serve/2"}
+{"id":16,"ok":true,"op":"break","result":{"breaks":[]},"schema":"emu.serve/2"}
+{"id":17,"ok":true,"op":"run_until","result":{"budget":"ticks","instructions":25,"reason":"budget","record":{"focus":null,"icount":50,"key":0,"menu":null,"page":null,"tick":9,"ui":null},"ticks":5},"schema":"emu.serve/2"}
+{"id":18,"ok":true,"op":"run_until","result":{"budget":"instructions","instructions":100,"reason":"budget","record":{"focus":null,"icount":150,"key":0,"menu":null,"page":null,"tick":29,"ui":null},"ticks":20},"schema":"emu.serve/2"}
+{"id":19,"ok":true,"op":"run_until","result":{"instructions":50,"matched":[0],"reason":"predicate","record":{"focus":null,"icount":200,"key":0,"menu":null,"page":null,"tick":39,"ui":null},"ticks":10},"schema":"emu.serve/2"}
+{"id":20,"ok":true,"op":"mem","result":{"address":2952790016,"hex":"825a5a5a","length":4},"schema":"emu.serve/2"}
+{"id":21,"ok":true,"op":"run_until","result":{"instructions":5,"matched":[0],"reason":"predicate","record":{"focus":null,"icount":205,"key":0,"menu":null,"page":null,"tick":40,"ui":null},"ticks":1},"schema":"emu.serve/2"}
+{"id":22,"ok":true,"op":"run_until","result":{"instructions":3,"matched":[0],"reason":"predicate","record":{"focus":null,"icount":208,"key":0,"menu":null,"page":null,"tick":40,"ui":null},"ticks":0},"schema":"emu.serve/2"}
+{"id":23,"ok":true,"op":"regs","result":{"icount":208,"pc":267,"phase":"stage1","r":[0,0,0,1515870852,2952790016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"schema":"emu.serve/2"}
+{"id":24,"ok":true,"op":"run_until","result":{"budget":"ticks","instructions":12,"reason":"budget","record":{"focus":null,"icount":220,"key":0,"menu":null,"page":null,"tick":43,"ui":null},"ticks":3},"schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"run_until: a budget is required (ticks, instructions, or both): the call must return"},"id":25,"ok":false,"op":"run_until","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"budget: ticks 1 to 1000000, instructions 1 to 1000000000"},"id":26,"ok":false,"op":"run_until","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"predicate kind \"nope\" is not ui, focus, page, key, mem, pc or halt"},"id":27,"ok":false,"op":"run_until","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"register space is refused (HDCP banks, Secure R2 doorbells and every other register)"},"id":28,"ok":false,"op":"run_until","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"flash is refused (partition allow-list: only the OSD loaders open flash partitions)"},"id":29,"ok":false,"op":"run_until","schema":"emu.serve/2"}
+{"id":30,"ok":true,"op":"watch","result":{"id":1,"watches":[{"address":2952790016,"id":1,"kind":"change","length":4,"stop":true}]},"schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"a watch may not overlap another one (the machine reports the first match only)"},"id":31,"ok":false,"op":"watch","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"register space is refused (HDCP banks, Secure R2 doorbells and every other register)"},"id":32,"ok":false,"op":"watch","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"flash is refused (partition allow-list: only the OSD loaders open flash partitions)"},"id":33,"ok":false,"op":"watch","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"length: 1 to 64 bytes (1, 2 or 4 for a change watch)"},"id":34,"ok":false,"op":"watch","schema":"emu.serve/2"}
+{"id":35,"ok":true,"op":"run_until","result":{"instructions":5,"reason":"watch","record":{"focus":null,"icount":225,"key":0,"menu":null,"page":null,"tick":44,"ui":null},"ticks":1,"watches":[1]},"schema":"emu.serve/2"}
+{"id":36,"ok":true,"op":"drain","result":{"dropped":0,"events":[{"address":2952790016,"icount":220,"id":1,"kind":"change","length":4,"new":1515870855,"old":1515870854,"pc":256,"seq":5}],"remaining":0,"truncated":false},"schema":"emu.serve/2"}
+{"id":37,"ok":true,"op":"watch","result":{"id":null,"watches":[{"address":2952790016,"id":1,"kind":"change","length":4,"stop":true}]},"schema":"emu.serve/2"}
+{"id":38,"ok":true,"op":"watch","result":{"id":null,"watches":[]},"schema":"emu.serve/2"}
+{"id":39,"ok":true,"op":"watch","result":{"id":null,"watches":[]},"schema":"emu.serve/2"}
+{"id":40,"ok":true,"op":"counter","result":{"counters":[{"address":256,"calls":0,"instructions":0,"length":17,"name":"loop"}]},"schema":"emu.serve/2"}
+{"id":41,"ok":true,"op":"run_until","result":{"budget":"ticks","instructions":49,"reason":"budget","record":{"focus":null,"icount":274,"key":0,"menu":null,"page":null,"tick":54,"ui":null},"ticks":10},"schema":"emu.serve/2"}
+{"id":42,"ok":true,"op":"counter","result":{"counters":[{"address":256,"calls":10,"instructions":49,"length":17,"name":"loop"}]},"schema":"emu.serve/2"}
+{"id":43,"ok":true,"op":"counter","result":{"counters":[{"address":256,"calls":0,"instructions":0,"length":17,"name":"loop"}]},"schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"counters cover at most 1024 bytes together, each at least 1"},"id":44,"ok":false,"op":"counter","schema":"emu.serve/2"}
+{"id":45,"ok":true,"op":"counter","result":{"counters":[]},"schema":"emu.serve/2"}
+{"id":46,"ok":true,"op":"write_mem","result":{"bytes":4,"guarded":1,"pokes":1},"schema":"emu.serve/2"}
+{"id":47,"ok":true,"op":"mem","result":{"address":2952790024,"hex":"01000000","length":4},"schema":"emu.serve/2"}
+{"error":{"code":"guard","message":"poke 0 at 0xb0000008: the bytes there are not the expected ones; nothing was written"},"id":48,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"id":49,"ok":true,"op":"mem","result":{"address":2952790024,"hex":"01000000","length":4},"schema":"emu.serve/2"}
+{"id":50,"ok":true,"op":"write_mem","result":{"bytes":5,"guarded":2,"pokes":2},"schema":"emu.serve/2"}
+{"id":51,"ok":true,"op":"mem","result":{"address":2952790024,"hex":"03000000015a5a5a","length":8},"schema":"emu.serve/2"}
+{"error":{"code":"guard","message":"poke 0 at 0xb0000008: the bytes there are not the expected ones; nothing was written"},"id":52,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"id":53,"ok":true,"op":"mem","result":{"address":2952790024,"hex":"03000000015a5a5a","length":8},"schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"poke 0: flash is refused (partition allow-list: only the OSD loaders open flash partitions)"},"id":54,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"poke 0: register space is refused (HDCP banks, Secure R2 doorbells and every other register)"},"id":55,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"poke 0: flash is refused (partition allow-list: only the OSD loaders open flash partitions)"},"id":56,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"poke 0: 0xb000fffe+4: not a domain a request may write (unknown means protected)"},"id":57,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"poke 0: old and new differ in length"},"id":58,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"write_mem: exactly one of (address, hex), pokes or pokes_file"},"id":59,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"../escape.json: '..' is refused"},"id":60,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"io","message":"missing.json: No such file or directory (os error 2)"},"id":61,"ok":false,"op":"write_mem","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"partition 0810 is not an OSD partition this board opens (allow-list; unknown means protected)"},"id":62,"ok":false,"op":"flash","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"partition 0817 is not an OSD partition this board opens (allow-list; unknown means protected)"},"id":63,"ok":false,"op":"flash","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"partition: a hex id such as \"0810\""},"id":64,"ok":false,"op":"flash","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"board serve-fake has no source map"},"id":65,"ok":false,"op":"host_read","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"board serve-fake has no source map"},"id":66,"ok":false,"op":"edid_change","schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"standard Set VCP: writes a setting (persistence not traced): can write on the monitor or is not known to be a read (set \"allow_writes\": true to send it to the emulated machine)"},"id":67,"ok":false,"op":"ddc","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"serve-fake has no DDC map yet (ddc.json)"},"id":68,"ok":false,"op":"ddc","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"allow_writes: expected true or false"},"id":69,"ok":false,"op":"ddc","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"payload: not a hex digit"},"id":70,"ok":false,"op":"ddc","schema":"emu.serve/2"}
+{"id":71,"ok":true,"op":"expect","result":{"actual":3,"expected":"equals 3","kind":"memory","message":"","name":"poked word","pass":true},"schema":"emu.serve/2"}
+{"id":72,"ok":true,"op":"expect","result":{"actual":3,"expected":"equals 9","kind":"memory","message":"the word is 3","name":"wrong","pass":false},"schema":"emu.serve/2"}
+{"id":73,"ok":true,"op":"expect","result":{"actual":274,"expected":"at most 100000000, at least 1000","kind":"icount","message":"","name":null,"pass":false},"schema":"emu.serve/2"}
+{"id":74,"ok":true,"op":"expect","result":{"actual":null,"expected":"the machine has not stopped","kind":"no_halt","message":"","name":null,"pass":true},"schema":"emu.serve/2"}
+{"id":75,"ok":true,"op":"expect","result":{"actual":null,"expected":"the machine has stopped","kind":"halted","message":"","name":null,"pass":false},"schema":"emu.serve/2"}
+{"id":76,"ok":true,"op":"expect","result":{"actual":{"focus":null,"key":0,"menu":null,"page":null,"ui":null},"expected":"key 0","kind":"record","message":"","name":null,"pass":true},"schema":"emu.serve/2"}
+{"id":77,"ok":true,"op":"expect","result":{"actual":54,"expected":"equals 0 within 100000","kind":"tick","message":"","name":null,"pass":true},"schema":"emu.serve/2"}
+{"id":78,"ok":true,"op":"expect","result":{"actual":null,"expected":"equals 16","kind":"ui","message":"","name":null,"pass":false},"schema":"emu.serve/2"}
+{"error":{"code":"refused","message":"register space is refused (HDCP banks, Secure R2 doorbells and every other register)"},"id":79,"ok":false,"op":"expect","schema":"emu.serve/2"}
+{"error":{"code":"unsupported","message":"the board has no OSD map (or load had osd off)"},"id":80,"ok":false,"op":"expect","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"expect kind \"nothing\" is not one this op evaluates"},"id":81,"ok":false,"op":"expect","schema":"emu.serve/2"}
+{"error":{"code":"bad_request","message":"expect: give equals, not_equals, at_most or at_least"},"id":82,"ok":false,"op":"expect","schema":"emu.serve/2"}
+{"id":83,"ok":true,"op":"expect","result":{"actual":274,"expected":"equals \"abc\"","kind":"icount","message":"","name":null,"pass":false},"schema":"emu.serve/2"}
+{"id":84,"ok":true,"op":"shutdown","result":{},"schema":"emu.serve/2"}

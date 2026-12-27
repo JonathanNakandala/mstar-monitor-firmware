@@ -1,0 +1,27 @@
+{"scenario": "dell-hdmi-freesync", "description": "A FreeSync source on HDMI 2 reads the SPD InfoFrame bytes of receiver 1 (0xa02e651c..6525), which stopped a strict run. The firmware's per-receiver record byte +0x3c (0x488318 HDMI 1, 0x488394 HDMI 2) is 0 once an SPD packet has been seen and 1 before. DP FreeSync uses no SPD: it only has to run without a halt. Each case reloads the cached boot.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi2": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr422", "depth": 8, "vrr": {"kind": "freesync", "min_hz": 24, "max_hz": 144}}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x488318", "size": 1, "equals": 1, "name": "HDMI 2 FreeSync: HDMI 1 record +0x3c"}
+{"expect": "memory", "address": "0x488394", "size": 1, "equals": 0, "name": "HDMI 2 FreeSync: HDMI 2 record +0x3c"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi2": "d"}, "signals": {"s": {"timing": "cta:95", "hdr": "dolby_vision_flag", "vrr": {"kind": "freesync", "min_hz": 24, "max_hz": 144}}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x488318", "size": 1, "equals": 1, "name": "HDMI 2 FreeSync, Dolby Vision flag: HDMI 1 record +0x3c"}
+{"expect": "memory", "address": "0x488394", "size": 1, "equals": 0, "name": "HDMI 2 FreeSync, Dolby Vision flag: HDMI 2 record +0x3c"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr422", "depth": 8, "vrr": {"kind": "freesync", "min_hz": 24, "max_hz": 144}}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x488318", "size": 1, "equals": 0, "name": "HDMI 1 FreeSync: HDMI 1 record +0x3c"}
+{"expect": "memory", "address": "0x488394", "size": 1, "equals": 1, "name": "HDMI 1 FreeSync: HDMI 2 record +0x3c"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi2": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr422", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi2", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x488318", "size": 1, "equals": 1, "name": "HDMI 2 without FreeSync (control): HDMI 1 record +0x3c"}
+{"expect": "memory", "address": "0x488394", "size": 1, "equals": 1, "name": "HDMI 2 without FreeSync (control): HDMI 2 record +0x3c"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr422", "depth": 8, "vrr": {"kind": "freesync", "min_hz": 24, "max_hz": 144}}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x488318", "size": 1, "equals": 1, "name": "DP FreeSync: HDMI 1 record +0x3c"}
+{"expect": "memory", "address": "0x488394", "size": 1, "equals": 1, "name": "DP FreeSync: HDMI 2 record +0x3c"}
+{"expect": "no_halt", "name": "strict: no halt"}

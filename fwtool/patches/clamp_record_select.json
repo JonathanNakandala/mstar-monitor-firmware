@@ -1,0 +1,23 @@
+{
+  "name": "clamp_record_select",
+  "description": "The record-select clamp: before the stock settings check, the 1D table byte of all sixteen picture records is held to at most 2 and the brightness and contrast bytes to at most 100, so that no stored value can stop the start-up. Changes boot-checked sectors. Used on one monitor.",
+  "firmware": "dell-up2718q/M2T102",
+  "patches": [
+    {
+      "target": "app",
+      "offset": 398363,
+      "expected_sha256_16": "8448e14402a760f1",
+      "length": 5,
+      "replacement": "e42207dd00",
+      "note": "hook at the entry of settings_sanitize_clamp"
+    },
+    {
+      "target": "app",
+      "offset": 1513472,
+      "expected_sha256_16": "33c35642a71ce7d3",
+      "length": 173,
+      "replacement": "9c340d4108e7ddf8371c21fc0d2100e4000020e7ffffda0d21021c21048529c0600781ec63fd72fc831cecfca30ce4fcc30c99fce30c8999009ae21f00649b248b44137a002768191afa001f5a239f3f2323ca4327441359005f4c932000191b19004326441359005f4c932000191b19004325441359005f4c932000191b1900fc84008c9d01d104fdc6fc631f1b1c80101ca06410c3005ccc9320001918a3009c619c9f2083c2852900000000",
+      "note": "code in the zero cave"
+    }
+  ]
+}

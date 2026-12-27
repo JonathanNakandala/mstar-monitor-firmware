@@ -1,0 +1,116 @@
+{
+  "schema": "aeon.target.core/1",
+  "id": "aeon-r2",
+  "kind": "aeon",
+  "name": "AEON R2",
+  "isa_id": "aeonR2",
+  "byte_order": "little",
+  "insn_bit_order": "big",
+  "insn_lengths": [2, 3, 4],
+  "delay_slots": false,
+  "registers": {
+    "gpr_count": 32,
+    "flag": true,
+    "spr_groups": [
+      {
+        "id": "status-exception",
+        "description": "SR and the exception state registers; EEAR is 0x30, ESR is 0x40, SR bits 9 and 10 mirror F and CY",
+        "sprs": [
+          {"number": "0x11", "name": "SR", "read": "pure", "write": "side_effect", "tag": "C", "evidence": "emu-aeon-exec spr.rs SR, compared with the processor maker's simulator; write changes interrupt and cache enable bits and the flags"},
+          {"number": "0x20", "name": "EPCR", "read": "pure", "write": "side_effect", "tag": "C", "evidence": "emu-aeon-exec spr.rs EPCR; rfe returns through it, so a write changes control flow"},
+          {"number": "0x30", "name": "EEAR", "read": "pure", "write": "side_effect", "tag": "C", "evidence": "the processor maker's simulator numbers it 0x30; write is a plain latch in both models, silicon unknown, so a write stays a side effect"},
+          {"number": "0x40", "name": "ESR", "read": "pure", "write": "side_effect", "tag": "I", "evidence": "the processor maker's simulator numbers it 0x40; simulator ESR bit 15 always reads 1; rfe restores SR from it"}
+        ]
+      },
+      {
+        "id": "multiplier",
+        "description": "multiply high word and MAC registers",
+        "sprs": [
+          {"number": "0x2808", "name": "MUL_HIGH", "read": "pure", "write": "unknown", "tag": "C", "evidence": "bg.mfspr1 rD,0x2808 gives the same in the emulator and in the processor maker's simulator; an explicit mtspr was not compared"},
+          {"number": "0x2801", "name": "MAC_LOW", "read": "unknown", "write": "unknown", "tag": "I", "evidence": "emu-aeon-exec spr.rs: kept as a value, the stock exception stub saves it; MAC unit not compared"},
+          {"number": "0x2802", "name": "MAC_HIGH", "read": "unknown", "write": "unknown", "tag": "I", "evidence": "as 0x2801"},
+          {"number": "0x2803", "name": "MAC_CONTROL", "read": "unknown", "write": "unknown", "tag": "I", "evidence": "as 0x2801; a control register, behaviour on silicon unknown"}
+        ]
+      },
+      {
+        "id": "cache",
+        "description": "cache control SPRs; the emulator has no cache and ignores them",
+        "sprs": [
+          {"number": "0x2000", "name": "ICACHE_CTRL", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: write ignored, no cache; stock runs with caches on (SoC file)"},
+          {"number": "0x2002", "name": "ICACHE_INVALIDATE_LINE", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: line invalidate, ignored in the emulator"},
+          {"number": "0x2003", "name": "ICACHE_CTRL2", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: write ignored, no cache"}
+        ]
+      },
+      {
+        "id": "interrupt-timer",
+        "description": "interrupt mask and status, tick timer; the emulator delivers no interrupt and replaces the tick by a clock hook",
+        "sprs": [
+          {"number": "0x4800", "name": "INT_MASK", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: kept as a value; on silicon it gates interrupts"},
+          {"number": "0x4802", "name": "INT_STATUS", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: kept as a value; a status register may clear on read or write, unknown"},
+          {"number": "0x5000", "name": "TICK_MODE", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: tick interrupt replaced by the clock hook"},
+          {"number": "0x5001", "name": "TICK_COUNT", "read": "unknown", "write": "side_effect", "tag": "I", "evidence": "emu-aeon-exec SPR_TABLE: kept as a value; a counter changes with time on silicon"}
+        ]
+      }
+    ],
+    "spr_rule": "an SPR access counts as side-effect-free only when this list names the SPR number and that direction is pure; every other number, direction value and any SPR number the scorer cannot resolve counts as a side effect (fail closed)"
+  },
+  "features": {
+    "hard_mul": {"description": "hardware multiply (low half)", "compiler_flag": "-mhard-mul", "assembler_flag": null},
+    "hard_div": {"description": "hardware divide", "compiler_flag": "-mhard-div", "assembler_flag": null},
+    "mul_high_spr": {"description": "high half of a multiply read through an SPR (mfspr1 family)", "compiler_flag": null, "assembler_flag": null},
+    "ror": {"description": "rotate right forms", "compiler_flag": "-mno-ror (to disable)", "assembler_flag": null},
+    "clz": {"description": "count leading zeros", "compiler_flag": "-mno-clz (to disable)", "assembler_flag": null},
+    "mac": {"description": "multiply accumulate", "compiler_flag": null, "assembler_flag": null},
+    "dsp": {"description": "DSP extension forms", "compiler_flag": null, "assembler_flag": null},
+    "fpu": {"description": "single-precision floating point forms", "compiler_flag": null, "assembler_flag": null},
+    "simd": {"description": "SIMD forms", "compiler_flag": null, "assembler_flag": null},
+    "ext_insn": {"description": "extension forms (fl1, bt.push/pop, msw, mlwz, divl family)", "compiler_flag": null, "assembler_flag": null}
+  },
+  "abi_variants": {
+    "aeon-r2-stock": {
+      "description": "calling convention of the shipping Dell application (GCC 4.1.2 era)",
+      "args": ["r3", "r4", "r5", "r6", "r7", "r8"],
+      "result": "r3",
+      "result_wide": "r4:r3",
+      "link_register": "r9",
+      "stack_pointer": "r1",
+      "frame_pointer": null,
+      "never_allocated": ["r2"],
+      "callee_saved": ["r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22"],
+      "frame_alignment": {"modulus": 8, "residue": 4, "evidence": "56 percent of addi r1,-N prologues have N = 4 mod 8"},
+      "mno_subb": false,
+      "small_data": false,
+      "symbol_prefix": "_",
+      "redzone_size": 4,
+      "codegen": {"stack_alignment": 4, "max_function_bytes": 30000, "narrow_args": "caller-extends", "narrow_results": "callee-extends", "tag": "I", "evidence": "chosen: stack alignment 4 and a function size cap (bn.bf reach is 15 bits scaled by 2, no far-branch relaxation yet); measured: six argument registers r3-r8, caller extends narrow arguments, callee extends narrow results"},
+      "store_below_sp": false,
+      "checker": "stock",
+      "tag": "C",
+      "evidence": "checked against the functions of the stock application"
+    },
+    "aeon-r2-align8": {
+      "description": "ABI of GCC 4.4.4 for this processor; same registers, different frame alignment and symbol naming; a free choice for new code that does not call stock",
+      "args": ["r3", "r4", "r5", "r6", "r7", "r8"],
+      "result": "r3",
+      "result_wide": "r4:r3",
+      "link_register": "r9",
+      "stack_pointer": "r1",
+      "frame_pointer": null,
+      "never_allocated": ["r2"],
+      "callee_saved": ["r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22"],
+      "frame_alignment": {"modulus": 8, "residue": 0, "evidence": "4.4.4 frames are 8-aligned (0 of 45 in a sample have N = 4 mod 8)"},
+      "mno_subb": null,
+      "small_data": false,
+      "symbol_prefix": "",
+      "redzone_size": 4,
+      "codegen": {"stack_alignment": 4, "max_function_bytes": 30000, "narrow_args": "caller-extends", "narrow_results": "callee-extends", "tag": "I", "evidence": "chosen: stack alignment 4 and a function size cap (bn.bf reach is 15 bits scaled by 2, no far-branch relaxation yet); measured: six argument registers r3-r8, caller extends narrow arguments, callee extends narrow results"},
+      "store_below_sp": false,
+      "checker": "align8",
+      "tag": "I",
+      "evidence": "-mno-subb is unknown here because the choice is per-build"
+    }
+  },
+  "confidence_file": "emulator-rs/data/isa/aeon_r2_confidence.json",
+  "forms_source": {"decoder_tables": "emulator-rs/crates/emu-aeon-decode", "sha256": null},
+  "notes": "Instruction forms, mnemonics and encodings are NOT here: they live in the decoder tables (forms_source) and the confidence file. This file only names the shared shape a tool needs to select behaviour. spr_groups lists the SPRs the Rust executor knows, with a read and a write effect each; the exact flag spelling of mul_high_spr, mac, dsp, fpu, simd, ext_insn is not known."
+}

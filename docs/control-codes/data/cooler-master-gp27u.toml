@@ -1,0 +1,243 @@
+[monitor]
+name = "Cooler Master GP27U"
+firmware = "1.45"
+page = "../../monitors/cooler-master-gp27u.md"
+commands = "01 02 03 07 0C E3 F3"
+vcp = "02 04 05 08 10 12 14(05 08 0B 0C) 16 18 1A 52 60(11 12 0F 10) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 02 03 05) DF FD"
+read_sweep = true
+notes = [
+  "Its list of supported codes is badly formed (the maker's word is joined to the next tag), so strict programs may not read it.",
+  "It answers the same codes as the KTC M27P20P. Which codes it accepts for setting was not listed, except brightness.",
+]
+sources = [
+  "Advertised: the list in the firmware file (`mstarfw matrix --only vcp`).",
+  "Read, emulator: all 256 codes asked, with DisplayPort connected.",
+  "No message was sent to a real monitor of this model by this project.",
+]
+
+[[code]]
+code = "02"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "04"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "05"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "06"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "08"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0B"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0C"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "10"
+read = "emulator"
+set = "emulator"
+effect = "Reads back one lower than it was set (emulator)"
+
+[[code]]
+code = "12"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "14"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "16"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "18"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "1A"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "1E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "20"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "30"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "3E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "52"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "60"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "68"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "6C"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "6E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "70"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "A8"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AC"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AE"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B2"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B4"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C0"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C8"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C9"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "CA"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "CC"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "D6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "DC"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "DF"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E3"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FA"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FD"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FF"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[do_not_send]]
+what = "Messages that start with `CC`, above all sub-commands `A7`, `F2` to `F7`, `FA` and `FB`"
+why = "They write any register, erase and program the flash, or restart the monitor. The same numbers mean other things on a Dell"
+evidence = "code"

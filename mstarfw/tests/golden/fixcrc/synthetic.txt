@@ -1,0 +1,17 @@
+exit=0
+--stdout--
+<TMP>/synthetic.bin: 6 checksum fields, 0 stale
+  [OK  ] no-change: every checksum field is consistent; nothing to change [C]
+signatures, Secure R2 and opaque partitions are never read, recomputed or changed
+
+Fields
+values as read, before any fix
+field            where           offset   stored    computed  state
+partition-crc16  partition 0110  0x5407b  4fb9      4fb9      ok
+partition-crc16  partition 0111  0x546f3  e006      e006      ok
+partition-crc16  partition 0810  0x54833  1b8a      1b8a      ok
+partition-crc16  partition 0820  0x548b3  cc96      cc96      ok
+boot-crc32       descriptor      0x10014  42e2ed0d  42e2ed0d  ok
+trailer-crc32    trailer         0x548bd  4d818b14  4d818b14  ok
+
+--stderr--

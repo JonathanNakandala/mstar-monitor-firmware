@@ -1,0 +1,94 @@
+exit=1
+# 21 command line(s) checked against 5 family(ies)
+
+Subject: `<TMP>/script.txt`
+
+## Findings
+
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 2 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 79: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 2 [dough]) [C]
+- **WARN** `ddc-write`: sub 79 (dispatch): handler body not traced (line 2 [dell]) [C gating, U]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 3 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 79: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 3 [dough]) [C]
+- **INFO** `ddc-read-inferred`: sub 79: F1 takes the reply path (F0 writes, F1 reads); this sub's read was not retraced (line 3 [dell]) [I]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 4 [ktc, gp27u, lg]) [C]
+- **WARN** `ddc-f1-write`: sub 31 (tier1): Solid colour; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 4 [dough]) [C flow, I meaning]
+- **INFO** `ddc-read-inferred`: sub 31: F1 takes the reply path (F0 writes, F1 reads); this sub's read was not retraced (line 4 [dell]) [I]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 5 [ktc, gp27u, lg]) [C]
+- **FAIL** `ddc-reg-write`: sub a7 (tier1): arbitrary register WRITE: 32-bit address plus one byte, no range check; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 5 [dough]) [C]
+- **WARN** `ddc-unknown-sub`: sub a7: not in the Dell table, effect unverified (line 5 [dell]) [U]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 6 [ktc, gp27u, lg]) [C]
+- **FAIL** `ddc-reg-write`: sub a7 (tier1): arbitrary register WRITE: 32-bit address plus one byte, no range check; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 6 [dough]) [C]
+- **WARN** `ddc-unknown-sub`: sub a7: not in the Dell table, effect unverified (line 6 [dell]) [U]
+- **FAIL** `ddc-flash-write`: sub f7 (tier1): SPI flash erase and program from the staging buffer, from flash address 0 (line 7 [ktc, gp27u, dough, lg]) [C chain, I address 0]
+- **INFO** `ddc-no-effect`: sub f7: the Dell dispatcher rejects sub-commands above 0xb5 (line 7 [dell]) [C]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 8 [ktc, gp27u, lg]) [C]
+- **FAIL** `ddc-flash-write`: sub fa (tier1): block-wise SPI flash compare and update; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 8 [dough]) [C call, I compare logic]
+- **INFO** `ddc-no-effect`: sub fa: the Dell dispatcher rejects sub-commands above 0xb5 (line 8 [dell]) [C]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 9 [ktc, gp27u, lg]) [C]
+- **FAIL** `ddc-reset`: sub fb (tier1): arms the watchdog reset (registers 0x5810 and 0x5814): the unit reboots; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 9 [dough]) [C writes, I reboot]
+- **INFO** `ddc-no-effect`: sub fb: the Dell dispatcher rejects sub-commands above 0xb5 (line 9 [dell]) [C]
+- **FAIL** `ddc-reg-write`: sub a7 (tier1): arbitrary register WRITE: 32-bit address plus one byte, no range check (line 10 [ktc, gp27u, dough, lg]) [C]
+- **FAIL** `ddc-reg-write`: Dell CC A7: banked RIU register WRITE, one byte, no range check (line 10 [dell]) [C]
+- **WARN** `ddc-write`: opcode 03: standard Set VCP: writes a setting (persistence not traced) (line 11 [ktc, gp27u, dough, lg, dell]) [I]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 12 [ktc, gp27u, lg]) [C]
+- **WARN** `ddc-staging-write`: sub f4 (tier1): copies bytes into the RAM staging buffer at an unchecked offset (arbitrary-offset RAM write); not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 12 [dough]) [C]
+- **INFO** `ddc-no-effect`: sub f4: the Dell dispatcher rejects sub-commands above 0xb5 (line 12 [dell]) [C]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 13 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 70: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 13 [dough]) [C]
+- **WARN** `ddc-write`: sub 70 (dispatch): handler body not traced (line 13 [dell]) [C gating, U]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 14 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 70: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 14 [dough]) [C]
+- **INFO** `ddc-no-effect`: sub 70: F1 returns 0 at once (needs F0) (line 14 [dell]) [C]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 15 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 44: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 15 [dough]) [C]
+- **OK** `ddc-read`: sub 44 (dispatch): reads via 0x2497a9 (EEPROM/flash read) to reply (line 15 [dell]) [C gating, I]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 16 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 44: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 16 [dough]) [C]
+- **INFO** `ddc-no-effect`: sub 44: F0 returns 0 at once (needs F1) (line 16 [dell]) [C]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 17 [ktc, gp27u, lg]) [C]
+- **INFO** `ddc-no-effect`: sub 02: no handler in the known tables, the router or table default returns 0; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 17 [dough]) [C]
+- **WARN** `ddc-write`: sub 02 (dispatch): calls 0x20b7de cal_slot_lut_record_save (Dell index name): writes a...; the opcode is ignored: F0 and F1 do the same (line 17 [dell]) [C name from index, I write]
+- **INFO** `ddc-no-effect`: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 18 [ktc, gp27u, lg]) [C]
+- **WARN** `ddc-reg-read`: sub a8 (tier1): arbitrary register READ: reads only, but a read-sensitive register can have side effects (a register read hung the real Dell once); not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified (line 18 [dough]) [I]
+- **WARN** `ddc-unknown-sub`: sub a8: not in the Dell table, effect unverified (line 18 [dell]) [U]
+- **FAIL** `ddc-cc-backlight`: sub d0 (tier1): CC D0: backlight/PWM-shaped handler (KTC read statically, no clamp visible in the decoded excerpt); the Dell D0 is confirmed unclamped and unlocked, the same code is assumed here by analogy; project policy (line 19 [ktc, gp27u, dough, lg]) [I]
+- **FAIL** `ddc-cc-backlight`: Dell CC D0: factory backlight command; on the Dell the duty is NOT clamped (up to 4080 reaches the LED packet, wire byte 255 observed in the emulator) and it is reachable on any DDC port with no unlock [C]; project policy (line 19 [dell]) [C]
+- **FAIL** `ddc-cc-panel-enable`: sub d1 (tier1): CC D1: panel/enable-shaped handler, NOT read in detail [I]; treated as dangerous by conservative project policy, not because a hazard was shown (line 20 [ktc, gp27u, dough, lg]) [I]
+- **FAIL** `ddc-cc-panel-enable`: Dell CC D1: same router list as D0; handler NOT read [I], treated as dangerous by conservative project policy, not because a hazard was shown (line 20 [dell]) [I]
+- **FAIL** `ddc-cc-backlight-ramp`: sub d2 (tier1): CC D2: backlight-ramp-shaped handler [I]; treated as dangerous by conservative project policy and for a specific suspected hazard: in the KTC code (read statically), sub-commands 2 and 3 of D2 (selector buffer[3]) use buffer[4], a raw unauthenticated wire byte, as a table index and as the bound of a write loop into a RAM table, with no comparison against the table size seen; the table size is unproven (sibling table 72 bytes away suggests it is small), so this is a suspected, not a confirmed, overflow [I]; read on KTC only, the other families share the opening and are NOT re-traced (by analogy) (line 21 [ktc, gp27u, dough, lg]) [I]
+- **FAIL** `ddc-cc-backlight-ramp`: Dell CC D2: same router list as D0; handler NOT read on the Dell [I]; treated as dangerous by conservative project policy and for a specific suspected hazard: in the KTC code (read statically), sub-commands 2 and 3 of D2 (selector buffer[3]) use buffer[4], a raw unauthenticated wire byte, as a table index and as the bound of a write loop into a RAM table, with no comparison against the table size seen; the table size is unproven (sibling table 72 bytes away suggests it is small), so this is a suspected, not a confirmed, overflow [I]; read on KTC only, the Dell by analogy (line 21 [dell]) [I]
+- **FAIL** `ddc-flash-write`: sub f7 (tier1): SPI flash erase and program from the staging buffer, from flash address 0 (line 22 [ktc, gp27u, dough, lg]) [C chain, I address 0]
+- **WARN** `ddc-unknown-sub`: Dell CC F7: not classified (the CC tier was not traced) (line 22 [dell]) [U]
+- **FAIL** `ddc-reflash-path`: staging writes plus a flash command is the complete remote re-flash path of the MStar vendor set (script [dough]) [C]
+
+## Per-family verdicts
+
+| line | command | ktc | gp27u | dough | lg | dell |
+|---|---|---|---|---|---|---|
+| 2 | F0 79 | no-effect | no-effect | no-effect | no-effect | write |
+| 3 | F1 79 | no-effect | no-effect | no-effect | no-effect | read |
+| 4 | 51 82 F1 31 | no-effect | no-effect | write | no-effect | read |
+| 5 | 6e 51 83 f1 a7 00 | no-effect | no-effect | DANGEROUS | no-effect | unverified |
+| 6 | F1 a7 00 00 10 00 55 | no-effect | no-effect | DANGEROUS | no-effect | unverified |
+| 7 | sub F7 | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS | no-effect |
+| 8 | F1 FA | no-effect | no-effect | DANGEROUS | no-effect | no-effect |
+| 9 | F0 fb | no-effect | no-effect | DANGEROUS | no-effect | no-effect |
+| 10 | cc a7 | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS |
+| 11 | 03 10 32 | write | write | write | write | write |
+| 12 | F0 F4 | no-effect | no-effect | write | no-effect | no-effect |
+| 13 | F0 70 | no-effect | no-effect | no-effect | no-effect | write |
+| 14 | F1 70 | no-effect | no-effect | no-effect | no-effect | no-effect |
+| 15 | F1 44 | no-effect | no-effect | no-effect | no-effect | read |
+| 16 | F0 44 | no-effect | no-effect | no-effect | no-effect | no-effect |
+| 17 | F0 02 | no-effect | no-effect | no-effect | no-effect | write |
+| 18 | F0 a8 00 00 10 00 | no-effect | no-effect | read | no-effect | unverified |
+| 19 | cc d0 01 ff | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS |
+| 20 | cc d1 01 | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS |
+| 21 | cc d2 01 | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS |
+| 22 | CC F7 | DANGEROUS | DANGEROUS | DANGEROUS | DANGEROUS | unverified |
+
+static lint of command text against the known tables: nothing is sent, no device is opened. A vendor-tool 'get' can be a write (on the Dell F0 writes and F1 reads; on the MStar families the vendor sub-commands are reached with CC and F0 and F1 return 0)
+severity: ok read-only, info no effect or inferred read, warn writes or unverified, fail dangerous; A 'get' in a vendor tool can be a write. On the Dell F0 writes and F1 reads, so a get built from F0 is a write. On the MStar families the vendor router sends CC into the sub-command tiers and returns 0 for F0 and F1, so the MStar vendor sub-commands (A7, A8, D0..D2, F2..FB) are reached with CC and the sub-command number decides.
+
+Result: **fail** (exit code 1)

@@ -1,0 +1,32 @@
+[package]
+name = "ddc-validate"
+description = "Checks DDC/CI messages, capability strings, recordings and saved ddcutil output against the VESA/MCCS rules. No transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ddc-probe"
+path = "src/bin/ddc_probe.rs"
+
+[[bin]]
+name = "ddc-conform"
+path = "src/bin/ddc_conform.rs"
+
+[lib]
+name = "ddc_validate"
+
+[[bin]]
+name = "ddc-validate"
+path = "src/main.rs"
+
+[dependencies]
+emu-core.workspace = true # Addr and Width for the raw-buffer probe
+emu-aeon-exec.workspace = true # the hook that captures the reply
+serde_json.workspace = true # settings of the boards, --json
+emu-machine.workspace = true # chained probes (set then get) need one live machine; offline emulator only
+
+[lints]
+workspace = true

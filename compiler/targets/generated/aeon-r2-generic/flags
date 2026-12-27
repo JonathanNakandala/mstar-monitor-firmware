@@ -1,0 +1,7 @@
+--target=aeon-unknown-elf
+-maeon-board=dell-up2718q
+-ffreestanding
+-nostdlibinc
+-fno-pic
+-ffunction-sections
+-fdata-sections

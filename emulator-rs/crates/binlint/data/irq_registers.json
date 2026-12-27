@@ -1,0 +1,14 @@
+{
+ "note": "State the stock interrupt stubs do not save. While status is not `established` the irq-registers rule reports NOT CHECKED; what is listed still fails.",
+ "status": "established",
+ "why": "All GPRs and SPRs 0x2801-0x2803, 0x20, 0x30, 0x40 are saved; 0x2808, the vector and the loop registers are not. That rfe restores F and CY from ESR is inferred, not seen on silicon.",
+ "unsaved_gprs": [],
+ "unsaved_sprs": ["0x2808"],
+ "unsaved_mnemonic_prefixes": ["mv.", "bg.loop", "bg.am", "bg.pamac", "bg.fft", "bg.ifft"],
+ "mnemonic_note": "Any instruction with a vector register, accumulator or queue operand fails too, whatever its name.",
+ "reviewed_spr_read": [],
+ "reviewed_spr_write": [],
+ "reviewed_note": "Special registers that patch code may access. None has been reviewed: add one only with the reason here. A patch's [lint] spr_read/spr_write does not replace this.",
+ "stack_bytes": 5184,
+ "stack_note": "What one interrupt takes on the interrupted stack (static, direct calls only): 284 frame + 8 + 24 dispatchers + 4868 (source 0x77). No nesting, inferred."
+}

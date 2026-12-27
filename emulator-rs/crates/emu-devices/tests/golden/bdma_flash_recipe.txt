@@ -1,0 +1,1 @@
+flash[i] = (i*13+1) & 255, 0x200000 bytes; dram starts 0x5a, 0x300000 bytes

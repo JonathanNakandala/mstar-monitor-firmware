@@ -1,0 +1,26 @@
+{"scenario": "ddc-checks-wellformed", "description": "well formed requests, a saved Set and every Get answer as stock."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "03100032", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0312002d", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0112"}
+{"op": "ddc", "payload": "0103"}
+{"op": "ddc", "payload": "07"}
+{"op": "ddc", "payload": "f30000"}
+{"op": "ddc", "payload": "f30022"}
+{"op": "ddc", "payload": "0160"}
+{"op": "run", "ticks": 40000}
+{"op": "ddc", "payload": "cc3700", "allow_writes": true}
+{"op": "ddc", "payload": "f13000040000", "allow_writes": true}
+{"op": "ddc", "payload": "f14001", "allow_writes": true}
+{"op": "ddc", "payload": "c60010", "allow_writes": true}
+{"op": "ddc", "payload": "c099dd20", "allow_writes": true}
+{"op": "ddc", "payload": "cca4010203040506070808", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "0110"}
+{"op": "state"}

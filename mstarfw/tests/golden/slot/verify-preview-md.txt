@@ -1,0 +1,23 @@
+# second slot: blank; the loader boots primary (arming previewed in memory)
+
+Subject: `<TMP>/synth.bin`
+
+## Findings
+
+- **WARN** `blank`: the slot descriptor is blank (all 0x00 or all 0xFF) and fails the loader's test (descriptor words fail the range test: P < L+R); the primary boots after one wasted CRC pass [C]
+
+## Loader tests
+
+*stage 2 second-slot tests in listing order (read from the boot code)*
+
+| test | what | value | result | tag |
+|---|---|---|---|---|
+| armed | descriptor+0x18 | 0x2d0000 | pass | [C] |
+| desc-in-image | second descriptor inside the image | 0x2d0000+32 | pass | [C] |
+| window-source | desc+0x1c (non-zero: R = 4 MB; zero: R = BE u32 at P+0x2008) | 0x1 | pass | [C] |
+| range | P >= L | P 0xffffffff E 0xffffffff L 0x20000 R 0x400000 | pass | [C] |
+| range | P < L+R | P 0xffffffff E 0xffffffff L 0x20000 R 0x400000 | FAIL | [C] |
+
+planning and verifying only: no flash is written, no slot is armed, no file intended for flashing is produced; arming needs an external programmer
+
+Result: **warn** (exit code 1)

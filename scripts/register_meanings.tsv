@@ -1,0 +1,669 @@
+# The register reference's data, for scripts/gen_register_reference.py. One row for each register or run of registers.
+# Tab-separated: where, bits, access, evidence, risk, meaning.
+# where: register numbers (bank x 256 + byte offset), as 0x101000 or 0x101000-0x101003; scaler registers as
+#   102f/2e:4a (bank/sub-bank:offset). Several places that mean the same are separated by commas.
+# bits: counted from bit 0 of the first register of the run; - if not split into bits here.
+# access: R, W or RW as the firmware uses it; ? if not known. evidence: seen, code, emulator, inferred,
+#   driver (driver code for a different MStar chip), unknown (looked at, not understood). A row for a whole sub-bank
+#   (102f/18:00-ff) says what that page of registers is for; it is not a meaning of each register in it.
+# risk: what a wrong write could harm: hardware, data, hang, picture, none, unknown.
+# Protected ranges have no rows: the test refuses them. A row is not a permission to write anything.
+0x383-0x384	-	RW	unknown	unknown	Written at start-up as the main processor takes over from the standby processor.
+0x385-0x386	-	R	unknown	unknown	Standby processor: polled while waiting for a wake signal.
+0x38a	6	RW	unknown	unknown	Set at the end of one start-up sequence. The standby processor also sets bit 7 here to release the main processor.
+0x38b	-	R	unknown	unknown	Standby processor: polled while waiting for a wake signal.
+0x38c-0x38d	-	RW	inferred	unknown	Used by an analog adjustment search at start-up: the value is stepped while a result is watched.
+0x38e	0-4	RW	unknown	unknown	Part of an input routine that works with one nibble (half byte) for each input.
+0x391	-	RW	unknown	unknown	Written when the boot chip is set up.
+0x394-0x395	-	RW	unknown	unknown	One nibble for each input, cleared one at a time.
+0x398-0x399	-	W	unknown	unknown	A fixed value written between two edges of a strobe bit.
+0x39d	6	RW	unknown	unknown	Strobe bit for 0x398.
+0x39f	0-3	RW	unknown	unknown	One bit for each input.
+0x3a1-0x3a2	0-2,14	R	inferred	none	One status bit for each input, read by the HDMI status check.
+0x3a3	-	R	unknown	unknown	Standby processor: polled while waiting for a wake signal.
+0x3a6	-	W	unknown	unknown	Written by the analog adjustment search at start-up.
+0x3af	-	RW	unknown	unknown	Written by one start-up routine.
+0x3bc	-	RW	unknown	unknown	Written by the analog adjustment search at start-up.
+0x406	-	W	unknown	unknown	Standby processor: pad settings cleared when going to standby or off.
+0x407	5-6	RW	unknown	unknown	Pad (pin connection) setting, changed when sound is set up.
+0x416-0x417	4-7,9,12-15	RW	unknown	unknown	Pad settings changed when sound is set up; the second one also when the firmware recovers an HDMI receiver.
+0x41a	-	RW	inferred	picture	Choose what the pins of the LED driver serial link are used for.
+0x41b	0-1,4	RW	code	hardware,hang	Bit 4 gives pins to the LED driver link. Bits 0 and 1 choose which flash chip select is wired out. A wrong value can cut off the backlight link or the boot flash.
+0x41c	0	RW	inferred	picture	Also chooses the use of pins for the LED driver serial link.
+0x420	2-7	RW	code	hardware,data	Output levels of a group of pins. Bit 7 switches the fan (1 is on). Bits 2 to 6 drive the lines of the settings memory (EEPROM) and choose an EDID bank. The standby processor uses bits 4 and 5 for the settings memory.
+0x422	-	RW	code	hardware,data	Output enables for 0x420: 0 makes the pin an output. The standby processor sets bit 7 when it goes to standby or off, which lets go of the fan pin.
+0x424	0-7	R	code	none	Input levels of the same pins, such as the data line of the settings memory. The standby processor also reads bits 0 and 1 to see which computer is connected to the USB hub.
+0x426-0x428	0,6	RW	unknown	unknown	Pins set low and made outputs at start-up.
+0x42c	0,2-5	RW	inferred	none	Bit 0 drives the power light. Bit 3 is driven by factory control messages. The standby processor uses bits 1, 2, 4, 5 and 7 for the USB hub: bit 7 resets it, bits 2 and 5 power it, bits 1 and 4 choose the computer. Bit 0 might instead protect the settings memory from writes; this is not settled.
+0x42e	0,3	RW	inferred	unknown	Output enables for 0x42C.
+0x434	0-3,6,7	RW	code	hardware	Power rails. Bit 6 switches the supply of the LCD panel and its timing board. Bit 7 switches the supply of the chip outside the standby area (the standby processor turns it off in standby). Bits 0 and 1 are settings memory and EDID lines. A wrong sequence can damage the power-up order.
+0x436	0-4,6,7	RW	code	hardware	Output enables for 0x434: 0 makes the pin an output.
+0x438	-	R	unknown	none	Pins read while the firmware works out the colour format of a DisplayPort signal.
+0x43a	2-3	W	emulator	none	Standby processor: clock (bit 2) and data (bit 3) of the two-wire bus to the tilt sensor, only ever written 0.
+0x43b	2-3	W	emulator	none	Standby processor: releases (1) or pulls low (0) the two lines of the tilt sensor bus.
+0x43c	4	R	inferred	none	Bit 4 is an input that asks for the fan when low. What drives it is not known; a temperature switch is the likely source. The standby processor uses bits 2 and 3 as the data lines of the tilt sensor.
+0x440	4	W	unknown	unknown	Standby processor: output level of the button input pins; bit 4 is high in standby.
+0x441	0-3	RW	unknown	unknown	Pins set at start-up; the standby processor rewrites them by a wake-source setting. Not shown to switch a supply.
+0x442	2-3	R	inferred	none	Standby processor: button inputs. Bit 2 is the power key (low means pressed), bit 3 another key.
+0x44a	0,7	RW	inferred	none	Bit 0 is set when sound is routed and cleared when not (an amplifier or output enable).
+0x44c	0,7	RW	unknown	unknown	Pins set low at start-up and sound set-up, never changed again.
+0x44d	1	RW	unknown	unknown	A pin set high at start-up and never changed.
+0x44f	1	R	unknown	none	Input that decides how sound is routed, probably the headphone jack sensor.
+0x460	0-3	RW	unknown	unknown	One bit for each DisplayPort input, set while that input is set up.
+0x46a	6,7	RW	unknown	unknown	Pad setting made when sound is set up.
+0x471	6	RW	unknown	unknown	Pad setting made when sound is set up.
+0x480-0x481	0	RW	inferred	data	Two pins that drive the small memory holding the HDMI EDID (bit-banged: software toggles the pins one step at a time).
+0x482	0	R	inferred	none	Input of that pair of pins.
+0x484-0x485	0	RW	inferred	data	A second pair of pins for an HDMI EDID memory.
+0x486	0	R	inferred	none	Input of the second pair.
+0x580-0x581	0-2,7-13	RW	emulator	hardware	Switch the outputs of PWM channels 0 to 9 on and off. Bits 0, 1, 2 and 7 of the first byte are channels 0 to 3; bits 0 to 5 of the second are channels 4 to 9. Clearing channel 8 stops the fan.
+0x582-0x583	0-15	RW	inferred	hardware,picture	Period of PWM channel 0. Set to four times the input frame rate once a signal is found; probably a timing signal for the LED drivers.
+0x584-0x58f,0x594-0x5ad,0x5af-0x5b7	-	RW	inferred	hardware	PWM channels 1 to 9, handled like channel 0 and the fan channel 8.
+0x590	0-7	W	emulator	hardware	Duty (on time) of PWM channel 0.
+0x591	0-7	W	inferred	hardware	Standby processor: brightness of the standby light, faded from a table by a timer.
+0x592-0x593	0-15	W	inferred	hardware	Period of PWM channel 8, which drives the fan at about 23 kHz.
+0x5ae	0-7	W	emulator	hardware	Duty of PWM channel 8, the fan speed. The firmware uses only 75 % and 100 % (HDR with Smart HDR on). A lower value means less cooling.
+0x802	-	?	driver	data,hang	Boot flash controller: the command byte (3 means read).
+0x804-0x807	-	?	driver	data,picture	Boot flash controller: address to read, low and high half.
+0x80a	-	?	driver	data	Boot flash controller: the byte that was read.
+0x810	-	W	driver	data	Boot flash controller: releases the chip select, ending the command.
+0x818	0	?	driver	data	Boot flash controller: asks for the next byte.
+0x9c0-0x9c9	-	W	code	data,hang	Flash command engine for the boot flash: opcode, address and data of a command. A wrong command can erase the boot flash and leave the monitor dead.
+0x9da	0	W	code	data,hang	Writing 1 sends the staged command to the boot flash. No stock run-time path writes the flash.
+0x9dc	0	R	inferred	none	Flash engine: a flag the firmware polls, with a time limit, before going on.
+0x9de	-	W	inferred	data,hang	Flash engine, first chip select: done bit.
+0x9f0-0x9f3	-	W	inferred	data,hang	Flash engine, first chip select: settings that depend on the selected chip.
+0xdc0-0xdc9	-	W	code	data	The same command engine for the second chip select.
+0xdda	0	W	code	data	Writing 1 sends the staged command on the second chip select.
+0xdde	-	W	inferred	data,hang	Flash engine, second chip select: done bit.
+0xdf0-0xdf3	-	W	inferred	data,hang	Flash engine, second chip select: the same settings.
+0xef4	0-1	W	inferred	data,hang	Which flash chip the engine talks to.
+0x10e0-0x10e6	-	W	unknown	unknown	Four bytes written by one standby routine.
+0x10f4	-	W	unknown	unknown	Written at the start of one start-up sequence.
+0x10fc-0x10fe	-	R	inferred	none	Polled until not zero; probably a ready flag from the standby side.
+0x1103,0x1203,0x1303	6	RW	unknown	unknown	Bit 6 set or cleared for each receiver. The same offset in banks 0x11, 0x12 and 0x13.
+0x1172,0x1272,0x1372	0-1	R	unknown	unknown	Two bits set around another write, with bit 4 of offset 0xCF. The same in banks 0x11, 0x12 and 0x13.
+0x11a0	-	W	unknown	unknown	Written by one start-up routine.
+0x11ad,0x12ad,0x13ad	4	W	unknown	unknown	Bit 4 set or cleared for each receiver. Banks 0x11, 0x12 and 0x13.
+0x11ae,0x12ae,0x13ae,0x14ae	-	W	unknown	unknown	Standby processor: a byte of the four DisplayPort receiver banks.
+0x11c2,0x12c2,0x13c2	-	R	unknown	none	Status byte read for each receiver. Banks 0x11, 0x12 and 0x13.
+0x11c4	0,2,4,6	RW	inferred	picture	DisplayPort receiver 0: bit 0 receiver on, bit 4 set for the one receiver that feeds the decoder.
+0x11c5	7	RW	unknown	unknown	Bit 7 set or cleared; the standby processor also uses this byte.
+0x12c4	0,2,4,6	RW	inferred	picture	DisplayPort receiver 1: the same as receiver 0 at 0x11C4.
+0x12cf,0x13cf,0x11cf	4	W	unknown	unknown	Bit cleared then set around a write to offset 0x72, one bank for each receiver.
+0x13c4	0,2,4,6	RW	inferred	picture	DisplayPort receiver 2: the same as receiver 0 at 0x11C4.
+0x13c5	-	RW	inferred	unknown	Written by the analog adjustment of the receivers at start-up.
+0x1403,0x1472,0x14c2,0x14cf	-	RW	inferred	none	Unused copy: The same offsets for a fourth receiver.
+0x14e4-0x14e9	-	RW	unknown	unknown	Written and read by standby code.
+0x1720	0-3	RW	emulator	picture	HDMI port 1 gate: bit 0 switches the port off when it is not used.
+0x1722	0-3	RW	emulator	picture	HDMI port 2 gate.
+0x1724	0-3	W	inferred	picture	Port gate of a third receiver that has no connector.
+0x1726	0-3	W	inferred	picture	Port gate of a fourth receiver that has no connector.
+0x1804-0x1807	-	RW	inferred	none	HDMI 2.0 status and control (SCDC) of port 1: an indirect access, with an address word, data and start bits.
+0x1808	-	R	inferred	none	Data read back from the SCDC registers of port 1.
+0x180a	4-7	RW	unknown	unknown	Bits cleared or set by one function.
+0x180e-0x180f	-	RW	inferred	none	Port 1 event flags: read at 0x0E and acknowledged; pulses at 0x0F clear them.
+0x1904-0x1907	-	RW	inferred	none	SCDC access of port 2.
+0x1908	-	R	inferred	none	Data read back from the SCDC registers of port 2.
+0x190a	4-7	RW	unknown	unknown	Bits cleared or set by one function (port 2).
+0x190e-0x190f	-	RW	inferred	none	Port 2 event flags.
+0x1a04-0x1a07	-	RW	inferred	none	SCDC access of a third port that has no connector.
+0x1a08	-	R	inferred	none	Data read back (third port).
+0x1a0a	4-7	W	unknown	unknown	Bits cleared or set by one function (third port).
+0x1a0e-0x1a0f	-	RW	inferred	none	Event flags (third port).
+0x1b04-0x1b07	-	RW	inferred	none	SCDC access of a fourth port that has no connector.
+0x1b08	-	R	inferred	none	Data read back (fourth port).
+0x1b0a	4-7	W	unknown	unknown	Bits cleared or set by one function (fourth port).
+0x1b0e-0x1b0f	-	RW	inferred	none	Event flags (fourth port).
+0x1c01,0x1c41,0x1c81	-	W	inferred	picture	Analog adjustment of the DisplayPort receivers at start-up, taking values from adjustment words stored in the chip.
+0x2860	7	R	inferred	none	DisplayPort input: the source says it may vary the frame rate. The same at 0x2A60 and 0x2B60.
+0x28be	-	RW	unknown	unknown	Written when each receiver port is set up.
+0x2b08-0x2b19	-	W	unknown	unknown	Two words written when the chip powers down.
+0x2b28-0x2b29	-	RW	unknown	unknown	Written when the control-message block is set up and on power-down.
+0x2b39	-	R	unknown	none	Read by one function.
+0x2c00	0	W	driver	hang	Watchdog: writing bit 0 starts its count again. A watchdog restarts the chip if the program stops doing this.
+0x2c08-0x2c0b	-	W	code	hang	Watchdog: time limit, low and high half; 0 switches it off. The Dell firmware writes 0.
+0x2c20	0,1	RW	code	none	Delay timer control: bit 1 starts one count, bit 0 makes it run freely (the free-running mode is known from driver code only).
+0x2c22	0	R	code	none	Delay timer: set when the count has reached the limit.
+0x2c24-0x2c27	-	W	code	none	Delay timer limit, low and high half. The boot loader counts 12 to the microsecond.
+0x2f40	3-5,7	RW	inferred	picture	HDMI port 1: switches for the EDID memory channel and hot plug (bits 3 to 5), and bit 7.
+0x2f43	-	RW	unknown	unknown	Written once when the port is set up.
+0x3140	3-5,7	RW	inferred	picture	The same switches for HDMI port 2.
+0x3143	-	RW	unknown	unknown	Written once when the port is set up (port 2).
+0x3304-0x3305	-	RW	unknown	picture	Read and written when the dimming statistics are read.
+0x3340	3-5,7	RW	inferred	picture	The same switches for a third port with no connector.
+0x3343	-	W	unknown	unknown	Written once for the third port.
+0x3344-0x3347	0-15	W	unknown	unknown	Values cleared together with a test override of the backlight.
+0x338c	6	W	unknown	unknown	Set and cleared with the same test override.
+0x33ec	0	RW	inferred	picture	Set first when the LED link is initialised.
+0x3540	3-5,7	RW	inferred	picture	The same switches for a fourth port with no connector.
+0x3543	-	W	unknown	unknown	Written once for the fourth port.
+0x3a20-0x3a23	0-9	R	inferred	none	Standby processor: the two voltage inputs that read the front buttons. Not a temperature.
+0x3a34-0x3a37	0-9	R	inferred	none	Voltages that show whether two video inputs have a cable (5 V), read by both processors. Not a temperature.
+0x3a62	0-3	RW	inferred	unknown	Standby processor: which pins are used as buttons and wake signals in standby.
+0x3a67	2-4	RW	inferred	unknown	Set before each voltage reading (starts it).
+0x3a68-0x3a69	0-15	RW	unknown	unknown	Standby processor: a setting written around standby and power-up.
+0x3e00-0x3e01	-	W	code	none	Control-message (DDC/CI) engine 6: received byte and byte to send.
+0x3e04-0x3e05	-	W	code	none	Control-message engine 0: received byte and byte to send.
+0x3e06-0x3e07	-	W	code	none	Control-message engine 1: received byte and byte to send.
+0x3e10-0x3e13	-	R	inferred	none	Status byte of each engine.
+0x3e1c-0x3e1f	-	W	unknown	unknown	A flag byte for each engine.
+0x3e43	5	RW	emulator	data	Writing bit 5 stores one byte into the EDID memory.
+0x3e45,0x3e49,0x3e4d,0x3e58,0x3ea8	5,7	W	inferred	data	Switch each EDID port and the control-message block on (bit 7) and enable the port (bit 5). The five ports are at 0x3E45, 0x3E49, 0x3E4D, 0x3E58 and 0x3EA8.
+0x3e4b-0x3e4c	-	W	emulator	data	EDID memory: the address to write (0x4B) and the byte (0x4C).
+0x3e7b	5	R	emulator	none	The byte write is still going on.
+0x3e93-0x3e95	-	RW	unknown	hang	Small settings written once when the control-message block is set up.
+0x3e96-0x3e9f	-	RW	inferred	hang	Start of a second buffer for each engine, probably for sending.
+0x3ea0-0x3ea1	-	W	code	none	Control-message engine 3: received byte and byte to send.
+0x3eb6	5	R	inferred	none	Event flag of engine 3.
+0x3eba-0x3ebd	-	RW	inferred	hang	Engine 3: the same as engine 6.
+0x3ebe-0x3ebf	-	RW	inferred	hang	Start of the first buffer for each engine, probably for receiving.
+0x3ec2	0-1	R	inferred	none	Event flags of engines 6 and 0.
+0x3ec6-0x3ec9	-	RW	inferred	hang	Engine 0: the same as engine 6.
+0x3eca-0x3ecb	-	RW	inferred	hang	Start of the first buffer for each engine, probably for receiving.
+0x3ecc-0x3ecf	-	RW	inferred	hang	Engine 1: the same as engine 6.
+0x3ed0-0x3ed1	-	RW	inferred	hang	Start of the first buffer for each engine, probably for receiving.
+0x3ee4-0x3ee7	-	RW	inferred	hang	Engine 6: its address setting and a control byte (bit 2 on, bits 3 to 5 written 1 to start a step, bits 6 and 7 stop flags).
+0x3ee8-0x3ee9	-	RW	inferred	hang	Start of the first buffer for each engine, probably for receiving.
+0x3eeb	-	W	emulator	picture	EDID memory: which block of 128 bytes, and for which input, is being filled.
+0x3ef0	0	R	inferred	none	Event flag of engine 1.
+0x3f17,0x3f55	-	W	unknown	none	Written when the control-message block is set up.
+0x100900	0	RW	code	data	Copy engine: writing bit 0 starts the job.
+0x100902	3	R	inferred	none	Copy engine: done bit.
+0x100904-0x100905	0-15	W	inferred	data	Copy engine: kind of job (copy from flash or DRAM, or CRC-32 check).
+0x100908-0x10090b	0-31	W	code	data	Copy engine: source address.
+0x10090c-0x10090f	0-31	W	code	data	Copy engine: destination address. A wrong value overwrites memory in use.
+0x100910-0x100913	0-31	W	code	data	Copy engine: number of bytes.
+0x100914-0x100917	0-31	W	inferred	none	Copy engine: CRC-32 polynomial.
+0x100918-0x10091b	0-31	RW	inferred	none	Copy engine: CRC-32 start value; reading gives the result.
+0x100f90-0x100fb3	-	W	unknown	unknown	Written once by an early start-up function.
+0x101000-0x101003	-	RW	emulator	hardware	The engine that sends the backlight frame: mode, a busy bit, and the length in 16-bit entries. A wrong length or source garbles what the LED drivers get.
+0x101008-0x10100c	0	RW	emulator	hardware,picture	Start and enable of that engine.
+0x101054-0x10105d	-	W	unknown	hardware	Three words written when the pins are set up.
+0x101190	-	W	inferred	hardware,picture	LED serial link: number of bytes per transfer.
+0x101192	0-2,6,7	RW	inferred	hardware,data,picture	LED serial link: enable, reset and interrupt bits (0 to 2), and clock phase and polarity (6 and 7).
+0x101193	0-2	RW	inferred	hardware	LED serial link: clock divider (the firmware sets about 9 MHz). A faster clock than the drivers allow would garble the data.
+0x101194-0x101197	-	W	inferred	hardware,picture	LED serial link: delays between parts of a transfer.
+0x101198-0x10119f	0-11	RW	inferred	hardware,picture	LED serial link: bits per byte for each position in the buffer.
+0x1011b8	0	W	unknown	hardware,picture	Written once when the LED link is initialised.
+0x1011be	0	RW	emulator	hardware,picture	Chip select of the LED drivers: low means selected.
+0x10181a	-	RW	code	hang	Hardware lock shared by the processors: write a number, read it back to see whether the lock was won, write 0 to let go.
+0x101948-0x10194f	-	RW	driver	hang	Interrupt controller: mask of the fast interrupts (1 means masked, that is switched off).
+0x101958-0x10195f	-	RW	driver	hang	Status of the fast interrupts, cleared by writing the value back.
+0x101968-0x10196f	-	RW	driver	hang	Interrupt mask.
+0x101e40-0x101e4d	-	RW	inferred	hardware,hang,picture	Settings of a second clock generator. Purpose of the clock not known.
+0x101ef0-0x101ef1,0x101ef6-0x101efa	-	RW	inferred	unknown	Factory adjustment values read to set up the DisplayPort analog parts. They belong to the single chip.
+0x101ef2-0x101ef5	-	R	code	none	Chip identification and revision, read by the firmware.
+0x101f05-0x101f22,0x101f24-0x101f84,0x101f87-0x101f8c,0x101f91-0x101fe1	-	RW	unknown	hardware,hang,picture	Many small switches, probably clock gates (they stop a block's clock), set up once at start-up. What each one controls is not known; changing one could hang the chip.
+0x101f23	-	RW	unknown	hardware,hang	A small field whose meaning is not known.
+0x101f85-0x101f86	-	RW	inferred	hardware,hang,picture	Routes an input to each window.
+0x101f8d-0x101f90	2-6	RW	emulator	hardware,hang,picture	Source code of each of the four capture pipes (which input feeds it).
+0x102150	4	RW	unknown	unknown	A pulse for each HDMI receiver.
+0x10250e-0x10250f	-	W	inferred	picture	Written when a video pipe is reset.
+0x1025cf	-	W	unknown	picture	Written when an input's front end is set up.
+0x102800-0x102801	0	RW	inferred	hang	2D drawing engine: bit 0 switches it on; other bits are set for each operation (blending, dithering, clipping).
+0x102802-0x102803	1	RW	inferred	hang	2D engine configuration. Bit 1 set means the engine was already set up.
+0x102804-0x102807	-	RW	unknown	hang	Debug and buffer-level settings of the 2D engine.
+0x10280e-0x10280f	-	R	inferred	none	Status of the 2D engine. The firmware waits here until it is idle.
+0x102820-0x102827	-	RW	inferred	picture	How drawing combines with what is already there: raster operation, blend factor and fixed alpha (transparency).
+0x102828-0x102837	-	RW	inferred	picture	Colour keys: the range of colours treated as see-through, for source and destination.
+0x102838-0x102839	-	RW	inferred	picture	How the colour key compares.
+0x102840-0x102843	-	RW	inferred	data,hang	Address in memory of the bitmap to copy from. The engine reads wherever this points.
+0x10284c-0x10284f	-	RW	inferred	data,hang	Address in memory where menu pixels are written. A wrong value overwrites memory in use.
+0x102850-0x102855	-	R	inferred	data,hang	Queue of commands kept in memory: start and size. 0x854 also holds the blend operation.
+0x102856-0x102859	-	R	inferred	picture	Blend flags and a constant colour.
+0x10285a-0x10285f	-	RW	inferred	picture	Port that loads a palette of 256 colours.
+0x102860-0x102861	-	RW	inferred	picture	Bytes per row of the source bitmap.
+0x102864-0x102865	-	RW	inferred	hang	A number the driver writes and then waits to read back, to know a job is finished.
+0x102866-0x102867	-	RW	inferred	data,hang	Bytes per row of the destination.
+0x102868-0x102869	-	RW	inferred	picture	Pixel format of source (low byte) and destination (high byte).
+0x1028aa-0x1028b1	-	RW	inferred	data	Clip rectangle: nothing is drawn outside it. It is the only limit on a wrong rectangle.
+0x1028b2-0x1028b3	0-1	RW	inferred	picture	Rotation (0, 90, 180 or 270 degrees) and colour key mode of a copy.
+0x1028b8-0x1028bb	-	R	inferred	picture	Constant colour used by the copy's colour key.
+0x1028bc-0x1028bf	-	RW	inferred	picture	Position offset of a copy.
+0x1028c0-0x1028c1	-	RW	inferred	data,hang	Writing this starts the drawing (line, rectangle or copy). It starts a memory write.
+0x1028c2-0x1028c7	-	RW	inferred	picture	Line drawing: step, style and length.
+0x1028c8-0x1028cb	-	RW	inferred	picture	Source step per destination pixel, for copies that stretch.
+0x1028cc-0x1028cf	-	R	inferred	picture	Slant used for italic text.
+0x1028d0-0x1028db	-	RW	inferred	data	Corner coordinates of rectangle, line or copy.
+0x1028dc-0x1028df	-	RW	inferred	picture	Width and height of the source of a copy.
+0x1028e0-0x1028e3	-	RW	inferred	picture	Colour of a fill or line.
+0x1028e4-0x1028ff	-	RW	inferred	picture	Colour change per pixel, for gradient fills.
+0x102902	0-2,4-5	RW	inferred	none	Overlay (menu) engine: a count and a colour depth code.
+0x10293e-0x10293f,0x10295e-0x10295f,0x10297e-0x10297f	0-12	RW	unknown	none	Three 13-bit sizes or positions of the overlay engine.
+0x102b00	-	RW	emulator	picture	Chooses the page seen in the second-window copy of the scaler.
+0x102f00	-	RW	code	picture	Chooses which page (sub-bank) of the video scaler the rest of bank 0x102F shows.
+0x103cc8-0x103ccd,0x103cce-0x103cd3,0x103cd4-0x103cd9,0x103cda-0x103cdf,0x103ce0-0x103ce5,0x103ce6-0x103ceb	-	RW	inferred	hardware	PWM channels 10 to 15, six bytes each from 0x103CC8: period from a 12 MHz clock, duty, and a control byte.
+0x103d00-0x103d6a	-	RW	inferred	hardware	Continuation of the PWM 10 to 15 registers into the next bank.
+0x110602-0x110667	-	RW	inferred	picture	Fixed panel link settings written at start-up, such as 7680 and 3840.
+0x111502-0x11150b	-	RW	emulator	hardware,picture	Fixed analog set-up of the panel clock generator, written from a table in the firmware.
+0x11150c-0x111511	0-23	W	emulator	hardware,picture	Limit on how far the clock generator may step while it locks to the input.
+0x111516-0x111517	-	RW	inferred	hardware,picture	Ratio between input and output frame rate, in two copies.
+0x111518	3	RW	inferred	hardware,picture	Lets the hardware adjust the panel clock to stay locked (bit 3).
+0x111519-0x11151c	-	RW	inferred	hardware,picture	Frame counts read back to scale the lock.
+0x11151e-0x111520	0-23	RW	emulator	hardware,picture	The number that sets the panel pixel clock. A smaller value is a faster clock. The firmware does not limit it, and a clock outside the panel's limits is a risk to the panel.
+0x11152e-0x111531	-	RW	emulator	hardware,picture	Spread spectrum (a small deliberate wobble of the clock, to lower interference): step and depth. The firmware limits the depth to 3.0 %.
+0x111532-0x111538	0-23	RW	inferred	hardware,picture	Input and output frame counts used to lock the output to the input.
+0x111542-0x111544	0-23	R	inferred	none	Measured length of an output frame. The firmware only starts the lock between 57 and 63 frames per second.
+0x111546-0x111552	-	R	unknown	none	Two read-only values of the frame lock block.
+0x111554	2	R	unknown	none	A status bit read in every run.
+0x11155c-0x11156d	-	RW	unknown	hardware,picture	Bytes written in a few runs.
+0x1115e1	3,7	RW	inferred	hardware,picture	Loads the frame counts (bits 3 and 7).
+0x1115fd	-	RW	unknown	hardware,picture	Cleared when the frame lock mode changes.
+0x11160c	0-1	RW	inferred	hardware,picture	Cleared when the panel output is switched off.
+0x111630-0x111649	-	W	inferred	hardware,picture	Clock set-up of the panel output's electrical stage, chosen by panel mode.
+0x1116d1-0x1116df	-	W	unknown	hardware,picture	Lane set-up of the panel output's electrical stage, written with the above.
+0x111700-0x111702	0-4	RW	inferred	hardware,picture	Panel output stage on and off. Part of switching the panel on and off, in a set order.
+0x111718-0x111721,0x111723-0x111737	0-15	W	inferred	hardware,picture	Channel settings cleared when the output stage is switched on and off.
+0x111722	-	RW	inferred	hardware,picture	Analog adjustment of the output stage, taken from a factory value stored in the chip.
+0x111760-0x11177f	-	RW	unknown	hardware,picture	32 bytes all written with the same value in every run.
+0x111a00-0x111bff	-	W	inferred	none	Unused copy: Panel link electrical stage for two more ports.
+0x111c16-0x111c1c	0-7	W	unknown	picture	Switches for the blocks of the panel link's electrical stage, during set-up and panel on and off.
+0x111c46-0x111c4a	-	RW	inferred	picture	Link clock setting of the panel link, chosen by the link rate.
+0x111c52-0x111c5a	-	RW	inferred	picture	Spread and divider of the panel link clock. Wrong values mean the link does not train (the two ends never agree and the screen stays dark).
+0x111c80-0x111c83	0-7	W	emulator	picture	Signal strength (swing) of each of the four lanes, taken from a fixed table in the firmware.
+0x111c84-0x111c87	0-7	W	emulator	picture	Pre-emphasis (extra strength on each change of the signal) of each lane, from a fixed table.
+0x111c88-0x111c8f	0-7	W	emulator	picture	Two more drive values per lane; the firmware's tables for them are all zero.
+0x111c94	2	RW	inferred	picture	Toggled during link training.
+0x111e00-0x111fff	-	RW	inferred	none	Unused copy: Side channel transmitters for two more ports.
+0x11200c-0x11200d	-	R	unknown	none	Status of the transmitter that talks to the panel over its side channel (AUX).
+0x112010,0x112012	-	R	emulator	none	Reply buffer of the side channel, and in the low four bits of 0x12 the reply status (0 means success).
+0x112011	-	W	unknown	picture	A fixed byte written for each transfer.
+0x112016-0x11201a	-	W	emulator	picture	Request address, command and data of a side channel transfer. The firmware talks to the panel over this link all the time.
+0x112020	-	RW	inferred	picture	Writing 0x7F clears the status bits.
+0x112022-0x112029	-	W	emulator	picture	Request length, start command and buffer control.
+0x112200-0x1122a4	-	W	inferred	none	Unused copy: Side channel transmitter for a fifth port, laid out like the panel's.
+0x112a02-0x112a05,0x112a10-0x112a19,0x112a21,0x112a48	-	RW	unknown	picture	One-time set-up of a panel output block.
+0x112b00-0x112b01	12	RW	inferred	none	Sound: pulsed before the filter numbers are loaded.
+0x112b06-0x112b0a	-	RW	inferred	none	Sound: port that loads 32 filter numbers.
+0x112b10-0x112b11	-	W	inferred	none	Sound: written when the output mode is chosen.
+0x112b20-0x112b21	-	W	unknown	none	Sound: written once at start-up.
+0x112b40-0x112b41	-	RW	inferred	none	Sound: on or off value.
+0x112c00-0x112c01	-	RW	driver	none	Sound: reset word, written at start-up only.
+0x112c04-0x112c05	12-14	RW	inferred	none	Sound: number of the audio input.
+0x112c06-0x112c11	-	RW	unknown	none	Sound: input settings written once at start-up.
+0x112c14-0x112c17	-	RW	inferred	none	Sound: path set-up for the chosen input.
+0x112c1c,0x112c4c,0x112c50,0x112c5c,0x112c78,0x112c7a	-	RW	unknown	none	Sound: words written once at start-up.
+0x112c80-0x112c83	13-15,16-18	RW	driver	none	Sound: status bits of the digital sound output.
+0x112c86-0x112c87	-	W	inferred	none	Sound: a third channel status word of the digital output.
+0x112c88-0x112c8a	-	RW	inferred	none	Sound: digital output configuration.
+0x112c92	-	R	unknown	none	Sound: read to work out the routing of one input.
+0x112c98-0x112c9c	-	RW	driver	none	Sound: mute control words.
+0x112ca2-0x112ca3	-	W	driver	none	Sound: reference clock of the sound clock generator.
+0x112cb8,0x112ce2	-	RW	driver	none	Sound: words written once at start-up.
+0x112cfc-0x112cfd	5	RW	unknown	none	Sound: a bit set by one argument.
+0x112d00-0x112d01	15	RW	inferred	none	Sound: audio block on (bit 15).
+0x112d02-0x112d17	-	RW	unknown	none	Sound: switch-on and set-up sequences.
+0x112d20-0x112d2f	0-9	RW	inferred	none	Sound: eight volume words. Muting writes the largest reduction into each and unmuting puts the saved values back.
+0x112d30-0x112d35	-	RW	inferred	unknown	Sound: adjustment of the output stage from a table.
+0x112d36-0x112d37	-	RW	inferred	none	Sound: a ninth volume word.
+0x112d38-0x112d3a	-	RW	unknown	none	Sound: three small fields.
+0x112d58-0x112d63	-	RW	unknown	none	Sound: six words written once at start-up.
+0x112d68-0x112d71	-	RW	inferred	unknown	Sound: power-up sequence of the analog part.
+0x112dea-0x112deb	-	RW	inferred	unknown	Sound: last step of that sequence.
+0x112e20-0x112e23	-	W	inferred	picture	Test pattern bytes used while the link is being trained.
+0x112e52	2-3	RW	inferred	picture	Number of lanes, a second copy.
+0x113000-0x113001	0-1,4	RW	emulator	picture	Main control of the panel link, including the number of lanes (here 4).
+0x113008-0x113017	-	W	emulator	hardware,picture	Picture timing sent to the panel: totals and active sizes (4000 by 2222 total, 3840 by 2160 shown).
+0x11301a	5-7	RW	inferred	picture	Colour depth code sent to the panel (bits 5 to 7).
+0x114030-0x1142c1	-	RW	inferred	none	Unused copy: Hot plug and interrupt block for a fifth panel port.
+0x120200-0x120201	-	RW	inferred	picture	Graphics layer block: mode and enable.
+0x120202-0x120203	-	RW	unknown	none	Only read.
+0x120248-0x12024b	-	W	unknown	picture	Written often with fixed small values.
+0x120264-0x120269	-	RW	unknown	picture	Window size used when stretching.
+0x1202fe-0x1202ff	-	RW	inferred	picture	Chooses which page of the graphics layer registers is seen at banks 0x1202 and 0x1203.
+0x120300-0x120301	-	RW	inferred	picture	Graphics window: enable and pixel format.
+0x120302-0x120305	-	RW	inferred	data	Memory address of the window's picture.
+0x12030a-0x12030b	-	RW	inferred	picture	Where the window starts and ends across.
+0x120310-0x120315	-	RW	inferred	picture	Where the window starts and ends down, and bytes per row.
+0x120318-0x12031b	-	RW	unknown	none	Only read.
+0x12031c-0x120323	-	RW	unknown	picture	Position offset and transparency of the window.
+0x120452-0x120461,0x120752-0x120761,0x120a52-0x120a61,0x120d52-0x120d61	-	RW	inferred	none	Vertical stretch of a layer: source height, destination height, ratio. One per layer at 0x1204, 0x1207, 0x120A and 0x120D.
+0x120502-0x120503	-	RW	inferred	picture	Which output the layer is mixed into.
+0x12050a-0x12050b	-	RW	unknown	picture	Set with palette writes.
+0x120532-0x120533	-	RW	unknown	picture	Set up at boot.
+0x120564-0x120569	-	RW	driver	picture	Window position and size, read and written by the firmware's geometry code.
+0x120576-0x120577	-	RW	inferred	picture	Controls writing of the layer's palette.
+0x120802-0x120869,0x120b02-0x120b69	-	RW	inferred	none	Layer control: where the layer goes and window values (banks 0x1208 and 0x120B).
+0x120900-0x12091b	-	RW	inferred	none	Graphics layer 2 window: on or off, position, size, format and transparency. Layout as layer 0.
+0x12093c-0x12093f	-	W	inferred	none	Memory address of the window's picture (layer 2).
+0x120c00-0x120c1b	-	RW	inferred	none	Graphics layer 3 window, laid out like layer 2.
+0x120c3c-0x120c3f	-	W	inferred	none	Memory address of the window's picture (layer 3).
+0x120f22-0x120f27	-	RW	inferred	none	Two-bit destination fields for the four layers.
+0x122000-0x122001	15	RW	inferred	hang	Memory controller 1: written at start-up; bit 15 says that its start-up test or training is done.
+0x122128-0x12212b,0x122628-0x12262b,0x122b28-0x122b2b	14-15	RW	inferred	hardware,hang,picture	One of three clock generators (banks 0x1221, 0x1226, 0x122B): spread spectrum step, depth and two bits, set once at start-up. Which clock each drives is not known.
+0x122130-0x122132	-	RW	inferred	hardware	A frequency number, only read, used to work out the spread of all three.
+0x122266	3	RW	unknown	hardware	A status bit read by the output clock code.
+0x122306-0x122307,0x122806-0x122807,0x122d06-0x122d07	12-15	RW	inferred	hardware,picture	Bits 12 to 15 set at start-up from a table, two banks above each of the three clock generators.
+0x122500-0x122501	15	RW	inferred	hardware,hang	Memory controller 2: the same.
+0x1225f0-0x1225f1	14	RW	inferred	hardware,picture	A bit set at start-up from the same table.
+0x122a00-0x122a01	15	RW	inferred	hardware,hang	Memory controller 3: the same.
+0x130204-0x130205	-	RW	inferred	picture	Source selection and enable of a capture block (the part that measures an input). Each input pipe has its own copy of the same layout.
+0x130206-0x130207	-	RW	inferred	picture	Sync and lock settings and status of the capture block.
+0x130208-0x13020b	-	RW	inferred	picture	Where the captured window starts, down and across.
+0x13020c-0x13020d	-	RW	inferred	picture	Height of the captured window.
+0x13020e-0x130212	-	RW	inferred	picture	Width of the captured window.
+0x130220	-	RW	unknown	none	Read only.
+0x130224-0x13022b	-	R	inferred	none	Where the input's visible picture starts and ends, as measured.
+0x130238-0x13023b	-	RW	unknown	picture	Input format, written with the colour format.
+0x13023c-0x13023d	-	R	inferred	none	Flags for a detected sync signal and its polarity; polled to wait for a new frame.
+0x13023e-0x13023f	-	R	inferred	none	Measured number of lines per frame.
+0x130240-0x130241	15	RW	inferred	none	Measured time of one input line; bit 7 of the high byte marks a finer measure.
+0x130242-0x130247	-	RW	inferred	picture	Capture settings chosen from the pixel format.
+0x130290	-	RW	inferred	picture	Seven on/off switches per input, one rewritten all the time while locked.
+0x130304,0x130504,0x130b04,0x130d04	-	W	inferred	picture	A value taken from the kind of input that feeds this capture block. One in each of banks 0x1303, 0x1305, 0x130B and 0x130D.
+0x130380-0x130383,0x130580-0x130583,0x130b80-0x130b83,0x130d80-0x130d83	-	RW	unknown	unknown	Read and written in runs. One in each of banks 0x1303, 0x1305, 0x130B and 0x130D.
+0x130600-0x1306ff,0x130e00-0x130eff,0x131000-0x1310ff,0x131200-0x1312ff	-	RW	inferred	none	Unused copy: More capture blocks laid out like the one at 0x1302.
+0x1318fc	-	W	unknown	picture	Set to 1 at start-up from a table.
+0x131a06-0x131a07	-	W	inferred	picture	Set to 1 at start-up from a table.
+0x131a60-0x131a6f	-	W	inferred	picture	Direct window to the dynamic contrast curve: high 8 bits of points 1 to 16.
+0x131aec-0x131aef	-	W	inferred	picture	The two end points of the same curve, 10 bits.
+0x131af0-0x131af4	-	RW	inferred	picture	Low two bits of the curve points, packed.
+0x137a94-0x137a95	-	W	unknown	picture	Direct window to one HDR register, written by the colour format code.
+0x140340-0x140341	-	W	inferred	none	Bits that record why sound is muted.
+0x16032e-0x16032f	-	R	inferred	none	Link training result, read by the check that all lanes trained.
+0x160440-0x160441	-	R	inferred	none	Link rate and number of lanes of DisplayPort input 0.
+0x160863,0x1608f1,0x160d63,0x160df1,0x160e63,0x160ef1,0x161063,0x1610f1,0x161263,0x1612f1,0x161363,0x1613f1,0x161563,0x1615f1,0x161763,0x1617f1,0x161c63,0x161cf1	-	RW	unknown	unknown	Bytes of several receiver banks, written by one routine and never read.
+0x160d40-0x160d41	-	R	inferred	none	Link rate and number of lanes of DisplayPort input 1.
+0x161518	-	R	unknown	none	Read by the menu's resolution text and by a window source test.
+0x161e08-0x161e0a	0-23	R	inferred	none	DisplayPort input: the audio clock number M of the stream, used to work out the sample rate.
+0x161e0c-0x161e0e	0-23	R	inferred	none	DisplayPort input: the audio clock number N.
+0x161e19	4	R	inferred	none	DisplayPort input: the picture timing changed since the last acknowledge.
+0x161e1f	4	RW	emulator	none	Acknowledges that change.
+0x161e2e-0x161e2f	-	R	inferred	none	Link training status of the lanes.
+0x161e5a	1-2	R	unknown	none	Two flags read by the firmware.
+0x161e5c-0x161e5d	-	R	inferred	none	DisplayPort input: stream attributes (colour format, depth, colour standard).
+0x161e60-0x161e62	0-23	R	inferred	none	DisplayPort input: clock number M; the pixel clock is the link rate times M divided by N.
+0x161e64-0x161e66	0-23	R	inferred	none	DisplayPort input: clock number N.
+0x161e68-0x161e6f	-	R	inferred	none	DisplayPort input: four stream timing words; which are totals and which visible sizes was not traced.
+0x161e70-0x161e75	-	R	unknown	none	More stream timing words.
+0x161eb2	5-6	R	unknown	none	A two-bit code.
+0x161f08-0x1620b2	-	RW	inferred	none	Unused copy: The same stream attribute layout for two more receivers that have no connector on this monitor.
+0x162802-0x162803	-	R	unknown	none	Read in every run with a source on this input.
+0x162810	0-3	RW	inferred	none	Chooses which received packet the block shows (audio, HDR or product information).
+0x16281c	-	R	inferred	none	Flag of the selected packet; 0 means it is there.
+0x16281f	-	R	inferred	none	Audio channel count field of the packet (above 1 means 8 channels).
+0x162820-0x16283b	-	R	inferred	none	Content of the selected packet.
+0x162860	1	R	unknown	none	A flag read by the firmware.
+0x162910-0x162a60	-	RW	inferred	none	Unused copy: The same packet block for two more receivers that have no connector.
+0x163080-0x163084	-	RW	unknown	unknown	Written by one start-up routine.
+0x1630ee-0x1630ef	-	W	inferred	none	Written when receiver events are switched on.
+0x17041c-0x17041e	-	W	inferred	none	HDMI input 2: clears status flags of the signal receiver.
+0x17042b,0x17044c-0x17044d,0x170451-0x170453,0x170466-0x170467	-	RW	inferred	picture	HDMI input 2: one fixed set of analog receiver settings.
+0x17044a	2	RW	inferred	picture	HDMI input 2: receiver mode; bit 2 is cleared for normal HDMI.
+0x170464-0x170465	0-15	RW	inferred	none	HDMI input 2: flags for clock events on each data lane (stable, changed). Writing a flag back clears it.
+0x170478-0x170479	0-15	R	inferred	none	HDMI input 2: counter of the input clock, used to work out its frequency.
+0x1704b4	-	RW	inferred	picture	HDMI input 2: a setting chosen by the clock range of the source.
+0x1704b7	4	RW	emulator	picture	HDMI input 2: switched off or on together with the port gate 0x1722.
+0x1704c0-0x1704c5	-	RW	inferred	picture	HDMI input 2: settings that depend on the signal rate, one for each data lane.
+0x1704d6-0x1704d7	-	RW	inferred	picture	HDMI input 2: another setting that depends on the clock range.
+0x1704dc	4-7	RW	inferred	picture	HDMI input 2: set with the receiver mode.
+0x1704de-0x1704df	-	RW	inferred	picture	HDMI input 2: settings that depend on the signal rate.
+0x1704e6-0x1704e9	-	RW	inferred	picture	HDMI input 2: four equaliser strengths, one for each lane (all the same).
+0x170508-0x170509	-	RW	inferred	picture	HDMI input 2: rate settings in the second receiver bank.
+0x170522,0x170524-0x170525,0x170584-0x170585,0x170588,0x17058a-0x17058b,0x170592,0x170594-0x170599	-	RW	inferred	picture	HDMI input 2: the rest of those fixed analog settings, in the second bank.
+0x170560	3	RW	inferred	none	HDMI input 2: the source sends its clock at 1/40 of the data rate (HDMI 2.0 above 340 MHz).
+0x170580-0x170583	1-3,6,7	R	inferred	none	HDMI input 2: event flags such as no clock or clock changed; cleared by a pulse at 0x83.
+0x170600-0x1707ff	-	W	inferred	none	Unused copy: Receiver of HDMI input 3. The code can address it, but this monitor has no such input.
+0x170800-0x1709ff	-	W	inferred	none	Unused copy: Receiver of HDMI input 4: the same as input 3.
+0x171030-0x171031	-	R	inferred	none	Standby processor: status word of each HDMI decoder.
+0x171301	0	W	inferred	picture	HDMI input 2 decoder: on or off (bit 0).
+0x17130e-0x171312	-	R	inferred	none	Not zero when a data lane carries a signal.
+0x171316	3	RW	inferred	none	Reset pulse during recovery of the receiver.
+0x17132b	2	W	inferred	none	Set before the reset pulses.
+0x171330-0x171331	0-15	R	inferred	none	Decoder status word, tested when the receiver recovers and when it checks lock.
+0x171332	3	RW	unknown	unknown	A bit set for each port.
+0x17134e	-	R	inferred	none	Read with the clock measurement; doubles the result when set.
+0x171362-0x171363	1,6	R	inferred	none	Picture timing status (bit 6: stable) and a clear pulse.
+0x171364	4-7	RW	emulator	picture	Records that the source says it uses AMD FreeSync over HDMI (bits 4 to 7 are 3 then, 1 otherwise).
+0x171366-0x171367	-	R	inferred	none	Read to check that two paired receivers see the same signal.
+0x17137c-0x17137d	-	W	inferred	none	Clear status flags.
+0x17137e	4-5	W	inferred	picture	Cleared when the receiver is switched off.
+0x171381	-	W	inferred	none	Reset pulse during recovery of the receiver.
+0x1713b0-0x1713b3	-	RW	unknown	none	Written and read back by a signal check.
+0x1713c6	0	RW	inferred	none	Pulse to restart the recovery of the receiver.
+0x173202-0x173203	0-15	RW	inferred	none	HDMI input 2: one flag for each kind of information packet received; writing ones clears them.
+0x173204-0x173205	5,14,15	RW	inferred	none	HDMI input 2: more packet flags, such as an HDR information packet arrived.
+0x173208-0x173209	-	RW	inferred	none	HDMI input 2: error and status flags, cleared by writing ones.
+0x173224-0x173228	-	RW	inferred	none	HDMI input 2: two numbers that carry the audio clock (N and CTS).
+0x17322a-0x17322b	8-11	R	inferred	none	HDMI input 2: the General Control Packet: a mute bit, and the colour depth.
+0x173280-0x17328c	-	R	inferred	none	HDMI input 2: the video information packet (colour format, colour standard, range, video format number).
+0x17328e-0x173293	-	R	inferred	none	HDMI input 2: start of the source product information packet; FreeSync over HDMI is recognised from it.
+0x1732a8	-	R	inferred	none	HDMI input 2: first byte of the audio information packet.
+0x1732bf	0-7	RW	inferred	none	HDMI input 2: clears stored packet content.
+0x1732c0-0x1732c8	-	RW	inferred	none	HDMI input 2: interrupt clear and mask words of the packet block.
+0x1732ca-0x1732cb	0-13	R	inferred	none	HDMI input 2: measured visible width.
+0x17334c-0x17334f	-	RW	inferred	none	HDMI input 2: interrupt status, mask and clear for a second group of packets.
+0x173360-0x173365	-	R	inferred	none	HDMI input 2: measured total and visible height and total width.
+0x1733a8-0x1733a9	0-1	RW	inferred	picture	HDMI input 2: a setting that depends on the clock range.
+0x1733c0-0x1733dd	-	R	inferred	none	HDMI input 2: the HDR information packet (curve type, colours, white point, brightness levels).
+0x173400-0x1735ff	-	W	inferred	none	Unused copy: Packet banks of HDMI input 3, laid out like input 2.
+0x173600-0x1737ff	-	RW	inferred	none	Unused copy: Packet banks of HDMI input 4, laid out like input 2.
+0x173906-0x173909	-	RW	inferred	none	Masks that switch on the receiver events.
+0x173910	0-1	RW	inferred	picture	Which HDMI receiver feeds the video decoder.
+0x173911	4-7	RW	inferred	picture	Which DisplayPort receiver is used; bit 7 is cleared for HDMI.
+0x173920-0x173921	-	RW	unknown	unknown	Written as one of two values in emulator runs.
+0x173930-0x173931	-	RW	unknown	unknown	Written as one of two values in emulator runs.
+0x173966	3-6	W	inferred	picture	One enable bit for each receiver.
+0x173968-0x173969	-	W	inferred	none	Clear pulse for status flags.
+0x17398b,0x1739e3,0x1739eb,0x1739f3	-	R	inferred	none	Status bytes read when receiver events are collected.
+0x173992-0x173993	-	RW	inferred	none	Acknowledge receiver events.
+0x173994-0x173995	-	RW	emulator	none	Event enable bytes, one for each pair of receivers.
+0x173996	0-2	RW	inferred	picture	Receiver selection, written together with 0x173910.
+0x173997	-	W	unknown	unknown	Written once at start-up.
+0x17399c-0x17399e	-	RW	inferred	none	Audio clock setting chosen by the sound's sample rate.
+0x173b5f	5,7	W	unknown	unknown	Bits pulsed with the packet interrupt clear. The same offset in three more banks, one for each port.
+102f/0a:42	-	?	driver	picture	Written about once per picture.
+102f/0f:0e-15	-	W	emulator	picture	Position of the stock white test pattern.
+102f/0f:2f	-	W	inferred	picture	Colour and mode of that test pattern.
+102f/0f:a8-a9	0-11	W	emulator	picture	Line at which the output frame waits for the input. A constant of the FreeSync mode (2225 lines) is used in that mode.
+102f/10:03-09	-	W	driver	picture	Widths of the output sync pulses, and where the vertical sync starts and ends.
+102f/10:10-17	-	W	inferred	picture	Where the picture is shown: horizontal and vertical start and end.
+102f/10:18-1b	-	RW	inferred	picture	Total width and height of the output picture, the width stored as one less. In FreeSync mode the height is 2235 lines instead of 2222.
+102f/10:1f	2	W	inferred	picture	Set when the FreeSync mode starts.
+102f/10:21	1	W	inferred	picture	Manual control of the output vertical sync, rewritten often to keep output in step with input. Bit 1 is set when the FreeSync mode starts.
+102f/10:33-35	-	RW	inferred	picture	Colour of the area outside the picture (red, green, blue).
+102f/10:39-3d	-	W	inferred	picture	Panel timing mode, set when the output is kept in step with the input. Bit 7 of 0x3D is set in FreeSync mode.
+102f/10:46-47	-	W	inferred	picture	Whether the menu layer passes through this output path.
+102f/10:48	-	W	driver	picture	Cleared while a stock test pattern is shown and put back after.
+102f/10:4c-5d	-	W	inferred	picture	Output colour matrix: nine numbers that mix red, green and blue. Their values change with HDR.
+102f/10:5e-5f	-	W	inferred	picture	Enable and range bits of the matrix.
+102f/10:8c-8d	-	W	inferred	picture	Set up once when the video output is initialised.
+102f/10:a0-a1	-	RW	inferred	picture	Which menu layers are mixed in, changed by the colour code.
+102f/1a:08-09	-	W	inferred	picture	Brightness histogram: enable and a per-picture request and ready exchange.
+102f/1a:10-11	-	W	inferred	picture	Black and white level stretching.
+102f/1a:28-29	-	W	inferred	picture	Colour strength correction.
+102f/1c:f2-f5	-	RW	inferred	picture	Port that loads the table of the saturation adjustment (address, data, control).
+102f/1c:fa-fd	-	RW	inferred	picture	Port that loads the table of the hue adjustment (address, data, control).
+102f/20:20-2b	1-2	W	inferred	picture	Bits set while a test pattern is shown.
+102f/20:34-37	-	W	emulator	picture	Two values used in the FreeSync mode and two others otherwise.
+102f/23:82-8b	-	RW	inferred	picture	Port that loads the filter numbers of the picture resizer.
+102f/25:02-03	-	W	inferred	picture	Enable bits of the first gain and offset stage after the picture processing.
+102f/25:22-23	-	W	inferred	picture	Enable bits of the second gain and offset stage.
+102f/25:24-35	-	W	inferred	picture	Gamut matrix: nine numbers that map one set of colours onto another.
+102f/25:48-59	-	W	inferred	picture	Gain and offset for each channel after the matrix (the menu's colour gain and offset).
+102f/25:60-69	-	W	inferred	picture	Show one solid colour in place of the picture; used by stock test screens.
+102f/25:78-7f	-	W	inferred	picture	Set together with the tables that undo the gamma curve.
+102f/25:f0-f5	-	RW	inferred	picture	Port that loads the gamma tables (enable, address, data).
+102f/2d:c0-e3	-	RW	inferred	picture	Table port: start, poll, address and data. Which tables go through it is only partly known.
+102f/2e:02	0	W	inferred	picture	Local dimming on or off (bit 0).
+102f/2e:03	7	R	inferred	picture	Reset of the local dimming block (bit 7).
+102f/2e:06-07	-	RW	inferred	picture	Size of the grid used to measure the picture: width minus 1 and height minus 1.
+102f/2e:08-0b	-	RW	inferred	data,hang	Memory address of the per-zone measurements, first buffer. A wrong address makes the block write over memory.
+102f/2e:0c-0f	-	RW	inferred	data,hang	Memory address of the per-zone measurements, second buffer.
+102f/2e:10-13	-	RW	inferred	data,hang	Memory address of the per-zone measurements, third buffer.
+102f/2e:14-17	-	RW	inferred	data,hang	Memory address of the per-zone measurements, fourth buffer.
+102f/2e:32-35	-	W	inferred	picture	How much the picture is shrunk across before it is measured.
+102f/2e:36-39	-	W	inferred	picture	How much the picture is shrunk down before it is measured.
+102f/2e:3a	-	W	inferred	picture	Threshold of a horizontal smoothing filter before measuring.
+102f/2e:3b	4-5	W	inferred	picture	Smoothing filter on (bit 4) and its step (bit 5).
+102f/2e:3e	-	W	emulator	none	How a zone's level is picked between the average and the brightest point of its area (0 in Normal, 8 in Vivid).
+102f/2e:3f	0-1	RW	inferred	picture	Write the brightest value of each block to memory.
+102f/2e:44	-	RW	inferred	hardware,picture	Test pulse: number of the LED to light.
+102f/2e:45	4-7	RW	inferred	hardware	Test pulse: mode, and the high bits of the LED number.
+102f/2e:46	-	RW	inferred	hardware	Test pulse: LED level.
+102f/2e:47	-	RW	inferred	picture	Test pulse: compensation level.
+102f/2e:48	-	RW	inferred	picture	Strength of the first smoothing across neighbouring zones.
+102f/2e:4a	-	W	emulator	picture	Local dimming strength. 0 gives an evenly lit backlight (stock SDR); 255 is full dimming (stock HDR). Both looks were seen on the monitor; that this register makes the difference is from the firmware.
+102f/2e:4b	-	W	inferred	picture	Scales the backlight copy of the levels, as value/255.
+102f/2e:52	-	RW	inferred	picture	Largest change of a zone's level from one picture to the next.
+102f/2e:60-63	-	W	inferred	picture	How the zone grid is stretched back to picture size, across.
+102f/2e:64-67	-	W	inferred	picture	How the zone grid is stretched back to picture size, down.
+102f/2e:68-69	-	W	inferred	picture	Step through the table of how light spreads, across.
+102f/2e:6a-6b	-	W	inferred	picture	Step through the table of how light spreads, down.
+102f/2e:6e	0-2,4-5	RW	inferred	hardware,picture	Modes for edge-lit backlights, and the packing of data sent to the LEDs.
+102f/2e:6f	-	RW	inferred	picture	Edge-lit mode type.
+102f/2e:70-73	-	W	inferred	picture	Starting point in the light spread table, left side.
+102f/2e:74-77	-	W	inferred	picture	Starting point in the light spread table, vertical.
+102f/2e:78	-	W	inferred	picture	Edge handling of the light spread, and part of the compensation blend.
+102f/2e:79	2,5,7	W	inferred	picture	Dithering of the compensation and blend, and right-edge handling. Picture tables also set it.
+102f/2e:7a-7b	-	W	unknown	picture	Written at set-up.
+102f/2e:7e	-	W	inferred	picture	Address of the pixel compensation table.
+102f/2e:7f	2-4	W	inferred	picture	Writes and reads the compensation table.
+102f/2e:80	-	R	unknown	picture	Read but never written.
+102f/2e:82-83	-	W	inferred	hardware	Size of the LED grid: two bytes, each stored as one less (24 by 16 zones on this monitor). It indexes the zone map, so a wrong value is untested ground.
+102f/2e:84	-	RW	inferred	picture	Strength of a fourth smoothing across zones.
+102f/2e:85	-	RW	inferred	picture	Strength of a fifth smoothing across zones.
+102f/2e:86	-	RW	inferred	picture	Lowest level a zone may have.
+102f/2e:87,102f/2e:49	-	W	emulator	none	How fast a zone follows a change: one weight for getting brighter (0x87) and one for getting darker (0x49).
+102f/2e:88	0-5	RW	inferred	hardware	Bits 0 to 3 switch the four steps of each picture on (calculate, read measurements, send LED data, write compensation). Bits 4 and 5 give the LED type.
+102f/2e:8c	6	W	inferred	picture	Pixel compensation on or off (bit 6). Stock leaves it off.
+102f/2e:8d	-	W	unknown	picture	Written at set-up.
+102f/2e:8e	-	W	inferred	picture	First block handled by the second unit.
+102f/2e:8f	-	W	inferred	picture	Last block handled by the first unit.
+102f/2e:94-96	-	W	inferred	picture	Written at set-up; 0x96 is an overall backlight gain.
+102f/2e:97	0-2	W	inferred	hardware	How the overall gain works, and how LED data is lined up.
+102f/2e:98	-	RW	inferred	picture	Width of the light spread grid, minus 1.
+102f/2e:99	-	RW	inferred	picture	Height of the light spread grid, minus 1.
+102f/2e:9a-9d	-	RW	inferred	data,hang	Memory address of the compensation buffer, first.
+102f/2e:9e-a1	-	RW	inferred	data,hang	Memory address of the compensation buffer, second.
+102f/2e:a2-a5	-	RW	inferred	data,hang	Memory address of the compensation buffer, third.
+102f/2e:a6-a9	-	RW	inferred	data,hang	Memory address of the compensation buffer, fourth.
+102f/2e:aa-ad	-	W	inferred	picture	Starting point in the light spread table, right side.
+102f/2e:ae-b1	-	RW	unknown	picture	Read and written at set-up.
+102f/2e:be-bf	-	W	unknown	picture	Written with the test override.
+102f/2e:c0-c1	-	RW	inferred	hardware,picture	Size of the grid sent to the LED drivers, minus 1.
+102f/2e:c2-c3	-	W	unknown	picture	Written at set-up.
+102f/2e:c6-c7	-	RW	inferred	picture	Size of the compensation grid, minus 1.
+102f/2e:e0-e1	-	W	inferred	picture	Picture width, minus 1.
+102f/2e:e2-e3	-	W	inferred	picture	Picture height, minus 1.
+102f/2e:e4	0-5	W	inferred	picture	Debug bit and output modes of light spread and compensation.
+102f/2e:ec	2-3	RW	inferred	picture	Style of the smoothing across zones and over time.
+102f/2e:ed	0-7	RW	inferred	picture	Curve applied to the input and output of the backlight path.
+102f/2e:ee-f1	-	R	inferred	data,hang	Memory address of the LED data buffer.
+102f/2e:f2-f5	-	RW	inferred	data,hang	Memory address of a buffer for edge-lit panels.
+102f/2e:f7	7	W	inferred	hardware,picture	What the LED output is timed by.
+102f/2e:f8-f9	-	W	unknown	picture	Written with the test override.
+102f/2e:fc-ff	-	RW	unknown	picture	Read and written together.
+102f/77:20-5d,102f/77:5f-a9	-	RW	inferred	picture	Numbers and picture geometry of the uniformity correction.
+102f/77:5e	0-2	RW	emulator	picture	Panel uniformity compensation: 7 is on, 0 is off.
+102f/79:06-0d	-	RW	inferred	picture	Per-window enable and control of the HDR input stage.
+102f/79:0e	4-7	W	inferred	picture	Colour format path of the HDR block.
+102f/79:10-13	-	W	emulator	picture	Picture size given to the HDR block.
+102f/7a:02-03	0,12-15	W	inferred	picture	HDR stage: off bit (1 is off) and path code.
+102f/7a:04-05	0-3,5,6	W	inferred	picture	Enable bits of the parts of the HDR stage.
+102f/7a:06-0b	-	W	unknown	picture	Three values of one HDR part.
+102f/7a:40-63	-	W	inferred	picture	A curve of 32 points and two numbers.
+102f/7a:70-75	-	RW	inferred	picture	Values of one HDR part.
+102f/7a:76-7b	-	W	unknown	picture	Values and a flag of another HDR part.
+102f/7a:80-99	-	W	inferred	picture	Input range and scaling of the 3D table stage.
+102f/7a:a0-b3	-	W	inferred	picture	Fixed reset values of the 3D table stage, and one separate switch.
+102f/7a:b6-b7	-	W	unknown	picture	A flag and a small value.
+102f/7a:c2-c5	-	W	inferred	picture	Port that loads a curve of 512 points: address, data, and a handshake.
+102f/7a:e0-e5	-	W	inferred	data,hang	Set-up for loading the 3D colour table from memory; several values differ with HDR.
+102f/7a:e8-fb	-	W	inferred	picture	Colour conversion numbers of the HDR path, per window.
+102f/7b:10-2d	-	W	emulator	picture	Colour conversion numbers of the HDR path; they differ between SDR and HDR.
+102f/7b:40-51	-	W	inferred	picture	A 3x3 colour matrix of the HDR path.
+102f/7b:6e-6f	-	W	unknown	picture	Written for each window.
+102f/7b:70-75	-	W	inferred	picture	Upper limits written with a colour matrix.
+102f/7b:7e-7f	-	W	unknown	picture	One value when enabled.
+102f/7b:80-8f	-	W	emulator	picture	Lower and upper limits of a colour matrix.
+102f/7c:04-7f	-	W	inferred	picture	Codes and point positions of a first curve table.
+102f/7c:a0-af	-	W	inferred	picture	Codes for eight parts of the tone curve.
+102f/7c:b0-df	-	W	inferred	picture	Positions of the points of the tone curve.
+# --- the scaler's sub-banks as a whole: what a page of registers is for, not what each register does
+102f/00:00-ff	-	-	inferred	-	Chip-wide control of the scaler: interrupts and double buffering.
+102f/01:00-ff	-	-	unknown	-	Input settings shared by the capture paths.
+102f/02:00-ff	-	-	inferred	-	Input processing of the main window: shrinking filter and input colour conversion.
+102f/04:00-ff	-	-	inferred	-	The same input processing for the second window.
+102f/05:00-ff	-	-	unknown	-	A picture quality block; its job is not established.
+102f/06:00-ff	-	-	inferred	-	Noise reduction tables.
+102f/07:00-ff	-	-	unknown	-	Noise reduction, continued.
+102f/08:00-ff	-	-	unknown	-	Line buffer and line count control.
+102f/0a:00-ff	-	-	inferred	-	De-interlacing and film mode.
+102f/0b:00-ff	-	-	inferred	-	Detection of black bars and noise, used by de-interlacing.
+102f/0c:00-ff	-	-	inferred	-	Detection of blocking and noise, and removal of blocking.
+102f/0d:00-ff	-	-	inferred	-	Limits of the picture memory the scaler may write.
+102f/0f:00-ff	-	-	inferred	-	The scaled picture on its way to the output.
+102f/10:00-ff	-	-	inferred	-	Video output: total size, visible window, colour matrix, background colour.
+102f/11:00-ff	-	-	unknown	-	Set-up of a second picture memory that this firmware does not use.
+102f/12:00-ff	-	-	inferred	-	Picture memory of the scaler: addresses, line lengths, how much is read and written.
+102f/14:00-ff	-	-	unknown	-	One register; job not known.
+102f/16:00-ff	-	-	inferred	-	Panel overdrive (speeding up pixel changes): switches and tables.
+102f/18:00-ff	-	-	inferred	-	Contrast, saturation and related colour adjustments.
+102f/19:00-ff	-	-	inferred	-	Sharpness filter numbers.
+102f/1a:00-ff	-	-	inferred	-	Dynamic contrast: brightness histogram and tone curve.
+102f/1b:00-ff	-	-	unknown	-	Colour processing next to dynamic contrast.
+102f/1c:00-ff	-	-	inferred	-	Separate hue, saturation and brightness adjustment for each colour.
+102f/1e:00-ff	-	-	unknown	-	Picture quality numbers; job not established.
+102f/1f:00-ff	-	-	inferred	-	Dynamic scaling control and its buffer.
+102f/20:00-ff	-	-	unknown	-	How memory and line buffers are divided between the windows.
+102f/21:00-ff	-	-	unknown	-	Filling in colour detail (chroma up-sampling) and edges.
+102f/22:00-ff	-	-	inferred	-	Motion-compensated de-interlacing.
+102f/23:00-ff	-	-	inferred	-	Scaling: ratios, starting points and filters.
+102f/24:00-ff	-	-	inferred	-	Panel gamma control.
+102f/25:00-ff	-	-	inferred	-	Gamut matrix, gain and offset of red, green and blue, gamma tables, test output.
+102f/26:00-ff	-	-	inferred	-	Removal of mosquito and spike noise.
+102f/27:00-ff	-	-	unknown	-	A large block of picture quality numbers; job not established.
+102f/2a:00-ff	-	-	unknown	-	Motion-compensated noise reduction.
+102f/2b:00-ff	-	-	inferred	-	Colour saturation.
+102f/2d:00-ff	-	-	inferred	-	Ports that load tables.
+102f/2e:00-ff	-	-	inferred	-	Local dimming of the backlight.
+102f/2f:00-ff	-	-	unknown	-	Written while capture and scaling are set up.
+102f/30:00-ff	-	-	inferred	-	Spare registers used as flags by the software.
+102f/31:00-ff	-	-	unknown	-	Picture memory control.
+102f/32:00-ff	-	-	inferred	-	Picture memory of the windows: addresses and format.
+102f/33:00-ff	-	-	unknown	-	Picture memory control.
+102f/38:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/3d:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/40:00-ff	-	-	inferred	-	Splitting the work over two paths.
+102f/42:00-ff	-	-	inferred	-	Control of the HDR path.
+102f/47:00-ff	-	-	inferred	-	Statistics used to remove blocking.
+102f/4c:00-ff	-	-	inferred	-	Capture of a rectangle or a frame.
+102f/4e:00-ff	-	-	unknown	-	Scaling in the capture path.
+102f/4f:00-ff	-	-	unknown	-	One register; job not known.
+102f/51:00-ff	-	-	unknown	-	Choice of memory unit.
+102f/52:00-ff	-	-	inferred	-	A second set of picture memory addresses.
+102f/54:00-ff	-	-	unknown	-	Job not known.
+102f/55:00-ff	-	-	unknown	-	A block that no code found writes; job not known.
+102f/57:00-ff	-	-	unknown	-	Set-up for loading registers from memory.
+102f/58:00-ff	-	-	unknown	-	Set-up for loading registers from memory.
+102f/59:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/5a:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/5b:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/5c:00-ff	-	-	unknown	-	Used by the switch-over at the next picture (double buffering).
+102f/5e:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/5f:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/60:00-ff	-	-	inferred	-	Detection of the width of blocking patterns.
+102f/65:00-ff	-	-	inferred	-	Capture rectangle of a window.
+102f/67:00-ff	-	-	inferred	-	Engine that copies tables from memory into the video blocks.
+102f/6a:00-ff	-	-	unknown	-	Written at start-up only.
+102f/6b:00-ff	-	-	unknown	-	Written at start-up only.
+102f/70:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/76:00-ff	-	-	unknown	-	Picture quality numbers.
+102f/77:00-ff	-	-	inferred	-	Panel uniformity correction.
+102f/79:00-ff	-	-	inferred	-	HDR input stage.
+102f/7a:00-ff	-	-	inferred	-	HDR: 3D colour table and tone tables.
+102f/7b:00-ff	-	-	inferred	-	HDR: colour matrices and curves.
+102f/7c:00-ff	-	-	inferred	-	HDR: points of the tone curve.
+102f/7f:00-ff	-	-	unknown	-	Choice of memory unit.
+102f/82:00-ff	-	-	inferred	-	Second-window copy of sub-bank 02.
+102f/8c:00-ff	-	-	inferred	-	Second-window copy of sub-bank 0C.
+102f/98:00-ff	-	-	inferred	-	Second-window copy of sub-bank 18.
+102f/c2:00-ff	-	-	inferred	-	Second-window copy of sub-bank 42.
+102f/c7:00-ff	-	-	unknown	-	Written by picture tables only; job not known.
+102f/d4:00-ff	-	-	unknown	-	Second-window copy of sub-bank 54.
+102f/f9:00-ff	-	-	inferred	-	Second-window copy of sub-bank 79.
+102f/fa:00-ff	-	-	inferred	-	Second-window copy of sub-bank 7A.
+102f/fb:00-ff	-	-	inferred	-	Second-window copy of sub-bank 7B.
+102f/fc:00-ff	-	-	inferred	-	Second-window copy of sub-bank 7C.

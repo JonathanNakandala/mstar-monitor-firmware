@@ -1,0 +1,148 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "aeon.confidence_score/1",
+ "title": "Per-build hardware confidence record; the manifest field `confidence` or the sidecar confidence.json",
+ "type": "object",
+ "required": ["schema", "board", "toolchain", "tiers_file_hash", "unconfirmed_flag", "functions"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "aeon.confidence_score/1"},
+  "board": {"type": "string", "description": "board id as in aeon_r2_confidence.json boards, for example dell-up2718q"},
+  "toolchain": {
+   "type": "object",
+   "required": ["id", "flags"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^(ours-llvm-[0-9a-f]{7,40}|vendor-4\\.4\\.4|stock-gcc-4\\.1\\.2|unknown)$", "description": "unknown: the build gave no toolchain identity, every function is then grade D; stock-gcc-4.1.2: scoring the stock firmware itself (acceptance runs)"},
+    "flags": {"type": "string"},
+    "container_image_id": {"type": ["string", "null"], "description": "only for a build with the original compiler"}
+   }
+  },
+  "tiers_file_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "unconfirmed_flag": {"enum": ["off", "T1", "T2"], "description": "T3 is assembler-only; a compiler build never records it"},
+  "unconfirmed_forms": {"type": "array", "items": {"type": "string"}, "description": "mnemonics admitted only because the flag was on"},
+  "functions": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {"$ref": "#/$defs/function"}
+  },
+  "summary": {
+   "type": "object",
+   "description": "derived by the scorer; informational",
+   "properties": {
+    "functions": {"type": "integer", "minimum": 0},
+    "grades": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "worst": {"enum": ["A", "B", "C", "D"]},
+    "static_ceiling": {"type": "object", "additionalProperties": {"type": "integer"}, "description": "NOT a grade: the letters the functions would get if every rung passed and the build flag admitted their tiers; shows how far missing evidence is holding the grades down"},
+    "classes": {"type": "object", "additionalProperties": {"type": "integer"}}
+   }
+  }
+ },
+ "$defs": {
+  "tier": {"enum": ["T0", "T1", "T2", "T3", "T4"]},
+  "rung_id": {"enum": ["0", "1", "2", "3", "4", "5", "6", "7", "8"]},
+  "rung": {
+   "type": "object",
+   "required": ["state"],
+   "additionalProperties": false,
+   "properties": {
+    "state": {"enum": ["pass", "fail", "not_run", "missing", "n/a"]},
+    "reason": {"type": "string", "description": "mandatory when state is n/a"},
+    "variant": {"enum": ["4S", "7S"], "description": "present on rungs 4 and 7 of a stock-subject function: the record is the stock reading of the rung (4S against reference semantics, 7S in situ), never the built-code rung"},
+    "counts": {
+     "type": "object",
+     "properties": {"pass": {"type": "integer", "minimum": 0}, "total": {"type": "integer", "minimum": 0}},
+     "required": ["pass", "total"]
+    },
+    "artifact": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the file holding the result; scorer re-hashes it"}
+   },
+   "allOf": [
+    {"if": {"properties": {"state": {"const": "n/a"}}}, "then": {"required": ["reason"]}},
+    {"if": {"properties": {"state": {"const": "pass"}}}, "then": {"required": ["artifact"]}}
+   ]
+  },
+  "function": {
+   "type": "object",
+   "required": ["class", "instruction_count", "tier_histogram", "max_tier", "banned_used", "unseen_shapes", "rungs", "grade", "caps", "limits", "silicon_record"],
+   "additionalProperties": false,
+   "properties": {
+    "address": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+    "subject": {"enum": ["built", "stock"], "description": "what the evidence is about: code we built (default) or the original bytes; decides which rung 4 and 7 records stand and which n/a is accepted (confidence_ladder.md 4.3)"},
+    "admitted_unconfirmed": {
+     "type": "array",
+     "description": "forms of tier worse than T0 present in the function (admitted only by the unconfirmed flag)",
+     "items": {"type": "object", "required": ["mnemonic", "tier", "count"], "additionalProperties": false,
+      "properties": {"mnemonic": {"type": "string"}, "tier": {"$ref": "#/$defs/tier"}, "count": {"type": "integer", "minimum": 1}}}
+    },
+    "class_reasons": {
+     "type": "array",
+     "maxItems": 16,
+     "description": "why the class is not pure, first 16 by address; the full count is class_reason_count",
+     "items": {"type": "object", "required": ["kind", "address", "detail"], "additionalProperties": false,
+      "properties": {
+       "kind": {"enum": ["mmio-window", "mmio-address-formed", "unbounded-pointer", "spr-side-effect", "spr-unresolved", "system-form", "indirect-call", "indirect-jump", "stock-data", "call"]},
+       "address": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+       "detail": {"type": "string"}}}
+    },
+    "class_reason_count": {"type": "integer", "minimum": 0},
+    "size": {"type": "integer", "minimum": 0},
+    "class": {"enum": ["pure", "stock_state", "mmio"]},
+    "manager_callable": {"type": "boolean"},
+    "instruction_count": {"type": "integer", "minimum": 1},
+    "tier_histogram": {
+     "type": "object",
+     "required": ["T0", "T1", "T2", "T3", "T4"],
+     "additionalProperties": false,
+     "patternProperties": {"^T[0-4]$": {"type": "integer", "minimum": 0}}
+    },
+    "max_tier": {"$ref": "#/$defs/tier"},
+    "banned_used": {"type": "array", "items": {"type": "string"}},
+    "unseen_shapes": {"type": "integer", "minimum": 0},
+    "unseen_shape_list": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["mnemonic", "shape", "reason"],
+      "additionalProperties": false,
+      "properties": {"mnemonic": {"type": "string"}, "shape": {"type": "string"}, "reason": {"type": "string", "minLength": 1}}
+     }
+    },
+    "rungs": {
+     "type": "object",
+     "required": ["0", "1", "2", "3", "4", "5", "6", "7", "8"],
+     "additionalProperties": false,
+     "patternProperties": {"^[0-8]$": {"$ref": "#/$defs/rung"}}
+    },
+    "idiom_ratio": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "informational, never graded"},
+    "silicon_record": {
+     "type": "object",
+     "required": ["state"],
+     "additionalProperties": false,
+     "properties": {"state": {"enum": ["none", "recorded"]}, "ledger_ref": {"type": "string"}},
+     "description": "a record from hardware; never changes the letter"
+    },
+    "grade": {"enum": ["A", "B", "C", "D"]},
+    "caps": {
+     "type": "array",
+     "items": {"enum": ["mmio-no-model-evidence", "flag-T1", "flag-T2", "input-missing", "tiers-stale", "class-undetermined", "artifact-hash-mismatch"]}
+    },
+    "limits": {
+     "type": "array",
+     "items": {"type": "string"},
+     "allOf": [
+      {"contains": {"const": "model-vs-model"}},
+      {"contains": {"const": "simulator-not-silicon"}},
+      {"contains": {"const": "common-mode-tables"}},
+      {"contains": {"const": "t0-from-emulated-stock"}},
+      {"contains": {"const": "mnemonic-level-tier"}},
+      {"contains": {"const": "no-timing"}},
+      {"contains": {"const": "no-mmio-validation"}}
+     ]
+    }
+   },
+   "allOf": [
+    {"if": {"properties": {"class": {"const": "mmio"}}}, "then": {"properties": {"grade": {"enum": ["B", "C", "D"]}}}}
+   ]
+  }
+ }
+}

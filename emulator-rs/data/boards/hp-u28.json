@@ -1,0 +1,100 @@
+{
+ "schema": "emu.board/1",
+ "extends": "dell-up2718q",
+ "id": "hp-u28",
+ "name": "HP U28 4K HDR (1.0.4.0 update image)",
+ "family": "hp-u28",
+ "soc": "MST9U4",
+ "monitor": "hp-u28-4k-hdr",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x20000",
+  "partition_table_offset": "0x42080",
+  "checks": [
+   {
+    "at": "0x20000",
+    "hex": "80000400"
+   },
+   {
+    "at": "0x42080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0x1ff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0x30060",
+    "hex": "4f63742031342032303230"
+   }
+  ]
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 1900544,
+  "fill": "0xff"
+ },
+ "quirks": {
+  "status": "proposed",
+  "entries": [
+   {
+    "id": "stage2-verify-skip",
+    "kind": "ram_patch",
+    "at": "0x100e638",
+    "expect": "fc21fd10",
+    "replace": "98608529",
+    "evidence": "The stage-2 RSA check does not pass in this emulator and the boot parks at 0x1000316 (why it fails here is unknown). The verifier entry returns pass at once (bt.movi r3,0x0; bt.jr r9): applied to emulated RAM only, guarded on the verifier's own prologue bytes. Says nothing about hardware: no image is patched and no signature is forged or recomputed"
+   },
+   {
+    "id": "inherited-dell-ready-bit",
+    "kind": "note",
+    "evidence": "the application loop at 0x246a45 waits on bit 0 of 0xa00013b8; it leaves only because this profile inherits the Dell fixed read 0xa00013b8 = 1, which overrides the table latch. Not checked on an HP"
+   }
+  ]
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this board's own image: stage 2 at instruction 9,119, prefix at 70,460,823; application milestone read from the prefix jump; reached at instruction 70,749,667 with the stage2-verify-skip quirk, never without it (stage 2 parks first)"
+ },
+ "dma": {
+  "status": "measured",
+  "noop_modes": [],
+  "withheld": [],
+  "withheld_partitions": [
+   "0109"
+  ],
+  "boot_blob_partition": "0109"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x2d9301",
+  "tick_word": "0x4cdab8",
+  "notes": "handler and tick_word: found in the application, then watched in a run of this board's image: every step of the clock word was written by this handler, one at a time. sr_mask, instructions_per_tick, return_address and budget are the emulator's own defaults."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": "0x2a35a1",
+  "delay_ms": "0x2a3746",
+  "assert": "0x2d9b2e",
+  "flash_read": null,
+  "main_loop": "0x294be3",
+  "standby": null,
+  "pm_read": null,
+  "pm_key_xdata": null,
+  "module_load": null
+ },
+ "notes": "HP U28 4K HDR, one update image held. Same container as the other MST9U4 boards, shifted: descriptor 0x20000, prefix 0x40080, partition table 0x42080, boot string at 0x1ff00 (mstarfw family hp-u28: descriptor_at 0x20000, RSA-2048 boot check, dual slot). Without the stage2-verify-skip quirk the emulator runs stage 1 and the start of stage 2 and then parks in a one-instruction loop (0x1000316). With it (emulated RAM only) the loader inflates the application and the main loop runs: hooks.main_loop 0x294be3 (once per pass, 1660 ticks, about 3,953,380 instructions; first reached at instruction 94,467,386), 1205 passes (2,000,000 ticks) with no unknown register. Three sibling candidates (0x294efb, 0x294c5a, 0x294c19) are the same per-pass sequence at other offsets; 0x241817 was rejected. standby, pm_read and pm_key_xdata are unset, so there is no key path, no events and no OSD map; earlier work saw bridge-read shaped routines (0x2445be and others), none tied to a key byte. delay_busy and delay_ms are fingerprint addresses that the run does skip through; assert never fired. HP is excluded from DDC work.",
+ "registers": {
+  "status": "learned",
+  "extra": [
+   "registers/hp-u28.registers.json"
+  ],
+  "provenance": "Dell table (inherited) plus a delta: emu learn on this image from an empty table to 3 G instructions (stage 1 and stage 2 only), minus what the Dell table already allows; not hardware checked"
+ }
+}

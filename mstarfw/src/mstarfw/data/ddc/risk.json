@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "source": "reading of the DDC/CI dispatch code of each firmware, partly run in the emulator",
+ "note": "Documentation for `mstarfw ddc lint`. Nothing here is advice to send anything; the tool never opens a device.",
+ "severity_by_safety": {
+  "read-only": "ok",
+  "writes-state": "warn",
+  "dangerous": "fail",
+  "unclassified": "warn"
+ },
+ "default_code": {
+  "read-only": "ddc-read",
+  "writes-state": "ddc-write",
+  "dangerous": "ddc-dangerous",
+  "unclassified": "ddc-unclassified"
+ },
+ "class_word": {
+  "read-only": "read",
+  "writes-state": "write",
+  "dangerous": "DANGEROUS",
+  "unclassified": "unverified"
+ },
+ "ladder": {
+  "ok": "read-only by code reading; still a firmware reading, not a guarantee",
+  "info": "no effect (the firmware returns 0), a standard read, or an inferred read that was not retraced",
+  "warn": "writes state, hang hazard, unclassified or unknown: treat as a write until traced",
+  "fail": "dangerous: flash erase/program, watchdog reset, arbitrary register write, or a complete re-flash path"
+ },
+ "rule": "A 'get' in a vendor tool can be a write. On the Dell F0 writes and F1 reads, so a get built from F0 is a write. On the MStar families the vendor router sends CC into the sub-command tiers and returns 0 for F0 and F1, so the MStar vendor sub-commands (A7, A8, D0..D2, F2..FB) are reached with CC and the sub-command number decides.",
+ "special_subs": {
+  "a7": {
+   "code": "ddc-reg-write",
+   "text": "arbitrary register WRITE: 32-bit address plus one byte, no range check",
+   "tag": "[C]"
+  },
+  "a8": {
+   "severity": "warn",
+   "code": "ddc-reg-read",
+   "text": "arbitrary register READ: reads only, but a read-sensitive register can have side effects (a register read hung the real Dell once)",
+   "tag": "[I]"
+  },
+  "f7": {
+   "code": "ddc-flash-write",
+   "text": "SPI flash erase and program from the staging buffer, from flash address 0",
+   "tag": "[C chain, I address 0]"
+  },
+  "fa": {
+   "code": "ddc-flash-write",
+   "text": "block-wise SPI flash compare and update",
+   "tag": "[C call, I compare logic]"
+  },
+  "fb": {
+   "code": "ddc-reset",
+   "text": "arms the watchdog reset (registers 0x5810 and 0x5814): the unit reboots",
+   "tag": "[C writes, I reboot]"
+  },
+  "f2": {
+   "code": "ddc-staging-write",
+   "text": "starts a flash-staging session (RAM), size unchecked: first step of the DDC flash protocol",
+   "tag": "[C]"
+  },
+  "f4": {
+   "code": "ddc-staging-write",
+   "text": "copies bytes into the RAM staging buffer at an unchecked offset (arbitrary-offset RAM write)",
+   "tag": "[C]"
+  },
+  "f6": {
+   "code": "ddc-staging-write",
+   "text": "sets the staging offset (RAM): part of the DDC flash protocol",
+   "tag": "[C]"
+  }
+ },
+ "reflash_rule": {
+  "stage": [
+   "f2",
+   "f4",
+   "f6"
+  ],
+  "flash": [
+   "f7",
+   "fa"
+  ],
+  "text": "staging writes plus a flash command is the complete remote re-flash path of the MStar vendor set"
+ },
+ "opcodes": {
+  "01": {
+   "all": {
+    "severity": "info",
+    "code": "ddc-read-std",
+    "cls": "read",
+    "text": "standard Get VCP: a read in the standard chain; its handler was not traced",
+    "tag": "[I]"
+   }
+  },
+  "03": {
+   "all": {
+    "severity": "warn",
+    "code": "ddc-write",
+    "cls": "write",
+    "text": "standard Set VCP: writes a setting (persistence not traced)",
+    "tag": "[I]"
+   }
+  },
+  "07": {
+   "all": {
+    "severity": "info",
+    "code": "ddc-read-std",
+    "cls": "read",
+    "text": "timing report request: the reply is built from RAM",
+    "tag": "[C]"
+   }
+  },
+  "f3": {
+   "all": {
+    "severity": "info",
+    "code": "ddc-read-std",
+    "cls": "read",
+    "text": "capabilities request: reply only",
+    "tag": "[I]"
+   }
+  },
+  "f5": {
+   "all": {
+    "severity": "info",
+    "code": "ddc-no-effect",
+    "cls": "no-effect",
+    "text": "returns the fixed code 0xfd",
+    "tag": "[C]"
+   }
+  },
+  "b1": {
+   "all": {
+    "severity": "info",
+    "code": "ddc-no-effect",
+    "cls": "no-effect",
+    "text": "returns the fixed code 0xfe",
+    "tag": "[C]"
+   }
+  },
+  "c6": {
+   "all": {
+    "severity": "warn",
+    "code": "ddc-unclassified",
+    "cls": "unverified",
+    "text": "dispatched by the compare chain, handler not traced",
+    "tag": "[U]"
+   }
+  },
+  "c8": {
+   "all": {
+    "severity": "warn",
+    "code": "ddc-unclassified",
+    "cls": "unverified",
+    "text": "dispatched by the compare chain, handler not traced",
+    "tag": "[U]"
+   }
+  }
+ },
+ "dell_max_sub": "b5",
+ "dell_cc": {
+  "a7": {
+   "severity": "fail",
+   "code": "ddc-reg-write",
+   "cls": "DANGEROUS",
+   "text": "Dell CC A7: banked RIU register WRITE, one byte, no range check",
+   "tag": "[C]"
+  },
+  "a8": {
+   "severity": "warn",
+   "code": "ddc-reg-read",
+   "cls": "unverified",
+   "text": "Dell CC A8: banked register read; a wrong handle hung the monitor once",
+   "tag": "[C]"
+  },
+  "a2": {
+   "severity": "warn",
+   "code": "ddc-hang-hazard",
+   "cls": "unverified",
+   "text": "Dell CC A2: unbounded memory read (up to 26520 bytes) into an internal table, no reply payload; hang hazard",
+   "tag": "[C]"
+  },
+  "a0": {
+   "severity": "warn",
+   "code": "ddc-write",
+   "cls": "write",
+   "text": "Dell CC A0: block data into the uniformity table",
+   "tag": "[C]"
+  },
+  "a3": {
+   "severity": "warn",
+   "code": "ddc-write",
+   "cls": "write",
+   "text": "Dell CC A3: block data into the uniformity table",
+   "tag": "[C]"
+  },
+  "a4": {
+   "severity": "warn",
+   "code": "ddc-write",
+   "cls": "write",
+   "text": "Dell CC A4: block data into the uniformity table",
+   "tag": "[C]"
+  },
+  "a5": {
+   "severity": "warn",
+   "code": "ddc-write",
+   "cls": "write",
+   "text": "Dell CC A5: block data into the uniformity table",
+   "tag": "[C]"
+  },
+  "d0": {
+   "severity": "fail",
+   "code": "ddc-cc-backlight",
+   "cls": "DANGEROUS",
+   "text": "Dell CC D0: factory backlight command; on the Dell the duty is NOT clamped (up to 4080 reaches the LED packet, wire byte 255 observed in the emulator) and it is reachable on any DDC port with no unlock [C]",
+   "tag": "[C]"
+  },
+  "d1": {
+   "severity": "fail",
+   "code": "ddc-cc-panel-enable",
+   "cls": "DANGEROUS",
+   "text": "Dell CC D1: same router list as D0; handler NOT read [I], treated as dangerous by conservative project policy, not because a hazard was shown",
+   "tag": "[I]"
+  },
+  "d2": {
+   "severity": "fail",
+   "code": "ddc-cc-backlight-ramp",
+   "cls": "DANGEROUS",
+   "text": "Dell CC D2: same router list as D0; handler NOT read on the Dell [I]; treated as dangerous by conservative project policy and for a specific suspected hazard: in the KTC code (read statically), sub-commands 2 and 3 of D2 (selector buffer[3]) use buffer[4], a raw unauthenticated wire byte, as a table index and as the bound of a write loop into a RAM table, with no comparison against the table size seen; the table size is unproven (sibling table 72 bytes away suggests it is small), so this is a suspected, not a confirmed, overflow [I]; read on KTC only, the Dell by analogy",
+   "tag": "[I]"
+  }
+ },
+ "mstar_gate": {
+  "f0f1_noeffect": {
+   "severity": "info",
+   "code": "ddc-no-effect",
+   "cls": "no-effect",
+   "text": "the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message",
+   "tag": "[C]"
+  },
+  "f0f1_families_emulator": [
+   "ktc",
+   "gp27u",
+   "lg"
+  ],
+  "f0f1_conservative_note": "; not confirmed for this family (router read statically only): F0 and F1 are treated like CC until it is verified",
+  "analogy": {
+   "hp": "ktc",
+   "lg27gl850": "ktc"
+  },
+  "analogy_note": "; HP and LG 27GL850: the router has the same first test but the tier tables were not tabulated, the KTC table is used by analogy [I]"
+ },
+ "cc_policy": {
+  "decision": "CC D0, D1, D2 and A7 are treated as dangerous on the Dell and on every MStar family that has the vendor router. This is conservative project policy: only D0 on the Dell is confirmed in detail, the D1 handler was not read. D2 sub-commands 2 and 3 carry a suspected unbounded write loop driven by buffer[4] (table size unproven [I]); the lint does not parse the D2 selector, so every CC D2 is a fail.",
+  "subs": {
+   "d0": {
+    "code": "ddc-cc-backlight",
+    "text": "CC D0: factory backlight command; on the Dell the duty is NOT clamped (up to 4080 reaches the LED packet, wire byte 255 observed in the emulator) and it is reachable on any DDC port with no unlock [C]",
+    "tag_dell": "[C]",
+    "tag_mstar": "[I]",
+    "mstar_text": "CC D0: backlight/PWM-shaped handler (KTC read statically, no clamp visible in the decoded excerpt); the Dell D0 is confirmed unclamped and unlocked, the same code is assumed here by analogy"
+   },
+   "d1": {
+    "code": "ddc-cc-panel-enable",
+    "text": "CC D1: same router list as D0; handler NOT read [I], treated as dangerous by conservative project policy, not because a hazard was shown",
+    "tag_dell": "[I]",
+    "tag_mstar": "[I]",
+    "mstar_text": "CC D1: panel/enable-shaped handler, NOT read in detail [I]; treated as dangerous by conservative project policy, not because a hazard was shown"
+   },
+   "d2": {
+    "code": "ddc-cc-backlight-ramp",
+    "text": "CC D2: same router list as D0; handler NOT read on the Dell [I]; treated as dangerous by conservative project policy and for a specific suspected hazard: in the KTC code (read statically), sub-commands 2 and 3 of D2 (selector buffer[3]) use buffer[4], a raw unauthenticated wire byte, as a table index and as the bound of a write loop into a RAM table, with no comparison against the table size seen; the table size is unproven (sibling table 72 bytes away suggests it is small), so this is a suspected, not a confirmed, overflow [I]; read on KTC only, the Dell by analogy",
+    "tag_dell": "[I]",
+    "tag_mstar": "[I]",
+    "mstar_text": "CC D2: backlight-ramp-shaped handler [I]; treated as dangerous by conservative project policy and for a specific suspected hazard: in the KTC code (read statically), sub-commands 2 and 3 of D2 (selector buffer[3]) use buffer[4], a raw unauthenticated wire byte, as a table index and as the bound of a write loop into a RAM table, with no comparison against the table size seen; the table size is unproven (sibling table 72 bytes away suggests it is small), so this is a suspected, not a confirmed, overflow [I]; read on KTC only, the other families share the opening and are NOT re-traced (by analogy)"
+   }
+  },
+  "a7": "CC A7 stays fail everywhere (arbitrary register write, no range check [C]); see special_subs and dell_cc",
+  "families": {
+   "dell": "Dell CC enters the tiers, handler 0x27276f (D0 included); run in the emulator",
+   "ktc": "router 0x277aa6, emulator CC 3A answers, F0/F1 null; list A holds A7 A8 D0..D3 F2..FF; D0 handler 0x2775c8 read",
+   "gp27u": "router 0x27f688, emulator; list A byte-identical to KTC; handlers not individually decoded",
+   "lg": "router 0x2644bf, emulator; own 40-entry list A with D0..D3 and the F group; handlers not individually decoded",
+   "dough": "router 0x26f026 (read statically); read from the ES07D03 108 code [S]: cc_handler 0x26e318, list-A test 0x26e087, tier-1 jump table 0x3282b0 indexed (sub - 0x30) * 4; handlers D0 0x26eb4f, D1 0x26eb73, D2 0x26ebae (opening only), D3 0x26e599, A7 0x26ea59, A8 0x26eaa2; the router tests sfnei r4,0xcc / bnf and returns 0 for F0 and F1 [S]; not emulator-verified, so F0 and F1 stay at the CC verdict in the lint (no severity lowered)",
+   "hp": "router 0x2931ba, same first test; static only, the family never reaches its application in the emulator; tier tables by analogy [I]",
+   "lg27gl850": "router 0x2721f9, same first test; static only; tier tables by analogy [I]"
+  },
+  "samsung": "not applied: the Samsung G5 (1005.3, 1012.1) has no vendor router and no tiered CC handler; its CC handler (0x26fb8d / 0x26ff1a) reads one state byte and fills a fixed reply block, with no register write, flash call or backlight/flash sub-command seen (static reading, [S]); there is no lint family for it"
+ }
+}

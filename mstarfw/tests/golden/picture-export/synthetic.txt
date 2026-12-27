@@ -1,0 +1,3 @@
+exit=1
+synthetic.picture_set.json 9460 3ae23afda9e9effe
+synthetic.report.html 21730 a33feebaf145e383

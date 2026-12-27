@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mstarfw/report.schema.json",
+  "title": "mstarfw report, schema mstarfw.report/1",
+  "type": "object",
+  "required": ["schema", "command", "title", "subject", "exit_code", "worst", "result", "findings", "sections", "notes", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "mstarfw.report/1"},
+    "command": {"type": "string"},
+    "title": {"type": "string"},
+    "subject": {"type": "string"},
+    "exit_code": {"type": "integer", "enum": [0, 1, 2, 4]},
+    "worst": {"enum": ["ok", "info", "warn", "fail"]},
+    "result": {"type": "string"},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "sections": {"type": "array", "items": {"$ref": "#/$defs/section"}},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "data": {"type": "object"}
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["severity", "code", "message", "evidence", "location"],
+      "additionalProperties": false,
+      "properties": {
+        "severity": {"enum": ["ok", "info", "warn", "fail"]},
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "evidence": {"type": "string"},
+        "location": {"type": "string"}
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["columns", "rows", "caption"],
+      "additionalProperties": false,
+      "properties": {
+        "columns": {"type": "array", "items": {"type": "string"}},
+        "rows": {"type": "array", "items": {"type": "array"}},
+        "caption": {"type": "string"}
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["title", "text", "tables", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "text": {"type": "string"},
+        "pre": {"type": "boolean"},
+        "tables": {"type": "array", "items": {"$ref": "#/$defs/table"}},
+        "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{"scenario": "dell-factory-entry-keys", "description": "The button routes into and out of factory mode and what a power cycle keeps. wake_cause stands for the standby CPU's hand-over (14: buttons 1+2+power from off, 12: power, 7: other).", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171296, "size": 1, "equals": 39, "name": "the settings marker is stored"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: on, not in factory mode"}
+{"op": "key", "key": "button1", "action": "down"}
+{"op": "key", "key": "button2", "action": "down"}
+{"op": "key", "key": "power", "action": "down"}
+{"op": "run", "ticks": 3000}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: buttons 1+2+power with a picture do nothing"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 14}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: started with cause 14: factory mode"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 0}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: a cold start keeps it"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 7}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: cause 7 keeps it"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: a start by the power button clears it"}
+{"op": "key", "key": "power", "action": "tap", "hold": 300, "gap": 5000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 32, "name": "flag word low byte: soft off with the application still running"}
+{"op": "key", "key": "button1", "action": "down"}
+{"op": "key", "key": "button2", "action": "down"}
+{"op": "key", "key": "power", "action": "down"}
+{"op": "run", "ticks": 3000}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 38, "name": "flag word low byte: buttons 1+2+power while soft off set bits 1 and 2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 14}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "key", "key": "power", "action": "tap", "hold": 300, "gap": 4000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 32, "name": "flag word low byte: the power button in factory mode clears bits 1 and 2 at once"}

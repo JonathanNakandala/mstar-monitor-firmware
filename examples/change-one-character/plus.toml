@@ -1,0 +1,16 @@
+name = "my-plus-sign"
+description = "Main menu item Brightness/Contrast reads Brightness+Contrast (English)"
+reason = "A first, harmless change: one character of one menu string"
+evidence = "[C]"
+
+[applies-to]
+family = "MST9U4"
+image-sha256 = ["8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2"]
+
+[[edit]]
+target = "0820"
+offset = 0x2C74
+old = "2f"
+new = "2b"
+evidence = "[C]"
+note = "UTF-16LE, English string 3"

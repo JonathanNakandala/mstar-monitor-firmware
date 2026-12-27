@@ -1,0 +1,7 @@
+target_label	name	subsystem	source_label	source_size	score	votes	unique	method	confidence	evidence	status	collisions	note
+0x002fc800	osd_fn_3	osd_menu	0x0020096e	122	1.0	38	1	vote	high	[I]	proposed		
+0x002fc87a	osd_fn_4	osd_menu	0x002009e8	122	1.0	38	1	vote	high	[I]	proposed		
+0x002fc8f4	osd_fn_5	osd_menu	0x00200a62	122	1.0	38	1	vote	high	[I]	proposed		
+0x002fc96e	osd_fn_0	osd_menu	0x00200800	122	1.0	38	1	vote	high	[I]	proposed		
+0x002fc9e8	osd_fn_1	osd_menu	0x0020087a	122	1.0	38	1	vote	high	[I]	proposed		
+0x002fca62	osd_fn_2	osd_menu	0x002008f4	122	1.0	38	1	vote	high	[I]	proposed		

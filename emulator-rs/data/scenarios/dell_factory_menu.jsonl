@@ -1,0 +1,174 @@
+{"scenario": "dell-factory-menu", "description": "The factory menu: every row's focus window, where button 5 closes it, a calibration edit, and that neither a power cycle nor the normal Factory Reset undoes the edit.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171296, "size": 1, "equals": 39, "name": "the settings marker is stored"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: on, not in factory mode"}
+{"op": "ddc", "payload": "c01103", "allow_writes": true}
+{"expect": "result", "path": "reply", "equals": "83c111036e", "name": "reply to c01103"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: factory mode (bits 1 and 2)"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 5000}
+{"expect": "record", "ui": 129, "page": 6, "focus": 8, "name": "factory menu open on Clear User Area"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 11, "name": "row with window 11"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 14, "name": "row with window 14"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 16, "name": "row with window 16"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 18, "name": "row with window 18"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 21, "name": "row with window 21"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 23, "name": "row with window 23"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 25, "name": "row with window 25"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 28, "name": "row with window 28"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 30, "name": "row with window 30"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 32, "name": "row with window 32"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 35, "name": "row with window 35"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 37, "name": "row with window 37"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 39, "name": "row with window 39"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 42, "name": "row with window 42"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 44, "name": "row with window 44"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 46, "name": "row with window 46"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 49, "name": "row with window 49"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 51, "name": "row with window 51"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 53, "name": "row with window 53"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 56, "name": "row with window 56"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 58, "name": "row with window 58"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 60, "name": "row with window 60"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 62, "name": "row with window 62"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 64, "name": "row with window 64"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 66, "name": "row with window 66"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 68, "name": "row with window 68"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 70, "name": "row with window 70"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 72, "name": "row with window 72"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 74, "name": "row with window 74"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 76, "name": "row with window 76"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 85, "name": "row with window 85"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 86, "name": "row with window 86"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 8, "name": "the rows wrap"}
+{"op": "key", "key": "exit", "action": "tap", "hold": 300, "gap": 6000}
+{"expect": "record", "ui": 16, "page": 0, "name": "button 5 closes the page from the first row"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 5000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "exit", "action": "tap", "hold": 300, "gap": 6000}
+{"expect": "record", "ui": 129, "page": 6, "focus": 14, "name": "button 5 does not close it from a colour row"}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 181, "name": "10000K red before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 4000}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 179, "name": "10000K red two down"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 72, "name": "Max_PWM"}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 128, "name": "Max_PWM before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 127, "name": "Max_PWM one down"}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 86, "name": "Exit row"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 5000}
+{"expect": "record", "ui": 16, "page": 0, "name": "closed by the Exit row"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 0}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 179, "name": "the colour edit survives a power cycle"}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 127, "name": "the Max_PWM edit survives a power cycle"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 60000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: Factory Reset (Yes) in factory mode leaves factory mode"}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 179, "name": "Factory Reset keeps the colour edit"}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 127, "name": "Factory Reset keeps the Max_PWM edit"}
+{"op": "ddc", "payload": "c01103", "allow_writes": true}
+{"expect": "result", "path": "reply", "equals": "83c111036e", "name": "reply to c01103"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: factory mode (bits 1 and 2)"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 5000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 30000}
+{"expect": "record", "ui": 16, "name": "Clear User Area runs on one press and closes the page"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: factory mode stays"}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 179, "name": "Clear User Area keeps the colour edit"}

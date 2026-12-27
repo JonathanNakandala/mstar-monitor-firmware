@@ -1,0 +1,5 @@
+exit=3
+--stdout--
+
+--stderr--
+error: no string container found (KTC, Cooler Master and Dough images keep their text in the application: try `mstarfw app-strings list`)

@@ -1,0 +1,34 @@
+exit=1
+images differ in emulated behaviour
+  [WARN] boot-differs: 1 difference(s) in boot milestones [I]
+  [WARN] state-differs: 2 difference(s) in state record [I]
+  [WARN] ddc-differs: 1 difference(s) in ddc replies [I]
+  [WARN] registers-differs: 1 difference(s) in registers served to the firmware (reads/writes) [I]
+  [WARN] ui-differs: the UI state sequences differ [I]
+emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool
+both images were booted with identical settings
+state hash A: dram aaaaaaaaaaaaaaaa sram cccccccccccccccc icount 300
+state hash B: dram bbbbbbbbbbbbbbbb sram cccccccccccccccc icount 301
+
+Boot milestones
+phase  A                              B
+app    icount 68349997 pc 0x0029dd5b  icount 68349998 pc 0x0029dd5b
+
+State record
+field        A                                                                 B
+icount       300                                                               301
+dram_sha256  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+DDC replies
+message  A               B
+0110     replied 880200  replied 8802ff
+
+Registers served to the firmware (reads/writes)
+register  A      B
+reg one   r3 w0  r4 w0
+
+UI state sequence
+image  sequence (tick, state)
+A      [[0, 16]]
+B      [[0, 16], [50, 18]]
+differs

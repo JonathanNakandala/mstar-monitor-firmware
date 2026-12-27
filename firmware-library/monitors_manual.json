@@ -1,0 +1,340 @@
+{
+ "schema": "mstarfw.monitors-manual/1",
+ "_doc": "The monitors that `mstarfw library organise` can sort files for, and parts a firmware file cannot show. `match` ties catalogue records to a monitor by maker and by any of the models or boards. Evidence: [C] confirmed, [I] inferred, [U] unknown.",
+ "monitors": [
+  {
+   "id": "dell-up2718q",
+   "vendor": "Dell",
+   "model": "UP2718Q",
+   "display": "Dell UltraSharp UP2718Q (27 in, 4K, HDR)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "UP2718Q"
+    ]
+   },
+   "components": [
+    {
+     "category": "panel",
+     "name": "LG Display panel",
+     "detail": "from the code LGD_MNC9M in the name of the update file",
+     "evidence": "[I]",
+     "source": "file name"
+    },
+    {
+     "category": "usb",
+     "name": "Microchip USB5734 hub",
+     "detail": "also passes messages from the computer to the scaler",
+     "evidence": "[C]",
+     "source": "seen by a computer on the USB cable"
+    },
+    {
+     "category": "flash",
+     "name": "Macronix MX25L12835F",
+     "detail": "16 MiB, answers with JEDEC number C2 20 18",
+     "evidence": "[C]",
+     "source": "read on the monitor"
+    }
+   ]
+  },
+  {
+   "id": "dell-up3218k",
+   "vendor": "Dell",
+   "model": "UP3218K",
+   "display": "Dell UltraSharp UP3218K (32 in, 8K)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4; whether the monitor has one or two of them is not known",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "UP3218K"
+    ]
+   },
+   "components": [
+    {
+     "category": "panel",
+     "name": "LG Display panel",
+     "detail": "from the code LGD_R7X5F in the name of the update file",
+     "evidence": "[I]",
+     "source": "file name"
+    }
+   ]
+  },
+  {
+   "id": "dell-u2718q",
+   "vendor": "Dell",
+   "model": "U2718Q",
+   "display": "Dell UltraSharp U2718Q (27 in, 4K)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u3",
+   "soc_evidence": "[I] from a text in the application; the start-up code names no chip",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "U2718Q"
+    ]
+   },
+   "components": [
+    {
+     "category": "panel",
+     "name": "LG Display LM270WR5-SSB1",
+     "detail": "named in the update file",
+     "evidence": "[I]",
+     "source": "file name"
+    }
+   ]
+  },
+  {
+   "id": "dell-s718ql",
+   "vendor": "Dell",
+   "model": "S718QL",
+   "display": "Dell S718QL (4K laser projector)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u3",
+   "soc_evidence": "[C] the start-up code names MST9U3",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "S718QL"
+    ]
+   },
+   "components": []
+  },
+  {
+   "id": "ktc-m27p20p",
+   "vendor": "KTC",
+   "model": "M27P20P",
+   "display": "KTC M27P20 Pro",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "KTC",
+    "models": [
+     "M27P20P"
+    ]
+   },
+   "components": []
+  },
+  {
+   "id": "cooler-master-gp27u",
+   "vendor": "Cooler Master",
+   "model": "GP27U",
+   "display": "Cooler Master GP27U",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "Cooler Master",
+    "models": [
+     "GP27U"
+    ]
+   },
+   "components": []
+  },
+  {
+   "id": "lg-28mq780",
+   "vendor": "LG",
+   "model": "28MQ780",
+   "display": "LG 28MQ780 (28 in, 2560x2880)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "LG",
+    "models": [
+     "28MQ780"
+    ]
+   },
+   "components": []
+  },
+  {
+   "id": "lg-27gp950",
+   "vendor": "LG",
+   "model": "27GP950",
+   "display": "LG 27GP950 (27 in, 4K)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "LG",
+    "models": [
+     "27GP950"
+    ]
+   },
+   "components": [
+    {
+     "category": "mcu",
+     "name": "NXP microcontroller",
+     "detail": "a second small processor, same role as in the 28MQ780",
+     "evidence": "[I]",
+     "source": "update package"
+    },
+    {
+     "category": "video-bridge",
+     "name": "MSB3300",
+     "detail": "a decoder chip for compressed video",
+     "evidence": "[I]",
+     "source": "named in the update package"
+    }
+   ]
+  },
+  {
+   "id": "hp-u28-4k-hdr",
+   "vendor": "HP",
+   "model": "U28 4K HDR",
+   "display": "HP U28 4K HDR",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "HP",
+    "models": [
+     "HP U28 4K",
+     "HP U28 4K HDR"
+    ]
+   },
+   "components": [
+    {
+     "category": "panel",
+     "name": "BOE M280DCA, connected by eDP",
+     "detail": "named in the update file",
+     "evidence": "[C]",
+     "source": "file name"
+    }
+   ]
+  },
+  {
+   "id": "samsung-odyssey-g5-lc34g55t",
+   "vendor": "Samsung",
+   "model": "Odyssey G5 LC34G55T",
+   "display": "Samsung Odyssey G5 LC34G55T (34 in, 3440x1440)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "Samsung",
+    "models": [
+     "LC34G55T",
+     "M-T5534GCPA"
+    ]
+   },
+   "components": [
+    {
+     "category": "panel",
+     "name": "34-inch panels of CSOT and AUO",
+     "detail": "both are named; which one is fitted is not known",
+     "evidence": "[I]",
+     "source": "texts in the application"
+    }
+   ]
+  },
+  {
+   "id": "dough-spectrum-one",
+   "vendor": "Dough",
+   "model": "Spectrum One",
+   "display": "Dough Spectrum One (ES07D02, ES07D03, ES07DC9, ES07E30)",
+   "scaler_vendor": "mstar",
+   "soc": "mst9u4",
+   "soc_evidence": "[C] the start-up code names MST9U4",
+   "match": {
+    "vendor": "Dough",
+    "boards": [
+     "ES07D02",
+     "ES07D03",
+     "ES07DC9",
+     "ES07E30"
+    ]
+   },
+   "components": [
+    {
+     "category": "flash",
+     "name": "W25Q128JV",
+     "detail": "16 MiB",
+     "evidence": "[I]",
+     "source": "other people's notes"
+    },
+    {
+     "category": "usb",
+     "name": "VL822 hub",
+     "detail": "on the USB side of the monitor",
+     "evidence": "[I]",
+     "source": "other people's notes"
+    }
+   ],
+   "board_in_name": true
+  },
+  {
+   "id": "dough-spectrum-black",
+   "vendor": "Dough",
+   "model": "Spectrum Black",
+   "display": "Dough Spectrum Black (ES07E91, ES07EF5, ES07EFB, ES07EFE)",
+   "scaler_vendor": "realtek",
+   "soc": "rtd2739",
+   "soc_evidence": "[I] from patterns in the images",
+   "match": {
+    "vendor": "Dough",
+    "boards": [
+     "ES07E91",
+     "ES07EF5",
+     "ES07EFB",
+     "ES07EFE"
+    ]
+   },
+   "components": [],
+   "board_in_name": true
+  },
+  {
+   "id": "dell-u3818dw",
+   "vendor": "Dell",
+   "model": "U3818DW",
+   "display": "Dell UltraSharp U3818DW (38 in, curved)",
+   "scaler_vendor": "realtek",
+   "soc": "rtd2797p",
+   "soc_evidence": "[C] named at the start of the update file",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "U3818DW"
+    ]
+   },
+   "components": []
+  },
+  {
+   "id": "dell-u2722de",
+   "vendor": "Dell",
+   "model": "U2722DE",
+   "display": "Dell UltraSharp U2722DE (27 in, USB-C hub)",
+   "scaler_vendor": "unknown",
+   "soc": "unknown",
+   "soc_evidence": "[U] no chip is named in the readable part of the file",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "U2722DE"
+    ]
+   },
+   "components": []
+  },
+  {
+   "id": "dell-xps-one-2720",
+   "vendor": "Dell",
+   "model": "XPS One 2720",
+   "display": "Dell XPS One 2720 (all-in-one computer, 2013)",
+   "scaler_vendor": "unknown",
+   "soc": "unknown",
+   "soc_evidence": "[U] older 8051 code; the update program suggests an MStar chip",
+   "match": {
+    "vendor": "Dell",
+    "models": [
+     "XPS One 2720 / XPS 27 AIO (LM270WQ3)"
+    ]
+   },
+   "components": []
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+exit=1
+--stdout--
+# first breaking edit: #6 of 8 (app+0x12c) after 4 run(s)
+
+Subject: `<tmp>/orig.bin + <tmp>/p.toml`
+
+## Findings
+
+- **FAIL** `breaking-edit`: edit #6 (app+0x12c, 6 bytes) is the first edit whose addition turns a passing prefix (edits 1..5) into a breaking one; it breaks the run by itself (0x20392c) [C]
+
+## Runs
+
+| step | purpose | edits applied | result | emulator |
+|---|---|---|---|---|
+| 1 | baseline | 1..0 | ok | ran to the end of the run |
+| 2 | full set | 1..8 | broken | stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction) |
+| 3 | bisect | 1..4 | ok | ran to the end of the run |
+| 4 | bisect | 1..6 | broken | stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction) |
+| 5 | bisect | 1..5 | ok | ran to the end of the run |
+| 6 | culprit alone | #6 only | broken | stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction) |
+
+emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool
+a candidate is broken when its emulated run stops early (boot + 3 ticks); EMULATOR_CORE=rust
+
+Result: **fail** (exit code 1)
+
+
+--stderr--

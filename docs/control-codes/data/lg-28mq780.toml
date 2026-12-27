@@ -1,0 +1,136 @@
+[monitor]
+name = "LG 28MQ780"
+firmware = "3.03"
+page = "../../monitors/lg.md"
+commands = "01 02 03 07 0C E3 F3"
+vcp = "02 04 05 08 10 12 14(05 08 0B 0C) 16 18 1A 52 60(03 11 12 0F 10) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 02 03 05) DF FD"
+read_sweep = false
+notes = [
+  "Its list of supported codes is badly formed (the maker's word is joined to the next tag), so strict programs may not read it.",
+  "Only the advertised list is known. In the emulator, asking for brightness gives an empty reply.",
+]
+sources = [
+  "Advertised: the list in the firmware file (`mstarfw matrix --only vcp`).",
+  "No message was sent to a real monitor of this model by this project.",
+]
+
+[[code]]
+code = "02"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "04"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "05"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "08"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "10"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "12"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "14"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "16"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "18"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "1A"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "52"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "60"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "AC"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "AE"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "B2"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "B6"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "C6"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "C8"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "C9"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "D6"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "DC"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "DF"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "FD"
+name = "Not known"
+read = "unknown"
+set = "unknown"
+
+[[do_not_send]]
+what = "Messages that start with `CC`, above all sub-commands `A7`, `F2` to `F7`, `FA` and `FB`"
+why = "They write any register, erase and program the flash, or restart the monitor. The same numbers mean other things on a Dell"
+evidence = "code"

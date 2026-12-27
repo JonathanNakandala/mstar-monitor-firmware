@@ -1,0 +1,71 @@
+# Python tools of this repository. Nothing here is packaged; mstarfw/ and mstar-py/ are packages of their own.
+[project]
+name = "mstar-monitor-firmware"
+version = "0"
+description = "Tools for firmware of monitors with an MStar scaler chip"
+license = "Apache-2.0"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "mstarfw[png,analysis]",  # the path comes from [tool.poetry.dependencies] below
+    "pydantic (>=2.14,<3)",
+    "structlog (>=26.1,<27)",
+]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2,<10)",
+    "pytest-xdist (>=3.9,<4)",
+    "pytest-timeout (>=2.4,<3)",
+    "jsonschema (>=4.26,<5)",
+    "ruff (>=0.17,<1)",
+    "maturin (>=1.16,<2)",  # builds mstar-py
+]
+# Optional: `poetry install --with calibration`. For calibration/ and its tests.
+calibration = [
+    "numpy (>=2.5.5,<3)",
+    "scipy (>=1.18.1,<2)",
+]
+# Optional: `poetry install --with usb`. Only to talk to a monitor; also needs the hidapi library.
+usb = [
+    "hid (>=1.0.9,<2)",
+]
+# Optional: `poetry install --with docs`. To see docs/ as a site. The docs workflow installs the same version.
+docs = [
+    "zensical (==0.1.8)",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.calibration]
+optional = true
+
+[tool.poetry.group.usb]
+optional = true
+
+[tool.poetry.group.docs]
+optional = true
+
+[tool.poetry.dependencies]
+mstarfw = { path = "mstarfw", develop = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+ignore = ["F811"]  # pytest fixtures imported by name
+
+# `poetry run pytest` runs tests/ and latency/. The firmware tool's own tests: `poetry run pytest mstarfw/tests`.
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests", "latency"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+filterwarnings = ["error"]
+timeout = 1800
+# Tests write 16 MB images: keep only those of failed tests.
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
+markers = ["slow: needs a Rust build; skipped unless -m slow is given"]

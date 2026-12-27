@@ -1,0 +1,29 @@
+name: My monitor uses this chip
+description: Add a monitor to the list. Issues may go unanswered.
+title: "Monitor: "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Maker and exact model
+    validations:
+      required: true
+  - type: textarea
+    id: chip
+    attributes:
+      label: How you know
+      description: For example the lines with the chip name from `mstarfw triage FILE`, or the text printed on the chip.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the maker offers the firmware file
+      description: A link to the maker's page, not the file itself.
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send
+      options:
+        - label: I attached no firmware, dump, serial number or key.
+          required: true

@@ -1,0 +1,78 @@
+exit=0
+--stdout--
+16 checks, 8 stored values recomputed, 0 stale; family mstar-generic
+  [OK  ] recomputed: all 8 stored checksum values match their recomputation [C]
+Shared MStar layout, not recognised as a Dell UP2718Q: who checks what is not characterised for this image
+The ranges, stored values and states are computed from this image. The checker and failure columns are what is known from the Dell UP2718Q, not verified for this image [U].
+signatures are shown as offset, length and a hash prefix only; opaque partitions (0109, 0817, 0827) as offset and length only; no key bytes are read or printed
+
+Checks
+check                 range            algorithm                                                                             stored at  stored    computed  state      checker  enforced
+pre-boot              0x0-0x30080      none                                                                                  -          -         -         unchecked  nobody   none
+boot-crc32            0x30080-0x34049  CRC-32 poly 04C11DB7, seed 0, MSB first, little-endian word at descriptor+0x14        0x10014    344b07bc  344b07bc  ok         stage 2  device
+second-slot           -                range checks, magics 55aaabcd and 55aa5678, CRC-32 over the slot                      -          -         -         not-armed  stage 2  device
+partition-crc16:0110  0x54056-0x54074  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them  0x54074    c26f      c26f      ok         nobody   none
+partition-crc16:0111  0x54076-0x54094  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them  0x54094    c26f      c26f      ok         nobody   none
+partition-crc16:0112  0x54096-0x5428c  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them  0x5428c    4055      4055      ok         nobody   none
+partition-crc16:0120  0x5428e-0x542ac  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them  0x542ac    c26f      c26f      ok         nobody   none
+partition-crc16:0121  0x542ae-0x542cc  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them  0x542cc    c26f      c26f      ok         nobody   none
+partition-crc16:0122  0x542ce-0x54414  CRC-16 poly 8005, seed 0, over the blob without its last 2 bytes, big endian in them  0x54414    b62f      b62f      ok         nobody   none
+opaque:0109           0x3404e-0x54056  unknown                                                                               -          -         -         opaque     unknown  unknown
+opaque:0817           0x54416-0x54556  unknown                                                                               -          -         -         opaque     unknown  unknown
+opaque:0827           0x54556-0x5462e  unknown                                                                               -          -         -         opaque     unknown  unknown
+d000                  0x5562e-0x55636  none                                                                                  -          -         -         unchecked  nobody   none
+trailer-crc32         0x0-0x55636      CRC-32 poly 04C11DB7, seed 0, big-endian word after the last partition                0x55636    94d0dbd0  94d0dbd0  ok         unknown  unknown
+updater-sum16         0x0-0x5563a      sum of all bytes mod 65536, not stored in the image                                   -          -         625c      info       unknown  unknown
+ecdsa-tail            0x0-0x5563a      unknown                                                                               -          -         -         absent     unknown  unknown
+
+Failure and evidence
+check                 what it is                                                       on failure                                                tag  source
+pre-boot              stage 1/2, stub, descriptor sector, PM banks, pad                executes as read: no boot or a hang if the bytes are bad  [I]  analysed on another model (Dell UP2718Q), not on this image
+boot-crc32            boot-range CRC-32 (prefix, partition table, application stream)  probably no boot, as on the Dell UP2718Q                  [I]  analysed on another model (Dell UP2718Q), not on this image
+second-slot           second slot at descriptor+0x18                                   not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+partition-crc16:0110  partition CRC-16                                                 not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+partition-crc16:0111  partition CRC-16                                                 not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+partition-crc16:0112  partition CRC-16                                                 not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+partition-crc16:0120  partition CRC-16                                                 not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+partition-crc16:0121  partition CRC-16                                                 not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+partition-crc16:0122  partition CRC-16                                                 not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+opaque:0109           opaque partition (Secure R2 0109, HDCP 0817/0827): never opened  unknown; off limits                                       [U]  analysed on another model (Dell UP2718Q), not on this image
+opaque:0817           opaque partition (Secure R2 0109, HDCP 0817/0827): never opened  unknown; off limits                                       [U]  analysed on another model (Dell UP2718Q), not on this image
+opaque:0827           opaque partition (Secure R2 0109, HDCP 0817/0827): never opened  unknown; off limits                                       [U]  analysed on another model (Dell UP2718Q), not on this image
+d000                  d000 end marker                                                  not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+trailer-crc32         trailer CRC-32 over the whole image before it                    not known for this image                                  [U]  analysed on another model (Dell UP2718Q), not on this image
+updater-sum16         16-bit byte sum of the file                                      not known: it depends on the maker's updater              [U]  analysed on another model (Dell UP2718Q), not on this image
+ecdsa-tail            signature-like string after the trailer CRC-32                   not known: it depends on the maker's updater              [U]  analysed on another model (Dell UP2718Q), not on this image
+
+What an edit invalidates
+an edit anywhere in the zone; also edits of a stored value itself invalidate its own check
+zone                                  range            checks that read it                                    stored values left stale (nothing reads them)
+stage 1/2 and stub                    0x0-0x10000      trailer-crc32, updater-sum16, ecdsa-tail               -
+descriptor                            0x10000-0x10080  boot-crc32, trailer-crc32, updater-sum16, ecdsa-tail   -
+PM banks and pad                      0x10080-0x30080  trailer-crc32, updater-sum16, ecdsa-tail               -
+prefix, partition table, application  0x30080-0x34049  boot-crc32, trailer-crc32, updater-sum16, ecdsa-tail   -
+gap                                   0x34049-0x3404e  trailer-crc32, updater-sum16, ecdsa-tail               -
+partition 0109                        0x3404e-0x54056  opaque:0109, trailer-crc32, updater-sum16, ecdsa-tail  -
+partition 0110                        0x54056-0x54076  trailer-crc32, updater-sum16, ecdsa-tail               partition-crc16:0110
+partition 0111                        0x54076-0x54096  trailer-crc32, updater-sum16, ecdsa-tail               partition-crc16:0111
+partition 0112                        0x54096-0x5428e  trailer-crc32, updater-sum16, ecdsa-tail               partition-crc16:0112
+partition 0120                        0x5428e-0x542ae  trailer-crc32, updater-sum16, ecdsa-tail               partition-crc16:0120
+partition 0121                        0x542ae-0x542ce  trailer-crc32, updater-sum16, ecdsa-tail               partition-crc16:0121
+partition 0122                        0x542ce-0x54416  trailer-crc32, updater-sum16, ecdsa-tail               partition-crc16:0122
+partition 0817                        0x54416-0x54556  opaque:0817, trailer-crc32, updater-sum16, ecdsa-tail  -
+partition 0827                        0x54556-0x5462e  opaque:0827, trailer-crc32, updater-sum16, ecdsa-tail  -
+partition 010f                        0x5462e-0x5562e  trailer-crc32, updater-sum16, ecdsa-tail               -
+partition d000                        0x5562e-0x55636  trailer-crc32, updater-sum16, ecdsa-tail               -
+trailer CRC-32                        0x55636-0x5563a  trailer-crc32, updater-sum16, ecdsa-tail               -
+
+Your edits
+edit       checks that read it                                    stored values left stale
+0x40000+1  opaque:0109, trailer-crc32, updater-sum16, ecdsa-tail  -
+
+Bytes no check reads
+image size 0x5563a
+enforced by                    bytes   gaps
+device code                    333425  0x0-0x30080, 0x34049-0x5563a
+device code or vendor updater  333425  0x0-0x30080, 0x34049-0x5563a
+
+--stderr--

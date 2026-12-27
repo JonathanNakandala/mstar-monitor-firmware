@@ -1,0 +1,16 @@
+[package]
+name = "fald-sim"
+description = "FALD simulator: light spread, LCD transmission, luminance metrics, PNG/GIF/HTML output and a CLI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+fald-core = { path = "../fald-core" }
+emu-deflate.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

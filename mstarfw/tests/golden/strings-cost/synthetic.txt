@@ -1,0 +1,48 @@
+exit=1
+--stdout--
+language pack for <TMP>/synthetic.bin
+  [FAIL] rebuild: rebuild refused: new stream needs 129 bytes (stream + u32 size + BE EF + CRC-16), the slot is 128; use --allow-resize [C]
+  [INFO] missing-language: no text for lang1 in the import; it is left as it is (lang1) [C]
+  [INFO] grew: 1 entries are longer than before (the partition budget decides; see rebuild) [C]
+  [FAIL] over-budget: 0820: the import needs 129 bytes, the slot is 128 (over by 1); in file order the first edit that no longer fits is 3 lang0 (0820) [C]
+  [INFO] drop: 0820: dropping these edits fits: 3 lang0 (2 B) (0820) [C]
+  [INFO] slot-growth: 0820: 0 free bytes after the slot (next partition d000); needs 1 more bytes; a resize would move d000; preflight after a resize: no failure (0820) [I]
+  [FAIL] blocked: nothing written: fix the problems above [C]
+
+Coverage before
+per language, as the image is
+language  ids  own text  alias  empty  glyph-missing texts  missing chars
+lang0     5    5         0      0      n/a (no --font)
+lang1     5    5         0      0      n/a (no --font)
+
+Coverage after
+per language, after the import
+language  ids  own text  alias  empty  glyph-missing texts  missing chars
+lang0     5    5         0      0      n/a (no --font)
+lang1     5    5         0      0      n/a (no --font)
+
+Slot budget
+bytes; stream + 8 bytes (size, BE EF, CRC-16) must fit the slot; alone = size(with this edit only) - size(stock); together = all edits; interaction = together - sum(alone) (deflate window matches and per-block Huffman tables)
+partition  slot  stock stream  free before  all edits cost  sum of single costs  interaction  need after  headroom after  fits
+0820       128   119           1            2               2                    0            129         -1              no
+
+Cost per edit
+marginal compressed bytes of each edit applied alone
+partition  id  language  old text bytes  new text bytes  compressed cost  over alone  method
+0820       3   lang0     8               10              2                yes
+
+Equivalent encodings 0820
+only gzip133 -9 is stock; other streams are valid DEFLATE but firmware acceptance is [U]; use --encoder smallest to opt in
+encoder                      size  stock
+zlib level 9 mem 8 filtered  107   False
+zlib level 9 mem 9 filtered  107   False
+zlib level 6 mem 8 filtered  107   False
+zlib level 6 mem 9 filtered  107   False
+zlib level 1 mem 9 default   120   False
+zlib level 1 mem 9 filtered  120   False
+
+Edits
+language  texts changed
+lang0     1
+
+--stderr--

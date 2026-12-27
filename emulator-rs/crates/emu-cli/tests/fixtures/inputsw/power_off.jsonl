@@ -1,0 +1,11 @@
+{"scenario": "power_off", "description": "Stock takes Set 0x60 while the monitor is off by the power button (app-only model; the standby processor is not modelled).", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "key", "key": "power", "action": "tap", "hold": 300, "gap": 30000}
+{"op": "mem", "address": 5171355, "length": 1}
+{"expect": "result", "path": "hex", "equals": "20", "name": "off"}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "a Set while off is taken"}

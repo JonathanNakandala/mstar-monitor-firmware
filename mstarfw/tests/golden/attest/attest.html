@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>synthetic-stock: attestation of 4de9f8e98e312cad (0x54a25 bytes), verifiers pass</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}th{background:#eee}.ok{color:#176f2c}.info{color:#0b5b7a}.warn{color:#9a6a00}.fail{color:#b00020;font-weight:600}code,pre{background:#f3f3f3;padding:0 .2rem}pre{padding:.5rem;overflow:auto}</style></head><body>
+<h1>synthetic-stock: attestation of 4de9f8e98e312cad (0x54a25 bytes), verifiers pass</h1>
+<p>Subject: <code>synthetic-stock</code></p>
+<h2>Findings</h2>
+<ul>
+<li><span class="ok">OK</span> <code>attest-hash</code>: attest_sha256 49c3130b44d5a6b9752336f6d39c9ab643a0072d6c6dd54752946bf82f3b36b1 [C]</li>
+<li><span class="info">INFO</span> <code>attest-signature</code>: signature sealed:2f8ab27c in trailer-text (signed range 0x0..0x54905): unchanged; carried, never recomputed [C]</li>
+<li><span class="ok">OK</span> <code>attest-v01-structure</code>: 7 partitions packed, descriptor words consistent [C]</li>
+<li><span class="ok">OK</span> <code>attest-v02-fields</code>: all 20 fields agree [C]</li>
+<li><span class="ok">OK</span> <code>attest-v03-crc-cross</code>: 2 CRC-32 and 5 CRC-16 inputs agree across formulations [C]</li>
+<li><span class="ok">OK</span> <code>attest-v04-refuse-ranges</code>: all 3 refuse ranges equal stock [C]</li>
+<li><span class="ok">OK</span> <code>attest-v05-trust-classes</code>: image equals stock [C]</li>
+<li><span class="ok">OK</span> <code>attest-v06-signature</code>: no signature tail of a known shape; CRC-32 and sum tags only. Nothing to carry or recompute [C]</li>
+<li><span class="ok">OK</span> <code>attest-v08-manifest</code>: manifest and report agree with the image [C]</li>
+<li><span class="ok">OK</span> <code>attest-v09-sealed</code>: 4 sealed region fingerprint(s) match [C]</li>
+<li><span class="info">INFO</span> <code>attest-v10-boot-judge</code>: no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately [C]</li>
+<li><span class="warn">WARN</span> <code>attest-incomplete</code>: verifiers skipped: V10-boot-judge (no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately) [C]</li>
+</ul>
+<h2>Inputs</h2>
+<pre>manifest sha256 4a9cf35e80aa690d78832dd220e85895cef95f92036f49e1ed4b89de2fbc7953
+base 4de9f8e98e312cad4871a6eade96433591d4f9284f033310f0ce4874096b75bd
+family dell-up2718q, flash 0x54a25
+field_table: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+layout_policy: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+trust_map: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT</pre>
+<h2>Sealed inputs (by hash)</h2>
+<table>
+<tr><th>id</th><th>start</th><th>length</th><th>hash</th></tr>
+<tr><td>boot</td><td>0x0</td><td>0x30080</td><td>sha256:40301aa9a8eea14c265625b4f5b67032e7867d81e73f4e6acc1af2baddf1208f</td></tr>
+<tr><td>partition-0109</td><td>0x3404d</td><td>0x20008</td><td>sha256:2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6</td></tr>
+<tr><td>partition-0817</td><td>0x548b5</td><td>0x44</td><td>sha256:1b790f074ff610be7afc4c508831411957fa174a38259c4b741d59f3999042a3</td></tr>
+<tr><td>trailer-text</td><td>0x54905</td><td>0x100</td><td>sha256:2f8ab27c794db6afcc4f795f819f1d1c0d90fe357d0584cb0c38710838013aa5</td></tr>
+</table>
+<h2>Payload inputs</h2>
+<table>
+<tr><th>id</th><th>start</th><th>length</th><th>source</th><th>source sha256</th><th>placed sha256</th></tr>
+<tr><td>prefix-app</td><td>0x30080</td><td>0x3fcd</td><td>base</td><td>fb80e03532d14aa8</td><td>fb80e03532d14aa8</td></tr>
+<tr><td>partition-0110</td><td>0x54055</td><td>0x28</td><td>base</td><td>e4a389d7c33fd6e8</td><td>e4a389d7c33fd6e8</td></tr>
+<tr><td>partition-0111</td><td>0x5407d</td><td>0x678</td><td>base</td><td>91e5e2a5c6b86409</td><td>91e5e2a5c6b86409</td></tr>
+<tr><td>partition-0810</td><td>0x546f5</td><td>0x140</td><td>base</td><td>b186ae3843f89623</td><td>b186ae3843f89623</td></tr>
+<tr><td>partition-0820</td><td>0x54835</td><td>0x80</td><td>base</td><td>a7934e86b340b096</td><td>a7934e86b340b096</td></tr>
+</table>
+<h2>Computed fields</h2>
+<table>
+<tr><th>field</th><th>offset</th><th>width</th><th>algorithm</th><th>value</th><th>recomputed</th></tr>
+<tr><td>load-end</td><td>0x10008</td><td>4</td><td>u32-expr</td><td>00203fc9</td><td></td></tr>
+<tr><td>image-end</td><td>0x1000c</td><td>4</td><td>u32-expr</td><td>00034049</td><td></td></tr>
+<tr><td>boot-crc32</td><td>0x10014</td><td>4</td><td>crc32-0x04C11DB7-seed0</td><td>608d53da</td><td></td></tr>
+<tr><td>trailer-position</td><td>0x10020</td><td>4</td><td>u32-expr</td><td>00054901</td><td></td></tr>
+<tr><td>length-word</td><td>0x311ca</td><td>4</td><td>u32-expr</td><td>00003fc9</td><td></td></tr>
+<tr><td>pointer-word</td><td>0x311ce</td><td>4</td><td>u32-expr</td><td>00003800</td><td></td></tr>
+<tr><td>table-address:0109</td><td>0x32090</td><td>4</td><td>u32-expr</td><td>0003404d</td><td></td></tr>
+<tr><td>table-address:0110</td><td>0x3209b</td><td>4</td><td>u32-expr</td><td>00054055</td><td></td></tr>
+<tr><td>table-address:0111</td><td>0x320a6</td><td>4</td><td>u32-expr</td><td>0005407d</td><td></td></tr>
+<tr><td>table-address:0810</td><td>0x320b1</td><td>4</td><td>u32-expr</td><td>000546f5</td><td></td></tr>
+<tr><td>table-address:0820</td><td>0x320bc</td><td>4</td><td>u32-expr</td><td>00054835</td><td></td></tr>
+<tr><td>table-address:0817</td><td>0x320c7</td><td>4</td><td>u32-expr</td><td>000548b5</td><td></td></tr>
+<tr><td>table-address:d000</td><td>0x320d2</td><td>4</td><td>u32-expr</td><td>000548f9</td><td></td></tr>
+<tr><td>app-inflated-size</td><td>0x34043</td><td>4</td><td>u32-expr</td><td>00001770</td><td></td></tr>
+<tr><td>partition-crc16:0110</td><td>0x5407b</td><td>2</td><td>crc16-0x8005</td><td>4fb9</td><td></td></tr>
+<tr><td>partition-crc16:0111</td><td>0x546f3</td><td>2</td><td>crc16-0x8005</td><td>e006</td><td></td></tr>
+<tr><td>partition-crc16:0810</td><td>0x54833</td><td>2</td><td>crc16-0x8005</td><td>1b8a</td><td></td></tr>
+<tr><td>partition-crc16:0820</td><td>0x548b3</td><td>2</td><td>crc16-0x8005</td><td>cc96</td><td></td></tr>
+<tr><td>d000-crc16:d000</td><td>0x548ff</td><td>2</td><td>crc16-0x8005</td><td>bbb7</td><td></td></tr>
+<tr><td>trailer-crc32</td><td>0x54901</td><td>4</td><td>crc32-0x04C11DB7-seed0</td><td>228ff2c8</td><td>yes</td></tr>
+</table>
+<h2>Output regions</h2>
+<table>
+<tr><th>id</th><th>kind</th><th>start</th><th>length</th><th>sha256</th></tr>
+<tr><td>boot</td><td>sealed</td><td>0x0</td><td>0x30080</td><td>40301aa9a8eea14c</td></tr>
+<tr><td>prefix-app</td><td>payload</td><td>0x30080</td><td>0x3fcd</td><td>fb80e03532d14aa8</td></tr>
+<tr><td>partition-0109</td><td>sealed</td><td>0x3404d</td><td>0x20008</td><td>2fa9582f65448814</td></tr>
+<tr><td>partition-0110</td><td>payload</td><td>0x54055</td><td>0x28</td><td>e4a389d7c33fd6e8</td></tr>
+<tr><td>partition-0111</td><td>payload</td><td>0x5407d</td><td>0x678</td><td>91e5e2a5c6b86409</td></tr>
+<tr><td>partition-0810</td><td>payload</td><td>0x546f5</td><td>0x140</td><td>b186ae3843f89623</td></tr>
+<tr><td>partition-0820</td><td>payload</td><td>0x54835</td><td>0x80</td><td>a7934e86b340b096</td></tr>
+<tr><td>partition-0817</td><td>sealed</td><td>0x548b5</td><td>0x44</td><td>1b790f074ff610be</td></tr>
+<tr><td>partition-d000</td><td>computed</td><td>0x548f9</td><td>0x8</td><td>a9bc3293a8964169</td></tr>
+<tr><td>trailer-crc32</td><td>computed</td><td>0x54901</td><td>0x4</td><td>715e32b0c8c330d2</td></tr>
+<tr><td>trailer-text</td><td>sealed</td><td>0x54905</td><td>0x100</td><td>2f8ab27c794db6af</td></tr>
+<tr><td>fill-54a05</td><td>fill</td><td>0x54a05</td><td>0x20</td><td>66687aadf862bd77</td></tr>
+</table>
+<h2>Verifiers</h2>
+<table>
+<tr><th>check</th><th>status</th><th>evidence</th></tr>
+<tr><td>V01-structure</td><td>pass</td><td>a40fc7bd0c475862</td></tr>
+<tr><td>V02-fields</td><td>pass</td><td>1430b0e9c36897cc</td></tr>
+<tr><td>V03-crc-cross</td><td>pass</td><td>cd70ec474ab00ad2</td></tr>
+<tr><td>V04-refuse-ranges</td><td>pass</td><td>569acd5e45cf7b49</td></tr>
+<tr><td>V05-trust-classes</td><td>pass</td><td>225fad6474f8208c</td></tr>
+<tr><td>V06-signature</td><td>pass</td><td>84c657693057e048</td></tr>
+<tr><td>V08-manifest</td><td>pass</td><td>14637c1e47bc40bc</td></tr>
+<tr><td>V09-sealed</td><td>pass</td><td>454b096357f9a3d3</td></tr>
+<tr><td>V10-boot-judge</td><td>skip</td><td>f0aa5061ff5e7c13</td></tr>
+</table>
+<h2>Footprint</h2>
+<p>0 changed 4 KiB sector(s) against the base: </p>
+<p>Result: <span class="warn">warn</span> (exit code 1)</p>
+</body></html>

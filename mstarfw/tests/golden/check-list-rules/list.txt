@@ -1,0 +1,32 @@
+exit=0
+--stdout--
+mstarfw check rules
+
+Rules
+default rules always run; extra rules need --select; index rules run when --index is passed
+id                   severity  evidence  group    rationale
+layout               fail      [C]       default  The partition table magic, descriptor and entry count must be found; without them nothing else can be checked.
+image-size           fail      [C]       default  An image larger than the 16 MiB flash cannot be written; a smaller one is an update package or a trimmed image.
+sum16                info      [C]       default  The Dell updater compares the 16-bit byte sum of the chip read-back with the file's.
+descriptor-range     fail      [C]       default  The descriptor prefix and image end must lie inside the image and agree with the table position.
+boot-crc32           fail      [C]       default  The loader's only boot-time check: CRC-32 over the boot-checked range must match the descriptor, or stage 2 loops forever.
+app-inflate          fail      [C]       default  The compressed application must inflate with a matching size field; the loader jumps into it without checking.
+partition-bounds     fail      [C]       default  A partition entry that points outside the image or into the application.
+partition-integrity  fail      [C]       default  Each partition must inflate (compressed ones), carry its size field, BE EF marker and CRC-16.
+partition-packing    fail      [C]       default  Partitions are packed back to back and the trailer position is the end of the last one.
+trailer-crc32        warn      [C]       default  CRC-32 over [0, trailer position). The loader ignores it [C]; the application may not [U].
+whole-file-crc32     warn      [C]       default  Some files (Dell UP3218K) end with a CRC-32 of everything before it. Who checks it is unknown [U].
+trailer-signature    info      [I]       default  A long hex string after the trailer CRC is probably the Dell ECDSA signature; any change invalidates it.
+against              fail      [C]       default  With --against: what changed relative to the original (bytes below 0x30000, in 0109, in the boot range or signed range).
+stale-checksum       fail      [C]       extra    A stored checksum (partition CRC-16, boot CRC-32, trailer CRC-32) that no longer matches the bytes it covers: an edit that was not followed by a checksum update.
+partition-size       warn      [C]       extra    A partition with an empty, odd or (compressed) non-multiple-of-8 stored length: a hand-edited table or a writer that did not pad.
+region-overlap       fail      [C]       extra    Table entries that share bytes, repeat a partition id, start inside the application or run past the trailer position.
+string-glyphs        warn      [I]       extra    A string that uses a character no font partition of the image has: the on-screen text would show a blank or fallback glyph.
+index-format         fail      [C]       index    An index row whose address, size or name is malformed.
+index-range          fail      [C]       index    An index row outside the application: below the label base or running past the end of the code.
+index-duplicate      fail      [C]       index    Two index rows at the same address.
+index-overlap        fail      [C]       index    An index row whose size runs into the next row (bytes claimed by two functions) unless accepted by design.
+index-name           warn      [C]       index    A default FUN_ name that does not match its address, or one name on several rows.
+index-blank          warn      [C]       index    An index row that points at all-zero or all-0xff bytes: not at code.
+
+--stderr--

@@ -1,0 +1,69 @@
+{"scenario":"up3218k-preset-modes","description":"Moving through Color > Preset Modes on both Dell UP3218K images loads colour tables, each entry polling a strobe bit (bank 0x102f/0x102b register 0xe0 bit 3) until it clears. Without the profile self-clear the first down exceeds the 600e6 instruction limit.","needs":["firmware-library/extracted/up3218k/dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin","firmware-library/extracted/up3218k/dell-up3218k_M2T204_update-image_dc25f35062a5.bin"]}
+{"op":"load","image":"firmware-library/extracted/up3218k/dell-up3218k_M2T102_update-image_5b6a81d04eb8.bin","board":"dell-up3218k-m2t102","cache":true}
+{"op":"event","name":"source_plug_dp1"}
+{"op":"run","ticks":9000}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"down","action":"tap"}
+{"op":"key","key":"down","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight ComfortView"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight Movie"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight Game"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight Color Temp."}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight Color Space"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight Custom Color"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T102: highlight Standard"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"no_halt","name":"M2T102: select ComfortView"}
+{"op":"state"}
+{"op":"load","image":"firmware-library/extracted/up3218k/dell-up3218k_M2T204_update-image_dc25f35062a5.bin","board":"dell-up3218k","cache":true}
+{"op":"event","name":"source_plug_dp1"}
+{"op":"run","ticks":9000}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"down","action":"tap"}
+{"op":"key","key":"down","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight ComfortView"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight Movie"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight Game"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight Color Temp."}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight Color Space"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight Custom Color"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"no_halt","name":"M2T204: highlight Standard"}
+{"op":"state"}
+{"op":"key","key":"down","action":"tap"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"no_halt","name":"M2T204: select ComfortView"}
+{"op":"state"}

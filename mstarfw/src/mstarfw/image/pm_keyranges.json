@@ -1,0 +1,55 @@
+{
+  "schema": "mstarfw.pm-keyranges/1",
+  "note": "Cache of exact ranges (PM 8051 code addresses == offsets into the extracted bank file). Ranges only, never bytes. Discovery (image/pmdiscover.py) needs none of this: a cached range only makes a discovered region exact when the bytes at the range still pass the detector. The Dell entry was read from the code [C]; the other entries were found by discovery [I].",
+  "fill_byte": 0,
+  "families": [
+    {
+      "id": "dell-up2718q",
+      "evidence": "[C] 289 bytes = 5-byte header (20 one bits) at 0x2528 plus 284 bytes at 0x252D (the code loads both addresses as pointers: the 0x252D one is the body after the header); in both banks of the UP2718Q full dump",
+      "ranges": [
+        {
+          "offset": 9512,
+          "length": 289,
+          "label": "hdcp-key-set (0x2528..0x2648)"
+        }
+      ],
+      "detector": {
+        "header_len": 5,
+        "header_one_bits": 20,
+        "min_distinct_bytes": 140
+      }
+    },
+    {
+      "id": "lg-28mq780",
+      "evidence": "[I] found by discovery in both banks (offset corrected from 0x34e5 to 0x24e5: the LG update image keeps its PM banks at 0x11080, not 0x10080): same 289-byte structure as the Dell, identical bytes (compared in memory); no code pointer in the LG PM code names it",
+      "ranges": [
+        {
+          "offset": 9445,
+          "length": 289,
+          "label": "key-shaped blob (0x24e5..0x2606)"
+        }
+      ],
+      "detector": {
+        "header_len": 5,
+        "header_one_bits": 20,
+        "min_distinct_bytes": 140
+      }
+    },
+    {
+      "id": "ktc-gp27u",
+      "evidence": "[I] found by discovery in bank 0 of KTC and GP27U: same structure and bytes as the Dell, named by a code pointer; discovery finds none in bank 1, and the sealed mirror test (`pm mirror`) shows bank 1 does not mirror bank 0, so the mask is carried to bank 1 as a precaution and the rest of bank 1 is masked by the bank-level policy",
+      "ranges": [
+        {
+          "offset": 355,
+          "length": 289,
+          "label": "key-shaped blob (0x163..0x284)"
+        }
+      ],
+      "detector": {
+        "header_len": 5,
+        "header_one_bits": 20,
+        "min_distinct_bytes": 140
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+"0xa0000814": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"listed by the source-plugged learn run of the GP27U image only (same bytes as in the KTC table, neighbours of the Dell rows 0xa0000810/11, 0xa0000818/19); consumer not decoded; strict run to 130,000 ticks passes with it"},
+"0xa0000815": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"as 0xa0000814"},
+"0xa000081c": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"as 0xa0000814"},
+"0xa000081d": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"as 0xa0000814"}
+}

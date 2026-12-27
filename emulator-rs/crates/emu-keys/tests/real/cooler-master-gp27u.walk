@@ -1,0 +1,279 @@
+# real key walk (depth first, closed loop, real button events, no poke); ids and numbers only
+board cooler-master-gp27u
+image cooler-master-gp27u_1.45_update-image_b9695ae252f7
+state 0x45068c
+keyidx 0x450782
+names raw_04,raw_08,raw_02,raw_10,power
+plug 0
+node 0 parent -1 key - press 0 release 0 check 25861 at 6 0
+edge 0 6 0 0 28 0 press 25861 release 26924 check 28179 acc 1 raced 0
+node 1 parent 0 key 0 press 25861 release 26924 check 28179 at 28 0
+control 1 after 254 to 6 0
+edge 1 28 0 0 6 0 press 28179 release 28433 check 29359 acc 1 raced 1
+edge 1 28 0 1 6 0 press 28179 release 28433 check 29359 acc 1 raced 1
+edge 1 28 0 2 6 0 press 28179 release 28433 check 29359 acc 1 raced 1
+edge 1 28 0 3 6 0 press 28179 release 28433 check 29359 acc 1 raced 1
+edge 1 28 0 4 6 0 press 28179 release 28433 check 29359 acc 1 raced 1
+edge 0 6 0 1 1b 0 press 25861 release 27177 check 28432 acc 1 raced 0
+node 2 parent 0 key 1 press 25861 release 27177 check 28432 at 1b 0
+control 2 after 254 to 6 0
+edge 2 1b 0 0 6 0 press 28432 release 28686 check 29612 acc 1 raced 1
+edge 2 1b 0 1 6 0 press 28432 release 28686 check 29612 acc 1 raced 1
+edge 2 1b 0 2 6 0 press 28432 release 28686 check 29612 acc 1 raced 1
+edge 2 1b 0 3 6 0 press 28432 release 28686 check 29612 acc 1 raced 1
+edge 2 1b 0 4 6 0 press 28432 release 28686 check 29612 acc 1 raced 1
+edge 0 6 0 2 16 0 press 25861 release 28369 check 29283 acc 1 raced 0
+node 3 parent 0 key 2 press 25861 release 28369 check 29283 at 16 0
+control 3 after 1660 to 6 0
+edge 3 16 0 0 81 41 press 29283 release 29941 check 30870 acc 1 raced 0
+node 4 parent 3 key 0 press 29283 release 29941 check 30870 at 81 41
+edge 4 81 41 0 6 0 press 30870 release 31623 check 32553 acc 1 raced 0
+edge 4 81 41 1 81 41 press 30870 release 30902 check 31829 acc 1 raced 0
+edge 4 81 41 2 81 40 press 30870 release 31136 check 32065 acc 1 raced 0
+node 5 parent 4 key 2 press 30870 release 31136 check 32065 at 81 40
+edge 5 81 40 0 6 0 press 32065 release 44424 check 50754 acc 1 raced 0
+edge 5 81 40 1 81 40 press 32065 release 32097 check 33025 acc 1 raced 0
+edge 5 81 40 2 81 38 press 32065 release 32336 check 33265 acc 1 raced 0
+node 6 parent 5 key 2 press 32065 release 32336 check 33265 at 81 38
+edge 6 81 38 0 81 39 press 33265 release 33681 check 34600 acc 1 raced 0
+node 7 parent 6 key 0 press 33265 release 33681 check 34600 at 81 39
+edge 7 81 39 0 81 40 press 34600 release 34870 check 35795 acc 1 raced 0
+edge 7 81 39 1 81 39 press 34600 release 34632 check 35556 acc 1 raced 0
+edge 7 81 39 2 81 39 press 34600 release 34769 check 35694 acc 1 raced 0
+edge 7 81 39 3 81 39 press 34600 release 34767 check 35691 acc 1 raced 0
+edge 6 81 38 1 81 38 press 33265 release 33298 check 34215 acc 1 raced 0
+edge 6 81 38 2 81 36 press 33265 release 33532 check 34451 acc 1 raced 0
+node 8 parent 6 key 2 press 33265 release 33532 check 34451 at 81 36
+edge 8 81 36 0 81 37 press 34451 release 34870 check 35795 acc 1 raced 0
+node 9 parent 8 key 0 press 34451 release 34870 check 35795 at 81 37
+edge 9 81 37 0 81 38 press 35795 release 36065 check 36993 acc 1 raced 0
+edge 9 81 37 1 81 37 press 35795 release 35827 check 36757 acc 1 raced 0
+edge 9 81 37 2 81 37 press 35795 release 35963 check 36894 acc 1 raced 0
+edge 9 81 37 3 81 37 press 35795 release 35961 check 36892 acc 1 raced 0
+edge 8 81 36 1 81 36 press 34451 release 34483 check 35407 acc 1 raced 0
+edge 8 81 36 2 81 34 press 34451 release 34721 check 35646 acc 1 raced 0
+node 10 parent 8 key 2 press 34451 release 34721 check 35646 at 81 34
+edge 10 81 34 0 81 35 press 35646 release 36064 check 36992 acc 1 raced 0
+node 11 parent 10 key 0 press 35646 release 36064 check 36992 at 81 35
+edge 11 81 35 0 81 36 press 36992 release 37263 check 38194 acc 1 raced 0
+edge 11 81 35 1 81 35 press 36992 release 37024 check 37954 acc 1 raced 0
+edge 11 81 35 2 81 35 press 36992 release 37160 check 38090 acc 1 raced 0
+edge 11 81 35 3 81 35 press 36992 release 37159 check 38089 acc 1 raced 0
+edge 10 81 34 1 81 34 press 35646 release 35678 check 36608 acc 1 raced 0
+edge 10 81 34 2 81 32 press 35646 release 35916 check 36844 acc 1 raced 0
+node 12 parent 10 key 2 press 35646 release 35916 check 36844 at 81 32
+edge 12 81 32 0 81 33 press 36844 release 37263 check 38194 acc 1 raced 0
+node 13 parent 12 key 0 press 36844 release 37263 check 38194 at 81 33
+edge 13 81 33 0 81 34 press 38194 release 38463 check 39388 acc 1 raced 0
+edge 13 81 33 1 81 33 press 38194 release 38226 check 39151 acc 1 raced 0
+edge 13 81 33 2 81 33 press 38194 release 38361 check 39288 acc 1 raced 0
+edge 13 81 33 3 81 33 press 38194 release 38359 check 39286 acc 1 raced 0
+edge 12 81 32 1 81 32 press 36844 release 36877 check 37806 acc 1 raced 0
+edge 12 81 32 2 81 30 press 36844 release 42836 check 43737 acc 1 raced 0
+node 14 parent 12 key 2 press 36844 release 42836 check 43737 at 81 30
+edge 14 81 30 0 81 31 press 43737 release 44166 check 45070 acc 1 raced 0
+node 15 parent 14 key 0 press 43737 release 44166 check 45070 at 81 31
+edge 15 81 31 0 81 32 press 45070 release 45351 check 46276 acc 1 raced 0
+edge 15 81 31 1 81 31 press 45070 release 45097 check 46020 acc 1 raced 0
+edge 15 81 31 2 81 31 press 45070 release 45258 check 46181 acc 1 raced 0
+edge 15 81 31 3 81 31 press 45070 release 45258 check 46181 acc 1 raced 0
+edge 14 81 30 1 81 30 press 43737 release 43764 check 44668 acc 1 raced 0
+edge 14 81 30 2 81 28 press 43737 release 44017 check 44921 acc 1 raced 0
+node 16 parent 14 key 2 press 43737 release 44017 check 44921 at 81 28
+edge 16 81 28 0 81 29 press 44921 release 45349 check 46274 acc 1 raced 0
+node 17 parent 16 key 0 press 44921 release 45349 check 46274 at 81 29
+edge 17 81 29 0 81 30 press 46274 release 46550 check 47457 acc 1 raced 0
+edge 17 81 29 1 81 29 press 46274 release 46297 check 47205 acc 1 raced 0
+edge 17 81 29 2 81 29 press 46274 release 46458 check 47365 acc 1 raced 0
+edge 17 81 29 3 81 29 press 46274 release 46458 check 47365 acc 1 raced 0
+edge 16 81 28 1 81 28 press 44921 release 44948 check 45871 acc 1 raced 0
+edge 16 81 28 2 81 26 press 44921 release 45199 check 46124 acc 1 raced 0
+node 18 parent 16 key 2 press 44921 release 45199 check 46124 at 81 26
+edge 18 81 26 0 81 27 press 46124 release 46575 check 47483 acc 1 raced 0
+node 19 parent 18 key 0 press 46124 release 46575 check 47483 at 81 27
+edge 19 81 27 0 81 28 press 47483 release 47763 check 48672 acc 1 raced 0
+edge 19 81 27 1 81 27 press 47483 release 47509 check 48416 acc 1 raced 0
+edge 19 81 27 2 81 27 press 47483 release 47670 check 48577 acc 1 raced 0
+edge 19 81 27 3 81 27 press 47483 release 47670 check 48577 acc 1 raced 0
+edge 18 81 26 1 81 26 press 46124 release 46174 check 47080 acc 1 raced 0
+edge 18 81 26 2 81 24 press 46124 release 52167 check 53072 acc 1 raced 0
+node 20 parent 18 key 2 press 46124 release 52167 check 53072 at 81 24
+edge 20 81 24 0 81 25 press 53072 release 53501 check 54408 acc 1 raced 0
+node 21 parent 20 key 0 press 53072 release 53501 check 54408 at 81 25
+edge 21 81 25 0 81 26 press 54408 release 60435 check 61344 acc 1 raced 0
+edge 21 81 25 1 81 25 press 54408 release 54435 check 55343 acc 1 raced 0
+edge 21 81 25 2 81 25 press 54408 release 54596 check 55503 acc 1 raced 0
+edge 21 81 25 3 81 25 press 54408 release 54586 check 55492 acc 1 raced 0
+edge 20 81 24 1 81 24 press 53072 release 53100 check 54007 acc 1 raced 0
+edge 20 81 24 2 81 22 press 53072 release 53352 check 54260 acc 1 raced 0
+node 22 parent 20 key 2 press 53072 release 53352 check 54260 at 81 22
+edge 22 81 22 0 81 23 press 54260 release 54689 check 55597 acc 1 raced 0
+node 23 parent 22 key 0 press 54260 release 54689 check 55597 at 81 23
+edge 23 81 23 0 81 24 press 55597 release 55878 check 56780 acc 1 raced 0
+edge 23 81 23 1 81 23 press 55597 release 55624 check 56526 acc 1 raced 0
+edge 23 81 23 2 81 23 press 55597 release 55784 check 56686 acc 1 raced 0
+edge 23 81 23 3 81 23 press 55597 release 55774 check 56676 acc 1 raced 0
+edge 22 81 22 1 81 22 press 54260 release 54287 check 55194 acc 1 raced 0
+edge 22 81 22 2 81 20 press 54260 release 54539 check 55446 acc 1 raced 0
+node 24 parent 22 key 2 press 54260 release 54539 check 55446 at 81 20
+edge 24 81 20 0 81 21 press 55446 release 55875 check 56777 acc 1 raced 0
+node 25 parent 24 key 0 press 55446 release 55875 check 56777 at 81 21
+edge 25 81 21 0 81 22 press 56777 release 57057 check 57982 acc 1 raced 0
+edge 25 81 21 1 81 21 press 56777 release 56804 check 57727 acc 1 raced 0
+edge 25 81 21 2 81 21 press 56777 release 56964 check 57889 acc 1 raced 0
+edge 25 81 21 3 81 21 press 56777 release 56954 check 57877 acc 1 raced 0
+edge 24 81 20 1 81 20 press 55446 release 55474 check 56376 acc 1 raced 0
+edge 24 81 20 2 81 18 press 55446 release 61469 check 62371 acc 1 raced 0
+node 26 parent 24 key 2 press 55446 release 61469 check 62371 at 81 18
+edge 26 81 18 0 81 19 press 62371 release 62798 check 63723 acc 1 raced 0
+node 27 parent 26 key 0 press 62371 release 62798 check 63723 at 81 19
+edge 27 81 19 0 81 20 press 63723 release 69745 check 70657 acc 1 raced 0
+edge 27 81 19 1 81 19 press 63723 release 63748 check 64657 acc 1 raced 0
+edge 27 81 19 2 81 19 press 63723 release 63907 check 64817 acc 1 raced 0
+edge 27 81 19 3 81 19 press 63723 release 63897 check 64807 acc 1 raced 0
+edge 26 81 18 1 81 18 press 62371 release 62397 check 63321 acc 1 raced 0
+edge 26 81 18 2 81 16 press 62371 release 62648 check 63573 acc 1 raced 0
+node 28 parent 26 key 2 press 62371 release 62648 check 63573 at 81 16
+edge 28 81 16 0 81 17 press 63573 release 63998 check 64908 acc 1 raced 0
+node 29 parent 28 key 0 press 63573 release 63998 check 64908 at 81 17
+edge 29 81 17 0 81 18 press 64908 release 65186 check 66095 acc 1 raced 0
+edge 29 81 17 1 81 17 press 64908 release 64933 check 65842 acc 1 raced 0
+edge 29 81 17 2 81 17 press 64908 release 65093 check 66002 acc 1 raced 0
+edge 29 81 17 3 81 17 press 64908 release 65083 check 65992 acc 1 raced 0
+edge 28 81 16 1 81 16 press 63573 release 63597 check 64506 acc 1 raced 0
+edge 28 81 16 2 81 14 press 63573 release 63849 check 64759 acc 1 raced 0
+node 30 parent 28 key 2 press 63573 release 63849 check 64759 at 81 14
+edge 30 81 14 0 81 15 press 64759 release 65185 check 66094 acc 1 raced 0
+node 31 parent 30 key 0 press 64759 release 65185 check 66094 at 81 15
+edge 31 81 15 0 81 16 press 66094 release 66372 check 67281 acc 1 raced 0
+edge 31 81 15 1 81 15 press 66094 release 66119 check 67028 acc 1 raced 0
+edge 31 81 15 2 81 15 press 66094 release 66279 check 67188 acc 1 raced 0
+edge 31 81 15 3 81 15 press 66094 release 66269 check 67178 acc 1 raced 0
+edge 30 81 14 1 81 14 press 64759 release 64783 check 65693 acc 1 raced 0
+edge 30 81 14 2 81 12 press 64759 release 70776 check 71688 acc 1 raced 0
+node 32 parent 30 key 2 press 64759 release 70776 check 71688 at 81 12
+edge 32 81 12 0 81 13 press 71688 release 72115 check 73027 acc 1 raced 0
+node 33 parent 32 key 0 press 71688 release 72115 check 73027 at 81 13
+edge 33 81 13 0 81 14 press 73027 release 79049 check 79951 acc 1 raced 0
+edge 33 81 13 1 81 13 press 73027 release 73051 check 73952 acc 1 raced 0
+edge 33 81 13 2 81 13 press 73027 release 73212 check 74113 acc 1 raced 0
+edge 33 81 13 3 81 13 press 73027 release 73202 check 74104 acc 1 raced 0
+edge 32 81 12 1 81 12 press 71688 release 71712 check 72620 acc 1 raced 0
+edge 32 81 12 2 81 10 press 71688 release 71965 check 72876 acc 1 raced 0
+node 34 parent 32 key 2 press 71688 release 71965 check 72876 at 81 10
+edge 34 81 10 0 81 11 press 72876 release 73303 check 74205 acc 1 raced 0
+node 35 parent 34 key 0 press 72876 release 73303 check 74205 at 81 11
+edge 35 81 11 0 81 12 press 74205 release 74481 check 75405 acc 1 raced 0
+edge 35 81 11 1 81 11 press 74205 release 74228 check 75129 acc 1 raced 0
+edge 35 81 11 2 81 11 press 74205 release 74388 check 75312 acc 1 raced 0
+edge 35 81 11 3 81 11 press 74205 release 74378 check 75279 acc 1 raced 0
+edge 34 81 10 1 81 10 press 72876 release 72901 check 73803 acc 1 raced 0
+edge 34 81 10 2 81 8 press 72876 release 73153 check 74055 acc 1 raced 0
+node 36 parent 34 key 2 press 72876 release 73153 check 74055 at 81 8
+edge 36 81 8 0 81 9 press 74055 release 74480 check 75404 acc 1 raced 0
+node 37 parent 36 key 0 press 74055 release 74480 check 75404 at 81 9
+edge 37 81 9 0 81 10 press 75404 release 75685 check 76594 acc 1 raced 0
+edge 37 81 9 1 81 9 press 75404 release 75431 check 76338 acc 1 raced 0
+edge 37 81 9 2 81 9 press 75404 release 75592 check 76501 acc 1 raced 0
+edge 37 81 9 3 81 9 press 75404 release 75581 check 76488 acc 1 raced 0
+edge 36 81 8 1 81 8 press 74055 release 74078 check 74979 acc 1 raced 0
+edge 36 81 8 2 81 6 press 74055 release 80074 check 80976 acc 1 raced 0
+node 38 parent 36 key 2 press 74055 release 80074 check 80976 at 81 6
+edge 38 81 6 0 81 7 press 80976 release 81402 check 82312 acc 1 raced 0
+node 39 parent 38 key 0 press 80976 release 81402 check 82312 at 81 7
+edge 39 81 7 0 81 8 press 82312 release 88334 check 89245 acc 1 raced 0
+edge 39 81 7 1 81 7 press 82312 release 82337 check 83245 acc 1 raced 0
+edge 39 81 7 2 81 7 press 82312 release 82497 check 83406 acc 1 raced 0
+edge 39 81 7 3 81 7 press 82312 release 82487 check 83395 acc 1 raced 0
+edge 38 81 6 1 81 6 press 80976 release 81001 check 81910 acc 1 raced 0
+edge 38 81 6 2 81 4 press 80976 release 81253 check 82162 acc 1 raced 0
+node 40 parent 38 key 2 press 80976 release 81253 check 82162 at 81 4
+edge 40 81 4 0 81 5 press 82162 release 82589 check 83499 acc 1 raced 0
+node 41 parent 40 key 0 press 82162 release 82589 check 83499 at 81 5
+edge 41 81 5 0 81 6 press 83499 release 83777 check 84686 acc 1 raced 0
+edge 41 81 5 1 81 5 press 83499 release 83524 check 84433 acc 1 raced 0
+edge 41 81 5 2 81 5 press 83499 release 83684 check 84593 acc 1 raced 0
+edge 41 81 5 3 81 5 press 83499 release 83674 check 84583 acc 1 raced 0
+edge 40 81 4 1 81 4 press 82162 release 82187 check 83097 acc 1 raced 0
+edge 40 81 4 2 81 2 press 82162 release 82439 check 83349 acc 1 raced 0
+node 42 parent 40 key 2 press 82162 release 82439 check 83349 at 81 2
+edge 42 81 2 0 81 3 press 83349 release 83776 check 84685 acc 1 raced 0
+node 43 parent 42 key 0 press 83349 release 83776 check 84685 at 81 3
+edge 43 81 3 0 81 4 press 84685 release 84964 check 85865 acc 1 raced 0
+edge 43 81 3 1 81 3 press 84685 release 84710 check 85612 acc 1 raced 0
+edge 43 81 3 2 81 3 press 84685 release 84871 check 85772 acc 1 raced 0
+edge 43 81 3 3 81 3 press 84685 release 84860 check 85761 acc 1 raced 0
+edge 42 81 2 1 81 2 press 83349 release 83374 check 84283 acc 1 raced 0
+edge 42 81 2 2 81 0 press 83349 release 83626 check 84535 acc 1 raced 0
+node 44 parent 42 key 2 press 83349 release 83626 check 84535 at 81 0
+edge 44 81 0 0 81 1 press 84535 release 84961 check 85862 acc 1 raced 0
+node 45 parent 44 key 0 press 84535 release 84961 check 85862 at 81 1
+edge 45 81 1 0 81 2 press 85862 release 91859 check 92760 acc 1 raced 0
+edge 45 81 1 1 81 1 press 85862 release 85887 check 86790 acc 1 raced 0
+edge 45 81 1 2 81 1 press 85862 release 86429 check 87330 acc 1 raced 0
+edge 45 81 1 3 81 1 press 85862 release 86429 check 87330 acc 1 raced 0
+edge 44 81 0 1 81 0 press 84535 release 84560 check 85462 acc 1 raced 0
+edge 44 81 0 2 81 41 press 84535 release 84813 check 85714 acc 1 raced 0
+edge 44 81 0 3 81 2 press 84535 release 90532 check 91433 acc 1 raced 0
+edge 42 81 2 3 81 4 press 83349 release 83626 check 84535 acc 1 raced 0
+edge 40 81 4 3 81 6 press 82162 release 82439 check 83349 acc 1 raced 0
+edge 38 81 6 3 81 8 press 80976 release 86996 check 87906 acc 1 raced 0
+edge 36 81 8 3 81 10 press 74055 release 74330 check 75254 acc 1 raced 0
+edge 34 81 10 3 81 12 press 72876 release 73153 check 74055 acc 1 raced 0
+edge 32 81 12 3 81 14 press 71688 release 77709 check 78619 acc 1 raced 0
+edge 30 81 14 3 81 16 press 64759 release 65035 check 65944 acc 1 raced 0
+edge 28 81 16 3 81 18 press 63573 release 63849 check 64759 acc 1 raced 0
+edge 26 81 18 3 81 20 press 62371 release 68389 check 69312 acc 1 raced 0
+edge 24 81 20 3 81 22 press 55446 release 55726 check 56628 acc 1 raced 0
+edge 22 81 22 3 81 24 press 54260 release 54539 check 55446 acc 1 raced 0
+edge 20 81 24 3 81 26 press 53072 release 59097 check 60005 acc 1 raced 0
+edge 18 81 26 3 81 28 press 46124 release 46425 check 47333 acc 1 raced 0
+edge 16 81 28 3 81 30 press 44921 release 45199 check 46124 acc 1 raced 0
+edge 14 81 30 3 81 32 press 43737 release 44017 check 44921 acc 1 raced 0
+edge 12 81 32 3 81 34 press 36844 release 37114 check 38045 acc 1 raced 0
+edge 10 81 34 3 81 36 press 35646 release 35916 check 36844 acc 1 raced 0
+edge 8 81 36 3 81 38 press 34451 release 34721 check 35646 acc 1 raced 0
+edge 6 81 38 3 81 40 press 33265 release 33532 check 34451 acc 1 raced 0
+edge 5 81 40 3 81 41 press 32065 release 32336 check 33265 acc 1 raced 0
+edge 4 81 41 3 81 0 press 30870 release 31136 check 32065 acc 1 raced 0
+edge 3 16 0 1 6 0 press 29283 release 29653 check 30584 acc 1 raced 0
+edge 3 16 0 2 16 4 press 29283 release 29556 check 30487 acc 1 raced 0
+node 46 parent 3 key 2 press 29283 release 29556 check 30487 at 16 4
+control 46 after 2982 to 6 0
+edge 46 16 4 0 81 41 press 30487 release 70724 check 107627 acc 0 raced 0
+edge 46 16 4 1 6 0 press 30487 release 30859 check 31790 acc 1 raced 0
+edge 46 16 4 2 16 3 press 30487 release 30762 check 31693 acc 1 raced 0
+node 47 parent 46 key 2 press 30487 release 30762 check 31693 at 16 3
+control 47 after 2994 to 6 0
+edge 47 16 3 0 81 41 press 31693 release 71928 check 109012 acc 0 raced 0
+edge 47 16 3 1 6 0 press 31693 release 32063 check 32993 acc 1 raced 0
+edge 47 16 3 2 16 2 press 31693 release 31966 check 32895 acc 1 raced 0
+node 48 parent 47 key 2 press 31693 release 31966 check 32895 at 16 2
+control 48 after 2996 to 6 0
+edge 48 16 2 0 81 41 press 32895 release 35041 check 36325 acc 1 raced 0
+edge 48 16 2 1 6 0 press 32895 release 33266 check 34187 acc 1 raced 0
+edge 48 16 2 2 16 1 press 32895 release 33169 check 34089 acc 1 raced 0
+node 49 parent 48 key 2 press 32895 release 33169 check 34089 at 16 1
+control 49 after 3006 to 6 0
+edge 49 16 1 0 81 41 press 34089 release 34958 check 35882 acc 1 raced 0
+edge 49 16 1 1 6 0 press 34089 release 34458 check 35384 acc 1 raced 0
+edge 49 16 1 2 16 0 press 34089 release 34361 check 35287 acc 1 raced 0
+edge 49 16 1 3 16 2 press 34089 release 34360 check 35286 acc 1 raced 0
+edge 49 16 1 4 0 0 press 34089 release 36246 check 36246 acc 0 raced 0
+edge 48 16 2 3 16 3 press 32895 release 33169 check 34089 acc 1 raced 0
+edge 48 16 2 4 0 0 press 32895 release 35044 check 35044 acc 0 raced 0
+edge 47 16 3 3 16 4 press 31693 release 31966 check 32895 acc 1 raced 0
+edge 47 16 3 4 0 0 press 31693 release 33843 check 33843 acc 0 raced 0
+edge 46 16 4 3 16 0 press 30487 release 30762 check 31693 acc 1 raced 0
+edge 46 16 4 4 0 0 press 30487 release 32633 check 32633 acc 0 raced 0
+edge 3 16 0 3 16 1 press 29283 release 29556 check 30487 acc 1 raced 0
+edge 3 16 0 4 0 0 press 29283 release 31107 check 31107 acc 0 raced 0
+edge 0 6 0 3 1a 0 press 25861 release 27139 check 28394 acc 1 raced 0
+node 50 parent 0 key 3 press 25861 release 27139 check 28394 at 1a 0
+control 50 after 254 to 6 0
+edge 50 1a 0 0 6 0 press 28394 release 28648 check 29574 acc 1 raced 1
+edge 50 1a 0 1 6 0 press 28394 release 28648 check 29574 acc 1 raced 1
+edge 50 1a 0 2 6 0 press 28394 release 28648 check 29574 acc 1 raced 1
+edge 50 1a 0 3 6 0 press 28394 release 28648 check 29574 acc 1 raced 1
+edge 50 1a 0 4 6 0 press 28394 release 28648 check 29574 acc 1 raced 1
+edge 0 6 0 4 0 0 press 25861 release 28652 check 28652 acc 0 raced 0

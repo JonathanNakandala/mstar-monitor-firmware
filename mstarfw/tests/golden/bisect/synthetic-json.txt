@@ -1,0 +1,146 @@
+exit=1
+--stdout--
+{
+  "schema": "mstarfw.report/1",
+  "command": "bisect",
+  "title": "first breaking edit: #6 of 8 (app+0x12c) after 4 run(s)",
+  "subject": "<tmp>/orig.bin + <tmp>/p.toml",
+  "exit_code": 1,
+  "worst": "fail",
+  "result": "culprit: edit #6",
+  "findings": [
+    {
+      "severity": "fail",
+      "code": "breaking-edit",
+      "message": "edit #6 (app+0x12c, 6 bytes) is the first edit whose addition turns a passing prefix (edits 1..5) into a breaking one; it breaks the run by itself",
+      "evidence": "[C]",
+      "location": "0x20392c"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Runs",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "step",
+            "purpose",
+            "edits applied",
+            "result",
+            "emulator"
+          ],
+          "rows": [
+            [
+              1,
+              "baseline",
+              "1..0",
+              "ok",
+              "ran to the end of the run"
+            ],
+            [
+              2,
+              "full set",
+              "1..8",
+              "broken",
+              "stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)"
+            ],
+            [
+              3,
+              "bisect",
+              "1..4",
+              "ok",
+              "ran to the end of the run"
+            ],
+            [
+              4,
+              "bisect",
+              "1..6",
+              "broken",
+              "stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)"
+            ],
+            [
+              5,
+              "bisect",
+              "1..5",
+              "ok",
+              "ran to the end of the run"
+            ],
+            [
+              6,
+              "culprit alone",
+              "#6 only",
+              "broken",
+              "stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "notes": [
+    "emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool",
+    "a candidate is broken when its emulated run stops early (boot + 3 ticks); EMULATOR_CORE=rust"
+  ],
+  "data": {
+    "culprit": {
+      "index": 6,
+      "target": "app",
+      "offset": 300,
+      "length": 6,
+      "address": 2111788,
+      "old": "4634d1d02329",
+      "new": "deadbeefdead",
+      "note": "",
+      "evidence": "[I]"
+    },
+    "emulator_core": "rust",
+    "status": "found",
+    "edits": 8,
+    "runs": 4,
+    "run_bound": 4,
+    "alone": true,
+    "steps": [
+      {
+        "edits": 0,
+        "broken": false,
+        "purpose": "baseline",
+        "note": "ran to the end of the run"
+      },
+      {
+        "edits": 8,
+        "broken": true,
+        "purpose": "full set",
+        "note": "stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)"
+      },
+      {
+        "edits": 4,
+        "broken": false,
+        "purpose": "bisect",
+        "note": "ran to the end of the run"
+      },
+      {
+        "edits": 6,
+        "broken": true,
+        "purpose": "bisect",
+        "note": "stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)"
+      },
+      {
+        "edits": 5,
+        "broken": false,
+        "purpose": "bisect",
+        "note": "ran to the end of the run"
+      },
+      {
+        "edits": 6,
+        "broken": true,
+        "purpose": "culprit alone",
+        "note": "stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)"
+      }
+    ]
+  }
+}
+
+--stderr--

@@ -1,0 +1,15 @@
+exit=0
+row hdmi_freesync: ended time, 2 UI state change(s)
+emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool
+digest x
+icount 9
+
+UI state sequence (row hdmi_freesync, ended time, 100 ticks)
+tick  ui state
+0     16
+50    18
+
+Registers used
+kind   count
+total  2
+strict clean

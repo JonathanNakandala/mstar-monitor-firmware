@@ -1,0 +1,28 @@
+exit=0
+--stdout--
+name transfer <TMP>/s.raw -> <TMP>/t.raw: 8 proposal row(s) from 8 matched of 8 functions
+method: shingle: opcode-skeleton shingle vote + Jaccard score, graded confidence, review table
+evidence [I]: a name carried over by structural similarity is an inference about the target; review before use. Nothing is merged into any index.
+proposal TSV: <TMP>/p.tsv
+A listing or a raw code file is read as it is: mstarfw cannot tell which areas of it hold copy protection.
+
+Result
+by status
+status    rows
+proposed  8
+by confidence (all matched named functions)
+confidence  rows
+high        8
+
+First rows
+target      name  score  confidence  status    collisions
+0x00200000  fn_4  1.0    high        proposed
+0x00200068  fn_5  1.0    high        proposed
+0x002000ce  fn_6  1.0    high        proposed
+0x00200137  fn_7  1.0    high        proposed
+0x002001a0  fn_0  1.0    high        proposed
+0x0020020f  fn_1  1.0    high        proposed
+0x0020027c  fn_2  1.0    high        proposed
+0x002002e2  fn_3  1.0    high        proposed
+
+--stderr--

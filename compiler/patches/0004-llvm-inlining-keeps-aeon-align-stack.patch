@@ -1,0 +1,16 @@
+A function that takes in one with an aligned local keeps the alignment (attribute aeon-align-stack).
+
+diff --git a/llvm/lib/IR/Attributes.cpp b/llvm/lib/IR/Attributes.cpp
+index 4087b2595..a9a39aa45 100644
+--- a/llvm/lib/IR/Attributes.cpp
++++ b/llvm/lib/IR/Attributes.cpp
+@@ -2793,6 +2793,9 @@ bool AttributeFuncs::areOutlineCompatible(const Function &A,
+ void AttributeFuncs::mergeAttributesForInlining(Function &Caller,
+                                                 const Function &Callee) {
+   mergeFnAttrs(Caller, Callee);
++  // AEON: the locals of the callee move into the frame of the caller.
++  if (Callee.hasFnAttribute("aeon-align-stack"))
++    Caller.addFnAttr("aeon-align-stack");
+ }
+ 
+ void AttributeFuncs::mergeAttributesForOutlining(Function &Base,

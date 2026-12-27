@@ -1,0 +1,46 @@
+[package]
+name = "emu-cli"
+description = "Command-line front end: run, boot, step, hash, compare, snapshot, restore, decode, info"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "emu"
+path = "src/main.rs"
+
+[dependencies]
+emu-core.workspace = true
+emu-bus.workspace = true
+emu-aeon-decode.workspace = true
+emu-aeon-exec.workspace = true
+emu-devices.workspace = true
+emu-machine.workspace = true
+emu-source.workspace = true # `emu source`, `emu run --source`
+emu-keys = { path = "../emu-keys" } # `emu keys`
+emu-osd = { path = "../emu-osd" } # `emu osd`, `emu keys --osd-*`
+emu-osd-discover = { path = "../emu-osd-discover" } # `emu osd discover`
+emu-session = { path = "../emu-session" } # `emu serve`
+emu-window = { path = "../emu-window" } # `emu osd window` (headless; no window backend)
+mstar-image.workspace = true
+emu-i8051.workspace = true
+emu-testkit.workspace = true
+emu-discover = { path = "../emu-discover" } # `emu discover`
+emu-smt = { path = "../emu-smt" } # SMT-LIB fragments of the executor ALU (emu smt alu)
+# clap and anyhow are for this crate; anyhow is allowed here only; serde_json writes the StateFields records
+# (emu-testkit already depends on it). The workspace table has no lines for these three, so they carry versions here.
+clap.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[[bench]]
+name = "bench"
+harness = false
+
+[dev-dependencies]
+emu-deflate = { path = "../emu-deflate" } # the optimal DEFLATE encoder (example deflate_opt)

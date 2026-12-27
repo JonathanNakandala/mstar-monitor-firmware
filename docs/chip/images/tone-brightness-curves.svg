@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>The 16-point brightness curves of the Dell UP2718Q file</title>
+<rect width="720" height="430" fill="#ffffff"/>
+<text x="16.0" y="36.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">16-point brightness curves in the file (Dell UP2718Q)</text>
+<line x1="78.0" y1="50.0" x2="78.0" y2="370.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="78.0" y="388.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">0</text>
+<line x1="231.1" y1="50.0" x2="231.1" y2="370.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="231.1" y="388.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">64</text>
+<line x1="384.2" y1="50.0" x2="384.2" y2="370.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="384.2" y="388.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">128</text>
+<line x1="537.3" y1="50.0" x2="537.3" y2="370.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="537.3" y="388.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">192</text>
+<line x1="688.0" y1="50.0" x2="688.0" y2="370.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="688.0" y="388.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">255</text>
+<line x1="78.0" y1="370.0" x2="688.0" y2="370.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="70.0" y="375.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">0</text>
+<line x1="78.0" y1="289.7" x2="688.0" y2="289.7" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="70.0" y="294.7" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">64</text>
+<line x1="78.0" y1="209.4" x2="688.0" y2="209.4" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="70.0" y="214.4" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">128</text>
+<line x1="78.0" y1="129.1" x2="688.0" y2="129.1" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="70.0" y="134.1" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">192</text>
+<line x1="78.0" y1="50.0" x2="688.0" y2="50.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="70.0" y="55.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">255</text>
+<line x1="78.0" y1="370.0" x2="688.0" y2="370.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<line x1="78.0" y1="50.0" x2="78.0" y2="370.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="383.0" y="408.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="normal">brightness in, 0 to 255 (point positions inferred)</text>
+<text x="22.0" y="210.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="normal" transform="rotate(-90 22.0 210.0)">brightness out</text>
+<polyline points="97.1,360.0 135.4,339.9 173.7,319.8 212.0,299.7 250.2,279.6 288.5,259.6 326.8,239.5 365.1,219.4 403.3,199.3 441.6,179.3 479.9,159.2 518.2,139.1 556.4,119.0 594.7,98.9 633.0,78.9 671.3,58.8" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="97.1,361.2 135.4,341.1 173.7,321.1 212.0,304.7 250.2,289.7 288.5,265.8 326.8,240.7 365.1,218.2 403.3,190.5 441.6,165.5 479.9,96.4 518.2,85.1 556.4,77.6 594.7,53.8 633.0,50.0 671.3,50.0" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="97.1" cy="361.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="135.4" cy="341.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="173.7" cy="321.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="212.0" cy="304.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="250.2" cy="289.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="288.5" cy="265.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="326.8" cy="240.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="365.1" cy="218.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="403.3" cy="190.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="441.6" cy="165.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="479.9" cy="96.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="518.2" cy="85.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="556.4" cy="77.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="594.7" cy="53.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="633.0" cy="50.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="671.3" cy="50.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="86.0" y="56.0" width="205.6" height="19.0" fill="#ffffff"/>
+<line x1="90.0" y1="66.0" x2="116.0" y2="66.0" stroke="#5c5c5c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="124.0" y="70.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">default: a straight line</text>
+<rect x="86.0" y="75.0" width="350.5" height="19.0" fill="#ffffff"/>
+<circle cx="102.0" cy="85.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="124.0" y="89.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">lift: read as the HDR Normal curve (inferred)</text>
+</svg>

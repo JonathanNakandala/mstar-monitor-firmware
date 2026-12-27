@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>Which picture tables the firmware files share</title>
+<rect width="760" height="640" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">Which picture tables are the same</text>
+<text x="262.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 262.0 166)">Dell UP2718Q</text>
+<text x="304.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 304.0 166)">Dell UP3218K</text>
+<text x="346.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 346.0 166)">Dell U2718Q</text>
+<text x="388.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 388.0 166)">Dell S718QL</text>
+<text x="430.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 430.0 166)">LG 28MQ780</text>
+<text x="472.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 472.0 166)">LG 27GP950</text>
+<text x="514.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 514.0 166)">Samsung G5</text>
+<text x="556.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 556.0 166)">HP U28</text>
+<text x="598.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 598.0 166)">KTC M27P20P</text>
+<text x="640.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 640.0 166)">Cooler Master GP27U</text>
+<text x="682.0" y="166" font-size="13" fill="#191919" transform="rotate(-55 682.0 166)">Dough ES07D03</text>
+<text x="226.0" y="195.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Video decoding, in the chip's form</text>
+<rect x="237.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="299.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="321.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="341.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="363.0" y="177.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="195.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="177.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="195.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="223.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Video decoding, second set</text>
+<rect x="237.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="205.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="223.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="205.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="223.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="205.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="223.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="205.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="223.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="251.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Gamma 2.2 and sRGB</text>
+<rect x="237.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="299.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="321.0" y="233.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="251.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="233.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="251.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="233.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="251.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="279.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Corners of sRGB and BT.2020</text>
+<rect x="237.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="261.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="279.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="341.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="363.0" y="261.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="279.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="261.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="279.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="307.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">HDR: PQ curve</text>
+<rect x="237.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="289.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="307.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="289.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="307.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="289.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="307.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="289.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="307.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="335.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">HDR: static tone curves</text>
+<rect x="237.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="317.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="335.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="317.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="335.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="317.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="335.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="317.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="335.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="363.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Overdrive</text>
+<rect x="237.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="299.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="321.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="341.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="363.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="383.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="405.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="345.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="509.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">B</text>
+<rect x="531.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="345.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="363.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="391.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Final table of Dell's HDR Vivid</text>
+<rect x="237.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="299.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="321.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="341.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="363.0" y="373.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="391.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="551.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="573.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="593.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="615.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="635.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="657.0" y="373.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="677.0" y="391.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<text x="226.0" y="419.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Backlight curve, Vivid</text>
+<rect x="237.0" y="401.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="257.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="401.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="419.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="401.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="419.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="401.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="419.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="401.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="401.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="401.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="509.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">B</text>
+<rect x="531.0" y="401.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="551.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">B</text>
+<rect x="573.0" y="401.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="593.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">C</text>
+<rect x="615.0" y="401.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="635.0" y="419.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">C</text>
+<rect x="657.0" y="401.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="677.0" y="419.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<text x="226.0" y="447.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Backlight curve, Normal</text>
+<rect x="237.0" y="429.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="257.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">C</text>
+<rect x="279.0" y="429.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="447.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="429.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="447.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="429.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="447.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="429.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="429.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="429.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="509.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">D</text>
+<rect x="531.0" y="429.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="551.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">E</text>
+<rect x="573.0" y="429.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="593.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">B</text>
+<rect x="615.0" y="429.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="635.0" y="447.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">B</text>
+<rect x="657.0" y="429.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="677.0" y="447.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<text x="226.0" y="475.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Panel's corner points</text>
+<rect x="237.0" y="457.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="257.0" y="475.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">B</text>
+<rect x="279.0" y="457.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="475.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="457.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="341.0" y="475.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">C</text>
+<rect x="363.0" y="457.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="383.0" y="475.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">D</text>
+<rect x="405.0" y="457.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="425.0" y="475.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="447.0" y="457.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="467.0" y="475.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="489.0" y="457.0" width="40.0" height="26.0" fill="#cfe2fb"/>
+<text x="509.0" y="475.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="531.0" y="457.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="551.0" y="475.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="573.0" y="457.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="593.0" y="475.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="615.0" y="457.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="635.0" y="475.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="657.0" y="457.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="677.0" y="475.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<text x="226.0" y="503.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Brightness curve, lift</text>
+<rect x="237.0" y="485.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="257.0" y="503.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="425.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="447.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="467.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="489.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="509.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="531.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="551.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="573.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="593.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="615.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="635.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="657.0" y="485.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="677.0" y="503.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<text x="226.0" y="531.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Preset matrices, Game and Movie</text>
+<rect x="237.0" y="513.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="257.0" y="531.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="425.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="447.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="467.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="489.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="509.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="531.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="551.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="573.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="593.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="615.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="635.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="657.0" y="513.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="677.0" y="531.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<text x="226.0" y="559.0" font-size="13" text-anchor="end" fill="#191919" font-weight="normal">Six-colour settings of presets</text>
+<rect x="237.0" y="541.0" width="40.0" height="26.0" fill="#fbc9ae"/>
+<text x="257.0" y="559.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">A</text>
+<rect x="279.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="299.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="321.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="341.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="363.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="383.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="405.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="425.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="447.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="467.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="489.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="509.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="531.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="551.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="573.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="593.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="615.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="635.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="657.0" y="541.0" width="40.0" height="26.0" fill="#f4f4f4"/>
+<text x="677.0" y="559.0" font-size="13" text-anchor="middle" fill="#c2c2c2" font-weight="normal">-</text>
+<rect x="16.0" y="582.0" width="16.0" height="16.0" fill="#cfe2fb"/>
+<text x="40.0" y="595.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">the most common version</text>
+<rect x="227.8" y="582.0" width="16.0" height="16.0" fill="#fbc9ae"/>
+<text x="251.8" y="595.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">another version, or one monitor only</text>
+<rect x="525.4" y="582.0" width="16.0" height="16.0" fill="#f4f4f4"/>
+<text x="549.4" y="595.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">not found by the tool</text>
+<text x="16.0" y="624.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Same letter in one row: same bytes. Letters of different rows have nothing to do with each other.</text>
+</svg>

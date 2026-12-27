@@ -1,0 +1,65 @@
+{
+  "schema": "aeon.link_input/1",
+  "board": "bare-aeon",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "profile": "emulator-rs/data/boards/bare-aeon.json",
+  "profile_sha256": "c170121a50df087329c8b4c139552a17072001301ea1a4ec035cff2cacd48199",
+  "inherited": {
+    "abi": "dell-up2718q",
+    "compiler_evidence": "dell-up2718q"
+  },
+  "template": "flat-blob-fixed-address/1",
+  "load": {
+    "region": "image",
+    "address": "0x534000",
+    "max_size": "0x2c0000"
+  },
+  "regions": [
+    {
+      "id": "ram",
+      "kind": "ram",
+      "base": "0x0",
+      "size": "0x10000000",
+      "tag": "I"
+    },
+    {
+      "id": "image",
+      "kind": "slot",
+      "base": "0x534000",
+      "size": "0x2c0000",
+      "tag": "I"
+    },
+    {
+      "id": "stack",
+      "kind": "stack",
+      "base": "0x7f4000",
+      "size": "0xc000",
+      "tag": "I"
+    },
+    {
+      "id": "mmio",
+      "kind": "mmio",
+      "base": "0xa0000000",
+      "size": "0x1000000",
+      "tag": "C"
+    },
+    {
+      "id": "harness-ports",
+      "kind": "mmio",
+      "base": "0xa0ff0000",
+      "size": "0x8",
+      "tag": "I"
+    }
+  ],
+  "stock_symbol_include": null,
+  "symbol_prefix": "_",
+  "entry_symbol": null,
+  "relocation_whitelist": null,
+  "abi": "aeon-r2-stock",
+  "unknown": [
+    "link.entry_symbol",
+    "link.relocation_whitelist",
+    "link.stock_symbol_include"
+  ]
+}

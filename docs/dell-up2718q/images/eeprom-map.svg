@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1395" width="900" height="1395" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Settings memory (EEPROM) of the Dell UP2718Q: what is where</title>
+<desc>0x00000 to 0x00A17: Protected and identity areas: not examined; 0x00A18 to 0x00BFF: No use seen; 0x00C00 to 0x00C00: First-start mark; 0x00C01 to 0x00C04: Time on; 0x00C05 to 0x00C3A: Factory levels: white balance, brightness, maximum backlight; 0x00C3B to 0x00CEA: Settings (about a third has no known meaning); 0x00CEB to 0x00D99: Service data: identity, manufacture date, factory steps; 0x00D9A to 0x00DB1: No use seen; 0x00DB2 to 0x015B1: Eight EDIDs: what a DisplayPort source is told; 0x015B2 to 0x017EA: No use seen; 0x017EB to 0x01AEA: Copy of a built-in EDID and leftovers, never read; 0x01AEB to 0x01CEA: No use seen; 0x01CEB to 0x01F1A: Picture settings per input and window; 0x01F1B to 0x01F2A: Contrast per input; 0x01F2B to 0x01F5A: No use seen; 0x01F5B to 0x08706: Factory uniformity data (inner layout unknown); 0x08707 to 0x09690: Factory colour: output curves and colour matrices; 0x09691 to 0x09791: Probably a copy of an output curve (inferred); 0x09792 to 0x1357D: CAL1: made with Dell's calibration program; 0x1357E to 0x1D369: CAL2: made with Dell's calibration program; 0x1D36A to 0x1D377: When CAL1 and CAL2 were made; 0x1D378 to 0x1FEFF: No use seen; 0x1FF00 to 0x1FF05: Failed-start count (only with this project's loader); 0x1FF06 to 0x1FF0F: Not looked into; 0x1FF10 to 0x1FF17: Menu copy set aside (only with this project's manager); 0x1FF18 to 0x1FFFF: Not looked into</desc>
+<defs><pattern id="protected" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#8a8a8a"/><rect width="2.5" height="6" fill="#e2e2e2"/></pattern><pattern id="unlisted" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ffffff"/><circle cx="3" cy="3" r="1.3" fill="#4d4d4d"/></pattern></defs>
+<rect width="900" height="1395" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Settings memory (EEPROM) of the Dell UP2718Q: what is where</text>
+<text x="20.0" y="50.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">For this model with firmware M2T102 only.</text>
+<rect x="20.00" y="70.00" width="14.00" height="14.00" fill="#2a78d6" stroke="#767676"/>
+<text x="42.0" y="82.0" font-size="14" fill="#191919" text-anchor="start">your settings</text>
+<text x="880.0" y="82.0" font-size="14" fill="#191919" text-anchor="end">752 B, 0.6 %</text>
+<rect x="20.00" y="91.00" width="14.00" height="14.00" fill="#eda100" stroke="#767676"/>
+<text x="42.0" y="103.0" font-size="14" fill="#191919" text-anchor="start">colour and calibration data</text>
+<text x="880.0" y="103.0" font-size="14" fill="#191919" text-anchor="end">111,645 B, 85.2 %</text>
+<rect x="20.00" y="112.00" width="14.00" height="14.00" fill="#e87ba4" stroke="#767676"/>
+<text x="42.0" y="124.0" font-size="14" fill="#191919" text-anchor="start">service and factory data</text>
+<text x="880.0" y="124.0" font-size="14" fill="#191919" text-anchor="end">2,277 B, 1.7 %</text>
+<rect x="20.00" y="133.00" width="14.00" height="14.00" fill="#008300" stroke="#767676"/>
+<text x="42.0" y="145.0" font-size="14" fill="#191919" text-anchor="start">other known use</text>
+<text x="880.0" y="145.0" font-size="14" fill="#191919" text-anchor="end">787 B, 0.6 %</text>
+<rect x="20.00" y="154.00" width="14.00" height="14.00" fill="url(#protected)" stroke="#767676"/>
+<text x="42.0" y="166.0" font-size="14" fill="#191919" text-anchor="start">protected (and identity areas): not examined</text>
+<text x="880.0" y="166.0" font-size="14" fill="#191919" text-anchor="end">2,584 B, 2.0 %</text>
+<rect x="20.00" y="175.00" width="14.00" height="14.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="42.0" y="187.0" font-size="14" fill="#191919" text-anchor="start">no use seen (not a promise that it is free)</text>
+<text x="880.0" y="187.0" font-size="14" fill="#191919" text-anchor="end">12,785 B, 9.8 %</text>
+<rect x="20.00" y="196.00" width="14.00" height="14.00" fill="url(#unlisted)" stroke="#767676"/>
+<text x="42.0" y="208.0" font-size="14" fill="#191919" text-anchor="start">not looked into</text>
+<text x="880.0" y="208.0" font-size="14" fill="#191919" text-anchor="end">242 B, 0.2 %</text>
+<text x="20.0" y="235.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">A use is described for 115,461 B, 88.1 %. No use seen: 12,785 B, 9.8 %. Not examined or not looked into: 2,826 B, 2.2 %.</text>
+<text x="20.0" y="269.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">The whole memory to scale, 128 KB</text>
+<rect x="20.00" y="279.00" width="16.95" height="34.00" fill="url(#protected)" stroke="#767676"/>
+<rect x="36.95" y="279.00" width="3.20" height="34.00" fill="#e4e4e4"/>
+<rect x="40.16" y="279.00" width="0.01" height="34.00" fill="#008300"/>
+<rect x="40.16" y="279.00" width="0.03" height="34.00" fill="#008300"/>
+<rect x="40.19" y="279.00" width="0.35" height="34.00" fill="#e87ba4"/>
+<rect x="40.54" y="279.00" width="1.15" height="34.00" fill="#2a78d6"/>
+<rect x="41.70" y="279.00" width="1.15" height="34.00" fill="#e87ba4"/>
+<rect x="42.85" y="279.00" width="0.16" height="34.00" fill="#e4e4e4"/>
+<rect x="43.00" y="279.00" width="13.44" height="34.00" fill="#e87ba4" stroke="#767676"/>
+<rect x="56.44" y="279.00" width="3.73" height="34.00" fill="#e4e4e4"/>
+<rect x="60.17" y="279.00" width="5.04" height="34.00" fill="#008300"/>
+<rect x="65.21" y="279.00" width="3.36" height="34.00" fill="#e4e4e4"/>
+<rect x="68.57" y="279.00" width="3.67" height="34.00" fill="#2a78d6"/>
+<rect x="72.25" y="279.00" width="0.10" height="34.00" fill="#2a78d6"/>
+<rect x="72.35" y="279.00" width="0.31" height="34.00" fill="#e4e4e4"/>
+<rect x="72.67" y="279.00" width="174.14" height="34.00" fill="#eda100" stroke="#767676"/>
+<rect x="246.80" y="279.00" width="26.10" height="34.00" fill="#eda100" stroke="#767676"/>
+<rect x="272.90" y="279.00" width="1.69" height="34.00" fill="#eda100"/>
+<rect x="274.59" y="279.00" width="265.26" height="34.00" fill="#eda100" stroke="#767676"/>
+<rect x="539.85" y="279.00" width="265.26" height="34.00" fill="#eda100" stroke="#767676"/>
+<rect x="805.11" y="279.00" width="0.09" height="34.00" fill="#eda100"/>
+<rect x="805.20" y="279.00" width="73.12" height="34.00" fill="#e4e4e4" stroke="#767676"/>
+<rect x="878.32" y="279.00" width="0.04" height="34.00" fill="#008300"/>
+<rect x="878.36" y="279.00" width="0.07" height="34.00" fill="url(#unlisted)"/>
+<rect x="878.43" y="279.00" width="0.05" height="34.00" fill="#008300"/>
+<rect x="878.48" y="279.00" width="1.52" height="34.00" fill="url(#unlisted)"/>
+<rect x="20.00" y="279.00" width="860.00" height="34.00" fill="none" stroke="#767676"/>
+<text x="159.7" y="301.0" font-size="13" fill="#191919" text-anchor="middle">factory uniformity</text>
+<text x="407.2" y="301.0" font-size="13" fill="#191919" text-anchor="middle">CAL1</text>
+<text x="672.5" y="301.0" font-size="13" fill="#191919" text-anchor="middle">CAL2</text>
+<path d="M159.7 313.0L159.7 323.0" stroke="#767676" fill="none"/>
+<text x="159.7" y="335.0" font-size="12" fill="#191919" text-anchor="middle">16</text>
+<path d="M259.9 313.0L259.9 323.0" stroke="#767676" fill="none"/>
+<text x="259.9" y="335.0" font-size="12" fill="#191919" text-anchor="middle">17</text>
+<path d="M273.7 313.0L279.9 323.0" stroke="#767676" fill="none"/>
+<text x="279.9" y="335.0" font-size="12" fill="#191919" text-anchor="middle">18</text>
+<path d="M407.2 313.0L407.2 323.0" stroke="#767676" fill="none"/>
+<text x="407.2" y="335.0" font-size="12" fill="#191919" text-anchor="middle">19</text>
+<path d="M672.5 313.0L672.5 323.0" stroke="#767676" fill="none"/>
+<text x="672.5" y="335.0" font-size="12" fill="#191919" text-anchor="middle">20</text>
+<path d="M805.2 313.0L805.2 323.0" stroke="#767676" fill="none"/>
+<text x="805.2" y="335.0" font-size="12" fill="#191919" text-anchor="middle">21</text>
+<path d="M841.8 313.0L841.8 323.0" stroke="#767676" fill="none"/>
+<text x="841.8" y="335.0" font-size="12" fill="#191919" text-anchor="middle">22</text>
+<path d="M20.0 343.0v6H72.7v-6" stroke="#191919" fill="none"/>
+<text x="20.0" y="364.0" font-size="12" fill="#191919" text-anchor="start">A: the first 8,027 bytes</text>
+<path d="M878.3 343.0v6H880.0v-6" stroke="#191919" fill="none"/>
+<text x="880.0" y="364.0" font-size="12" fill="#191919" text-anchor="end">C: the last 256 bytes</text>
+<text x="20.0" y="399.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">A: enlarged, to scale</text>
+<rect x="20.00" y="409.00" width="276.85" height="30.00" fill="url(#protected)" stroke="#767676"/>
+<rect x="296.85" y="409.00" width="52.28" height="30.00" fill="#e4e4e4" stroke="#767676"/>
+<rect x="349.13" y="409.00" width="0.11" height="30.00" fill="#008300"/>
+<rect x="349.24" y="409.00" width="0.43" height="30.00" fill="#008300"/>
+<rect x="349.66" y="409.00" width="5.79" height="30.00" fill="#e87ba4"/>
+<rect x="355.45" y="409.00" width="18.86" height="30.00" fill="#2a78d6" stroke="#767676"/>
+<rect x="374.31" y="409.00" width="18.75" height="30.00" fill="#e87ba4" stroke="#767676"/>
+<rect x="393.06" y="409.00" width="2.57" height="30.00" fill="#e4e4e4"/>
+<rect x="395.63" y="409.00" width="219.42" height="30.00" fill="#e87ba4" stroke="#767676"/>
+<rect x="615.05" y="409.00" width="60.96" height="30.00" fill="#e4e4e4" stroke="#767676"/>
+<rect x="676.01" y="409.00" width="82.28" height="30.00" fill="#008300" stroke="#767676"/>
+<rect x="758.29" y="409.00" width="54.85" height="30.00" fill="#e4e4e4" stroke="#767676"/>
+<rect x="813.15" y="409.00" width="60.00" height="30.00" fill="#2a78d6" stroke="#767676"/>
+<rect x="873.14" y="409.00" width="1.71" height="30.00" fill="#2a78d6"/>
+<rect x="874.86" y="409.00" width="5.14" height="30.00" fill="#e4e4e4"/>
+<rect x="20.00" y="409.00" width="860.00" height="30.00" fill="none" stroke="#767676"/>
+<path d="M158.4 439.0L158.4 449.0" stroke="#767676" fill="none"/>
+<text x="158.4" y="461.0" font-size="12" fill="#191919" text-anchor="middle">1</text>
+<path d="M323.0 439.0L323.0 449.0" stroke="#767676" fill="none"/>
+<text x="323.0" y="461.0" font-size="12" fill="#191919" text-anchor="middle">2</text>
+<path d="M505.3 439.0L505.3 449.0" stroke="#767676" fill="none"/>
+<text x="505.3" y="461.0" font-size="12" fill="#191919" text-anchor="middle">9</text>
+<path d="M645.5 439.0L645.5 449.0" stroke="#767676" fill="none"/>
+<text x="645.5" y="461.0" font-size="12" fill="#191919" text-anchor="middle">10</text>
+<path d="M717.1 439.0L717.1 449.0" stroke="#767676" fill="none"/>
+<text x="717.1" y="461.0" font-size="12" fill="#191919" text-anchor="middle">11</text>
+<path d="M785.7 439.0L785.7 449.0" stroke="#767676" fill="none"/>
+<text x="785.7" y="461.0" font-size="12" fill="#191919" text-anchor="middle">12</text>
+<path d="M843.1 439.0L832.0 449.0" stroke="#767676" fill="none"/>
+<text x="832.0" y="461.0" font-size="12" fill="#191919" text-anchor="middle">13</text>
+<path d="M874.0 439.0L852.0 449.0" stroke="#767676" fill="none"/>
+<text x="852.0" y="461.0" font-size="12" fill="#191919" text-anchor="middle">14</text>
+<path d="M877.4 439.0L872.0 449.0" stroke="#767676" fill="none"/>
+<text x="872.0" y="461.0" font-size="12" fill="#191919" text-anchor="middle">15</text>
+<text x="20.0" y="477.0" font-size="12" fill="#4d4d4d" text-anchor="start">0x00000</text>
+<text x="880.0" y="477.0" font-size="12" fill="#4d4d4d" text-anchor="end">0x01F5A</text>
+<path d="M349.1 469.0v6H395.6v-6" stroke="#191919" fill="none"/>
+<text x="349.1" y="490.0" font-size="12" fill="#191919" text-anchor="start">B</text>
+<text x="20.0" y="525.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">B: a part of A, enlarged again</text>
+<rect x="20.00" y="535.00" width="1.98" height="30.00" fill="#008300"/>
+<rect x="21.98" y="535.00" width="7.93" height="30.00" fill="#008300" stroke="#767676"/>
+<rect x="29.91" y="535.00" width="107.00" height="30.00" fill="#e87ba4" stroke="#767676"/>
+<rect x="136.91" y="535.00" width="348.76" height="30.00" fill="#2a78d6" stroke="#767676"/>
+<rect x="485.67" y="535.00" width="346.77" height="30.00" fill="#e87ba4" stroke="#767676"/>
+<rect x="832.44" y="535.00" width="47.56" height="30.00" fill="#e4e4e4" stroke="#767676"/>
+<rect x="20.00" y="535.00" width="860.00" height="30.00" fill="none" stroke="#767676"/>
+<path d="M21.0 565.0L21.0 575.0" stroke="#767676" fill="none"/>
+<text x="21.0" y="587.0" font-size="12" fill="#191919" text-anchor="middle">3</text>
+<path d="M25.9 565.0L41.0 575.0" stroke="#767676" fill="none"/>
+<text x="41.0" y="587.0" font-size="12" fill="#191919" text-anchor="middle">4</text>
+<path d="M83.4 565.0L83.4 575.0" stroke="#767676" fill="none"/>
+<text x="83.4" y="587.0" font-size="12" fill="#191919" text-anchor="middle">5</text>
+<path d="M311.3 565.0L311.3 575.0" stroke="#767676" fill="none"/>
+<text x="311.3" y="587.0" font-size="12" fill="#191919" text-anchor="middle">6</text>
+<path d="M659.1 565.0L659.1 575.0" stroke="#767676" fill="none"/>
+<text x="659.1" y="587.0" font-size="12" fill="#191919" text-anchor="middle">7</text>
+<path d="M856.2 565.0L856.2 575.0" stroke="#767676" fill="none"/>
+<text x="856.2" y="587.0" font-size="12" fill="#191919" text-anchor="middle">8</text>
+<text x="20.0" y="603.0" font-size="12" fill="#4d4d4d" text-anchor="start">0x00C00</text>
+<text x="880.0" y="603.0" font-size="12" fill="#4d4d4d" text-anchor="end">0x00DB1</text>
+<text x="20.0" y="639.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">C: the end, enlarged</text>
+<rect x="20.00" y="649.00" width="20.16" height="30.00" fill="#008300" stroke="#767676"/>
+<rect x="40.16" y="649.00" width="33.59" height="30.00" fill="url(#unlisted)" stroke="#767676"/>
+<rect x="73.75" y="649.00" width="26.88" height="30.00" fill="#008300" stroke="#767676"/>
+<rect x="100.62" y="649.00" width="779.38" height="30.00" fill="url(#unlisted)" stroke="#767676"/>
+<rect x="20.00" y="649.00" width="860.00" height="30.00" fill="none" stroke="#767676"/>
+<path d="M30.1 679.0L30.1 689.0" stroke="#767676" fill="none"/>
+<text x="30.1" y="701.0" font-size="12" fill="#191919" text-anchor="middle">23</text>
+<path d="M57.0 679.0L57.0 689.0" stroke="#767676" fill="none"/>
+<text x="57.0" y="701.0" font-size="12" fill="#191919" text-anchor="middle">24</text>
+<path d="M87.2 679.0L87.2 689.0" stroke="#767676" fill="none"/>
+<text x="87.2" y="701.0" font-size="12" fill="#191919" text-anchor="middle">25</text>
+<path d="M490.3 679.0L490.3 689.0" stroke="#767676" fill="none"/>
+<text x="490.3" y="701.0" font-size="12" fill="#191919" text-anchor="middle">26</text>
+<text x="20.0" y="717.0" font-size="12" fill="#4d4d4d" text-anchor="start">0x1FF00</text>
+<text x="880.0" y="717.0" font-size="12" fill="#4d4d4d" text-anchor="end">0x1FFFF</text>
+<text x="20.0" y="753.0" font-size="12" fill="#4d4d4d" text-anchor="start">no.</text>
+<text x="58.0" y="753.0" font-size="12" fill="#4d4d4d" text-anchor="start">address</text>
+<text x="268.0" y="753.0" font-size="12" fill="#4d4d4d" text-anchor="end">bytes</text>
+<text x="306.0" y="753.0" font-size="12" fill="#4d4d4d" text-anchor="start">what</text>
+<text x="20.0" y="775.0" font-size="13" fill="#191919" text-anchor="start">1</text>
+<text x="58.0" y="775.0" font-size="13" fill="#191919" text-anchor="start">0x00000 to 0x00A17</text>
+<text x="268.0" y="775.0" font-size="13" fill="#191919" text-anchor="end">2,584</text>
+<rect x="284.00" y="764.00" width="13.00" height="13.00" fill="url(#protected)" stroke="#767676"/>
+<text x="306.0" y="775.0" font-size="13" fill="#191919" text-anchor="start">Protected and identity areas: not examined</text>
+<text x="20.0" y="797.0" font-size="13" fill="#191919" text-anchor="start">2</text>
+<text x="58.0" y="797.0" font-size="13" fill="#191919" text-anchor="start">0x00A18 to 0x00BFF</text>
+<text x="268.0" y="797.0" font-size="13" fill="#191919" text-anchor="end">488</text>
+<rect x="284.00" y="786.00" width="13.00" height="13.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="306.0" y="797.0" font-size="13" fill="#191919" text-anchor="start">No use seen</text>
+<text x="20.0" y="819.0" font-size="13" fill="#191919" text-anchor="start">3</text>
+<text x="58.0" y="819.0" font-size="13" fill="#191919" text-anchor="start">0x00C00</text>
+<text x="268.0" y="819.0" font-size="13" fill="#191919" text-anchor="end">1</text>
+<rect x="284.00" y="808.00" width="13.00" height="13.00" fill="#008300" stroke="#767676"/>
+<text x="306.0" y="819.0" font-size="13" fill="#191919" text-anchor="start">First-start mark</text>
+<text x="20.0" y="841.0" font-size="13" fill="#191919" text-anchor="start">4</text>
+<text x="58.0" y="841.0" font-size="13" fill="#191919" text-anchor="start">0x00C01 to 0x00C04</text>
+<text x="268.0" y="841.0" font-size="13" fill="#191919" text-anchor="end">4</text>
+<rect x="284.00" y="830.00" width="13.00" height="13.00" fill="#008300" stroke="#767676"/>
+<text x="306.0" y="841.0" font-size="13" fill="#191919" text-anchor="start">Time on</text>
+<text x="20.0" y="863.0" font-size="13" fill="#191919" text-anchor="start">5</text>
+<text x="58.0" y="863.0" font-size="13" fill="#191919" text-anchor="start">0x00C05 to 0x00C3A</text>
+<text x="268.0" y="863.0" font-size="13" fill="#191919" text-anchor="end">54</text>
+<rect x="284.00" y="852.00" width="13.00" height="13.00" fill="#e87ba4" stroke="#767676"/>
+<text x="306.0" y="863.0" font-size="13" fill="#191919" text-anchor="start">Factory levels: white balance, brightness, maximum backlight</text>
+<text x="20.0" y="885.0" font-size="13" fill="#191919" text-anchor="start">6</text>
+<text x="58.0" y="885.0" font-size="13" fill="#191919" text-anchor="start">0x00C3B to 0x00CEA</text>
+<text x="268.0" y="885.0" font-size="13" fill="#191919" text-anchor="end">176</text>
+<rect x="284.00" y="874.00" width="13.00" height="13.00" fill="#2a78d6" stroke="#767676"/>
+<text x="306.0" y="885.0" font-size="13" fill="#191919" text-anchor="start">Settings (about a third has no known meaning)</text>
+<text x="20.0" y="907.0" font-size="13" fill="#191919" text-anchor="start">7</text>
+<text x="58.0" y="907.0" font-size="13" fill="#191919" text-anchor="start">0x00CEB to 0x00D99</text>
+<text x="268.0" y="907.0" font-size="13" fill="#191919" text-anchor="end">175</text>
+<rect x="284.00" y="896.00" width="13.00" height="13.00" fill="#e87ba4" stroke="#767676"/>
+<text x="306.0" y="907.0" font-size="13" fill="#191919" text-anchor="start">Service data: identity, manufacture date, factory steps</text>
+<text x="20.0" y="929.0" font-size="13" fill="#191919" text-anchor="start">8</text>
+<text x="58.0" y="929.0" font-size="13" fill="#191919" text-anchor="start">0x00D9A to 0x00DB1</text>
+<text x="268.0" y="929.0" font-size="13" fill="#191919" text-anchor="end">24</text>
+<rect x="284.00" y="918.00" width="13.00" height="13.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="306.0" y="929.0" font-size="13" fill="#191919" text-anchor="start">No use seen</text>
+<text x="20.0" y="951.0" font-size="13" fill="#191919" text-anchor="start">9</text>
+<text x="58.0" y="951.0" font-size="13" fill="#191919" text-anchor="start">0x00DB2 to 0x015B1</text>
+<text x="268.0" y="951.0" font-size="13" fill="#191919" text-anchor="end">2,048</text>
+<rect x="284.00" y="940.00" width="13.00" height="13.00" fill="#e87ba4" stroke="#767676"/>
+<text x="306.0" y="951.0" font-size="13" fill="#191919" text-anchor="start">Eight EDIDs: what a DisplayPort source is told</text>
+<text x="20.0" y="973.0" font-size="13" fill="#191919" text-anchor="start">10</text>
+<text x="58.0" y="973.0" font-size="13" fill="#191919" text-anchor="start">0x015B2 to 0x017EA</text>
+<text x="268.0" y="973.0" font-size="13" fill="#191919" text-anchor="end">569</text>
+<rect x="284.00" y="962.00" width="13.00" height="13.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="306.0" y="973.0" font-size="13" fill="#191919" text-anchor="start">No use seen</text>
+<text x="20.0" y="995.0" font-size="13" fill="#191919" text-anchor="start">11</text>
+<text x="58.0" y="995.0" font-size="13" fill="#191919" text-anchor="start">0x017EB to 0x01AEA</text>
+<text x="268.0" y="995.0" font-size="13" fill="#191919" text-anchor="end">768</text>
+<rect x="284.00" y="984.00" width="13.00" height="13.00" fill="#008300" stroke="#767676"/>
+<text x="306.0" y="995.0" font-size="13" fill="#191919" text-anchor="start">Copy of a built-in EDID and leftovers, never read</text>
+<text x="20.0" y="1017.0" font-size="13" fill="#191919" text-anchor="start">12</text>
+<text x="58.0" y="1017.0" font-size="13" fill="#191919" text-anchor="start">0x01AEB to 0x01CEA</text>
+<text x="268.0" y="1017.0" font-size="13" fill="#191919" text-anchor="end">512</text>
+<rect x="284.00" y="1006.00" width="13.00" height="13.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="306.0" y="1017.0" font-size="13" fill="#191919" text-anchor="start">No use seen</text>
+<text x="20.0" y="1039.0" font-size="13" fill="#191919" text-anchor="start">13</text>
+<text x="58.0" y="1039.0" font-size="13" fill="#191919" text-anchor="start">0x01CEB to 0x01F1A</text>
+<text x="268.0" y="1039.0" font-size="13" fill="#191919" text-anchor="end">560</text>
+<rect x="284.00" y="1028.00" width="13.00" height="13.00" fill="#2a78d6" stroke="#767676"/>
+<text x="306.0" y="1039.0" font-size="13" fill="#191919" text-anchor="start">Picture settings per input and window</text>
+<text x="20.0" y="1061.0" font-size="13" fill="#191919" text-anchor="start">14</text>
+<text x="58.0" y="1061.0" font-size="13" fill="#191919" text-anchor="start">0x01F1B to 0x01F2A</text>
+<text x="268.0" y="1061.0" font-size="13" fill="#191919" text-anchor="end">16</text>
+<rect x="284.00" y="1050.00" width="13.00" height="13.00" fill="#2a78d6" stroke="#767676"/>
+<text x="306.0" y="1061.0" font-size="13" fill="#191919" text-anchor="start">Contrast per input</text>
+<text x="20.0" y="1083.0" font-size="13" fill="#191919" text-anchor="start">15</text>
+<text x="58.0" y="1083.0" font-size="13" fill="#191919" text-anchor="start">0x01F2B to 0x01F5A</text>
+<text x="268.0" y="1083.0" font-size="13" fill="#191919" text-anchor="end">48</text>
+<rect x="284.00" y="1072.00" width="13.00" height="13.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="306.0" y="1083.0" font-size="13" fill="#191919" text-anchor="start">No use seen</text>
+<text x="20.0" y="1105.0" font-size="13" fill="#191919" text-anchor="start">16</text>
+<text x="58.0" y="1105.0" font-size="13" fill="#191919" text-anchor="start">0x01F5B to 0x08706</text>
+<text x="268.0" y="1105.0" font-size="13" fill="#191919" text-anchor="end">26,540</text>
+<rect x="284.00" y="1094.00" width="13.00" height="13.00" fill="#eda100" stroke="#767676"/>
+<text x="306.0" y="1105.0" font-size="13" fill="#191919" text-anchor="start">Factory uniformity data (inner layout unknown)</text>
+<text x="20.0" y="1127.0" font-size="13" fill="#191919" text-anchor="start">17</text>
+<text x="58.0" y="1127.0" font-size="13" fill="#191919" text-anchor="start">0x08707 to 0x09690</text>
+<text x="268.0" y="1127.0" font-size="13" fill="#191919" text-anchor="end">3,978</text>
+<rect x="284.00" y="1116.00" width="13.00" height="13.00" fill="#eda100" stroke="#767676"/>
+<text x="306.0" y="1127.0" font-size="13" fill="#191919" text-anchor="start">Factory colour: output curves and colour matrices</text>
+<text x="20.0" y="1149.0" font-size="13" fill="#191919" text-anchor="start">18</text>
+<text x="58.0" y="1149.0" font-size="13" fill="#191919" text-anchor="start">0x09691 to 0x09791</text>
+<text x="268.0" y="1149.0" font-size="13" fill="#191919" text-anchor="end">257</text>
+<rect x="284.00" y="1138.00" width="13.00" height="13.00" fill="#eda100" stroke="#767676"/>
+<text x="306.0" y="1149.0" font-size="13" fill="#191919" text-anchor="start">Probably a copy of an output curve (inferred)</text>
+<text x="20.0" y="1171.0" font-size="13" fill="#191919" text-anchor="start">19</text>
+<text x="58.0" y="1171.0" font-size="13" fill="#191919" text-anchor="start">0x09792 to 0x1357D</text>
+<text x="268.0" y="1171.0" font-size="13" fill="#191919" text-anchor="end">40,428</text>
+<rect x="284.00" y="1160.00" width="13.00" height="13.00" fill="#eda100" stroke="#767676"/>
+<text x="306.0" y="1171.0" font-size="13" fill="#191919" text-anchor="start">CAL1: made with Dell's calibration program</text>
+<text x="20.0" y="1193.0" font-size="13" fill="#191919" text-anchor="start">20</text>
+<text x="58.0" y="1193.0" font-size="13" fill="#191919" text-anchor="start">0x1357E to 0x1D369</text>
+<text x="268.0" y="1193.0" font-size="13" fill="#191919" text-anchor="end">40,428</text>
+<rect x="284.00" y="1182.00" width="13.00" height="13.00" fill="#eda100" stroke="#767676"/>
+<text x="306.0" y="1193.0" font-size="13" fill="#191919" text-anchor="start">CAL2: made with Dell's calibration program</text>
+<text x="20.0" y="1215.0" font-size="13" fill="#191919" text-anchor="start">21</text>
+<text x="58.0" y="1215.0" font-size="13" fill="#191919" text-anchor="start">0x1D36A to 0x1D377</text>
+<text x="268.0" y="1215.0" font-size="13" fill="#191919" text-anchor="end">14</text>
+<rect x="284.00" y="1204.00" width="13.00" height="13.00" fill="#eda100" stroke="#767676"/>
+<text x="306.0" y="1215.0" font-size="13" fill="#191919" text-anchor="start">When CAL1 and CAL2 were made</text>
+<text x="20.0" y="1237.0" font-size="13" fill="#191919" text-anchor="start">22</text>
+<text x="58.0" y="1237.0" font-size="13" fill="#191919" text-anchor="start">0x1D378 to 0x1FEFF</text>
+<text x="268.0" y="1237.0" font-size="13" fill="#191919" text-anchor="end">11,144</text>
+<rect x="284.00" y="1226.00" width="13.00" height="13.00" fill="#e4e4e4" stroke="#767676"/>
+<text x="306.0" y="1237.0" font-size="13" fill="#191919" text-anchor="start">No use seen</text>
+<text x="20.0" y="1259.0" font-size="13" fill="#191919" text-anchor="start">23</text>
+<text x="58.0" y="1259.0" font-size="13" fill="#191919" text-anchor="start">0x1FF00 to 0x1FF05</text>
+<text x="268.0" y="1259.0" font-size="13" fill="#191919" text-anchor="end">6</text>
+<rect x="284.00" y="1248.00" width="13.00" height="13.00" fill="#008300" stroke="#767676"/>
+<text x="306.0" y="1259.0" font-size="13" fill="#191919" text-anchor="start">Failed-start count (only with this project's loader)</text>
+<text x="20.0" y="1281.0" font-size="13" fill="#191919" text-anchor="start">24</text>
+<text x="58.0" y="1281.0" font-size="13" fill="#191919" text-anchor="start">0x1FF06 to 0x1FF0F</text>
+<text x="268.0" y="1281.0" font-size="13" fill="#191919" text-anchor="end">10</text>
+<rect x="284.00" y="1270.00" width="13.00" height="13.00" fill="url(#unlisted)" stroke="#767676"/>
+<text x="306.0" y="1281.0" font-size="13" fill="#191919" text-anchor="start">Not looked into</text>
+<text x="20.0" y="1303.0" font-size="13" fill="#191919" text-anchor="start">25</text>
+<text x="58.0" y="1303.0" font-size="13" fill="#191919" text-anchor="start">0x1FF10 to 0x1FF17</text>
+<text x="268.0" y="1303.0" font-size="13" fill="#191919" text-anchor="end">8</text>
+<rect x="284.00" y="1292.00" width="13.00" height="13.00" fill="#008300" stroke="#767676"/>
+<text x="306.0" y="1303.0" font-size="13" fill="#191919" text-anchor="start">Menu copy set aside (only with this project's manager)</text>
+<text x="20.0" y="1325.0" font-size="13" fill="#191919" text-anchor="start">26</text>
+<text x="58.0" y="1325.0" font-size="13" fill="#191919" text-anchor="start">0x1FF18 to 0x1FFFF</text>
+<text x="268.0" y="1325.0" font-size="13" fill="#191919" text-anchor="end">232</text>
+<rect x="284.00" y="1314.00" width="13.00" height="13.00" fill="url(#unlisted)" stroke="#767676"/>
+<text x="306.0" y="1325.0" font-size="13" fill="#191919" text-anchor="start">Not looked into</text>
+<text x="20.0" y="1357.0" font-size="13" fill="#4d4d4d" text-anchor="start">Layout only, as read in the firmware (code, emulator, or inferred where marked). Nothing here is from the memory of a unit.</text>
+<text x="20.0" y="1376.0" font-size="13" fill="#4d4d4d" text-anchor="start">Do not write to it: the factory calibration of a unit exists nowhere else, and writing a backup back was never tried.</text>
+</svg>

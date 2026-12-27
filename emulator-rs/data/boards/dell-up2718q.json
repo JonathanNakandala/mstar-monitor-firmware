@@ -1,0 +1,503 @@
+{
+ "schema": "emu.board/1",
+ "id": "dell-up2718q",
+ "name": "Dell UP2718Q",
+ "family": "dell-up2718q",
+ "soc": "MST9U4",
+ "monitor": "dell-up2718q",
+ "notes": "The model the emulator was built on: every constant here was a hard-coded Rust constant before profiles existed (consts.rs, rules/fixed.rs, dma.rs). The reference emulator's behaviour is the reference.",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x10000",
+  "partition_table_offset": "0x32080",
+  "checks": [
+   {
+    "at": "0x10000",
+    "hex": "80000300"
+   },
+   {
+    "at": "0x32080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4170722031342032303137"
+   }
+  ],
+  "evidence": "descriptor word 0 is the prefix flash offset 0x30080; partition table starts with 'TEL' 09 'X3i' 00; boot string 'MST9U4 ' at 0xff00 (boot+0xff00); stage 1 build date 'Apr 14 2017' at 0xffc0 (the boot build date component): the Dell-layout boards of other vendors share the first three checks, this one tells them apart"
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 16777216,
+  "fill": "0xff",
+  "notes": "MX25L12835F 16 MiB, JEDEC c22018 (dell-up2718q family profile, chip.jedec)"
+ },
+ "registers": {
+  "status": "measured",
+  "table": "emulator-rs/data/boards/dell-up2718q/registers.json",
+  "extra": ["registers/dell-up2718q.input_select.registers.json", "registers/dell-up2718q.menu_walk.registers.json", "registers/dell-up2718q.pbp.registers.json", "registers/dell-up2718q.pbp_swap.registers.json", "registers/dell-up2718q.hdmi_lock.registers.json", "registers/dell-up2718q.assumed.registers.json", "registers/dell-up2718q.sweep.registers.json", "registers/dell-up2718q.factory.registers.json", "registers/dell-up2718q.gradient.registers.json", "registers/dell-up2718q.dp_rx0.registers.json", "registers/dell-up2718q.tile.registers.json"],
+  "provenance": "hand-maintained table of the reference emulator, 2880 entries, validated against the reference emulator record set (oracle_freeze key e6a53ab9737641729c18)"
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": "0x29dd5b",
+  "evidence": "and the Python Machine PHASES; the app entry is the first instruction of the application proper, not its startup"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x2df175",
+  "tick_word": "0x483770",
+  "sr_mask": "0x2",
+  "instructions_per_tick": 2000,
+  "return_address": "0xffffff0",
+  "budget": 100000,
+  "notes": "sr_mask is OpenRISC SR[TEE], assumed to mean the same here [I]; instructions_per_tick is virtual time, the real chip runs far more per millisecond"
+ },
+ "hooks": {
+  "status": "measured",
+  "delay_busy": "0x2b03a3",
+  "delay_ms": "0x2b056b",
+  "assert": "0x2df974",
+  "flash_read": "0x29e212",
+  "main_loop": "0x264bc1",
+  "standby": "0x211372",
+  "pm_read": "0x2112e6",
+  "pm_key_xdata": "0x5f80",
+  "module_load": "0x532520"
+ },
+ "stack": {
+  "status": "measured",
+  "interrupt_frame": "0x11c",
+  "regions": [
+   {"name": "stage1", "low": "0xb0001000", "high": "0xb0001fec", "exclusive": false,
+    "evidence": "top set at 0x15f; the lower end is not known, so depth is reported and nothing is checked"},
+   {"name": "prefix", "low": "0xb0000000", "high": "0xb0000ffc", "exclusive": false,
+    "evidence": "top set at 0x2000b9; the lower end is not known, so depth is reported and nothing is checked"},
+   {"name": "main", "low": "0x532500", "high": "0x552500", "exclusive": true, "arm_pc": "0x2df088",
+    "evidence": "the application entry 0x29dd5b allocates 0x20000 bytes and calls 0x2df088, whose first instruction moves the top into r1; r3 = 0x552500 there in the run"}
+  ],
+  "evidence": "interrupt_frame: every exception stub of the prefix (vector 5 at 0x200500) starts with bg.addi r1,r1,-0x11c on the interrupted stack and loads no other one"
+ },
+ "dma": {
+  "status": "measured",
+  "noop_modes": [],
+  "withheld": [
+   [
+    "0x15e478",
+    "0x17e480"
+   ]
+  ],
+  "boot_blob_partition": "0109",
+  "notes": "Secure R2 partition 0109 in the Dell partition table (0x15e478 length 0x20008); the emulator never reads its bytes, a flash-to-DRAM copy sees zeros there"
+ },
+ "fixed_reads": {
+  "status": "measured",
+  "entries": [
+   {
+    "addr": "0xa0005844",
+    "value": "0x1",
+    "role": "delay timer: always expired"
+   },
+   {
+    "addr": "0xa0244000",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa0244a00",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa0245400",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa02441c0",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa02444f0",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa0244ef0",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa02458f0",
+    "value": "0x8000",
+    "role": "DRAM controller training status: bit 15 done"
+   },
+   {
+    "addr": "0xa0207509",
+    "value": "0x40",
+    "role": "status word the application polls"
+   },
+   {
+    "addr": "0xa0207505",
+    "value": "0x10",
+    "role": "status word the application polls"
+   },
+   {
+    "addr": "0xa00013b8",
+    "value": "0x1",
+    "role": "status word the application polls"
+   },
+   {
+    "addr": "0xa0001bb8",
+    "value": "0x1",
+    "role": "status word the application polls"
+   },
+   {
+    "addr": "0xa020501c",
+    "value": "0xf880",
+    "role": "status word the application polls"
+   },
+   {
+    "addr": "0xa0224018",
+    "value": "0x0",
+    "role": "status word the application polls"
+   },
+   {
+    "addr": "0xa0224019",
+    "value": "0x2",
+    "role": "status word the application polls"
+   }
+  ]
+ },
+ "devices": [
+  {
+   "id": "dram-controller",
+   "kind": "dram-controller",
+   "base": "0xa0244000",
+   "present": true,
+   "component": "memory",
+   "model": "fixed-read poll bits",
+   "status": "measured"
+  },
+  {
+   "id": "delay-timer",
+   "kind": "timer",
+   "base": "0xa0005840",
+   "present": true,
+   "model": "fixed-read done bit",
+   "status": "measured"
+  },
+  {
+   "id": "bdma",
+   "kind": "dma",
+   "base": "0xa0201200",
+   "present": true,
+   "model": "emu-machine::dma (copy, crc, withheld range)",
+   "status": "measured"
+  },
+  {
+   "id": "tick-interrupt",
+   "kind": "interrupt",
+   "present": true,
+   "model": "emu-machine::tick (nested handler call)",
+   "status": "measured"
+  },
+  {
+   "id": "pm8051",
+   "kind": "pm8051",
+   "present": true,
+   "component": "cpu",
+   "model": "emu-i8051",
+   "status": "measured"
+  },
+  {
+   "id": "ddc-host",
+   "kind": "ddc",
+   "present": true,
+   "model": "emu-machine::ddc_host",
+   "status": "measured"
+  },
+  {
+   "id": "eeprom",
+   "kind": "eeprom",
+   "present": true,
+   "model": "emu-devices::eeprom (optional, attached by the host)",
+   "status": "proposed"
+  },
+  {
+   "id": "ldm-dma",
+   "kind": "dma",
+   "base": "0xa0202000",
+   "present": true,
+   "model": "emu-devices::ldm_dma (optional, attached by the host): one-shot DMA of the LED packet, RIU bank 0x1010",
+   "status": "proposed"
+  },
+  {
+   "id": "mspi-cs",
+   "kind": "spi",
+   "base": "0xa020237c",
+   "present": true,
+   "model": "emu-devices::mspi (optional, attached by the host): chip select bit 0 of RIU 0x1011BE, drives the 24 LED driver chips; clock and mode registers stay in the register table",
+   "status": "proposed"
+  },
+  {
+   "id": "swap-port-start",
+   "kind": "boot-stub",
+   "base": "0xa02057f9",
+   "present": true,
+   "component": "scaler-window-port",
+   "model": "self-clear:0xa02057f9,0xa02057e9:0x80",
+   "status": "proposed"
+  },
+  {
+   "id": "freeze1-colour-table-strobe",
+   "kind": "boot-stub",
+   "base": "0xa0205fc0",
+   "present": true,
+   "component": "scaler-window-port",
+   "model": "self-clear:0xa0205fc0,0xa02057c0,0xa02057e0,0xa0205ec0,0xa02056c0:0x08",
+   "status": "proposed",
+   "evidence": "Colour table write strobes, bit 3 of the window bank's register (window table 0x487c90, +4: windows 0,1 bank 0x102f, windows 2,3 bank 0x102b). Highlighting Color Temp. or Color Space polls 0xa0205fc0 (register 0xe0) for 100 ms per entry [C run]. The loader at 0x20a4a3 sets bit 3 of register 0xf0 (0x20a4cd) and polls it with no timeout: 0xa0205fe0 for bank 0x102f is a read-only zero row of the register table, 0xa02057e0 for bank 0x102b is here [C code; reaching it with window 2 or 3 is U]. write_post_lut 0x20ac91 (CAL1/CAL2 apply) sets bit 3 of register 0x60 (0xa0205ec0, window bank 0x102f; 0xa02056c0, bank 0x102b) per entry and polls it up to 100 times 1 ms in wait 0x245a83; latched, the 3 x 1024 entries never finish (pc 0x245ac7) [C run]; the Dough profile lists the same two. That hardware clears the bit is [I]."
+  },
+  {
+   "id": "r2-release-log",
+   "kind": "release-log",
+   "base": "0xa0201d00",
+   "present": true,
+   "model": "emu-devices::release_log: the release write is recorded; nothing is released, run or answered",
+   "status": "proposed"
+  },
+  {
+   "id": "secure-r2",
+   "kind": "secure-coprocessor",
+   "present": true,
+   "component": "cpu",
+   "model": "none: bytes withheld",
+   "status": "measured"
+  }
+ ],
+ "events": {
+  "status": "proposed",
+  "notes": "Source plug/unplug and the five buttons. Power key, HPD, signal-lock and a standby request are not defined: the firmware code that would read them was not found on the Dell [U]. Siblings that extend this profile remove what does not apply with null entries.",
+  "events": {
+   "ddc_get_vcp_10": {"what": "A DDC/CI Get VCP feature 0x10 (brightness) request arrives on DDC port 0.", "effects": [
+    {"kind": "ddc", "payload": ["0x01", "0x10"], "source": "0x51", "xdata_read": "0x2112e6", "fifo_base": "0x4700", "fifo_size": "0x40",
+     "pointer": {"address": "0xa0007d8c", "value": 0, "width": 2},
+     "registers": [{"address": "0xa0005670", "value": "0x4", "width": 2}, {"address": "0xa0007c24", "value": "0x88", "width": 1}, {"address": "0xa0007c20", "value": "0x0", "width": 1}, {"address": "0xa0007c25", "value": "0x0", "width": 1}, {"address": "0xa0007d48", "value": "0x0", "width": 1}, {"address": "0xa0007d84", "value": "0x0", "width": 1}, {"address": "0xa0007c3c", "value": "0x0", "width": 1}, {"address": "0xa02032f0", "value": "0x0", "width": 4}, {"address": "0xa02032f4", "value": "0x0", "width": 4}, {"address": "0xa02032fc", "value": "0x0", "width": 4}],
+     "irq": {"spr_bit": 3, "status": {"address": "0xa02032f8", "value": "0x4000", "width": 4}},
+     "reads": "IRQ 110 = 0x6e (listing app.lst, run addresses; confirmed by run): the first-level vector 0x2df175 takes PICSR bit 3 (table 0x482264 entry 4 = IRQ dispatcher 0x2deca5), which reads status 0x1978 and 0x197c (0x197c bit 14 at 0xa02032f8) and calls table 0x48379c+4*0x6e = 0x2450fd (attached at 0x24565d); that tests 0xa0005670 bit 2 and calls 0x210395, which reads the port status bytes 0x7c20, 0x7c24, 0x7c25, 0x7d48 (mask 0x18) and calls 0x20fb89(port; 0x7c24 is port 0); the engine reads status bits 0x08 and 0x80, the FIFO pointer half-word 0x7d8c (0x20f69f: low byte last index, high byte first), 0x7dd4 bits 0xc clear, 0x7d84 bit 1 clear (0x20f8b3), then the FIFO at XDATA 0x4700 (ring of 64) through the bridge read 0x2112e6 into 0x4878e2, sets bit 2 of 0x46bb54 and acknowledges with 0x7c3c (read-modify-write, then 0xff); the main loop dispatches it (0x2749d2) and writes the reply to XDATA 0x4740 through 0x21124c"}]},
+   "ddc_capabilities_0": {"what": "A DDC/CI capabilities request (offset 0) arrives on DDC port 0.", "effects": [
+    {"kind": "ddc", "payload": ["0xf3", "0x00", "0x00"], "source": "0x51", "xdata_read": "0x2112e6", "fifo_base": "0x4700", "fifo_size": "0x40",
+     "pointer": {"address": "0xa0007d8c", "value": 0, "width": 2},
+     "registers": [{"address": "0xa0005670", "value": "0x4", "width": 2}, {"address": "0xa0007c24", "value": "0x88", "width": 1}, {"address": "0xa0007c20", "value": "0x0", "width": 1}, {"address": "0xa0007c25", "value": "0x0", "width": 1}, {"address": "0xa0007d48", "value": "0x0", "width": 1}, {"address": "0xa0007d84", "value": "0x0", "width": 1}, {"address": "0xa0007c3c", "value": "0x0", "width": 1}, {"address": "0xa02032f0", "value": "0x0", "width": 4}, {"address": "0xa02032f4", "value": "0x0", "width": 4}, {"address": "0xa02032fc", "value": "0x0", "width": 4}],
+     "irq": {"spr_bit": 3, "status": {"address": "0xa02032f8", "value": "0x4000", "width": 4}},
+     "reads": "IRQ 110 = 0x6e (listing app.lst, run addresses; confirmed by run): the first-level vector 0x2df175 takes PICSR bit 3 (table 0x482264 entry 4 = IRQ dispatcher 0x2deca5), which reads status 0x1978 and 0x197c (0x197c bit 14 at 0xa02032f8) and calls table 0x48379c+4*0x6e = 0x2450fd (attached at 0x24565d); that tests 0xa0005670 bit 2 and calls 0x210395, which reads the port status bytes 0x7c20, 0x7c24, 0x7c25, 0x7d48 (mask 0x18) and calls 0x20fb89(port; 0x7c24 is port 0); the engine reads status bits 0x08 and 0x80, the FIFO pointer half-word 0x7d8c (0x20f69f: low byte last index, high byte first), 0x7dd4 bits 0xc clear, 0x7d84 bit 1 clear (0x20f8b3), then the FIFO at XDATA 0x4700 (ring of 64) through the bridge read 0x2112e6 into 0x4878e2, sets bit 2 of 0x46bb54 and acknowledges with 0x7c3c (read-modify-write, then 0xff); the main loop dispatches it (0x2749d2) and writes the reply to XDATA 0x4740 through 0x21124c"}]},
+   "source_plug_dp1": {
+    "what": "A stable 3840x2160 60 Hz DisplayPort source appears on port 1 (receiver 1): the 4K60 input-signal rows read back.",
+    "effects": [
+     {
+      "kind": "signal",
+      "action": "attach",
+      "set": "displayport_4k60",
+      "reads": "rx1 DP video valid poller 0x213f74 via 0x21400c, dp_lanes_trained 0x2168aa, MSA reads 0x216800 and the other rows of emu-devices inputsignal.rs DEFS (each row cites its function); detached, those bytes read the latch (0), which the no-signal path of the application sees"
+     }
+    ]
+   },
+   "source_unplug_dp1": {
+    "what": "The DisplayPort source on port 1 goes away: the input-signal rows read back as no signal; the application then walks to its no-signal power saving (standby routine 0x211372, hooks.standby).",
+    "effects": [
+     {
+      "kind": "signal",
+      "action": "detach",
+      "set": "displayport_4k60",
+      "reads": "rx1 DP video valid poller 0x213f74 via 0x21400c, dp_lanes_trained 0x2168aa, MSA reads 0x216800 and the other rows of emu-devices inputsignal.rs DEFS (each row cites its function); detached, those bytes read the latch (0), which the no-signal path of the application sees; standby entered from the no-signal state, first arrival at tick 19,158 with no signal at all"
+     }
+    ]
+   },
+   "key_press_button1": {
+    "what": "Press the button 1 button: the standby CPU's button byte has bit 0x20 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 32,
+      "reads": "key scan 0x2666ef (called from the main loop through the key task) reads the standby CPU's button byte at 0x266732: pm_read 0x2112e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 timer counts apart (debounce byte 0x46e0c8, last raw 0x46e0c9, key index 0x46e0ca, 8 = none); value 0x20 takes branch 0x266908 and sets key index 0. The byte is built by the standby CPU (PM 0x8a5b: active-low GPIO 0x0442 and SAR ladder 0x3a20.., inverted at PM 0xb106). The text before cited 0x260fb8, which is the factory button-test poll of the same byte."
+     }
+    ]
+   },
+   "key_press_menu": {
+    "what": "Press the menu button: the standby CPU's button byte has bit 0x10 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 16,
+      "reads": "key scan 0x2666ef (called from the main loop through the key task) reads the standby CPU's button byte at 0x266732: pm_read 0x2112e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 timer counts apart (debounce byte 0x46e0c8, last raw 0x46e0c9, key index 0x46e0ca, 8 = none); value 0x10 takes branch 0x266997 and sets key index 4. The byte is built by the standby CPU (PM 0x8a5b: active-low GPIO 0x0442 and SAR ladder 0x3a20.., inverted at PM 0xb106). The text before cited 0x260fb8, which is the factory button-test poll of the same byte."
+     }
+    ]
+   },
+   "key_press_button3": {
+    "what": "Press the button 3 button: the standby CPU's button byte has bit 0x8 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 8,
+      "reads": "key scan 0x2666ef (called from the main loop through the key task) reads the standby CPU's button byte at 0x266732: pm_read 0x2112e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 timer counts apart (debounce byte 0x46e0c8, last raw 0x46e0c9, key index 0x46e0ca, 8 = none); value 0x8 takes branch 0x2668cc and sets key index 2. The byte is built by the standby CPU (PM 0x8a5b: active-low GPIO 0x0442 and SAR ladder 0x3a20.., inverted at PM 0xb106). The text before cited 0x260fb8, which is the factory button-test poll of the same byte."
+     }
+    ]
+   },
+   "key_press_button2": {
+    "what": "Press the button 2 button: the standby CPU's button byte has bit 0x4 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 4,
+      "reads": "key scan 0x2666ef (called from the main loop through the key task) reads the standby CPU's button byte at 0x266732: pm_read 0x2112e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 timer counts apart (debounce byte 0x46e0c8, last raw 0x46e0c9, key index 0x46e0ca, 8 = none); value 0x4 takes branch 0x2668ec and sets key index 1. The byte is built by the standby CPU (PM 0x8a5b: active-low GPIO 0x0442 and SAR ladder 0x3a20.., inverted at PM 0xb106). The text before cited 0x260fb8, which is the factory button-test poll of the same byte."
+     }
+    ]
+   },
+   "key_press_exit": {
+    "what": "Press the exit button: the standby CPU's button byte has bit 0x2 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 2,
+      "reads": "key scan 0x2666ef (called from the main loop through the key task) reads the standby CPU's button byte at 0x266732: pm_read 0x2112e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 timer counts apart (debounce byte 0x46e0c8, last raw 0x46e0c9, key index 0x46e0ca, 8 = none); value 0x2 takes branch 0x26697a and sets key index 3. The byte is built by the standby CPU (PM 0x8a5b: active-low GPIO 0x0442 and SAR ladder 0x3a20.., inverted at PM 0xb106). The text before cited 0x260fb8, which is the factory button-test poll of the same byte."
+     }
+    ]
+   },
+   "key_release_all": {
+    "what": "Release every button: the button byte reads 0.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "set",
+      "value": 0,
+      "reads": "key scan 0x2666ef: a zero byte at 0x266732 (beqi 0x26673a) clears the last raw value 0x46e0c9 and sets key index 0x46e0ca to 8 (none) at 0x266760; the byte is the standby CPU's published button byte (hooks.pm_key_xdata 0x5f80)."
+     }
+    ]
+   },
+   "key_press_power": {
+    "what": "Press the power key: the standby CPU's button byte has bit 0x01 set until released. With a picture the application requests standby (power request byte 0x46bae0 = 2) and reaches the standby routine.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 1,
+      "reads": "key scan 0x2666ef (called from the main loop through the key task) reads the standby CPU's button byte at 0x266732: pm_read 0x2112e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 timer counts apart (debounce byte 0x46e0c8, last raw 0x46e0c9, key index 0x46e0ca, 8 = none); value 0x1 takes branch 0x2668ac and sets key index 5. The byte is built by the standby CPU (PM 0x8a5b: active-low GPIO 0x0442 and SAR ladder 0x3a20.., inverted at PM 0xb106). The text before cited 0x260fb8, which is the factory button-test poll of the same byte. Value 1 is then acted on as action 0x1f (power key): run [C], the request byte 0x46bae0 reads 2 and the standby routine 0x211372 is reached (events_input.rs)."
+     }
+    ]
+   },
+   "cable_unplug_dp0": {"what": "The cable of the full-size DisplayPort (receiver 0) is pulled.", "effects": [{"kind": "write", "address": "0xa0000870", "value": 16, "width": 1, "mode": "bits", "reads": "cable detect 0x21749e(rx) for rx 0, the full-size DisplayPort (firmware port 5): 0x2174c5..0x2174cc tests +0x870 bit 0x10, 0x2174cf..0x2174d6 +0x944 bit 0, 0x2174db..0x2174e3 ADC channel 8 against 0x9a."}, {"kind": "write", "address": "0xa0000944", "value": 1, "width": 1, "mode": "bits", "reads": "cable detect 0x21749e(rx) for rx 0, the full-size DisplayPort (firmware port 5): 0x2174c5..0x2174cc tests +0x870 bit 0x10, 0x2174cf..0x2174d6 +0x944 bit 0, 0x2174db..0x2174e3 ADC channel 8 against 0x9a."}]},
+   "cable_plug_dp0": {"what": "The cable of the full-size DisplayPort is plugged back.", "effects": [{"kind": "release", "address": "0xa0000870", "width": 1, "mask": 16, "reads": "cable detect 0x21749e(rx) for rx 0, the full-size DisplayPort (firmware port 5): 0x2174c5..0x2174cc tests +0x870 bit 0x10, 0x2174cf..0x2174d6 +0x944 bit 0, 0x2174db..0x2174e3 ADC channel 8 against 0x9a."}, {"kind": "release", "address": "0xa0000944", "width": 1, "reads": "cable detect 0x21749e(rx) for rx 0, the full-size DisplayPort (firmware port 5): 0x2174c5..0x2174cc tests +0x870 bit 0x10, 0x2174cf..0x2174d6 +0x944 bit 0, 0x2174db..0x2174e3 ADC channel 8 against 0x9a."}]},
+   "lane_lock_lost_dp0": {"what": "The link of the full-size DisplayPort loses lane lock while the source stays.", "effects": [{"kind": "write", "address": "0xa02c065c", "value": 0, "width": 2, "mode": "level", "reads": "dp_lanes_trained 0x2168aa: the u16 at 0xa02c065c + 0x1200*R, rx 0 (firmware port 5, full-size DisplayPort) 0xa02c065c."}]},
+   "lane_lock_regained_dp0": {"what": "The link of the full-size DisplayPort trains again.", "effects": [{"kind": "release", "address": "0xa02c065c", "width": 2, "reads": "dp_lanes_trained 0x2168aa: the u16 at 0xa02c065c + 0x1200*R, rx 0 (firmware port 5, full-size DisplayPort) 0xa02c065c."}]},
+   "cable_unplug_dp1": {
+    "what": "The DisplayPort cable on port 1 is pulled: the cable-detect input of receiver 1 reads 'no cable' (the monitor's own HPD output to the source is not an input and is not modelled). Send source_unplug_dp1 as well: with the cable absent the application stays in UI state 6 and does not request standby.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0000870",
+      "value": 32,
+      "width": 1,
+      "mode": "bits",
+      "reads": "cable-detect function 0x21749e(rx) (reached from 0x243728(port) via 0x211e3d class 4): for rx 1 it reads the byte at [0x47a4f4]+0x870 and tests bit 0x20 (0x2174f0..0x2174f4); only if set it reads +0x94c bit 0 (0x2174fa..0x2174fe) and then ADC channel 9 through 0x242774, comparing with 0x9a (0x21750f..0x217517). Bit 5 clear, or bit 0 of +0x94c clear, or an ADC reading above 0x9a means the cable is there. Bit 5 set, +0x94c bit 0 set and an ADC reading at or below 0x9a (unmodelled, reads 0) means no cable: the UI state byte 0x46e088 then goes to 6 (no cable)."
+     },
+     {
+      "kind": "write",
+      "address": "0xa000094c",
+      "value": 1,
+      "width": 1,
+      "mode": "bits",
+      "reads": "cable-detect function 0x21749e(rx) (reached from 0x243728(port) via 0x211e3d class 4): for rx 1 it reads the byte at [0x47a4f4]+0x870 and tests bit 0x20 (0x2174f0..0x2174f4); only if set it reads +0x94c bit 0 (0x2174fa..0x2174fe) and then ADC channel 9 through 0x242774, comparing with 0x9a (0x21750f..0x217517). Bit 5 clear, or bit 0 of +0x94c clear, or an ADC reading above 0x9a means the cable is there. Bit 5 set, +0x94c bit 0 set and an ADC reading at or below 0x9a (unmodelled, reads 0) means no cable: the UI state byte 0x46e088 then goes to 6 (no cable)."
+     }
+    ]
+   },
+   "cable_plug_dp1": {
+    "what": "The DisplayPort cable on port 1 is plugged back: the cable-detect bytes read as before the unplug (cable present).",
+    "effects": [
+     {
+      "kind": "release",
+      "address": "0xa0000870",
+      "width": 1, "mask": 32,
+      "reads": "cable-detect function 0x21749e(rx) (reached from 0x243728(port) via 0x211e3d class 4): for rx 1 it reads the byte at [0x47a4f4]+0x870 and tests bit 0x20 (0x2174f0..0x2174f4); only if set it reads +0x94c bit 0 (0x2174fa..0x2174fe) and then ADC channel 9 through 0x242774, comparing with 0x9a (0x21750f..0x217517). Bit 5 clear, or bit 0 of +0x94c clear, or an ADC reading above 0x9a means the cable is there. Bit 5 set, +0x94c bit 0 set and an ADC reading at or below 0x9a (unmodelled, reads 0) means no cable: the UI state byte 0x46e088 then goes to 6 (no cable)."
+     },
+     {
+      "kind": "release",
+      "address": "0xa000094c",
+      "width": 1,
+      "reads": "cable-detect function 0x21749e(rx) (reached from 0x243728(port) via 0x211e3d class 4): for rx 1 it reads the byte at [0x47a4f4]+0x870 and tests bit 0x20 (0x2174f0..0x2174f4); only if set it reads +0x94c bit 0 (0x2174fa..0x2174fe) and then ADC channel 9 through 0x242774, comparing with 0x9a (0x21750f..0x217517). Bit 5 clear, or bit 0 of +0x94c clear, or an ADC reading above 0x9a means the cable is there. Bit 5 set, +0x94c bit 0 set and an ADC reading at or below 0x9a (unmodelled, reads 0) means no cable: the UI state byte 0x46e088 then goes to 6 (no cable)."
+     }
+    ]
+   },
+   "cable_absent_all": {
+    "what": "No cable on any input: the application stays in UI state 6, where the self-test button hold and, in factory mode, the burn-in cycle work.",
+    "effects": [
+      {"kind": "write", "address": "0xa0000870", "value": 48, "width": 1, "mode": "level", "reads": "cable detect 0x21749e per receiver: every input reads no cable"},
+      {"kind": "write", "address": "0xa0000944", "value": 1, "width": 1, "mode": "level", "reads": "cable detect 0x21749e per receiver: every input reads no cable"},
+      {"kind": "write", "address": "0xa000094c", "value": 1, "width": 1, "mode": "level", "reads": "cable detect 0x21749e per receiver: every input reads no cable"},
+      {"kind": "write", "address": "0xa0000904", "value": 1, "width": 1, "mode": "level", "reads": "cable detect 0x21749e per receiver: every input reads no cable"},
+      {"kind": "write", "address": "0xa000090c", "value": 1, "width": 1, "mode": "level", "reads": "cable detect 0x21749e per receiver: every input reads no cable"}
+    ]
+   },
+   "lane_lock_lost_dp1": {
+    "what": "The DisplayPort link on port 1 loses lane lock (training fails) while the source is still there: the lane-lock register reads 0. The application walks the no-signal states (UI 8, 3, 2) and requests standby, about 19,000 ticks later, like an unplug.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa02c185c",
+      "value": 0,
+      "width": 2,
+      "mode": "level",
+      "reads": "dp_lanes_trained 0x2168aa: reads the u16 at 0xa02c065c + 0x1200*R through 0x242643 (0x2168d5; R = 1 gives 0xa02c185c) and compares it with 0x7777 for four lanes (0x2168e9..0x2168ed), lane count from 0x242402. A different value means the link is not trained."
+     }
+    ]
+   },
+   "picture_adaptive_on": {
+    "what": "The adaptive picture steps run: the enable byte (scaler bank 0x22 offset 0xF8) reads 0xE7 and the frame count (same bank, offset 0x1C, bits 7:6) advances on every read. Set by hand, not by any modelled hardware; XC sub-banks are ignored, so both bytes read this in every sub-bank.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0205ff0",
+      "value": "0xe7",
+      "width": 1,
+      "mode": "level",
+      "reads": "adaptive_picture_frame_task reads it through 0x24f3fd and runs its steps by bits 0xc0, 0x20, 1, 2, 4"
+     },
+     {
+      "kind": "write",
+      "address": "0xa0205e38",
+      "values": ["0x40", "0x80", "0xc0", "0x00"],
+      "width": 1,
+      "mode": "sequence",
+      "after": "cycle",
+      "reads": "adaptive_picture_frame_task takes the frame count from 0x24f31b (bits 7:6) and runs only when it changed"
+     }
+    ]
+   },
+   "lane_lock_regained_dp1": {
+    "what": "The DisplayPort link on port 1 trains again: the lane-lock register reads 0x7777 (the source rows).",
+    "effects": [
+     {
+      "kind": "release",
+      "address": "0xa02c185c",
+      "width": 2,
+      "reads": "dp_lanes_trained 0x2168aa: reads the u16 at 0xa02c065c + 0x1200*R through 0x242643 (0x2168d5; R = 1 gives 0xa02c185c) and compares it with 0x7777 for four lanes (0x2168e9..0x2168ed), lane count from 0x242402. A different value means the link is not trained."
+     }
+    ]
+   }
+  }
+ }
+}

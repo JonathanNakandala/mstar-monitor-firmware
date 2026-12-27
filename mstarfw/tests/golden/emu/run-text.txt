@@ -1,0 +1,27 @@
+exit=0
+app at pc 0x264bc1 after 3 ticks, icount 300
+emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool
+state hash: dram aaaaaaaaaaaaaaaa sram cccccccccccccccc icount 300
+
+Boot
+phase   icount    pc
+stage2  11039     0x01000100
+app     68349997  0x0029dd5b
+
+State after run
+field        value
+phase        app
+pc           2509761
+icount       300
+interrupts   5
+dram_sha256  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+sram_sha256  cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+
+UI state sequence (row hdmi_1080p60_rgb, ended time, 100 ticks)
+tick  ui state
+0     16
+
+DDC replies (emulated)
+message  ended    reply   hung at
+0110     replied  880200
+state hash dram aaaaaaaaaaaaaaaa sram cccccccccccccccc icount 300

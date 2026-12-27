@@ -1,0 +1,11 @@
+exit=0
+--stdout--
+     0  literal   'BCCLFXV'
+     1  literal   'JITGTBS'
+     2  literal   'FNUMXQ'
+     3  literal   'ROQ'
+     4  literal   'BAL'
+1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else)
+  file 0x3404d-0x54055  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)
+
+--stderr--

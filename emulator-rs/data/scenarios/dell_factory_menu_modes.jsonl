@@ -1,0 +1,46 @@
+{"scenario": "dell-factory-menu-modes", "description": "LCD Conditioning from Others (dialog default No) and the OSD lock (button 5 held).", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171296, "size": 1, "equals": 39, "name": "the settings marker is stored"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: on, not in factory mode"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 25000}
+{"expect": "record", "ui": 21, "name": "conditioning runs"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 97, "name": "flag word low byte: bit 6 while it runs"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 4000}
+{"expect": "record", "ui": 16, "name": "any button ends it"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: bit 6 cleared"}
+{"op": "key", "key": "exit", "action": "down"}
+{"op": "run", "ticks": 20000}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 5000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 57, "name": "flag word low byte: OSD lock toggled by holding button 5"}
+{"op": "key", "key": "exit", "action": "down"}
+{"op": "run", "ticks": 20000}
+{"op": "key", "key": "menu", "action": "up"}
+{"op": "run", "ticks": 5000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: OSD lock toggled by holding button 5"}

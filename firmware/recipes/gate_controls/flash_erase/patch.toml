@@ -1,0 +1,8 @@
+# A planted mistake for gate.py: DELIBERATELY BROKEN. Claims to be a transparent wrapper, one 4 KB flash sector at 0xf00000 of the emulated chip is erased. gate.py must report a difference.
+name = "flash-erase"
+description = "planted mistake: one 4 KB flash sector at 0xf00000 of the emulated chip is erased"
+sources = ["extra.c"]
+
+[[wrap]]
+function = "zui_invalidate_window"
+before = "once"

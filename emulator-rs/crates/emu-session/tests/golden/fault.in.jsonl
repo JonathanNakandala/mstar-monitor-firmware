@@ -1,0 +1,18 @@
+{"op":"load","id":1,"image":"{FLASH}","board":"{BOARD}","recorder_blocks":64}
+{"op":"run","id":2,"ticks":20}
+{"op":"snapshot","id":3,"name":"before"}
+{"op":"event","id":4,"name":"poke"}
+{"op":"run","id":5,"ticks":50}
+{"op":"state","id":6}
+{"op":"run","id":7,"ticks":1}
+{"op":"key","id":8,"key":"menu","action":"down"}
+{"op":"event","id":9,"name":"poke"}
+{"op":"mem","id":10,"address":"0xb0000004","length":4}
+{"op":"regs","id":11}
+{"op":"report","id":12}
+{"op":"snapshot","id":13,"name":"after"}
+{"op":"restore","id":14,"name":"before"}
+{"op":"state","id":15}
+{"op":"run","id":16,"ticks":5}
+{"op":"report","id":17,"why":"after the restore"}
+{"op":"shutdown","id":18}

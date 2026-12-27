@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/picture-viewer/picture_set.schema.json",
+  "title": "Picture set (picture-viewer canonical document, schema_version 1)",
+  "description": "All picture tables of one firmware image plus provenance. This is the repository's canonical on-disk form for picture data.",
+  "type": "object",
+  "required": ["schema_version", "kind", "firmware", "tables", "not_found"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "picture-viewer.picture_set"},
+    "firmware": {
+      "type": "object",
+      "required": ["id", "label", "application_sha256"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+        "label": {"type": "string"},
+        "family": {"type": "string"},
+        "image_name": {"type": "string"},
+        "application_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "application_size": {"type": "integer", "minimum": 1},
+        "extractor": {"type": "string"}
+      }
+    },
+    "tables": {"type": "array", "items": {"$ref": "picture_table.schema.json"}},
+    "not_found": {"type": "object"}
+  }
+}

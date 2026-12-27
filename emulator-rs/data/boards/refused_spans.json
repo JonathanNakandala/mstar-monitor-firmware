@@ -1,0 +1,37 @@
+{
+ "schema": "emu.refused-spans/1",
+ "unit": "riu-index (handle); byte = 0xA0000000 + 2h - (h & 1)",
+ "source": "mstarfw/src/mstarfw/data/protected_domains/*.json family_ranges kind=register domain=hdcp (D16, step 5)",
+ "spans": [
+  {
+   "role": "hdcp-mailbox-bank",
+   "start": "0x103300",
+   "end": "0x103400"
+  },
+  {
+   "role": "secure-r2-doorbell",
+   "start": "0x100544",
+   "end": "0x100545"
+  },
+  {
+   "role": "secure-r2-interrupt",
+   "start": "0x10054c",
+   "end": "0x10054d"
+  },
+  {
+   "role": "secure-r2-release",
+   "start": "0x100e80",
+   "end": "0x100e81"
+  },
+  {
+   "role": "hdmi-dp-hdcp-engine-bank",
+   "start": "0x170200",
+   "end": "0x170300"
+  },
+  {
+   "role": "hdmi-dp-hdcp-engine-bank",
+   "start": "0x173000",
+   "end": "0x173100"
+  }
+ ]
+}

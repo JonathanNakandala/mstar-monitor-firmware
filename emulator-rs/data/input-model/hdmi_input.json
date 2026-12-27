@@ -1,0 +1,5621 @@
+{
+ "spec_version": "1.5.0",
+ "firmware": {
+  "image": "Dell UP2718Q application",
+  "soc": "MStar MST9U4 (AEON R2)",
+  "cousins": [
+   "KTC M27P20 Pro (M2720 2.0.3A)",
+   "Cooler Master GP27U (V1.45)"
+  ],
+  "scope_exclusions": "HDCP keys and blobs, Secure R2 (0109): not read"
+ },
+ "addressing": {
+  "riu_base": "0xA0000000",
+  "handle_to_byte": "0xA0000000 + 2*h - (h & 1)",
+  "offset_functions": {
+   "none": {
+    "label": "-",
+    "offsets": [
+     "0"
+    ],
+    "note": "global register"
+   },
+   "o200": {
+    "label": "0x00210909 / 0x00210966",
+    "offsets": [
+     "0x000",
+     "0x200",
+     "0x400",
+     "0x600"
+    ],
+    "note": "receiver index 0..3 -> offset (HDMI banks 0x1702xx, 0x1703xx, 0x1730xx)"
+   },
+   "h3": {
+    "label": "0x00210947",
+    "offsets": [
+     "0x000",
+     "0x300",
+     "0x800",
+     "0xb00"
+    ],
+    "note": "receiver index 0..3 (HDMI bank 0x1710xx, 0x1712xx)"
+   },
+   "o100": {
+    "label": "0x00210928 / 0x00210985",
+    "offsets": [
+     "0x000",
+     "0x100",
+     "0x200",
+     "0x300"
+    ],
+    "note": "receiver index 0..3 (SCDC window 0x180x)"
+   },
+   "dp100": {
+    "label": "arithmetic: index << 8",
+    "offsets": [
+     "0x000",
+     "0x100",
+     "0x200",
+     "0x300"
+    ],
+    "note": "DisplayPort receiver index (0x1610xx..0x1628xx); 0x1604xx/0x1605xx blocks use 0x900 instead"
+   }
+  }
+ },
+ "registers": [
+  {
+   "id": "hdmi.rx_pkt_flags",
+   "block": "hdmi_pkt",
+   "handle": "0x173002",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "W1C",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Received-packet flags: one bit per packet type seen since the last read. The firmware reads it, then writes 0xFFFF back to acknowledge (0x213826). Same bit layout as the per-port received-mask word record+0x24 (see packets).",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "rx_mpeg_if",
+     "meaning": "InfoFrame 0x85 seen",
+     "tag": "C"
+    },
+    {
+     "bits": "1",
+     "name": "rx_audio_if",
+     "meaning": "InfoFrame 0x84 seen (audio-present gate 0x23ac7e tests it)",
+     "tag": "C"
+    },
+    {
+     "bits": "2",
+     "name": "rx_spd_if",
+     "meaning": "InfoFrame 0x83 seen (bit position by elimination: the reader of type 0x83 uses no mask bit)",
+     "tag": "I"
+    },
+    {
+     "bits": "3",
+     "name": "rx_avi_if",
+     "meaning": "InfoFrame 0x82 (AVI) seen",
+     "tag": "C"
+    },
+    {
+     "bits": "4",
+     "name": "rx_gcp",
+     "meaning": "packet type 3 (General Control) seen",
+     "tag": "C"
+    },
+    {
+     "bits": "5",
+     "name": "rx_audio_sample",
+     "meaning": "packet type 2 (audio sample) seen; also used for 0xE0",
+     "tag": "C"
+    },
+    {
+     "bits": "6",
+     "name": "rx_acr",
+     "meaning": "packet type 1 (audio clock regeneration) seen",
+     "tag": "C"
+    },
+    {
+     "bits": "7",
+     "name": "rx_vsif",
+     "meaning": "InfoFrame 0x81 (vendor specific) seen",
+     "tag": "C"
+    },
+    {
+     "bits": "8",
+     "name": "rx_null",
+     "meaning": "packet type 0 (null) seen",
+     "tag": "C"
+    },
+    {
+     "bits": "9",
+     "name": "rx_isrc2",
+     "meaning": "packet type 6",
+     "tag": "C"
+    },
+    {
+     "bits": "10",
+     "name": "rx_isrc1",
+     "meaning": "packet type 5",
+     "tag": "C"
+    },
+    {
+     "bits": "11",
+     "name": "rx_acp",
+     "meaning": "packet type 4 (audio content protection)",
+     "tag": "C"
+    },
+    {
+     "bits": "12",
+     "name": "rx_type8",
+     "meaning": "packet type 8",
+     "tag": "C"
+    },
+    {
+     "bits": "13",
+     "name": "rx_gamut",
+     "meaning": "packet type 0xA (gamut metadata)",
+     "tag": "C"
+    },
+    {
+     "bits": "14",
+     "name": "rx_type9",
+     "meaning": "packet type 9 (HBR audio)",
+     "tag": "C"
+    },
+    {
+     "bits": "15",
+     "name": "rx_ntsc_vbi",
+     "meaning": "InfoFrame 0x86 seen",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00213826",
+     "hdmi_port_events_take"
+    ],
+    [
+     "0x0021367e",
+     "hdmi_port_status_173002_read"
+    ],
+    [
+     "0x0023ac7e",
+     "hdmi_audio_gate (bits 1, 5, 6)"
+    ],
+    [
+     "0x0022f76d",
+     "per-port poll (bit 3)"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00213826",
+     "writes 0xFFFF after the read"
+    ],
+    [
+     "0x00215bd6",
+     "event block init writes all ones"
+    ]
+   ],
+   "evidence": "0x213826: read (0x23ee43), write 0xFFFF (0x23ee74); 0x23ac7e `andi 0x2`, `andi 0x60`",
+   "emulator": {
+    "role": "latch_w1c",
+    "default": 0,
+    "note": "set bit 3 (AVI) for any HDMI row; leave bits 1, 5, 6 clear unless audio is modelled; clear on write of ones"
+   },
+   "riu_byte_rx0": "0xA02E6004"
+  },
+  {
+   "id": "hdmi.rx_pkt_flags2",
+   "block": "hdmi_pkt",
+   "handle": "0x173004",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "W1C",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Second received-packet word. Bit 14 = DRM (dynamic range and mastering, InfoFrame 0x87) seen; bit 15 -> mask bit 0x20000 (meaning U). 0xC000 is written back to clear. Bits 6 and 7 are re-tested as validity of event bits 0 and 1.",
+   "fields": [
+    {
+     "bits": "14",
+     "name": "rx_drm_if",
+     "meaning": "InfoFrame 0x87 seen -> received mask bit 0x10000",
+     "tag": "C"
+    },
+    {
+     "bits": "15",
+     "name": "rx_unk17",
+     "meaning": "-> received mask bit 0x20000, meaning",
+     "tag": "U"
+    },
+    {
+     "bits": "6",
+     "name": "ev0_valid",
+     "meaning": "event 0 is kept only while this bit is set (0x215d77)",
+     "tag": "C"
+    },
+    {
+     "bits": "7",
+     "name": "ev1_valid",
+     "meaning": "event 1 is kept only while this bit is set (sign test)",
+     "tag": "C"
+    },
+    {
+     "bits": "5",
+     "name": "status5",
+     "meaning": "acknowledged status event (0x2121d5 per index; handle not re-verified)",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00213826",
+     "hdmi_port_events_take"
+    ],
+    [
+     "0x00215d77",
+     "hdmi_rx_event_collect_ack"
+    ],
+    [
+     "0x002121d5",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00213826",
+     "write 0xC000"
+    ]
+   ],
+   "evidence": "0x213826 `andi 0xc000`, `andi 0x4000`; 0x215d77 bit tests",
+   "emulator": {
+    "role": "latch_w1c",
+    "default": 0,
+    "note": "bit 14 set only in the HDR10 row"
+   },
+   "riu_byte_rx0": "0xA02E6008"
+  },
+  {
+   "id": "hdmi.rx_status_err",
+   "block": "hdmi_rx",
+   "handle": "0x173008",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "W1C",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Receiver error/status byte. Read, then 0xFF written to clear (0x21269d, 0x216f3b). Callers mask 0xCF (any error) and 0x30.",
+   "fields": [
+    {
+     "bits": "5:4",
+     "name": "err_pair",
+     "meaning": "tested with mask 0x30 by the event collector (event 0x80)",
+     "tag": "C"
+    },
+    {
+     "bits": "7:6,3:0",
+     "name": "err_other",
+     "meaning": "any of bits 0xCF counts as an error in the per-port poll",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021269d",
+     "hdmi_status_173008_take"
+    ],
+    [
+     "0x00215d77",
+     ""
+    ],
+    [
+     "0x0022f76d",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021269d",
+     "0xFF"
+    ],
+    [
+     "0x00216f3b",
+     "0xFF"
+    ]
+   ],
+   "evidence": "0x21269d, 0x22f7b0 `andi 0xcf`",
+   "emulator": {
+    "role": "latch_w1c",
+    "default": 0,
+    "note": "keep 0 (no errors) for a clean lock"
+   },
+   "riu_byte_rx0": "0xA02E6010"
+  },
+  {
+   "id": "hdmi.rx_status_09",
+   "block": "hdmi_rx",
+   "handle": "0x173009",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Bit 2 validates event bit 5 of the collector (0x215d77).",
+   "fields": [
+    {
+     "bits": "2",
+     "name": "ev5_valid",
+     "meaning": "kept while set",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00215d77",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x215eb8-0x215eca",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E6011"
+  },
+  {
+   "id": "hdmi.rx_pkt_select",
+   "block": "hdmi_pkt",
+   "handle": "0x17300f",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "rmw",
+   "tag": "C",
+   "summary": "Bits 5:4 pick what is shown in the 0x173040 window: 0x20 cleared for ISRC1 (type 5), 0x30 set for gamut metadata (type 0xA).",
+   "fields": [
+    {
+     "bits": "5:4",
+     "name": "win40_sel",
+     "meaning": "0b11 = gamut (type 0xA), 0b00/0b01 = ISRC1 (type 5)",
+     "tag": "I"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002173c8",
+     "mask write 0x30/0x20"
+    ]
+   ],
+   "evidence": "0x2173c8 branches 0x2174aa, 0x21760a",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E601D"
+  },
+  {
+   "id": "hdmi.rx_acr",
+   "block": "hdmi_pkt",
+   "handle": "0x173013",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "Audio clock regeneration bytes 0x173013 (low nibble), 0x173014, 0x173015, 0x173016 (high nibble in bits 7:4), 0x173017: the N and CTS values the audio sample rate is computed from (0x214946).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002173c8",
+     "type 1 reader"
+    ],
+    [
+     "0x00214946",
+     "hdmi_audio_sample_rate_khz"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2173c8 block 0x2176fa",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "0 means no audio; audio is out of the first rows"
+   },
+   "riu_byte_rx0": "0xA02E6025"
+  },
+  {
+   "id": "hdmi.rx_event_words",
+   "block": "hdmi_rx",
+   "handle": "0x173024",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "init",
+   "tag": "I",
+   "summary": "Audio CTS/N capture words, not event words: 0x173024, 0x173026 (16 bit) and 0x173028 (8 bit). Writing all ones latches the current audio CTS and N; reading returns the latched values (the meaning is from driver code for another MStar chip, which re-centres its CTS/N limit window from them [I]). The per-port event block init writes all ones (0x215bd6). The id keeps the 1.0.0 name; the meaning is audio CTS/N capture (proposed name rx_cts_n_capture).",
+   "fields": [
+    {
+     "bits": "15:0 (+0)",
+     "name": "cts_capture",
+     "meaning": "latched audio CTS after an all-ones write",
+     "tag": "I"
+    },
+    {
+     "bits": "15:0 (+2) and 7:0 (+4)",
+     "name": "n_capture",
+     "meaning": "latched audio N after an all-ones write",
+     "tag": "I"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00215bd6",
+     "all ones"
+    ],
+    [
+     "0x00215cd6",
+     ""
+    ]
+   ],
+   "evidence": "0x215bd6",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E6048"
+  },
+  {
+   "id": "hdmi.rx_gcp",
+   "block": "hdmi_pkt",
+   "handle": "0x17302a",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "General Control Packet bytes: 0x17302a (byte 0, SMUTE/CLR_AVMUTE) and 0x17302b (colour depth CD in bits 3:0).",
+   "fields": [
+    {
+     "bits": "0x17302b[3:0]",
+     "name": "gcp_cd",
+     "meaning": "CD: 0 or 4 = 24 bpp (code 1), 5 = 30 bpp (2), 6 = 36 bpp (3), 7 = 48 bpp (4), 1..3 and >7 -> code 5 (reserved)",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x002122af",
+     "hdmi_gcp_color_depth_get"
+    ],
+    [
+     "0x002173c8",
+     "type 3 reader"
+    ],
+    [
+     "0x00212192",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2122af table at run-time 0x2e905c (read from the image)",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "0 = 8 bit; set 5/6/7 for deep colour rows"
+   },
+   "riu_byte_rx0": "0xA02E6054"
+  },
+  {
+   "id": "hdmi.rx_acp",
+   "block": "hdmi_pkt",
+   "handle": "0x17302e",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "Packet type 4 (ACP) payload, up to 16 bytes.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002173c8",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2173c8 block 0x2175d4",
+   "riu_byte_rx0": "0xA02E605C"
+  },
+  {
+   "id": "hdmi.rx_isrc",
+   "block": "hdmi_pkt",
+   "handle": "0x173040",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "Window of up to 0x15 bytes: ISRC1 (type 5) or gamut metadata (type 0xA); 0x173050 holds ISRC2 (type 6, 16 bytes).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002173c8",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2173c8",
+   "riu_byte_rx0": "0xA02E6080"
+  },
+  {
+   "id": "hdmi.rx_vsif",
+   "block": "hdmi_pkt",
+   "handle": "0x173060",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "Vendor-specific InfoFrame (0x81) payload, up to 0x1d+1 bytes (HDMI-LLC / HDMI Forum VSIF; HDMI 2.0 side-by-side or 3D fields). No consumer of the content was found in the HDMI monitor step except the generic reader.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002173c8",
+     "type 0x81 reader"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2173c8 block 0x2174f3",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E60C0"
+  },
+  {
+   "id": "hdmi.rx_avi",
+   "block": "hdmi_pkt",
+   "handle": "0x173080",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "AVI InfoFrame bytes PB1..PB5 at 0x173080..0x173084 (13 bytes readable). 0x173080 bits 6:5 = Y (0 RGB, 1 YCbCr 4:2:2, 2 4:4:4, 3 4:2:0 per CTA-861); 0x173081 bits 7:6 = C (colorimetry); 0x173082: bit 7 ITC, bits 6:4 EC, bits 3:2 Q (RGB quantisation); 0x173084: bits 7:6 YQ, bits 3:0 PR.",
+   "fields": [
+    {
+     "bits": "0x173080[6:5]",
+     "name": "avi_y",
+     "meaning": "colour format Y",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173081[7:6]",
+     "name": "avi_c",
+     "meaning": "colorimetry C",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173082[7]",
+     "name": "avi_itc",
+     "meaning": "IT content (0x212370)",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173082[6:4]",
+     "name": "avi_ec",
+     "meaning": "extended colorimetry, values 0..6 accepted else 0xF",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173082[3:2]",
+     "name": "avi_q",
+     "meaning": "RGB quantisation range",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173084[7:6]",
+     "name": "avi_yq",
+     "meaning": "YCC quantisation range",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173084[3:0]",
+     "name": "avi_pr",
+     "meaning": "pixel repetition, values above 9 -> 10",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00212398",
+     "hdmi_avi_colorimetry_decode"
+    ],
+    [
+     "0x00212250",
+     "pixel repetition"
+    ],
+    [
+     "0x00212370",
+     "ITC"
+    ],
+    [
+     "0x0021232c",
+     ""
+    ],
+    [
+     "0x00212351",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x212398 dump: andi 0x60 / 0xc0 / 0xc / 0x70",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "all zero = RGB, default colorimetry, no repetition"
+   },
+   "riu_byte_rx0": "0xA02E6100"
+  },
+  {
+   "id": "hdmi.rx_spd",
+   "block": "hdmi_pkt",
+   "handle": "0x17308e",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "SPD InfoFrame (0x83) payload, 25 bytes. FreeSync test 0x20e073 reads 6 bytes: PB1..PB3 must be 1A 00 00 (AMD IEEE OUI), PB6 bit 0 is the result.",
+   "fields": [
+    {
+     "bits": "0x17308e",
+     "name": "spd_pb1",
+     "meaning": "0x1A for an AMD source",
+     "tag": "C"
+    },
+    {
+     "bits": "0x173093[0]",
+     "name": "spd_pb6_b0",
+     "meaning": "FreeSync supported flag (AMD layout)",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x002173c8",
+     "type 0x83 reader"
+    ],
+    [
+     "0x00217856",
+     "hdmi_freesync_spd_apply"
+    ],
+    [
+     "0x0020e073",
+     "source_freesync_active"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x217856 `sfnei 0x1a`, `lbz 0x7(r1)` (buffer starts at sp+2)",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "FreeSync row: 1A 00 00 00 00 01 (PB1..PB6)"
+   },
+   "riu_byte_rx0": "0xA02E611C"
+  },
+  {
+   "id": "hdmi.rx_audio_if",
+   "block": "hdmi_pkt",
+   "handle": "0x1730a8",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "Audio InfoFrame (0x84) payload, 5 bytes at 0x1730a8..0x1730ac (window index 0 = PB1: CT in bits 7:4, CC in bits 2:0 [I]); type 0x85 (MPEG) at 0x1730ae, 5 bytes. The audio gate 0x23e47e (label 0x23ac7e) reads byte 0 through 0x215ed5 and tests it with 0xE0: any of the three high bits set means a coding type of 2 or more (not LPCM).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002173c8",
+     ""
+    ],
+    [
+     "0x00215ee6",
+     "audio gate 0x23e47e via 0x215ed5 (byte 0 & 0xE0)"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2173c8 blocks 0x217562, 0x2175a2",
+   "riu_byte_rx0": "0xA02E6150",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "constant window while a source is present (as the AVI window); rows hdmi_audio_lpcm / hdmi_audio_nonpcm set it. 1.1.x: no role (a latch reading 0)"
+   }
+  },
+  {
+   "id": "hdmi.rx_ev_b4",
+   "block": "hdmi_rx",
+   "handle": "0x1730b4",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Bit 6 read inverted by 0x21232c (audio-gate sub-test); type 0xE0 reader returns this window bit-reversed.",
+   "fields": [
+    {
+     "bits": "6",
+     "name": "gate6",
+     "meaning": "inverse used in the audio-present gate",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021232c",
+     ""
+    ],
+    [
+     "0x0023ac7e",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x21232c",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E6168"
+  },
+  {
+   "id": "hdmi.rx_bf",
+   "block": "hdmi_rx",
+   "handle": "0x1730bf",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "rmw",
+   "tag": "I",
+   "summary": "Port status register with a bit 7 pulse (0x210f61) and 1-bit masked writes by the monitor step; audio clock set 0x210e65 also touches it.",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00210f61",
+     "pulse bit 7, write 0xDD / 1"
+    ],
+    [
+     "0x00215d77",
+     "bit 0 pulses"
+    ]
+   ],
+   "evidence": "0x210f61, 0x215f1e",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E617D"
+  },
+  {
+   "id": "hdmi.rx_timing0",
+   "block": "hdmi_rx",
+   "handle": "0x1730ca",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Receiver-measured horizontal active pixel count (bits 13:0). Selector 0 of hdmi_port_timing_read; compared by the capture-width check 0x21e35e with the capture engine's own window width. Selectors 1, 2, 3 read 0x173162, 0x173164 and 0x173160+1 (14 bit); meaning of those three is U.",
+   "fields": [
+    {
+     "bits": "13:0",
+     "name": "h_active",
+     "meaning": "pixels per line as the receiver measures them",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x002134a6",
+     "hdmi_port_timing_read"
+    ],
+    [
+     "0x0022f1aa",
+     "doubles selector 0 when the port clock is present and the record rate class (+4) is 3"
+    ],
+    [
+     "0x0020e3e8",
+     "class dispatcher (selector 0 only is used)"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2134a6 dump; 0x21e3b0 call with selector 0",
+   "emulator": {
+    "role": "input",
+    "default": null,
+    "note": "1080p: 1920; 4K: 3840 (see scenario rows)"
+   },
+   "riu_byte_rx0": "0xA02E6194"
+  },
+  {
+   "id": "hdmi.rx_timing1",
+   "block": "hdmi_rx",
+   "handle": "0x173160",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Timing selector registers 0x173160 (+1 added), 0x173162, 0x173164 (14 bit each). Likely total/active counts of the other axis; meaning U.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002134a6",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2134a6",
+   "emulator": {
+    "role": "input",
+    "default": null,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E62C0"
+  },
+  {
+   "id": "hdmi.rx_ev_314c",
+   "block": "hdmi_rx",
+   "handle": "0x17314c",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "event",
+   "tag": "C",
+   "summary": "Bit 3 set -> received-mask bit 0x40000 and the clear command 0x211a36 (write 8 then 0 to 0x17314F, pulse bits 7 and 5 of 0x173B5F). Meaning U.",
+   "fields": [
+    {
+     "bits": "3",
+     "name": "evt_unk",
+     "meaning": "event reported through the received mask",
+     "tag": "U"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00213826",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00211a36",
+     "0x17314F: 8 then 0"
+    ]
+   ],
+   "evidence": "0x213826 tail",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E6298"
+  },
+  {
+   "id": "hdmi.rx_drm",
+   "block": "hdmi_pkt",
+   "handle": "0x1731c0",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "DRM InfoFrame (type 0x87, HDR static metadata) payload, read in 2-byte swapped pairs (0x1d+1 bytes); 0x173180 is the same shape for type 0x86. Content: EOTF byte, metadata ID, display primaries, white point, max/min luminance, MaxCLL, MaxFALL as CTA-861.3.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002173c8",
+     "type 0x87 reader"
+    ],
+    [
+     "0x0020e6cb",
+     "get_packet dispatcher"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2173c8 block 0x2177d4",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "HDR10 row: EOTF 2 (ST 2084), static metadata type 1"
+   },
+   "riu_byte_rx0": "0xA02E6380"
+  },
+  {
+   "id": "hdmi.rx_ev_264",
+   "block": "hdmi_rx",
+   "handle": "0x170264",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "W1C",
+   "usage": "event",
+   "tag": "C",
+   "summary": "Latched per-port clock events. 0x21487c: if (value & 0x8888) != 0 the clock is reported stable on a lane (returns 1) and 0x4444 is written back under mask 0x4444 to clear the clock-big-change latches. Gates the HDMI valid test 0x22f49f and the rate tracker. Level event in the emulator (spec 1.1.0). The bit names are after driver code for another MStar chip [I].",
+   "fields": [
+    {
+     "bits": "15,11,7,3",
+     "name": "clk_stable",
+     "meaning": "any set -> clock stable on a lane (event reported)",
+     "tag": "I"
+    },
+    {
+     "bits": "14,10,6,2",
+     "name": "clk_big_change_clr",
+     "meaning": "written 1 to clear the clock-big-change latch of the lane",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021487c",
+     "FUN_0021487c"
+    ],
+    [
+     "0x0022f49f",
+     ""
+    ],
+    [
+     "0x0022f48f",
+     ""
+    ],
+    [
+     "0x00230025",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021487c",
+     "mask-write 0x4444"
+    ]
+   ],
+   "evidence": "0x2148a0-0x2148ad",
+   "emulator": {
+    "role": "latch_event",
+    "default": 0,
+    "note": "level event (spec 1.1.0): 0x8888 read back on every read while a source is present, the 0x4444 write is accepted and ignored, cleared only by a cable pull; the 1.0.0 one-shot never locks the port"
+   },
+   "riu_byte_rx0": "0xA02E04C8"
+  },
+  {
+   "id": "hdmi.rx_clk_count",
+   "block": "hdmi_rx",
+   "handle": "0x170278",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "TMDS clock counter. 0x2148d8: value = count * 1200 / 128 (64-bit multiply, >>7), doubled when 0x17104e bit 1 is set; read only after a fresh event (0x21487c). The unit is that of the pixel-clock variable the classifier shares with DisplayPort (10 kHz units) [I]; the PHY rate tracker divides by 100 to get MHz.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002148d8",
+     "hdmi_tmds_clock_measure"
+    ],
+    [
+     "0x00216d04",
+     "rate tracker"
+    ],
+    [
+     "0x0022f33d",
+     "pixel clock"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2148d8 dump (0x4b0 = 1200, shift 7)",
+   "emulator": {
+    "role": "input",
+    "default": null,
+    "note": "count = (clock in 10 kHz units) * 128 / 1200; 148.5 MHz link clock -> 1584"
+   },
+   "riu_byte_rx0": "0xA02E04F0"
+  },
+  {
+   "id": "hdmi.rx_ratio40",
+   "block": "hdmi_rx",
+   "handle": "0x170360",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Bit 3 = TMDS clock ratio 1/40 (HDMI 2.0 scrambling rate). 0x22f33d multiplies the measured clock by 4 when set.",
+   "fields": [
+    {
+     "bits": "3",
+     "name": "clk_ratio40",
+     "meaning": "set for TMDS character rates above 340 Mcsc",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021222e",
+     "hdmi_rx_clock_ratio40_get"
+    ],
+    [
+     "0x00216d04",
+     ""
+    ],
+    [
+     "0x0022f33d",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x21222e `srli 3`",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "4K60 RGB 8 bit and 4K60 deep colour: 1"
+   },
+   "riu_byte_rx0": "0xA02E06C0"
+  },
+  {
+   "id": "hdmi.rx_status_380",
+   "block": "hdmi_rx",
+   "handle": "0x170380",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "event",
+   "tag": "C",
+   "summary": "Receiver status events with a clear port 0x170383: bits 2, 3, 6, 7 are tested and acknowledged by pulses on 0x170383. Named bits: 1 clock valid, 3 no input clock, 6 clock big change [I, named after driver code for another MStar chip, consistent with the Dell users]; bits 2 and 7 are not named [U]. Bit 3 set in the monitor step triggers a full port signal reset (0x2178f1). 0x170381 is the matching interrupt mask and 0x170383 the clear.",
+   "fields": [
+    {
+     "bits": "1",
+     "name": "clock_valid",
+     "meaning": "clock valid; cleared by a write of 2 to 0x170383 (0x211a09)",
+     "tag": "I"
+    },
+    {
+     "bits": "2",
+     "name": "ev2",
+     "meaning": "taken by hdmi_status_bit2_take; meaning U",
+     "tag": "U"
+    },
+    {
+     "bits": "3",
+     "name": "no_input_clk",
+     "meaning": "no input clock; set -> signal reset path (name hdmi_status_no_input_clock_take 0x212592)",
+     "tag": "I"
+    },
+    {
+     "bits": "6",
+     "name": "clk_big_change",
+     "meaning": "clock big change; taken by 0x2124e5, which then writes 2 to 0x171237",
+     "tag": "I"
+    },
+    {
+     "bits": "7",
+     "name": "ev7",
+     "meaning": "taken by 0x2126f1; tested at the top of the PHY lock state machine; meaning U",
+     "tag": "U"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021254a",
+     ""
+    ],
+    [
+     "0x00212592",
+     ""
+    ],
+    [
+     "0x002124e5",
+     ""
+    ],
+    [
+     "0x002126f1",
+     ""
+    ],
+    [
+     "0x0021230a",
+     "bit 1 getter"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00211a09",
+     "0x170383 <- 2, then 0"
+    ]
+   ],
+   "evidence": "0x212592, 0x2126f1 dumps",
+   "emulator": {
+    "role": "latch_event",
+    "default": 0,
+    "note": "all clear in steady state"
+   },
+   "riu_byte_rx0": "0xA02E0700"
+  },
+  {
+   "id": "hdmi.phy_ctl",
+   "block": "hdmi_phy",
+   "handle": "0x171001",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "rmw",
+   "tag": "C",
+   "summary": "Receiver enable: bit 0 cleared to turn the receiver off, set to turn it on (0x216e5d, preceded by 0x17107e bits 5:4 and followed by a wait). On enable the code polls 0x17107e bit 6 up to 10 times, up to 3 rounds.",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "rx_enable",
+     "meaning": "receiver on",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00216e5d",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00216e5d",
+     "bit 0"
+    ]
+   ],
+   "evidence": "0x216e5d dump",
+   "emulator": {
+    "role": "latch",
+    "default": 1,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E2001"
+  },
+  {
+   "id": "hdmi.phy_17107e",
+   "block": "hdmi_phy",
+   "handle": "0x17107e",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Bits 5:4 are cleared/set (mask 0x30) around the enable; bit 6 is polled as a PHY ready flag after enable (10 polls, 3 rounds).",
+   "fields": [
+    {
+     "bits": "6",
+     "name": "phy_ready",
+     "meaning": "polled after receiver enable",
+     "tag": "I"
+    },
+    {
+     "bits": "5:4",
+     "name": "phy_mode",
+     "meaning": "mask 0x30 writes",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00216e5d",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00216e5d",
+     ""
+    ]
+   ],
+   "evidence": "0x216e83-0x216eb1",
+   "emulator": {
+    "role": "input",
+    "default": 64,
+    "note": "bit 6 = 1 once the receiver is enabled"
+   },
+   "riu_byte_rx0": "0xA02E20FC"
+  },
+  {
+   "id": "hdmi.phy_lock",
+   "block": "hdmi_phy",
+   "handle": "0x171062",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Bit 6 reads set five times in a row = the data-enable (DE) timing of the receiver is stable (0x21265e, gate of the whole monitor step); it is not a TMDS lock bit (the two bit names are after driver code for another MStar chip [I]). Bit 1 is pulsed set then clear (0x210fbf, 0x210ff0) = reset of the DE-change detector. Pair check 0x2135af needs bit 6 set over 20 reads on a port pair and bit 6 of 0x171066 stable over 10 reads (0x213570).",
+   "fields": [
+    {
+     "bits": "6",
+     "name": "de_stable",
+     "meaning": "data-enable timing stable (5 consecutive reads); not TMDS lock",
+     "tag": "I"
+    },
+    {
+     "bits": "1",
+     "name": "de_change_reset",
+     "meaning": "pulsed set then clear: reset of the DE-change detector",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021265e",
+     ""
+    ],
+    [
+     "0x00213570",
+     ""
+    ],
+    [
+     "0x002135af",
+     "hdmi_port_pair_match_check"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00210fbf",
+     "pulse bit 1"
+    ]
+   ],
+   "evidence": "0x21265e, 0x2135af",
+   "emulator": {
+    "role": "input",
+    "default": 64,
+    "note": "bit 6 = 1 while a source is locked; 0 when none"
+   },
+   "riu_byte_rx0": "0xA02E20C4"
+  },
+  {
+   "id": "hdmi.phy_freesync",
+   "block": "hdmi_phy",
+   "handle": "0x171064",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "rmw",
+   "tag": "C",
+   "summary": "Bits 7:4 written by the SPD FreeSync apply: 0x1 when the SPD is not an AMD one (or the feature off), 0x3 when AMD OUI and PB6 bit 0 set. Nothing reads it back [C].",
+   "fields": [
+    {
+     "bits": "7:4",
+     "name": "vrr_mode",
+     "meaning": "1 = plain, 3 = FreeSync SPD seen",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00217856",
+     "mask write 0x10/0x30 under 0xF0"
+    ]
+   ],
+   "evidence": "0x2178a9, 0x2178de",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E20C8"
+  },
+  {
+   "id": "hdmi.phy_171066",
+   "block": "hdmi_phy",
+   "handle": "0x171066",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Bit 6 must stay set over 10 reads (0x213570); other bits not looked at.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00213570",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x213570",
+   "emulator": {
+    "role": "input",
+    "default": 64,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E20CC"
+  },
+  {
+   "id": "hdmi.phy_17104e",
+   "block": "hdmi_phy",
+   "handle": "0x17104e",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Bit 1 doubles the measured TMDS clock value in 0x2148d8 (a divide-by-2 PHY mode).",
+   "fields": [
+    {
+     "bits": "1",
+     "name": "clk_x2",
+     "meaning": "measured clock doubled",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x002148d8",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x214921-0x214934",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E209C"
+  },
+  {
+   "id": "hdmi.phy_171202",
+   "block": "hdmi_phy",
+   "handle": "0x171202",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Bit 0 = the input is HDMI (1) rather than DVI (0); the bit is stored in port record +0x2b (0x230025) and tested at the top of most paths (0x2125da). Earlier spec text called it 'clock present'; driver code for another MStar chip names it the HDMI-mode flag [I]. Bit 0 of 0x171203 is an event serviced by 0x212746 (writes 0 to 0x171205 and acknowledges).",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "hdmi_mode",
+     "meaning": "1 = HDMI input, 0 = DVI input (port record +0x2b is_hdmi); not a clock-present flag",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x002125da",
+     ""
+    ],
+    [
+     "0x00230025",
+     ""
+    ],
+    [
+     "0x0022f76d",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x2125da, 0x230025 `sb 0x2b(r10),r3`",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "1 while a source drives a clock"
+   },
+   "riu_byte_rx0": "0xA02E2404"
+  },
+  {
+   "id": "hdmi.phy_171237",
+   "block": "hdmi_phy",
+   "handle": "0x171237",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "event",
+   "tag": "C",
+   "summary": "Bit 1 tells the lock-state code which clock-domain bit (0x17129e bit 0) applies; 0x2124e5 writes 2 here after taking status event 6.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002127d8",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x002124e5",
+     "write 2"
+    ]
+   ],
+   "evidence": "0x2127d8, 0x2124e5",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E246D"
+  },
+  {
+   "id": "hdmi.phy_misc",
+   "block": "hdmi_phy",
+   "handle": "0x171032",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "rmw",
+   "tag": "I",
+   "summary": "Bit 3 set/cleared by the monitor step with the signal state (0x210e3b); 0x171030 bits 11 and 0x88 are tested by 0x21369a.",
+   "fields": [
+    {
+     "bits": "3",
+     "name": "sig_flag",
+     "meaning": "set when a source is locked, cleared on loss",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021369a",
+     ""
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00210e3b",
+     ""
+    ]
+   ],
+   "evidence": "0x210e3b, 0x21369a",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E2064"
+  },
+  {
+   "id": "hdmi.phy_lane_codes",
+   "block": "hdmi_phy",
+   "handle": "0x1702e6",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "W",
+   "usage": "config",
+   "tag": "I",
+   "summary": "Four 5-bit per-lane codes (equaliser/clock recovery) written into both bytes of 0x1702E6 and 0x1702E8 (mask 0x1F1F) by the lock state machine (values 0xE, 0x19).",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00215121",
+     "hdmi_phy_lane_codes_set"
+    ]
+   ],
+   "evidence": "0x215121, 0x215a92 `movi r4,0xe`, 0x215b69 `ori r4,0x19`",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E05CC"
+  },
+  {
+   "id": "hdmi.phy_rate",
+   "block": "hdmi_phy",
+   "handle": "0x1702b4",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "config",
+   "tag": "I",
+   "summary": "Rate-class register bank written by hdmi_phy_rate_class_apply (0x1702b4, 0x1702d6, 0x173920, 0x173921, 0x1731a8/a9) and hdmi_phy_set_rate_bits (0x17022b, 0x170266/67, 0x17038a/8b). Rate class 0..3 comes from the measured clock; the tracker re-applies it when the clock moves by more than 2 MHz or the 1/40 flag changes.",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002145dd",
+     "rate class apply"
+    ],
+    [
+     "0x002152ef",
+     "rate bits"
+    ],
+    [
+     "0x0021546c",
+     "eq/CDR set load"
+    ]
+   ],
+   "evidence": "0x2145dd, 0x2152ef",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E0568"
+  },
+  {
+   "id": "hdmi.phy_signal_chk",
+   "block": "hdmi_phy",
+   "handle": "0x1702c0",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY rate-dependent bits (mask-written by hdmi_phy_set_rate_bits 0x218aef): 0x1702c0 gets 0x812 or 0x832 (rate), the neighbours 0x1702c2 / 0x1702c4 get 0x412 or 0x432 (hdmi.phy_eq_c2 / c4). 1.0.0 called it the eye/lock counter read by the 'has signal' test 0x215227; that test reads 0x17100E/10/12 low nibbles and 0x1710b0/b2, not this register.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00218b05",
+     "hdmi_phy_set_rate_bits (read-modify-write)"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x218b29-0x218bfe (mask writes), 0x218a27-0x218aed (the signal check reads 0x1710xx)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "firmware writes it (RMW through 0x24280e) and nothing consumes the read back: a latch (1.0.0: input, default 0)"
+   },
+   "riu_byte_rx0": "0xA02E0580"
+  },
+  {
+   "id": "hdmi.rx_enable_bits",
+   "block": "hdmi_common",
+   "handle": "0x173966",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Per-receiver enable bits: HDMI rx 0..3 -> 0x08, 0x10, 0x20, 0x40 (set to enable a port's receive side, cleared to disable).",
+   "fields": [
+    {
+     "bits": "3",
+     "name": "rx0_en",
+     "meaning": "",
+     "tag": "C"
+    },
+    {
+     "bits": "4",
+     "name": "rx1_en",
+     "meaning": "",
+     "tag": "C"
+    },
+    {
+     "bits": "5",
+     "name": "rx2_en",
+     "meaning": "",
+     "tag": "C"
+    },
+    {
+     "bits": "6",
+     "name": "rx3_en",
+     "meaning": "",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00214f82",
+     "hdmi_rx_port_enable"
+    ]
+   ],
+   "evidence": "0x214fa1-0x21503d",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E72CC"
+  },
+  {
+   "id": "hdmi.mux_sel",
+   "block": "hdmi_common",
+   "handle": "0x173910",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Receiver input mux: rx_input_mux_select writes 0x173910 bits 1:0, 0x173996 bits 1:0 (value 3 when clearing), 0x173911 (bit 7 cleared; bits 6:4 = 0x20/0x10/0 per case), 0x173a81 bit 6 cleared, and clears bit 4 of 0x11C4/0x12C4/0x13C4 (DP receiver enables) except for the selected one.",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00213dba",
+     "rx_input_mux_select"
+    ]
+   ],
+   "evidence": "0x213dba dump",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E7220"
+  },
+  {
+   "id": "hdmi.ev_agg",
+   "block": "hdmi_common",
+   "handle": "0x173994",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "event",
+   "tag": "C",
+   "summary": "Aggregated event byte (0x173994 | 0x173995). 0x215d77 keeps a bit only while its source status is still set: bit 0 <- 0x173004 b6, bit 1 <- 0x173004 b7, bit 2 <- arg, bit 3 <- bit 7 of 0x1739f3/0x1739eb/0x1739e3 (by port offset), bit 4 <- 0x173992 b4, bit 5 <- 0x173009 b2, bit 6 <- 0x173993 b1:0, bit 7 <- 0x173008 b5:4. The surviving events run port actions and set the bits' acks.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00215d77",
+     "hdmi_rx_event_collect_ack"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00211a8a",
+     "event enable byte 0x57 / 0xAF"
+    ],
+    [
+     "0x00211a9a",
+     ""
+    ]
+   ],
+   "evidence": "0x215d77 dump",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E7328"
+  },
+  {
+   "id": "hdmi.audio_clock",
+   "block": "hdmi_common",
+   "handle": "0x17399c",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "W",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Audio clock settings 0x17399c/d/e chosen by rate code 44/48, 88/96, 176/192 kHz (0x210e65).",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00210e65",
+     "hdmi_audio_clock_set"
+    ]
+   ],
+   "evidence": "0x210e65",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E7338"
+  },
+  {
+   "id": "hdmi.common_init",
+   "block": "hdmi_common",
+   "handle": "0x173a00",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "W",
+   "usage": "init",
+   "tag": "C",
+   "summary": "Boot init constants (0x213bc8, 0x213708): 0x173a00-05 = 0xFF, 0x173a9b = 0, 0x173997 = 0xC0, 0x173911 = port<<4|0x80 (mask F0), 0x173a80 = 3, 0x173a81 = 0x44, 0x173a18 = 0xD8, 0x173a62 = 0xB0, 0x173f16 = 0xAAAA, 0x173fa6 = 0x2000, 0x173f18 = 8, 0x173f0e = 1, 0x173f0a = 0x822, 0x1edc = 0x80; event masks 0x173906 = 0xFFFF, 0x173908 = 0x3FFF (0x218148).",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00213bc8",
+     ""
+    ],
+    [
+     "0x00213708",
+     ""
+    ],
+    [
+     "0x00218148",
+     ""
+    ]
+   ],
+   "evidence": "index text for 0x213708 / 0x218148 (handles confirmed present by the census)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02E7400"
+  },
+  {
+   "id": "hdmi.hpd",
+   "block": "hpd",
+   "handle": "0x2f40",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Hot-plug control per HDMI port in the PM MHL/CBUS register bank (named after driver code for another MStar chip), base 0x2f40 + 0x200*port (ports 0..3: 0x2f40, 0x3140, 0x3340, 0x3540). Bit 4 = HPD output value, bit 3 = HPD output enable [I]; the Dell routine hdmi_port_hpd_enable_set (listing 0x218fc0) sets bits 4, 3, 5 in that order to enable and clears bits 4, 3 then sets bit 5 to disable. Bit 5 and the electrical polarity are U. Bit 7 (CBUS pull-down) is not touched by the Dell routine.",
+   "fields": [
+    {
+     "bits": "4",
+     "name": "hpd_out",
+     "meaning": "HPD output value",
+     "tag": "I"
+    },
+    {
+     "bits": "3",
+     "name": "hpd_oen",
+     "meaning": "HPD output enable",
+     "tag": "I"
+    },
+    {
+     "bits": "5",
+     "name": "hpd_c",
+     "meaning": "set in both orders; meaning U",
+     "tag": "U"
+    },
+    {
+     "bits": "7",
+     "name": "cbus_pulldown",
+     "meaning": "CBUS pull-down select; not written by the Dell HPD routine",
+     "tag": "I"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002157c0",
+     "hdmi_port_hpd_enable_set"
+    ],
+    [
+     "0x0022f765",
+     ""
+    ]
+   ],
+   "evidence": "0x2157c0 dump (consts 0x2f40, 0x3140, 0x3340, 0x3540)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA0005E80"
+  },
+  {
+   "id": "hdmi.scdc",
+   "block": "scdc",
+   "handle": "0x1804",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "SCDC (HDMI 2.0 status and control data channel) is an indirect register file reached through 0x1804-0x1807 (+0x100 per port): access bit 0x20, 10-bit address mask 0x3FF, data byte 0xFF, strobe bit 0x04/0x01, completion polled on bit 1 of a status byte. hdmi_scdc_clear writes 0 to SCDC offsets 0x02, 0x10, 0x11, 0x20, 0x21, 0x30, 0x40, 0x41, 0xC0 (public SCDC map: update flags, scrambler status, character error counts).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002156c6",
+     "hdmi_scdc_reg_write"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021574e",
+     "hdmi_scdc_clear"
+    ],
+    [
+     "0x002156c6",
+     ""
+    ]
+   ],
+   "evidence": "0x2156c6, 0x21574e (index)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "needs a small completion model: set the status bit the poll waits for"
+   },
+   "riu_byte_rx0": "0xA0003008"
+  },
+  {
+   "id": "hdmi.edid_en",
+   "block": "edid",
+   "handle": "0x3e45",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID/DDC serving enable bits per input: bit 7 (and bit 5 in a second helper) of 0x3E45 (port 0), 0x3E4D (1), 0x3E58 (2), 0x3EA8 (3), 0x3E49 (7). EDID SRAM is written through 0x3E4B/4C/43 with a ready poll on 0x3E7B bit 5.",
+   "fields": [
+    {
+     "bits": "7",
+     "name": "edid_ddc_en",
+     "meaning": "",
+     "tag": "I"
+    },
+    {
+     "bits": "5",
+     "name": "edid_b5",
+     "meaning": "",
+     "tag": "I"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002114af",
+     ""
+    ],
+    [
+     "0x0021152b",
+     ""
+    ],
+    [
+     "0x002129dd",
+     ""
+    ]
+   ],
+   "evidence": "0x2114af, 0x2129dd",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "bit 5 of 0x3E7B must read 1 (ready)"
+   },
+   "riu_byte_rx0": "0xA0007C89"
+  },
+  {
+   "id": "hdmi.edid_base_cpu",
+   "block": "edid",
+   "handle": "0x3eeb",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): CPU read/write window base; written for every port with the port base (0, 4, 8, 0xC). edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DD5"
+  },
+  {
+   "id": "hdmi.edid_base_d0",
+   "block": "edid",
+   "handle": "0x3eec",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): port D0 EDID base; Dell writes 0. edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DD8"
+  },
+  {
+   "id": "hdmi.edid_base_d1",
+   "block": "edid",
+   "handle": "0x3eed",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): port D1 EDID base; Dell writes 4. edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DD9"
+  },
+  {
+   "id": "hdmi.edid_base_d2",
+   "block": "edid",
+   "handle": "0x3ef6",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): port D2 EDID base; Dell writes 8. edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DEC"
+  },
+  {
+   "id": "hdmi.edid_base_d3",
+   "block": "edid",
+   "handle": "0x3ef7",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): port D3 EDID base; Dell writes 0xC. edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DED"
+  },
+  {
+   "id": "hdmi.edid_base_dpaux",
+   "block": "edid",
+   "handle": "0x3ef8",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "I",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): DisplayPort AUX EDID base; the Dell routine writes it once with mask 0x1F, value not recovered. edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "I"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DF0"
+  },
+  {
+   "id": "hdmi.edid_base_vga",
+   "block": "edid",
+   "handle": "0x3efa",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "EDID SRAM base register (mask 0x1F, 128-byte block index): VGA (analog) EDID base; Dell writes 0. edid_port_load (label 0x002132be, listing 0x216bd7-0x216ca0) writes it under mask 0x1F. Per-port bases are 0, 4, 8, 0xC for D0..D3 (4 blocks per port); the register-to-port assignment is by the listing's per-port branches [C]. Not in the plan-41 base spec.",
+   "fields": [
+    {
+     "bits": "4:0",
+     "name": "edid_base",
+     "meaning": "SRAM block base",
+     "tag": "C"
+    }
+   ],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x002132be",
+     "edid_port_load (mask 0x1F)"
+    ]
+   ],
+   "evidence": "listing 0x216bd7-0x216ca0 (per-port branches write 0x3eeb with 0/4/8/0xc and the per-port register with the same value)",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "write-only configuration; never read back by the Dell code (latch, behaviour unchanged)"
+   },
+   "riu_byte_rx0": "0xA0007DF4"
+  },
+  {
+   "id": "pm.cable_hdmi0",
+   "block": "pm_pin",
+   "handle": "0xA0000904",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "RIU byte 0x904 bit 0, ACTIVE LOW: 0 = HDMI id 0 (HDMI 1) cable/5 V present. Read by pm_port_pin_level_get (0x210a21), combined with the RAM bit of mask byte 0x46a36c (bit per port) in port_pin_is_asserted (0x22f514). Default 0 in the emulator already means 'present'.",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "cable_n",
+     "meaning": "0 = connected",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00210a21",
+     "pm_port_pin_level_get"
+    ],
+    [
+     "0x0022f514",
+     "port_pin_is_asserted"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x210a31-0x210a40",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "0 = connected; 1 = unplugged"
+   },
+   "riu_byte_rx0": "0xA0000904"
+  },
+  {
+   "id": "pm.cable_hdmi1",
+   "block": "pm_pin",
+   "handle": "0xA000090C",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Same for HDMI id 1 (HDMI 2), RIU byte 0x90C bit 0, active low (the second branch of 0x210a21 reads +0x904 and +0x90c variants).",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "cable_n",
+     "meaning": "0 = connected",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00210a21",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x210a21 second branch (index text; the byte offset list agrees)",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA000090C"
+  },
+  {
+   "id": "pm.cable_dp_gate",
+   "block": "pm_pin",
+   "handle": "0xA0000870",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "DisplayPort cable-detect gate (port_cable_present_get 0x213c9e): bit 4 for rx 0, bit 5 for rx 1; when clear the port is assumed present, when set the byte 0x944 / 0x94C bit 0 and the SAR ADC channel 8 / 9 (threshold > 0x9A of 255) decide. rx 2 returns 1, rx >= 3 returns 0.",
+   "fields": [
+    {
+     "bits": "5:4",
+     "name": "gate",
+     "meaning": "bit 4 = rx0, bit 5 = rx1",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00213c9e",
+     "port_cable_present_get"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x213cc5-0x213d17",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA0000870"
+  },
+  {
+   "id": "dp.sdp_page",
+   "block": "dp_sdp",
+   "handle": "0x162710",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Secondary-data-packet page select: bits 3:0 (mask 0xF) written before a read: 5 = VSC (colorimetry), 6 = HDR metadata (DRM), 9 = SPD. Byte address for rx1 is 0xA02C5020. The firmware saves the old value and restores it afterwards (read, mask-write 0xF, ..., restore via 0x23ec77).",
+   "fields": [
+    {
+     "bits": "3:0",
+     "name": "page",
+     "meaning": "5 VSC, 6 HDR/DRM, 9 SPD",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00211e4b",
+     "dprx_packet_hdr_read"
+    ],
+    [
+     "0x00211c70",
+     "dprx_packet_spd_read"
+    ],
+    [
+     "0x00211d2a",
+     "dprx_vsc_db16_18_read"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00211e4b",
+     "page 6"
+    ],
+    [
+     "0x00211c70",
+     "page 9"
+    ],
+    [
+     "0x00211d2a",
+     "page 5"
+    ]
+   ],
+   "evidence": "0x211e7b `movi r4,6`, 0x211ca2 `movi r4,9`, 0x211d54 `movi r4,5`",
+   "emulator": {
+    "role": "latch_paged",
+    "default": 0,
+    "note": "its low nibble selects which packet the data bytes show"
+   },
+   "riu_byte_rx0": "0xA02C4E20"
+  },
+  {
+   "id": "dp.sdp_absent",
+   "block": "dp_sdp",
+   "handle": "0x16271c",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Packet-absent flag of the selected page: non-zero = no packet (the reader leaves its output bytes 0), 0 = read the data bytes 0x162720... For rx1 this is byte 0xA02C5038, polled 31,388 times in the menu run and always 0 in the emulator, so a packet of zeros is read (gap register row 4).",
+   "fields": [
+    {
+     "bits": "7:0",
+     "name": "absent",
+     "meaning": "any non-zero = absent",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00211e4b",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x211e83-0x211eb0 loop",
+   "emulator": {
+    "role": "input_paged",
+    "default": 0,
+    "note": "return 1 for pages with no packet in the scenario, 0 for pages with a packet"
+   },
+   "riu_byte_rx0": "0xA02C4E38"
+  },
+  {
+   "id": "dp.sdp_data",
+   "block": "dp_sdp",
+   "handle": "0x162720",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "data",
+   "tag": "C",
+   "summary": "Packet data window 0x162720..0x16273B (28 bytes) of the selected page; rx1 bytes 0xA02C5040..0xA02C5075 (as the gap register lists). VSC page: DB16, DB17, DB18 read at 0x162730, 0x162731, 0x162732 (0x211d2a: colorimetry / bit depth / content type per the DP VSC SDP). HDR page: the 28 byte DRM/HDR metadata packet. SPD page: SPD packet bytes.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00211e4b",
+     ""
+    ],
+    [
+     "0x00211c70",
+     ""
+    ],
+    [
+     "0x00211d2a",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x211e8e..0x211e97 end 0x16273c",
+   "emulator": {
+    "role": "input_paged",
+    "default": 0,
+    "note": "scenario packet bytes for the selected page"
+   },
+   "riu_byte_rx0": "0xA02C4E40"
+  },
+  {
+   "id": "dp.msa_misc",
+   "block": "dp_rx",
+   "handle": "0x161d5c",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "MSA MISC0 (0x161d5c) and MISC1 (0x161d5d); rx1 bytes 0xA02C3CB8/B9 (gap register row 4, 1,308 reads). Per the public DP spec MISC0 bits 7:5 = bits per component (001 = 8, 010 = 10, 011 = 12, 100 = 16), bits 4:1 = colorimetry/format, bit 0 = synchronous clock; MISC1 bit 6 = 'colorimetry in the VSC SDP'. dprx_colour_format_decode 0x2102a9 uses both.",
+   "fields": [
+    {
+     "bits": "0x161d5c[7:5]",
+     "name": "bpc",
+     "meaning": "per the DP standard",
+     "tag": "I"
+    },
+    {
+     "bits": "0x161d5d[6]",
+     "name": "vsc_valid",
+     "meaning": "use VSC SDP colorimetry",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00211da6",
+     "dprx_msa_misc_read"
+    ],
+    [
+     "0x002102a9",
+     "dprx_colour_format_decode"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x211da6",
+   "emulator": {
+    "role": "input",
+    "default": 33,
+    "note": "MISC0 = 0x21 (8 bpc, synchronous clock) is the usual RGB value [I]; MISC1 = 0"
+   },
+   "riu_byte_rx0": "0xA02C3AB8"
+  },
+  {
+   "id": "dp.timing_fields",
+   "block": "dp_rx",
+   "handle": "0x161d68",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "MSA timing words: 0x161d68 htotal, 0x161d6a vtotal, 0x161d6c hactive, 0x161d6e vactive (and 0x161d70/72/74 further fields); the lock trace row set uses them for rx1 at 0xA02C3CD0.. (dp_msa_field_read selectors 0..3 read 0x161d6c, 0x161d6a, 0x161d6e, 0x161d68).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00212dd3",
+     "dp_msa_field_read"
+    ],
+    [
+     "0x0020fabe",
+     "dp_port_msa_timing_capture"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x212de3-0x212e32, 0x20fad0-0x20fb88",
+   "emulator": {
+    "role": "input",
+    "default": null,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02C3AD0"
+  },
+  {
+   "id": "dp.dpcd107",
+   "block": "dp_rx",
+   "handle": "0x2860",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Bit 7 of handle 0x2860 + 0x100*rx (a low-bank handle, bytes 0xA00050C0 + 0x200*rx) is the source-written DPCD 0x107 MSA_TIMING_PAR_IGNORED bit (adaptive sync); 0x20e073 returns it for DP ports (FreeSync active) and the freesync/V-total paths read it.",
+   "fields": [
+    {
+     "bits": "7",
+     "name": "msa_ignore",
+     "meaning": "DPCD 0x107 bit 7 (source enables adaptive sync)",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00211f68",
+     "dp_rx_timing_ignore_bit"
+    ],
+    [
+     "0x0020e073",
+     ""
+    ]
+   ],
+   "written_by": [],
+   "evidence": "0x211f68",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "set to 1 in the FreeSync row"
+   },
+   "riu_byte_rx0": "0xA00050C0"
+  },
+  {
+   "id": "dp.misc_bits",
+   "block": "dp_rx",
+   "handle": "0x161d19",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Bit 4 (0xA02C3C31 for rx1; 518 reads in the menu run). Role U.",
+   "fields": [
+    {
+     "bits": "4",
+     "name": "bit4",
+     "meaning": "",
+     "tag": "U"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00211f4a",
+     "dprx_161d19_bit4_get"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "read from the application image",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02C3A31"
+  },
+  {
+   "id": "dp.reg_2702",
+   "block": "dp_rx",
+   "handle": "0x162702",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "dp100",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "16-bit read (rx1 bytes 0xA02C5004/05, 112 reads). Role U.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00212db8",
+     "dprx_reg_2702_read"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "read from the application image",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": ""
+   },
+   "riu_byte_rx0": "0xA02C4E04"
+  },
+  {
+   "id": "hdmi.cap_pixmode",
+   "block": "hdmi_common",
+   "handle": "0x1620b2",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Capture pixel mode of the DisplayPort receiver block: bits 6:5 = pixels per capture clock code (0 -> x4, 1 -> x2, 2 -> x1). Read by 0x2154ef(3) from 0x2133da, which 0x2116c0 calls for port class 4 (the DisplayPort ports) only. NOT consulted for the HDMI ports: their factor comes from the HDMI record, see capture_engine.pixel_factor.hdmi. 0x212da5 maps both HDMI port handles to index 3, so the byte is the 0x161db2 + 0x300 register of the DP receiver block (dp100 offset of index 3).",
+   "fields": [
+    {
+     "bits": "6:5",
+     "name": "pixel_mode",
+     "meaning": "0 -> x4, 1 -> x2, 2 -> x1, 3 -> x4",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x002154ef",
+     "pixel mode reader"
+    ],
+    [
+     "0x002133da",
+     "maps the code to a factor"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x2154ef-0x215528, 0x2133da-0x2133ff, 0x212da5",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "read 0 (x4): the DP 4K60 shape; unused by the HDMI rows"
+   },
+   "riu_byte_rx0": "0xA02C4164"
+  },
+  {
+   "id": "hdmi.phy_mode_24a",
+   "block": "hdmi_phy",
+   "handle": "0x17024a",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY mode bits: hdmi_phy_mode_set (0x2189c2) clears bit 2 of 0x17024A (read-modify-write) and sets 0x1702DC bits 7:4; called from hdmi_port_signal_reset right after the input is selected.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002189fa",
+     "hdmi_phy_mode_set"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "stack walk of the first access at tick 2034 , listing 0x2189fa",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: the firmware writes it and nothing consumes the read back"
+   },
+   "riu_byte_rx0": "0xA02E0494"
+  },
+  {
+   "id": "hdmi.phy_eq_c2",
+   "block": "hdmi_phy",
+   "handle": "0x1702c2",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY rate-dependent bits 0x1702c2: mask-written by hdmi_phy_set_rate_bits 0x218aef (0x412 / 0x432 / 0x800 depending on the TMDS clock <= 249 MHz and the 1/40 flag).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00218b3b",
+     "hdmi_phy_set_rate_bits"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x218b3b-0x218c13",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: write-only configuration, the read back is the RMW of the helper"
+   },
+   "riu_byte_rx0": "0xA02E0584"
+  },
+  {
+   "id": "hdmi.phy_eq_c4",
+   "block": "hdmi_phy",
+   "handle": "0x1702c4",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY rate-dependent bits 0x1702c4: mask-written by hdmi_phy_set_rate_bits 0x218aef (0x412 / 0x432 / 0x800 depending on the TMDS clock <= 249 MHz and the 1/40 flag).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00218b3b",
+     "hdmi_phy_set_rate_bits"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x218b3b-0x218c13",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: write-only configuration, the read back is the RMW of the helper"
+   },
+   "riu_byte_rx0": "0xA02E0588"
+  },
+  {
+   "id": "hdmi.phy_eq_de",
+   "block": "hdmi_phy",
+   "handle": "0x1702de",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY rate-dependent bits 0x1702de: mask-written by hdmi_phy_set_rate_bits 0x218aef (0x412 / 0x432 / 0x800 depending on the TMDS clock <= 249 MHz and the 1/40 flag).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00218b3b",
+     "hdmi_phy_set_rate_bits"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x218b3b-0x218c13",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: write-only configuration, the read back is the RMW of the helper"
+   },
+   "riu_byte_rx0": "0xA02E05BC"
+  },
+  {
+   "id": "hdmi.phy_eq_d6",
+   "block": "hdmi_phy",
+   "handle": "0x1702d6",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY rate class bits 0x1702d6: written by hdmi_phy_set_rate_bits (mask 0xf00) and read by hdmi_phy_rate_class_apply (0x21465d).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00217e5d",
+     "hdmi_phy_rate_class_apply"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "stack walk of the access at tick 2034; listing 0x218c1d",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch"
+   },
+   "riu_byte_rx0": "0xA02E05AC"
+  },
+  {
+   "id": "hdmi.phy_event_171203",
+   "block": "hdmi_phy",
+   "handle": "0x171203",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Event status byte: FUN_00212746 (0x212746) tests bit 0; when set it writes 0 to 0x171205 and acknowledges, otherwise nothing. Polled about every main-loop pass (206 reads in 14,000 ticks).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00215f57",
+     "FUN_00212746"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x215f46-0x215f66",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "0: no event pending (the rows never raise it)"
+   },
+   "riu_byte_rx0": "0xA02E2405"
+  },
+  {
+   "id": "hdmi.phy_event_171205",
+   "block": "hdmi_phy",
+   "handle": "0x171205",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "W",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Acknowledge byte of 0x171203: the event service writes 0 here.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00215f57",
+     "FUN_00212746"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x215f46",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch"
+   },
+   "riu_byte_rx0": "0xA02E2409"
+  },
+  {
+   "id": "hdmi.phy_1712cc",
+   "block": "hdmi_phy",
+   "handle": "0x1712cc",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "R",
+   "usage": "poll",
+   "tag": "I",
+   "summary": "Not a video lock or video event bit. Known from driver code for another MStar chip only, where it belongs to the content-protection messages; the Dell code reads it next to 0x171203 in FUN_00212746 and in the packet monitor (0x23b025) only. It is outside the video model and must not be used for video-lock decisions. The messages themselves are left alone.",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "message_flag",
+     "meaning": "a message flag of another block; not a video signal",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00215f91",
+     "FUN_00212746"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x215f91, 0x216103, 0x23b0b0",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "0: no message pending (the flag is outside the video model)"
+   },
+   "riu_byte_rx0": "0xA02E2598"
+  },
+  {
+   "id": "hdmi.rx_cfg_1730c4",
+   "block": "hdmi_rx",
+   "handle": "0x1730c4",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Receiver event-enable byte: hdmi_rx_event_collect_ack (0x215d77) mask-writes bit 0 (0x24269f(h, 1, 1)); its neighbour 0x1730bf (hdmi.rx_bf) is pulsed the same way.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021970d",
+     "hdmi_rx_event_collect_ack"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x21970d-0x219737",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch"
+   },
+   "riu_byte_rx0": "0xA02E6188"
+  },
+  {
+   "id": "hdmi.rx_cfg_1731a2",
+   "block": "hdmi_rx",
+   "handle": "0x1731a2",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Pulsed by FUN_00210dd3 (0x210dd3): writes arg2 into bits 6:0, then clears them.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002145e4",
+     "FUN_00210dd3"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x2145d3-0x2145f8",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch"
+   },
+   "riu_byte_rx0": "0xA02E6344"
+  },
+  {
+   "id": "hdmi.ev_src_398b",
+   "block": "hdmi_common",
+   "handle": "0x17398b",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Audio mute-event enable / source mask (not a plain status byte). hdmi_rx_event_collect_ack tests its sign bit (bit 7, audio sample error) before it keeps the event bits of 0x173994/0x173995 (listing 0x219740-0x219754). Named bits [I, after driver code for another MStar chip]: 0 CTS/N over range, 1 clock big change, 2 AV mute, 3 no input clock, 5 audio channel status change, 7 audio sample error. Same bit order as the audio error bits of 0x173004.",
+   "fields": [
+    {
+     "bits": "0",
+     "name": "cts_n_range",
+     "meaning": "CTS/N over range",
+     "tag": "I"
+    },
+    {
+     "bits": "1",
+     "name": "clk_big_change",
+     "meaning": "clock big change",
+     "tag": "I"
+    },
+    {
+     "bits": "2",
+     "name": "av_mute",
+     "meaning": "AV mute",
+     "tag": "I"
+    },
+    {
+     "bits": "3",
+     "name": "no_input_clk",
+     "meaning": "no input clock",
+     "tag": "I"
+    },
+    {
+     "bits": "5",
+     "name": "chan_status_change",
+     "meaning": "audio channel status change",
+     "tag": "I"
+    },
+    {
+     "bits": "7",
+     "name": "audio_sample_err",
+     "meaning": "audio sample error (the bit tested by hdmi_rx_event_collect_ack)",
+     "tag": "C"
+    }
+   ],
+   "read_by": [
+    [
+     "0x00219740",
+     "hdmi_rx_event_collect_ack"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x219740-0x219754",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "0: no source status bit, so no event is kept"
+   },
+   "riu_byte_rx0": "0xA02E7315"
+  },
+  {
+   "id": "hdmi.ev_agg_b",
+   "block": "hdmi_common",
+   "handle": "0x173995",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "The second byte of the aggregated event pair (0x173994 is hdmi.ev_agg): the firmware writes the enable byte 0x57 or 0xaf (FUN_00211a8a) and reads the events back (hdmi_rx_event_collect_ack).",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021528d",
+     "FUN_00211a8a"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x21528a, 0x2195a2",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: what the firmware wrote is what it reads (enable byte); no event is ever raised"
+   },
+   "riu_byte_rx0": "0xA02E7329"
+  },
+  {
+   "id": "hdmi.scdc_cfg_180a",
+   "block": "scdc",
+   "handle": "0x180a",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "RW",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Per-port SCDC configuration byte (0x180A + 0x100 * port): FUN_00210d83 clears bits 7:4 (arg2 = 0) or writes bits 5.. (arg2 != 0), read-modify-write.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021459c",
+     "FUN_00210d83"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x21459c-0x2145bb",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch"
+   },
+   "riu_byte_rx0": "0xA0003014"
+  },
+  {
+   "id": "hdmi.scdc_status_180e",
+   "block": "scdc",
+   "handle": "0x180e",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "RW",
+   "usage": "event",
+   "tag": "C",
+   "summary": "Per-port SCDC status byte (0x180E + 0x100 * port): hdmi_port_event_test_clear (0x2121a8) reads it, and if any bit of the mask is set acknowledges it. No bit is raised by the rows.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002159a8",
+     "hdmi_port_event_test_clear"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x2159a8",
+   "emulator": {
+    "role": "latch_w1c",
+    "default": 0,
+    "note": "0 (nothing pending); the acknowledge is accepted"
+   },
+   "riu_byte_rx0": "0xA000301C"
+  },
+  {
+   "id": "hdmi.phy_cfg_308",
+   "block": "hdmi_phy",
+   "handle": "0x170308",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o200",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "HDMI PHY rate-dependent configuration word 0x170308: hdmi_phy_set_rate_bits (0x218aef) ends its mask writes with 0x24280e(0x170308 + rx offset, value 0, mask 0x1000), i.e. it clears bit 12 on every call, in both the low-rate and the high-rate branch. Nothing reads the register back; the neighbours 0x1702c0..0x1702de, 0x170398 are written the same way. Only the 4K rows (kind-4 rate tracking at 0x21a504) reach the call [C run].",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00218c2e",
+     "hdmi_phy_set_rate_bits (mask write, value 0, mask 0x1000)"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00218c2e",
+     "hdmi_phy_set_rate_bits"
+    ]
+   ],
+   "evidence": "listing 0x218c2c-0x218c3b; 0x24280e is riu_write_masked_u16_locked",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: write-only configuration (the helper's read-modify-write is the only read); value of bit 12 on real hardware is U"
+   },
+   "riu_byte_rx0": "0xA02E0610"
+  },
+  {
+   "id": "hdmi.phy_chan_state",
+   "block": "hdmi_phy",
+   "handle": "0x171030",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "HDMI PHY decoder state word 0x171030 (three 4-bit groups, bits 3:0 / 7:4 / 11:8 = one per TMDS data channel [I]). Read by hdmi_phy_recovery_step (0x21a3d3): byte read non-zero -> recovery branch (0x21a4ba: SCDC 0x1804 = 0x421, restart of the bring-up state machine); word read equal to 0x0444 -> a stuck counter (+0x1c, 70 polls) that restarts the observation window; otherwise nothing. Also read by FUN_0021369a (0x216e9a), which with arg2 = 0 returns bit 11 unless bits 3 or 7 are set (1 = error) and with arg2 != 0 returns 0 only for nibbles 4/4/4 (0x0444). The value a healthy 4K link reads is not known: 0 is the benign value (no recovery, no counting) and is served [U].",
+   "fields": [
+    {
+     "bits": "3,7,11",
+     "name": "error_flags",
+     "meaning": "0x216e9a returns 1 when bit 3 or bit 7 is set, and bit 11 as its result",
+     "tag": "I"
+    }
+   ],
+   "read_by": [
+    [
+     "0x0021a41d",
+     "hdmi_phy_recovery_step (byte read, then word read)"
+    ],
+    [
+     "0x00216eaa",
+     "FUN_0021369a (word read, bits 3,7,11 and the 0x444 pattern)"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x21a41b-0x21a438, 0x216ea8-0x216efb",
+   "emulator": {
+    "role": "input",
+    "default": 0,
+    "note": "[U] value: 0 is the benign reading (no error flags, not the 0x0444 pattern); a real value needs a measurement of a locked 4K source"
+   },
+   "riu_byte_rx0": "0xA02E2060"
+  },
+  {
+   "id": "hdmi.phy_pulse_10c6",
+   "block": "hdmi_phy",
+   "handle": "0x1710c6",
+   "width_bits": 8,
+   "scope": "per_rx",
+   "offset_fn": "h3",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "HDMI PHY control byte 0x1710c6, bit 0: pulsed (set, then cleared, both through 0x24269f(h, v, 1)) by hdmi_phy_recovery_step's restart branch (0x21a471) and by FUN_002111d5 (0x2149d5, 0x214a4e) when its second argument is non-zero. Nothing reads it back.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021a471",
+     "hdmi_phy_recovery_step (restart pulse)"
+    ],
+    [
+     "0x00214a4e",
+     "FUN_002111d5 (reset pulse)"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021a471",
+     "hdmi_phy_recovery_step"
+    ],
+    [
+     "0x00214a4e",
+     "FUN_002111d5"
+    ]
+   ],
+   "evidence": "listing 0x21a46f-0x21a48c, 0x214a4c-0x214a5f",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: a write-only pulse bit, the read is the helper's read-modify-write"
+   },
+   "riu_byte_rx0": "0xA02E218C"
+  },
+  {
+   "id": "hdmi.ev_src_39e3",
+   "block": "hdmi_common",
+   "handle": "0x1739e3",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Source status of the aggregated event of receiver 1: hdmi_rx_event_collect_ack (0x215d77) keeps event bit 3 only while the sign bit of this byte is set; the byte is chosen by the port offset (0x398b for receiver 0, 0x39e3 / 0x39eb / 0x39f3 for the offsets 0x200 / 0x400 / 0x600 = receivers 1 / 2 / 3). Same role as hdmi.ev_src_398b.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002197ac",
+     "hdmi_rx_event_collect_ack"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x2195ce-0x2195f6, 0x219794-0x2197be",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "0: no source status bit, so event bit 3 is dropped (as for receiver 0); the sign-bit value of a real receiver is U"
+   },
+   "riu_byte_rx0": "0xA02E73C5"
+  },
+  {
+   "id": "hdmi.ev_src_39eb",
+   "block": "hdmi_common",
+   "handle": "0x1739eb",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Source status of the aggregated event of receiver 2: hdmi_rx_event_collect_ack (0x215d77) keeps event bit 3 only while the sign bit of this byte is set; the byte is chosen by the port offset (0x398b for receiver 0, 0x39e3 / 0x39eb / 0x39f3 for the offsets 0x200 / 0x400 / 0x600 = receivers 1 / 2 / 3). Same role as hdmi.ev_src_398b.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00219796",
+     "hdmi_rx_event_collect_ack"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x2195ce-0x2195f6, 0x219794-0x2197be",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "0: no source status bit, so event bit 3 is dropped (as for receiver 0); the sign-bit value of a real receiver is U"
+   },
+   "riu_byte_rx0": "0xA02E73D5"
+  },
+  {
+   "id": "hdmi.ev_src_39f3",
+   "block": "hdmi_common",
+   "handle": "0x1739f3",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "Source status of the aggregated event of receiver 3: hdmi_rx_event_collect_ack (0x215d77) keeps event bit 3 only while the sign bit of this byte is set; the byte is chosen by the port offset (0x398b for receiver 0, 0x39e3 / 0x39eb / 0x39f3 for the offsets 0x200 / 0x400 / 0x600 = receivers 1 / 2 / 3). Same role as hdmi.ev_src_398b.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002195e2",
+     "hdmi_rx_event_collect_ack"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "listing 0x2195ce-0x2195f6, 0x219794-0x2197be",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "0: no source status bit, so event bit 3 is dropped (as for receiver 0); the sign-bit value of a real receiver is U"
+   },
+   "riu_byte_rx0": "0xA02E73E5"
+  },
+  {
+   "id": "hdmi.win_mux_sel",
+   "block": "hdmi_common",
+   "handle": "0x102e06",
+   "width_bits": 16,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "W",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Window input mux select of window 0, word 0x102e06/0x102e07 (RIU bytes 0xA0205C0C/0D): window_input_mux_setup (0x224c19) writes byte 0x102e06 and byte 0x102e07 (8-bit writes through 0x242477) with the routing code of the window's main and sub input (an input class 0..4 maps to +3, 5..7 to the class itself). Only the writes were seen; nothing reads it back. Windows 1..3 sit at +2 handles each (r15 = 2 * w) and were not reached [C run, I other windows].",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00224cb4",
+     "window_input_mux_setup (0x224c19) byte 0x102e06 (main input)"
+    ],
+    [
+     "0x00224cd1",
+     "window_input_mux_setup (0x224c19) byte 0x102e07 (sub input)"
+    ]
+   ],
+   "evidence": "listing 0x224cab-0x224cd1; accessor 0x242477 is the 8-bit write",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: write-only routing word of the window; the value on real hardware is the firmware's own write, so a latch is exact for this model"
+   },
+   "riu_byte_rx0": "0xA0205C0C"
+  },
+  {
+   "id": "hdmi.win_cap_cfg_06",
+   "block": "hdmi_common",
+   "handle": "0x131406",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Capture window configuration word 0x131406/0x131407 (RIU bytes 0xA026280C/0D for window 0): window_input_mux_setup (0x224c19) writes bits 2:0 from the window record (+8 low byte, masked write 0x24269f mask 0x07), bit 3 from record byte +1 (mask 0x08), bit 7 when the record's source class (+0x11) is not 4 (mask 0x80) and, in the high byte (handle 0x131407), bit 1 (mask 0x02). Masked writes read the register back; the read-modify-write is the only read. window index w = the function's first argument; the handle is (w << 8) + base, so offset_fn o100 gives the four windows (0x000, 0x100, 0x200, 0x300). Only window 0 was reached by the rows [C run]; windows 1..3 follow the same arithmetic [I].",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00224d6c",
+     "window_input_mux_setup (0x224c19) masked-write read-back"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00224d6c",
+     "window_input_mux_setup (0x224c19): bits 2:0, 3, 7 and 0x131407 bit 1"
+    ]
+   ],
+   "evidence": "listing 0x224d23-0x224e36 (writes), accessors 0x24269f / 0x24280e / 0x242674",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: window routing configuration written by the firmware; nothing is served (bits that real hardware reads back differently are U)"
+   },
+   "riu_byte_rx0": "0xA026280C"
+  },
+  {
+   "id": "hdmi.win_cap_cfg_08",
+   "block": "hdmi_common",
+   "handle": "0x131408",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "RW",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Capture window configuration word 0x131408 (RIU bytes 0xA0262810/11 for window 0): window_input_mux_setup (0x224c19) clears or sets bit 2 (byte masked write 0x24269f, value 0 or 4, mask 4, chosen by the main input class) and writes bits 8:7 from the record (word masked write 0x24280e, mask 0x180). window index w = the function's first argument; the handle is (w << 8) + base, so offset_fn o100 gives the four windows (0x000, 0x100, 0x200, 0x300). Only window 0 was reached by the rows [C run]; windows 1..3 follow the same arithmetic [I].",
+   "fields": [],
+   "read_by": [
+    [
+     "0x00224d6c",
+     "window_input_mux_setup (0x224c19) masked-write read-back"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00224d3d",
+     "window_input_mux_setup (0x224c19): bit 2 and bits 8:7"
+    ]
+   ],
+   "evidence": "listing 0x224d23-0x224e36 (writes), accessors 0x24269f / 0x24280e / 0x242674",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: window routing configuration written by the firmware; nothing is served (bits that real hardware reads back differently are U)"
+   },
+   "riu_byte_rx0": "0xA0262810"
+  },
+  {
+   "id": "hdmi.win_cap_cfg_10",
+   "block": "hdmi_common",
+   "handle": "0x131410",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "W",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Capture window word 0x131410 (RIU bytes 0xA0262820/21 for window 0): window_input_mux_setup (0x224c19) writes the port record's word +0x30 divided by the record multiplier byte (+0x5d, when not 4), a horizontal size value [I]. Write-only. window index w = the function's first argument; the handle is (w << 8) + base, so offset_fn o100 gives the four windows (0x000, 0x100, 0x200, 0x300). Only window 0 was reached by the rows [C run]; windows 1..3 follow the same arithmetic [I].",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00224e05",
+     "window_input_mux_setup (0x224c19): word write (0x242674)"
+    ]
+   ],
+   "evidence": "listing 0x224d23-0x224e36 (writes), accessors 0x24269f / 0x24280e / 0x242674",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: window routing configuration written by the firmware; nothing is served (bits that real hardware reads back differently are U)"
+   },
+   "riu_byte_rx0": "0xA0262820"
+  },
+  {
+   "id": "hdmi.win_cap_cfg_14",
+   "block": "hdmi_common",
+   "handle": "0x131414",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "W",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Capture window word 0x131414 (RIU bytes 0xA0262828/29 for window 0): window_input_mux_setup (0x224c19) writes the value of 0x131410 or, when the record has a second field (+0x0e non-zero), that value plus an offset from the record (+8 >> 1 << 3, plus 8) [I]. Write-only. window index w = the function's first argument; the handle is (w << 8) + base, so offset_fn o100 gives the four windows (0x000, 0x100, 0x200, 0x300). Only window 0 was reached by the rows [C run]; windows 1..3 follow the same arithmetic [I].",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00224e25",
+     "window_input_mux_setup (0x224c19): word write (0x242674)"
+    ]
+   ],
+   "evidence": "listing 0x224d23-0x224e36 (writes), accessors 0x24269f / 0x24280e / 0x242674",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: window routing configuration written by the firmware; nothing is served (bits that real hardware reads back differently are U)"
+   },
+   "riu_byte_rx0": "0xA0262828"
+  },
+  {
+   "id": "hdmi.win_cap_cfg_16",
+   "block": "hdmi_common",
+   "handle": "0x131416",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "W",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Capture window word 0x131416 (RIU bytes 0xA026282C/2D for window 0): window_input_mux_setup (0x224c19) writes 8 or 0 (the 0 branch when the record has no second field). Write-only. window index w = the function's first argument; the handle is (w << 8) + base, so offset_fn o100 gives the four windows (0x000, 0x100, 0x200, 0x300). Only window 0 was reached by the rows [C run]; windows 1..3 follow the same arithmetic [I].",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00224e36",
+     "window_input_mux_setup (0x224c19): word write (0x242674)"
+    ]
+   ],
+   "evidence": "listing 0x224d23-0x224e36 (writes), accessors 0x24269f / 0x24280e / 0x242674",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: window routing configuration written by the firmware; nothing is served (bits that real hardware reads back differently are U)"
+   },
+   "riu_byte_rx0": "0xA026282C"
+  },
+  {
+   "id": "hdmi.win_cap_cfg_1e",
+   "block": "hdmi_common",
+   "handle": "0x13141e",
+   "width_bits": 16,
+   "scope": "per_rx",
+   "offset_fn": "o100",
+   "access": "W",
+   "usage": "config",
+   "tag": "C",
+   "summary": "Capture window word 0x13141e (RIU bytes 0xA026283C/3D for window 0): window_input_mux_setup (0x224c19) writes half of the port record's word +0x32 when record flag +0x1c bit 4 is set (the 4:2:0 and dual-pixel path of the 4K 4:2:0 row) [I]. Write-only. window index w = the function's first argument; the handle is (w << 8) + base, so offset_fn o100 gives the four windows (0x000, 0x100, 0x200, 0x300). Only window 0 was reached by the rows [C run]; windows 1..3 follow the same arithmetic [I].",
+   "fields": [],
+   "read_by": [],
+   "written_by": [
+    [
+     "0x00224ddc",
+     "window_input_mux_setup (0x224c19): word write (0x242674)"
+    ]
+   ],
+   "evidence": "listing 0x224d23-0x224e36 (writes), accessors 0x24269f / 0x24280e / 0x242674",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: window routing configuration written by the firmware; nothing is served (bits that real hardware reads back differently are U)"
+   },
+   "riu_byte_rx0": "0xA026283C"
+  },
+  {
+   "id": "dp.boot_ge_status",
+   "block": "dp_rx",
+   "handle": "0x10280e",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. Graphics-engine status word low byte (RIU byte 0xA020501C): bits 15:11 of the word are free queue entries, (bits & 0xF8) == 0x80 means idle; polled by ge_wait_queue_space (0x2a49a9) and ge_wait_idle (0x2a830f), first read about tick 1780 [C code and run]. Served 0 (latch). The documented range lists the first byte only.",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002a8247",
+     "ge_wait_queue_space"
+    ],
+    [
+     "0x002a830f",
+     "ge_wait_idle"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA020501C"
+  },
+  {
+   "id": "dp.boot_od_port0",
+   "block": "dp_rx",
+   "handle": "0x102f05",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "data",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. XC window data port 0 of the overdrive table SRAM load (overdrive_table_load, label 0x21b164), RIU byte 0xA0205E09; bit 7 is the self-clearing command-busy bit the emulator's device model serves clear [C]",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021e968",
+     "overdrive busy poll"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021b164",
+     "overdrive_table_load"
+    ]
+   ],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA0205E09"
+  },
+  {
+   "id": "dp.boot_od_port1",
+   "block": "dp_rx",
+   "handle": "0x102f0b",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "data",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. XC window data port 1 of the overdrive table SRAM load, RIU byte 0xA0205E15 [C]",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021e9b4",
+     "overdrive busy poll"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021b164",
+     "overdrive_table_load"
+    ]
+   ],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA0205E15"
+  },
+  {
+   "id": "dp.boot_od_port2",
+   "block": "dp_rx",
+   "handle": "0x102f11",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "data",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. XC window data port 2 of the overdrive table SRAM load, RIU byte 0xA0205E21 [C]",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021ea07",
+     "overdrive busy poll"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021b164",
+     "overdrive_table_load"
+    ]
+   ],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA0205E21"
+  },
+  {
+   "id": "dp.boot_od_port3",
+   "block": "dp_rx",
+   "handle": "0x102f17",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "data",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. XC window data port 3 of the overdrive table SRAM load, RIU byte 0xA0205E2D [C]",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021ea53",
+     "overdrive busy poll"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x0021b164",
+     "overdrive_table_load"
+    ]
+   ],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA0205E2D"
+  },
+  {
+   "id": "dp.boot_trim_port",
+   "block": "dp_rx",
+   "handle": "0x103a85",
+   "width_bits": 8,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "RW",
+   "usage": "data",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. Indirect port of the DisplayPort receiver analog trim (dprx_analog_trim_apply, label 0x214085), RIU byte 0xA0207509: a one-byte non-volatile store read (0x2da280) polls bit 6 at 0x2da2b9 [C]",
+   "fields": [],
+   "read_by": [
+    [
+     "0x002da2b9",
+     "trim store poll"
+    ]
+   ],
+   "written_by": [
+    [
+     "0x00214085",
+     "dprx_analog_trim_apply"
+    ]
+   ],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA0207509"
+  },
+  {
+   "id": "dp.boot_aux_status",
+   "block": "dp_rx",
+   "handle": "0x11200c",
+   "width_bits": 16,
+   "scope": "global",
+   "offset_fn": "none",
+   "access": "R",
+   "usage": "poll",
+   "tag": "C",
+   "summary": "A dp_* row reaches this byte in its first ticks; the HDMI rows own it as a documented boot byte (scenario/documented.rs), this register gives the DisplayPort rows the same listed latch so their strict run is clean. AUX channel status of DisplayPort transmit port 2 (0x111e0c + 2 * 0x100), RIU bytes 0xA0224018/19: low nibble of the first byte = error flags (0x21d70a), bit 1 of the second = reply received (0x21d6ec); polled by panel_dp_aux_read (label 0x21868d, reads 0x21bf0f/0x21bf18) [C]; served 0 / 0, which the code reads as a good reply [I]",
+   "fields": [],
+   "read_by": [
+    [
+     "0x0021bf0f",
+     "panel_dp_aux_read"
+    ],
+    [
+     "0x0021bf18",
+     "panel_dp_aux_read"
+    ]
+   ],
+   "written_by": [],
+   "evidence": "documented.rs BOOT list; listing addresses as given",
+   "emulator": {
+    "role": "latch",
+    "default": 0,
+    "note": "latch: served as a plain listed latch, as the HDMI rows do; real values are U"
+   },
+   "riu_byte_rx0": "0xA0224018"
+  }
+ ],
+ "ports": [
+  {
+   "id": "port0",
+   "record_index": 0,
+   "input_handle": 5,
+   "class": "DP",
+   "record_flags": "0x20",
+   "rx_index": 3,
+   "capture_base_byte": "0xA0260400",
+   "cable_detect": "port_cable_present_get(rx3) always returns 0 (rx >= 3), so the port can never lock in the emulator model",
+   "physical_connector": "U (EEPROM main-input value 0 = DP noted on the monitor)",
+   "tag": "C"
+  },
+  {
+   "id": "port1",
+   "record_index": 1,
+   "input_handle": 6,
+   "class": "DP",
+   "record_flags": "0x20",
+   "rx_index": 1,
+   "capture_base_byte": "0xA0260800",
+   "cable_detect": "0xA0000870 bit 5 gate, 0x94C bit 0, ADC channel 9 > 0x9A; gate clear = present",
+   "physical_connector": "U (EEPROM main-input value 1 = mDP noted on the monitor); window 0 sits here in the emulated boot",
+   "tag": "C"
+  },
+  {
+   "id": "port2",
+   "record_index": 2,
+   "input_handle": 1,
+   "class": "HDMI",
+   "record_flags": "0x408",
+   "rx_index": 0,
+   "hdmi_record": "0x4882dc + 0x7c*0",
+   "capture_base_byte": "0xA0261400",
+   "cable_detect": "RIU byte 0xA0000904 bit 0 active low AND RAM mask 0x46a36c bit 0 (pm_port_pin_level_get)",
+   "hpd_base_handle": "0x2f40",
+   "physical_connector": "HDMI 1 (EEPROM 0x0c58 = 1: the byte v selects window port v+1 correction)",
+   "tag": "C"
+  },
+  {
+   "id": "port3",
+   "record_index": 3,
+   "input_handle": 2,
+   "class": "HDMI",
+   "record_flags": "0x408",
+   "rx_index": 1,
+   "hdmi_record": "0x4882dc + 0x7c*1",
+   "capture_base_byte": "0xA0261800",
+   "cable_detect": "RIU byte 0xA000090C bit 0 active low AND RAM mask 0x46a36c bit 1",
+   "hpd_base_handle": "0x3140",
+   "physical_connector": "HDMI 2 (EEPROM main-input value 3)",
+   "tag": "C"
+  }
+ ],
+ "packets": [
+  {
+   "type": "0x01",
+   "name": "audio clock regeneration (ACR)",
+   "window_handle": "0x173013",
+   "max_len": 7,
+   "mask_bit": "0x40",
+   "tag": "C"
+  },
+  {
+   "type": "0x02",
+   "name": "audio sample",
+   "window_handle": null,
+   "max_len": 0,
+   "mask_bit": "0x20",
+   "tag": "C"
+  },
+  {
+   "type": "0x03",
+   "name": "general control (GCP)",
+   "window_handle": "0x17302a",
+   "max_len": 2,
+   "mask_bit": "0x10",
+   "tag": "C"
+  },
+  {
+   "type": "0x04",
+   "name": "audio content protection",
+   "window_handle": "0x17302e",
+   "max_len": 16,
+   "mask_bit": "0x800",
+   "tag": "C"
+  },
+  {
+   "type": "0x05",
+   "name": "ISRC1",
+   "window_handle": "0x173040",
+   "max_len": 16,
+   "mask_bit": "0x400",
+   "tag": "C"
+  },
+  {
+   "type": "0x06",
+   "name": "ISRC2",
+   "window_handle": "0x173050",
+   "max_len": 16,
+   "mask_bit": "0x200",
+   "tag": "C"
+  },
+  {
+   "type": "0x08",
+   "name": "type 8 (DST audio)",
+   "window_handle": null,
+   "max_len": 0,
+   "mask_bit": "0x1000",
+   "tag": "C"
+  },
+  {
+   "type": "0x09",
+   "name": "HBR audio",
+   "window_handle": null,
+   "max_len": 0,
+   "mask_bit": "0x4000",
+   "tag": "C"
+  },
+  {
+   "type": "0x0A",
+   "name": "gamut metadata",
+   "window_handle": "0x173040",
+   "max_len": 21,
+   "mask_bit": "0x2000",
+   "tag": "C"
+  },
+  {
+   "type": "0x81",
+   "name": "vendor specific InfoFrame",
+   "window_handle": "0x173060",
+   "max_len": 30,
+   "mask_bit": "0x80",
+   "tag": "C"
+  },
+  {
+   "type": "0x82",
+   "name": "AVI InfoFrame",
+   "window_handle": "0x173080",
+   "max_len": 13,
+   "mask_bit": "0x08",
+   "tag": "C"
+  },
+  {
+   "type": "0x83",
+   "name": "SPD InfoFrame",
+   "window_handle": "0x17308e",
+   "max_len": 25,
+   "mask_bit": "none: reader requires record byte +0x3c == 0 instead (flag bit 0x4 is unused by the other types)",
+   "tag": "I"
+  },
+  {
+   "type": "0x84",
+   "name": "audio InfoFrame",
+   "window_handle": "0x1730a8",
+   "max_len": 5,
+   "mask_bit": "0x02",
+   "tag": "C"
+  },
+  {
+   "type": "0x85",
+   "name": "MPEG source InfoFrame",
+   "window_handle": "0x1730ae",
+   "max_len": 5,
+   "mask_bit": "0x01",
+   "tag": "C"
+  },
+  {
+   "type": "0x86",
+   "name": "NTSC VBI InfoFrame",
+   "window_handle": "0x173180",
+   "max_len": 30,
+   "mask_bit": "0x8000",
+   "tag": "C"
+  },
+  {
+   "type": "0x87",
+   "name": "dynamic range and mastering InfoFrame (HDR static metadata)",
+   "window_handle": "0x1731c0",
+   "max_len": 30,
+   "mask_bit": "0x10000",
+   "tag": "C"
+  },
+  {
+   "type": "0xE0",
+   "name": "firmware-internal type (bit-reversed window 0x1730b4, 5 bytes)",
+   "window_handle": "0x1730b4",
+   "max_len": 5,
+   "mask_bit": "0x20",
+   "tag": "I"
+  }
+ ],
+ "state_vars": [
+  {
+   "id": "hdmi_record",
+   "address": "0x4882dc",
+   "stride": "0x7c",
+   "count": 4,
+   "summary": "software HDMI port record, one per receiver id",
+   "tag": "C",
+   "fields": [
+    {
+     "offset": "0x00",
+     "size": 4,
+     "name": "kind",
+     "meaning": "2 = active receiver; compared in 0x22f49f, 0x22f33d, 0x22f065 (4 = packet-mask kind)",
+     "tag": "C"
+    },
+    {
+     "offset": "0x04",
+     "size": 4,
+     "name": "rate_class",
+     "meaning": "PHY rate class 0..3; class 3 doubles the timing selector 0 read (0x22f1aa)",
+     "tag": "C"
+    },
+    {
+     "offset": "0x18",
+     "size": 1,
+     "name": "enabled",
+     "meaning": "port enabled flag; 0x22f437 returns 2 when clear",
+     "tag": "C"
+    },
+    {
+     "offset": "0x24",
+     "size": 4,
+     "name": "rx_mask",
+     "meaning": "received-packet mask stored by 0x22ff57 (0x213826 result), layout of hdmi.rx_pkt_flags plus 0x10000 (DRM), 0x20000, 0x40000",
+     "tag": "C"
+    },
+    {
+     "offset": "0x28",
+     "size": 1,
+     "name": "err_byte",
+     "meaning": "0x173008 taken value (0x21269d)",
+     "tag": "C"
+    },
+    {
+     "offset": "0x2b",
+     "size": 1,
+     "name": "clk_present",
+     "meaning": "bit 0 of 0x171202; also the receiver index used by 0x2148bf",
+     "tag": "C"
+    },
+    {
+     "offset": "0x2c",
+     "size": 4,
+     "name": "sticky_flags",
+     "meaning": "four bytes set by mask bits 0x08, 0x04, 0x80, 0x10 of the taken packet mask (0x22ff57)",
+     "tag": "C"
+    },
+    {
+     "offset": "0x30",
+     "size": 1,
+     "name": "cnt_a",
+     "meaning": "counter; the poll clamps/acts at 0x64",
+     "tag": "I"
+    },
+    {
+     "offset": "0x32",
+     "size": 2,
+     "name": "deb_32",
+     "meaning": "tick debounce, threshold 0x1f4; +0x34 threshold 0x3e8; +0x36 and +0x38 threshold 0x1f4",
+     "tag": "C"
+    },
+    {
+     "offset": "0x3b",
+     "size": 1,
+     "name": "itc",
+     "meaning": "AVI ITC bit (0x212370)",
+     "tag": "C"
+    },
+    {
+     "offset": "0x3c",
+     "size": 1,
+     "name": "spd_read_inhibit",
+     "meaning": "type 0x83 reads are skipped while non-zero",
+     "tag": "C"
+    },
+    {
+     "offset": "0x3d",
+     "size": 1,
+     "name": "avi_misc",
+     "meaning": "result of 0x212351 (AVI byte test)",
+     "tag": "I"
+    },
+    {
+     "offset": "0x4b",
+     "size": 1,
+     "name": "must_be_1",
+     "meaning": "0x22f49f and 0x22f33d require 1",
+     "tag": "C"
+    },
+    {
+     "offset": "0x4c",
+     "size": 1,
+     "name": "poll_state",
+     "meaning": "0 / 1 / 2 progress of the status-event 0x40 poll in 0x230025",
+     "tag": "I"
+    },
+    {
+     "offset": "0x54",
+     "size": 40,
+     "name": "rate_struct",
+     "meaning": "PHY rate tracker state (see phy_lock_machine)",
+     "tag": "C"
+    }
+   ]
+  },
+  {
+   "id": "phy_lock_machine",
+   "address": "0x4882dc+0x54",
+   "stride": "0x7c",
+   "count": 4,
+   "summary": "per-port PHY bring-up state machine (0x2159f9), state byte at +0xc (0..0xb)",
+   "tag": "C",
+   "fields": [
+    {
+     "offset": "0x03",
+     "size": 1,
+     "name": "rate_applied",
+     "meaning": "rate class applied",
+     "tag": "C"
+    },
+    {
+     "offset": "0x0c",
+     "size": 1,
+     "name": "state",
+     "meaning": "0..0xb",
+     "tag": "C"
+    },
+    {
+     "offset": "0x14",
+     "size": 2,
+     "name": "wait_a",
+     "meaning": "counter, 0x7f limit",
+     "tag": "C"
+    },
+    {
+     "offset": "0x16",
+     "size": 2,
+     "name": "wait_b",
+     "meaning": "counter, 0x1f3 limit",
+     "tag": "C"
+    },
+    {
+     "offset": "0x18",
+     "size": 2,
+     "name": "last_mhz",
+     "meaning": "last clock in MHz; re-apply when it moves by more than 2 or the 1/40 flag changes",
+     "tag": "C"
+    }
+   ]
+  },
+  {
+   "id": "dp_record",
+   "address": "0x487af0",
+   "stride": "0x70",
+   "count": 3,
+   "summary": "software DP receiver record (modelled by inputsignal.py)",
+   "tag": "C",
+   "fields": [
+    {
+     "offset": "0x11",
+     "size": 1,
+     "name": "video_state",
+     "meaning": "0 -> 5 when bit 2 of 0xA0002388+0x200*rx is seen",
+     "tag": "C"
+    }
+   ]
+  },
+  {
+   "id": "input_record",
+   "address": "0x3bef14",
+   "stride": "0x60",
+   "count": 4,
+   "summary": "input (port) record: +0x08 state 1..4, +0x1c status flags (low nibble signal bits, 0xc fault, 0x20 flagged, 0x40 accepted), +0x1e h period, +0x20 v total",
+   "tag": "C",
+   "fields": []
+  },
+  {
+   "id": "window_port",
+   "address": "0x4ed994",
+   "stride": "0xa0",
+   "count": 2,
+   "summary": "window record +0x28 = port index of the window (1 in the emulated boot)",
+   "tag": "C",
+   "fields": []
+  },
+  {
+   "id": "port_mask",
+   "address": "0x46a36c",
+   "stride": "1",
+   "count": 6,
+   "summary": "six per-port bit masks stored by 0x22fb6e (HDMI cable-detect RAM side)",
+   "tag": "C",
+   "fields": []
+  },
+  {
+   "id": "src_eeprom",
+   "address": "EEPROM 0x0c58",
+   "stride": "1",
+   "count": 1,
+   "summary": "selected source byte written by 0x23c8bf (auto-select) and 0x26c0c0 (user select) through eeprom_write_u8",
+   "tag": "C",
+   "fields": []
+  }
+ ],
+ "sequences": [
+  {
+   "id": "SEQ-boot",
+   "name": "Boot-time input bring-up",
+   "trigger": "display_pipeline_boot_chip_init (0x20f2e7 call tree)",
+   "tag": "C",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x0020f2e7",
+     "op": "call",
+     "regs": [],
+     "summary": "sets 0x46af88=1, loads the EDID tables if 0x46af8a is 0",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x00213bc8",
+     "op": "write",
+     "regs": [
+      "hdmi.common_init"
+     ],
+     "summary": "common receiver registers (banks 0x1739/0x173a) written once",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x00215fdd",
+     "op": "write",
+     "regs": [
+      "hdmi.phy_rate",
+      "hdmi.phy_lane_codes"
+     ],
+     "summary": "PHY registers of all four receivers (bank 0x171x/0x170x)",
+     "tag": "I"
+    },
+    {
+     "n": 4,
+     "fn": "0x00215bd6",
+     "op": "write",
+     "regs": [
+      "hdmi.rx_event_words",
+      "hdmi.rx_pkt_flags",
+      "hdmi.rx_pkt_flags2"
+     ],
+     "summary": "per-port event block: status words set to all ones",
+     "tag": "C"
+    },
+    {
+     "n": 5,
+     "fn": "0x0021574e",
+     "op": "write",
+     "regs": [
+      "hdmi.scdc"
+     ],
+     "summary": "SCDC offsets 0x02,0x10,0x11,0x20,0x21,0x30,0x40,0x41,0xC0 cleared",
+     "tag": "C"
+    },
+    {
+     "n": 6,
+     "fn": "0x002157c0",
+     "op": "write",
+     "regs": [
+      "hdmi.hpd"
+     ],
+     "summary": "per-port enable ladder on 0x2f40/0x3140/0x3340/0x3540",
+     "tag": "C"
+    },
+    {
+     "n": 7,
+     "fn": "0x00214f82",
+     "op": "write",
+     "regs": [
+      "hdmi.rx_enable_bits"
+     ],
+     "summary": "receiver enable bit of the port",
+     "tag": "C"
+    }
+   ]
+  },
+  {
+   "id": "SEQ-plugin",
+   "name": "HDMI source plug-in (cable to locked, packets parsed)",
+   "trigger": "round-robin poll 0x230338 calls 0x230025 for each enabled HDMI port, one port per main-loop call",
+   "tag": "I",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x0022f514",
+     "op": "read",
+     "regs": [
+      "pm.cable_hdmi0",
+      "pm.cable_hdmi1"
+     ],
+     "summary": "pin level (active low) combined with RAM mask 0x46a36c; present when both agree",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x00212592",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_status_380"
+     ],
+     "summary": "status event 3 set -> hdmi_port_signal_reset (0x2178f1): PHY off, rate class apply, eq set, pulses, record bytes 0..2, 4 cleared, freesync apply off",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x0021487c",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_ev_264"
+     ],
+     "summary": "latched event (value & 0x8888) -> reported once, acknowledged with 0x4444",
+     "tag": "C"
+    },
+    {
+     "n": 4,
+     "fn": "0x00216d04",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_clk_count",
+      "hdmi.rx_ratio40",
+      "hdmi.phy_17104e"
+     ],
+     "summary": "measure TMDS clock (0x2148d8) and the 1/40 flag; MHz = value/100; if the clock moved by > 2 MHz or the flag changed, re-apply rate class (0x2145dd), eq (0x21546c), rate bits (0x2152ef)",
+     "tag": "C"
+    },
+    {
+     "n": 5,
+     "fn": "0x002159f9",
+     "op": "state machine",
+     "regs": [
+      "hdmi.rx_status_380",
+      "hdmi.phy_lock",
+      "hdmi.phy_signal_chk"
+     ],
+     "summary": "PHY bring-up states 0..0xb: status event 7 test, retry counters (0x1f3, 0x7f), phy reset pulses 0x2111d5, signal check 0x215227; ends in state 1 with counters cleared",
+     "tag": "I"
+    },
+    {
+     "n": 6,
+     "fn": "0x0021265e",
+     "op": "poll",
+     "regs": [
+      "hdmi.phy_lock"
+     ],
+     "summary": "bit 6 of 0x171062 set five reads in a row = locked; else the record fields +0x2b,+0x30,+0x32,+0x4c,+0x54..56 are cleared",
+     "tag": "C"
+    },
+    {
+     "n": 7,
+     "fn": "0x002125da",
+     "op": "read",
+     "regs": [
+      "hdmi.phy_171202"
+     ],
+     "summary": "bit 0 of 0x171202 -> record +0x2b",
+     "tag": "C"
+    },
+    {
+     "n": 8,
+     "fn": "0x002124e5",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_status_380",
+      "hdmi.phy_171237"
+     ],
+     "summary": "status event 6: ack, write 2 to 0x171237, then 0x210e3b(port,1) sets 0x171032 bit 3, freesync apply off (0x217856), 0x210f61(port,1,0xDD)",
+     "tag": "C"
+    },
+    {
+     "n": 9,
+     "fn": "0x00213826",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_pkt_flags",
+      "hdmi.rx_pkt_flags2",
+      "hdmi.rx_ev_314c"
+     ],
+     "summary": "received-packet mask built and stored in record +0x24 (0x22ff57); bits 0x08,0x04,0x80,0x10 become sticky bytes +0x2c..+0x2f",
+     "tag": "C"
+    },
+    {
+     "n": 10,
+     "fn": "0x0021269d",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_status_err"
+     ],
+     "summary": "error byte -> record +0x28, 0xFF written back",
+     "tag": "C"
+    },
+    {
+     "n": 11,
+     "fn": "0x00212398",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_avi"
+     ],
+     "summary": "once settled (counters +0x30..+0x38 under their thresholds): AVI decode (Y, range, colorimetry, EC), ITC (0x212370)",
+     "tag": "C"
+    },
+    {
+     "n": 12,
+     "fn": "0x00217856",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_spd",
+      "hdmi.phy_freesync"
+     ],
+     "summary": "SPD FreeSync check; writes 0x171064 bits 7:4 = 1 or 3",
+     "tag": "C"
+    },
+    {
+     "n": 13,
+     "fn": "0x0022ffdc",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_acr",
+      "hdmi.audio_clock"
+     ],
+     "summary": "audio sample rate (0x214946) and audio clock registers (0x210e65), audio state 0x22fe93",
+     "tag": "I"
+    }
+   ]
+  },
+  {
+   "id": "SEQ-lock-to-ui",
+   "name": "From receiver lock to 'signal present' (input record state 4)",
+   "trigger": "window check loop 1 (0x22acb7) per input record",
+   "tag": "I",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x0020e365",
+     "op": "gate",
+     "regs": [
+      "hdmi.rx_ev_264",
+      "hdmi.phy_lock"
+     ],
+     "summary": "HDMI valid test 0x22f48f/0x22f504 (via 0x22f49f): latched event 0x21487c must be pending; for record kind 2 byte +0x4b must also be 1 and the pair check 0x2135af must pass, else 0",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x00213c9e",
+     "op": "read",
+     "regs": [
+      "pm.cable_hdmi0"
+     ],
+     "summary": "cable present",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x0020e3e8",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_timing0"
+     ],
+     "summary": "selector 0: receiver width vs capture width (0x21e35e)",
+     "tag": "C"
+    },
+    {
+     "n": 4,
+     "fn": "0x0022f33d",
+     "op": "compute",
+     "regs": [
+      "hdmi.rx_clk_count",
+      "hdmi.rx_ratio40",
+      "hdmi.rx_gcp",
+      "hdmi.rx_avi"
+     ],
+     "summary": "pixel clock = measured clock x4 (ratio40) x2 (record flag +0x41==1 or rate class 3), then x8/10, x8/12, x8/16 for GCP code 2, 3, 4, divided by pixel repetition + 1",
+     "tag": "C"
+    },
+    {
+     "n": 5,
+     "fn": "0x00245d57",
+     "op": "classify",
+     "regs": [
+      "hdmi.rx_clk_count"
+     ],
+     "summary": "classifier takes the pixel clock from 0x22f33d (not Mvid/Nvid); capture rows as for DisplayPort (lock trace section 5)",
+     "tag": "C"
+    },
+    {
+     "n": 6,
+     "fn": "0x0023ac7e",
+     "op": "gate",
+     "regs": [
+      "hdmi.rx_pkt_flags"
+     ],
+     "summary": "audio gate: returns 0 when (rx_pkt_flags bit 1 and 0x1700xx & 0xE0) or (bits 5 and 6 and 0x1730b4 bit 6 clear); non-zero otherwise (UI path to 0x10)",
+     "tag": "I"
+    }
+   ]
+  },
+  {
+   "id": "SEQ-mode-change",
+   "name": "HDMI mode change on the same cable",
+   "trigger": "source changes timing/colour format",
+   "tag": "I",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x00216d04",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_clk_count",
+      "hdmi.rx_ratio40"
+     ],
+     "summary": "clock moves > 2 MHz or ratio flag flips -> rate class re-applied, state machine restarts (state 1)",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x00212398",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_avi"
+     ],
+     "summary": "0x22f76d returns 1 when the decoded AVI value differs from the stored one",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x0023b9e0",
+     "op": "read",
+     "regs": [
+      "hdmi.rx_timing0"
+     ],
+     "summary": "input_timing_changed: sync flags, H period, V total, counters beyond tolerance -> window_signal_reset (0x23be94)",
+     "tag": "C"
+    },
+    {
+     "n": 4,
+     "fn": "0x0022f76d",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_status_err"
+     ],
+     "summary": "error byte masked 0xCF non-zero -> hdmi_port_error_reset (0xFF to 0x173008), blank mode 2 (0x23dc51), 100 ms / 1500 ms waits via 0x242265, blank mode 0",
+     "tag": "C"
+    }
+   ]
+  },
+  {
+   "id": "SEQ-unplug",
+   "name": "HDMI unplug",
+   "trigger": "pin level goes inactive and/or 0x171202 bit 0 clears",
+   "tag": "I",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x0022f514",
+     "op": "read",
+     "regs": [
+      "pm.cable_hdmi0"
+     ],
+     "summary": "pin level inactive -> port_signal_class_get reports no cable",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x00230025",
+     "op": "write",
+     "regs": [
+      "hdmi.phy_171202"
+     ],
+     "summary": "no clock: record bytes +0x2b,+0x30,+0x32,+0x4c,+0x54..56 cleared, 0x210a07 (empty)",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x00212592",
+     "op": "read+ack",
+     "regs": [
+      "hdmi.rx_status_380"
+     ],
+     "summary": "status event 3 -> signal reset",
+     "tag": "C"
+    },
+    {
+     "n": 4,
+     "fn": "0x0023c31e",
+     "op": "state",
+     "regs": [],
+     "summary": "window_signal_event_step_b: engine state 6, frame sync free-run, blank, panel/backlight handling; UI no-signal path (states 6 / 0x80 or 3/2) as in the lock trace section 9",
+     "tag": "I"
+    }
+   ]
+  },
+  {
+   "id": "SEQ-source-switch",
+   "name": "User source switch / auto scan",
+   "trigger": "select_main_input (0x26c0c0) or window_input_scan_step_a (0x23c8bf)",
+   "tag": "I",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x0026c0c0",
+     "op": "call",
+     "regs": [],
+     "summary": "main input 1..5, or 0 with key 0x2b/0x17 to cycle; writes EEPROM 0x0c58 (eeprom_write_u8), then pip_edid_bank_and_replug (0x26776b), switch_window_input_source (0x2697a1, prints 'DP SWITCH PORT HPD')",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x0020eee5",
+     "op": "write",
+     "regs": [
+      "hdmi.rx_enable_bits",
+      "hdmi.mux_sel"
+     ],
+     "summary": "input_port_switch: on a change of port index cached at 0x3838a4 both receiver paths are turned off (0x22f761 off, 0x20fe8b 0), then the new one is routed (0x20ee6d for HDMI, 0x20eead alt) and enabled (0x20fe8b 1)",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x00213dba",
+     "op": "write",
+     "regs": [
+      "hdmi.mux_sel"
+     ],
+     "summary": "rx_input_mux_select writes 0x173910/0x173996 bits 1:0, 0x173911, 0x173a81 bit 6 and the DP enables 0x11C4/0x12C4/0x13C4 bit 4",
+     "tag": "C"
+    },
+    {
+     "n": 4,
+     "fn": "0x0023c8bf",
+     "op": "state",
+     "regs": [],
+     "summary": "auto-select: tracks cable/sync changes per window, picks a source (0x23ff28 per window port), saves it to EEPROM 0xc58, source_set_state_and_pipes (0x23f7ac) restarts the input record at state 1",
+     "tag": "I"
+    },
+    {
+     "n": 5,
+     "fn": "0x0020efe0",
+     "op": "state",
+     "regs": [],
+     "summary": "input_poll_tick: newly active port bits of 0x46af94 trigger the port bring-up; DP ports go through the DP SWITCH PORT HPD pulse (700 ms)",
+     "tag": "I"
+    }
+   ]
+  },
+  {
+   "id": "SEQ-dp-sdp",
+   "name": "DisplayPort SDP and MSA reads for colour format and HDR",
+   "trigger": "per-port DP poll",
+   "tag": "C",
+   "steps": [
+    {
+     "n": 1,
+     "fn": "0x00211da6",
+     "op": "read",
+     "regs": [
+      "dp.msa_misc"
+     ],
+     "summary": "MISC0, MISC1 -> dprx_colour_format_decode",
+     "tag": "C"
+    },
+    {
+     "n": 2,
+     "fn": "0x00211d2a",
+     "op": "write+read",
+     "regs": [
+      "dp.sdp_page",
+      "dp.sdp_absent",
+      "dp.sdp_data"
+     ],
+     "summary": "page 5 (VSC): DB16, DB17, DB18",
+     "tag": "C"
+    },
+    {
+     "n": 3,
+     "fn": "0x00211e4b",
+     "op": "write+read",
+     "regs": [
+      "dp.sdp_page",
+      "dp.sdp_absent",
+      "dp.sdp_data"
+     ],
+     "summary": "page 6 (HDR metadata, 28 bytes), previous page restored",
+     "tag": "C"
+    },
+    {
+     "n": 4,
+     "fn": "0x00211c70",
+     "op": "write+read",
+     "regs": [
+      "dp.sdp_page",
+      "dp.sdp_data"
+     ],
+     "summary": "page 9 (SPD)",
+     "tag": "C"
+    },
+    {
+     "n": 5,
+     "fn": "0x00211f68",
+     "op": "read",
+     "regs": [
+      "dp.dpcd107"
+     ],
+     "summary": "adaptive-sync enable bit of the source",
+     "tag": "I"
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "hdmi_1080p60_rgb",
+   "description": "HDMI 1080p60, RGB 8 bit, 148.5 MHz, no scrambling",
+   "status": "proposed",
+   "applies_to": "HDMI 1 (port2, rx 0) or HDMI 2 (port3, rx 1; shift offsets by 0x200)",
+   "precondition": "window 0 must be on the HDMI port: EEPROM main-input byte = 2 (HDMI 1) [I], which sets window record +0x28 to port 2 at boot",
+   "sets": [
+    {
+     "reg": "pm.cable_hdmi0",
+     "value": "0",
+     "tag": "C",
+     "note": "bit 0 low = connected (default already 0)"
+    },
+    {
+     "reg": "hdmi.phy_171202",
+     "value": "0x01",
+     "tag": "I",
+     "note": "bit 0 clock present"
+    },
+    {
+     "reg": "hdmi.phy_lock",
+     "value": "0x40",
+     "tag": "I",
+     "note": "bit 6 stable on every read; 0x171066 bit 6 and the pair check also true"
+    },
+    {
+     "reg": "hdmi.rx_ev_264",
+     "value": "0x8888 on every read while a source is present (level event); the 0x4444 acknowledge write is accepted and has no effect; reads 0 with no source (spec 1.1.0; 1.0.0 had a one-shot cleared by the acknowledge)",
+     "tag": "C",
+     "note": "C for who reads it (valid test, clock measure and monitor step share one event), I for the hardware behaviour; a one-shot is eaten by the first reader (1 success in 1,416 polls; runs A-D)"
+    },
+    {
+     "reg": "hdmi.rx_clk_count",
+     "value": "0x0630",
+     "tag": "I",
+     "note": "148.5 MHz link clock: count = 14850.0 * 128 / 1200"
+    },
+    {
+     "reg": "hdmi.rx_ratio40",
+     "value": "0x00",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "0x0008 (+0x0010 if GCP is sent)",
+     "tag": "C",
+     "note": "AVI seen; W1C"
+    },
+    {
+     "reg": "hdmi.rx_avi",
+     "value": "PB1..PB5 = 0x00 0x00 0x00 VIC 0x10 0x00 (RGB, no colorimetry, VIC 16)",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_gcp",
+     "value": "0x00, 0x00",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_timing0",
+     "value": "0x780",
+     "tag": "I",
+     "note": "horizontal active pixels"
+    },
+    {
+     "reg": "capture.port2",
+     "value": "same rows as the DP 4K60 row, built by the capture_engine section: v total, h/v window scaled to the mode, h total = htotal - 1, h period and status as the DP row",
+     "tag": "I",
+     "note": "capture engine base 0xA0261400 for HDMI 1, 0xA0261800 for HDMI 2; see capture_engine; h period units U, h window pixel factor I"
+    }
+   ],
+   "expect": [
+    {
+     "var": "input_record[2].+0x08",
+     "value": "4 (classified)",
+     "tag": "I"
+    },
+    {
+     "var": "input_record[2].+0x1c & 0x2c",
+     "value": "0",
+     "tag": "I"
+    },
+    {
+     "var": "UI state 0x46e088",
+     "value": "reaches 0x10 after the start-up OSD closes (lock trace section 12 path); 0xC if the audio gate 0x23ac7e returns 0",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "capture-engine h period units and status value for HDMI (as for DP: smallest passing values only)",
+    "pixel factor of the HDMI capture engine (0x2133da / rec+0x5d, 4 for the DP 4K row)",
+    "whether 0x171062 bit 6 / 0x171202 bit 0 are really the lock and clock-present bits (names inferred from use)"
+   ]
+  },
+  {
+   "id": "hdmi_4k60_ycbcr444",
+   "description": "HDMI 4K60 YCbCr 4:4:4 8 bit (594 MHz, scrambled, ratio 1/40)",
+   "status": "proposed",
+   "applies_to": "HDMI 1 (port2, rx 0) or HDMI 2 (port3, rx 1; shift offsets by 0x200)",
+   "precondition": "window 0 must be on the HDMI port: EEPROM main-input byte = 2 (HDMI 1) [I], which sets window record +0x28 to port 2 at boot",
+   "sets": [
+    {
+     "reg": "pm.cable_hdmi0",
+     "value": "0",
+     "tag": "C",
+     "note": "bit 0 low = connected (default already 0)"
+    },
+    {
+     "reg": "hdmi.phy_171202",
+     "value": "0x01",
+     "tag": "I",
+     "note": "bit 0 clock present"
+    },
+    {
+     "reg": "hdmi.phy_lock",
+     "value": "0x40",
+     "tag": "I",
+     "note": "bit 6 stable on every read; 0x171066 bit 6 and the pair check also true"
+    },
+    {
+     "reg": "hdmi.rx_ev_264",
+     "value": "0x8888 on every read while a source is present (level event); the 0x4444 acknowledge write is accepted and has no effect; reads 0 with no source (spec 1.1.0; 1.0.0 had a one-shot cleared by the acknowledge)",
+     "tag": "C",
+     "note": "C for who reads it (valid test, clock measure and monitor step share one event), I for the hardware behaviour; a one-shot is eaten by the first reader (1 success in 1,416 polls; runs A-D)"
+    },
+    {
+     "reg": "hdmi.rx_clk_count",
+     "value": "0x0630",
+     "tag": "I",
+     "note": "148.5 MHz link clock: count = 14850.0 * 128 / 1200"
+    },
+    {
+     "reg": "hdmi.rx_ratio40",
+     "value": "0x08",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "0x0008 (+0x0010 if GCP is sent)",
+     "tag": "C",
+     "note": "AVI seen; W1C"
+    },
+    {
+     "reg": "hdmi.rx_avi",
+     "value": "PB1 = 0x40 (Y=2), PB2 = 0x80 (C=2, BT.709), PB4 VIC 0x61",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_gcp",
+     "value": "0x00 / CD 4",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_timing0",
+     "value": "0xf00",
+     "tag": "I",
+     "note": "horizontal active pixels"
+    },
+    {
+     "reg": "capture.port2",
+     "value": "same rows as the DP 4K60 row, built by the capture_engine section: v total, h/v window scaled to the mode, h total = htotal - 1, h period and status as the DP row",
+     "tag": "I",
+     "note": "capture engine base 0xA0261400 for HDMI 1, 0xA0261800 for HDMI 2; see capture_engine; h period units U, h window pixel factor I"
+    },
+    {
+     "reg": "hdmi.scdc",
+     "value": "scrambling/ratio bits as the real source writes them (SCDC 0x20)",
+     "tag": "U",
+     "note": "needs a small SCDC model if the firmware reads status back"
+    }
+   ],
+   "expect": [
+    {
+     "var": "input_record[2].+0x08",
+     "value": "4 (classified)",
+     "tag": "I"
+    },
+    {
+     "var": "input_record[2].+0x1c & 0x2c",
+     "value": "0",
+     "tag": "I"
+    },
+    {
+     "var": "UI state 0x46e088",
+     "value": "reaches 0x10 after the start-up OSD closes (lock trace section 12 path); 0xC if the audio gate 0x23ac7e returns 0",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "capture-engine h period units and status value for HDMI (as for DP: smallest passing values only)",
+    "pixel factor of the HDMI capture engine (0x2133da / rec+0x5d, 4 for the DP 4K row)",
+    "whether 0x171062 bit 6 / 0x171202 bit 0 are really the lock and clock-present bits (names inferred from use)",
+    "the monitor EDID flags 2160p50/60 VICs as YCbCr 4:2:0 only, so a real source will not send 4:4:4 at 4K60; the row only exercises the receiver model (link clock 148.5 MHz x4 by ratio40 = 594 MHz)"
+   ]
+  },
+  {
+   "id": "hdmi_4k60_ycbcr420",
+   "description": "HDMI 4K60 YCbCr 4:2:0 8 bit (297 MHz TMDS clock, no scrambling needed)",
+   "status": "proposed",
+   "applies_to": "HDMI 1 (port2, rx 0) or HDMI 2 (port3, rx 1; shift offsets by 0x200)",
+   "precondition": "window 0 must be on the HDMI port: EEPROM main-input byte = 2 (HDMI 1) [I], which sets window record +0x28 to port 2 at boot",
+   "sets": [
+    {
+     "reg": "pm.cable_hdmi0",
+     "value": "0",
+     "tag": "C",
+     "note": "bit 0 low = connected (default already 0)"
+    },
+    {
+     "reg": "hdmi.phy_171202",
+     "value": "0x01",
+     "tag": "I",
+     "note": "bit 0 clock present"
+    },
+    {
+     "reg": "hdmi.phy_lock",
+     "value": "0x40",
+     "tag": "I",
+     "note": "bit 6 stable on every read; 0x171066 bit 6 and the pair check also true"
+    },
+    {
+     "reg": "hdmi.rx_ev_264",
+     "value": "0x8888 on every read while a source is present (level event); the 0x4444 acknowledge write is accepted and has no effect; reads 0 with no source (spec 1.1.0; 1.0.0 had a one-shot cleared by the acknowledge)",
+     "tag": "C",
+     "note": "C for who reads it (valid test, clock measure and monitor step share one event), I for the hardware behaviour; a one-shot is eaten by the first reader (1 success in 1,416 polls; runs A-D)"
+    },
+    {
+     "reg": "hdmi.rx_clk_count",
+     "value": "0x0c60",
+     "tag": "I",
+     "note": "297.0 MHz link clock: count = 29700.0 * 128 / 1200"
+    },
+    {
+     "reg": "hdmi.rx_ratio40",
+     "value": "0x00",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "0x0008 (+0x0010 if GCP is sent)",
+     "tag": "C",
+     "note": "AVI seen; W1C"
+    },
+    {
+     "reg": "hdmi.rx_avi",
+     "value": "PB1 = 0x60 (Y=3), PB4 VIC 0x61 (97, 3840x2160p60)",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_gcp",
+     "value": "0x00",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_timing0",
+     "value": "0xf00",
+     "tag": "I",
+     "note": "horizontal active pixels"
+    },
+    {
+     "reg": "capture.port2",
+     "value": "same rows as the DP 4K60 row, built by the capture_engine section: v total, h/v window scaled to the mode, h total = htotal - 1, h period and status as the DP row",
+     "tag": "I",
+     "note": "capture engine base 0xA0261400 for HDMI 1, 0xA0261800 for HDMI 2; see capture_engine; h period units U, h window pixel factor I"
+    }
+   ],
+   "expect": [
+    {
+     "var": "input_record[2].+0x08",
+     "value": "4 (classified)",
+     "tag": "I"
+    },
+    {
+     "var": "input_record[2].+0x1c & 0x2c",
+     "value": "0",
+     "tag": "I"
+    },
+    {
+     "var": "UI state 0x46e088",
+     "value": "reaches 0x10 after the start-up OSD closes (lock trace section 12 path); 0xC if the audio gate 0x23ac7e returns 0",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "capture-engine h period units and status value for HDMI (as for DP: smallest passing values only)",
+    "pixel factor of the HDMI capture engine (0x2133da / rec+0x5d, 4 for the DP 4K row)",
+    "whether 0x171062 bit 6 / 0x171202 bit 0 are really the lock and clock-present bits (names inferred from use)",
+    "how the classifier treats Y=3 (record flag +0x41 / rate class 3 doubling)"
+   ]
+  },
+  {
+   "id": "hdmi_4k30_rgb",
+   "description": "HDMI 4K30 RGB 8 bit (297 MHz)",
+   "status": "proposed",
+   "applies_to": "HDMI 1 (port2, rx 0) or HDMI 2 (port3, rx 1; shift offsets by 0x200)",
+   "precondition": "window 0 must be on the HDMI port: EEPROM main-input byte = 2 (HDMI 1) [I], which sets window record +0x28 to port 2 at boot",
+   "sets": [
+    {
+     "reg": "pm.cable_hdmi0",
+     "value": "0",
+     "tag": "C",
+     "note": "bit 0 low = connected (default already 0)"
+    },
+    {
+     "reg": "hdmi.phy_171202",
+     "value": "0x01",
+     "tag": "I",
+     "note": "bit 0 clock present"
+    },
+    {
+     "reg": "hdmi.phy_lock",
+     "value": "0x40",
+     "tag": "I",
+     "note": "bit 6 stable on every read; 0x171066 bit 6 and the pair check also true"
+    },
+    {
+     "reg": "hdmi.rx_ev_264",
+     "value": "0x8888 on every read while a source is present (level event); the 0x4444 acknowledge write is accepted and has no effect; reads 0 with no source (spec 1.1.0; 1.0.0 had a one-shot cleared by the acknowledge)",
+     "tag": "C",
+     "note": "C for who reads it (valid test, clock measure and monitor step share one event), I for the hardware behaviour; a one-shot is eaten by the first reader (1 success in 1,416 polls; runs A-D)"
+    },
+    {
+     "reg": "hdmi.rx_clk_count",
+     "value": "0x0c60",
+     "tag": "I",
+     "note": "297.0 MHz link clock: count = 29700.0 * 128 / 1200"
+    },
+    {
+     "reg": "hdmi.rx_ratio40",
+     "value": "0x00",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "0x0008 (+0x0010 if GCP is sent)",
+     "tag": "C",
+     "note": "AVI seen; W1C"
+    },
+    {
+     "reg": "hdmi.rx_avi",
+     "value": "PB1 = 0x00 (RGB), PB4 = VIC 95 (0x5F, 3840x2160p30)",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_gcp",
+     "value": "0x00",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_timing0",
+     "value": "0xf00",
+     "tag": "I",
+     "note": "horizontal active pixels"
+    },
+    {
+     "reg": "capture.port2",
+     "value": "same rows as the DP 4K60 row, built by the capture_engine section: v total, h/v window scaled to the mode, h total = htotal - 1, h period and status as the DP row",
+     "tag": "I",
+     "note": "capture engine base 0xA0261400 for HDMI 1, 0xA0261800 for HDMI 2; see capture_engine; h period units U, h window pixel factor I"
+    }
+   ],
+   "expect": [
+    {
+     "var": "input_record[2].+0x08",
+     "value": "4 (classified)",
+     "tag": "I"
+    },
+    {
+     "var": "input_record[2].+0x1c & 0x2c",
+     "value": "0",
+     "tag": "I"
+    },
+    {
+     "var": "UI state 0x46e088",
+     "value": "reaches 0x10 after the start-up OSD closes (lock trace section 12 path); 0xC if the audio gate 0x23ac7e returns 0",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "capture-engine h period units and status value for HDMI (as for DP: smallest passing values only)",
+    "pixel factor of the HDMI capture engine (0x2133da / rec+0x5d, 4 for the DP 4K row)",
+    "whether 0x171062 bit 6 / 0x171202 bit 0 are really the lock and clock-present bits (names inferred from use)"
+   ]
+  },
+  {
+   "id": "hdmi_hdr10_infoframe",
+   "description": "Any HDMI row plus an HDR10 DRM InfoFrame",
+   "status": "proposed",
+   "applies_to": "same as the base row",
+   "precondition": "base HDMI row active",
+   "sets": [
+    {
+     "reg": "hdmi.rx_pkt_flags2",
+     "value": "0x4000",
+     "tag": "C",
+     "note": "bit 14: DRM InfoFrame seen -> record mask bit 0x10000; cleared by the 0xC000 write"
+    },
+    {
+     "reg": "hdmi.rx_drm",
+     "value": "EOTF 2 (ST 2084 PQ), static metadata type 1 (descriptor id byte 0): window bytes 0..1 = 0x02 0x00; descriptor bytes 2..25 (primaries, white point, luminance, MaxCLL, MaxFALL) [U] not served, read 0",
+     "tag": "C",
+     "note": "payload bytes: 0x02 0x00, then the 24 bytes of the descriptor. 1.0.0 left the numbers to the ports: Python invented a typical HDR10 mastering payload, Rust wrote 0x02 0x01 (type number as the id byte); the firmware needs only the EOTF byte [C] (spec 1.1.0 serves what the spec states)"
+    },
+    {
+     "reg": "hdmi.rx_avi",
+     "value": "PB2 C=3 extended, PB3 EC = 6 (BT.2020) typical for HDR10 [I]",
+     "tag": "I",
+     "note": ""
+    }
+   ],
+   "expect": [
+    {
+     "var": "HDR path (0x20e6cb type 0x87 reader)",
+     "value": "reads the payload through 0x2173c8 type 0x87",
+     "tag": "C"
+    }
+   ],
+   "unknown": [
+    "which firmware variable ends up carrying 'HDR active' for the OSD grey-out (pipeline map)"
+   ]
+  },
+  {
+   "id": "hdmi_freesync",
+   "description": "Any HDMI row plus an AMD FreeSync SPD InfoFrame",
+   "status": "proposed",
+   "applies_to": "same as the base row",
+   "precondition": "base HDMI row active; the per-port SPD read inhibit byte +0x3c must be 0",
+   "sets": [
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "bit 2 (SPD) in addition",
+     "tag": "I",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_spd",
+     "value": "PB1..PB6 = 1A 00 00 xx xx 01 (PB6 bit 0)",
+     "tag": "C",
+     "note": "0x20e073 returns 1; 0x217856 writes 0x171064 bits 7:4 = 3"
+    }
+   ],
+   "expect": [
+    {
+     "var": "0x20e073(port)",
+     "value": "1",
+     "tag": "C"
+    },
+    {
+     "var": "0x171064 bits 7:4",
+     "value": "3",
+     "tag": "C"
+    }
+   ],
+   "unknown": [
+    "the vertical-total re-measure path of the freesync watcher for HDMI timing registers"
+   ]
+  },
+  {
+   "id": "hdmi_unplug_replug",
+   "description": "Unplug then replug of HDMI 1",
+   "status": "proposed",
+   "applies_to": "port2",
+   "precondition": "a locked HDMI row",
+   "sets": [
+    {
+     "reg": "pm.cable_hdmi0",
+     "value": "1 (unplug), then 0 (replug)",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.phy_171202",
+     "value": "0 then 1",
+     "tag": "I",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.phy_lock",
+     "value": "0 then 0x40",
+     "tag": "I",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_status_380",
+     "value": "bit 3 pulse at the transition",
+     "tag": "C",
+     "note": "triggers hdmi_port_signal_reset"
+    },
+    {
+     "reg": "hdmi.rx_ev_264",
+     "value": "0x8888 on every read while a source is present (level event); the 0x4444 acknowledge write is accepted and has no effect; reads 0 with no source (spec 1.1.0; 1.0.0 had a one-shot cleared by the acknowledge)",
+     "tag": "C",
+     "note": "C for who reads it (valid test, clock measure and monitor step share one event), I for the hardware behaviour; a one-shot is eaten by the first reader (1 success in 1,416 polls; runs A-D)"
+    }
+   ],
+   "expect": [
+    {
+     "var": "UI state",
+     "value": "no-signal states per lock trace section 9 during the gap, back to 0x10 after relock",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "timing of the no-signal debounce in emulator ticks (lock trace: grace expiry at tick 1750 in the boot case)"
+   ]
+  },
+  {
+   "id": "source_switch_dp_to_hdmi",
+   "description": "User switches from the DP row to HDMI 1",
+   "status": "proposed",
+   "applies_to": "port1 -> port2",
+   "precondition": "DP 4K60 row locked",
+   "sets": [
+    {
+     "reg": "EEPROM 0x0c58",
+     "value": "1 (window port 2 = HDMI 1; v selects port v+1) via the select_main_input path or by pressing the emulated input key",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.rx_enable_bits",
+     "value": "firmware writes; the model only has to keep 0x173966 readable",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "hdmi.mux_sel",
+     "value": "firmware writes",
+     "tag": "C",
+     "note": ""
+    },
+    {
+     "reg": "dp rows",
+     "value": "detached for port1 (rx 1) when the DP receiver is turned off",
+     "tag": "I",
+     "note": ""
+    }
+   ],
+   "expect": [
+    {
+     "var": "window 0 port index (0x4ed994)",
+     "value": "2",
+     "tag": "I"
+    },
+    {
+     "var": "input_record[2] state",
+     "value": "1 then 4",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "whether the DP SWITCH PORT HPD 700 ms pulse needs a timing model to avoid the grace-timer state 8"
+   ]
+  },
+  {
+   "id": "dp_hdr10",
+   "description": "DP 4K60 row plus a VSC/HDR SDP",
+   "status": "proposed",
+   "applies_to": "port1 (rx 1)",
+   "precondition": "inputsignal.DISPLAYPORT_4K60 attached",
+   "sets": [
+    {
+     "reg": "dp.sdp_absent",
+     "value": "0 only while dp.sdp_page low nibble is 6 (HDR) or 5 (VSC)",
+     "tag": "C",
+     "note": "paged read overlay"
+    },
+    {
+     "reg": "dp.sdp_data",
+     "value": "page 6: 28 byte DRM packet; page 5: DB16..18 = 0x00 for BT.709 RGB",
+     "tag": "C",
+     "note": "bytes 0xA02C5040..75 (rx1)"
+    },
+    {
+     "reg": "dp.msa_misc",
+     "value": "MISC0 0x21, MISC1 0x00 (RGB 8 bpc) or 0x40 when VSC carries the colorimetry",
+     "tag": "I",
+     "note": ""
+    }
+   ],
+   "expect": [
+    {
+     "var": "0x20e6cb get_packet type 0x87",
+     "value": "returns the payload for the HDR path",
+     "tag": "C"
+    }
+   ],
+   "unknown": [
+    "MISC0 value a real source writes for 4K60 RGB 8 bit"
+   ]
+  },
+  {
+   "id": "dp_freesync",
+   "description": "DP 4K60 row plus source adaptive sync",
+   "status": "proposed",
+   "applies_to": "port1 (rx 1)",
+   "precondition": "inputsignal.DISPLAYPORT_4K60 attached",
+   "sets": [
+    {
+     "reg": "dp.dpcd107",
+     "value": "0x80",
+     "tag": "I",
+     "note": "DPCD 0x107 bit 7 as the source writes it"
+    },
+    {
+     "reg": "dp.timing_fields",
+     "value": "vtotal varying (the watcher tolerance is 4 lines every 20 ticks)",
+     "tag": "I",
+     "note": ""
+    }
+   ],
+   "expect": [
+    {
+     "var": "0x20e073(port 6)",
+     "value": "1",
+     "tag": "C"
+    }
+   ],
+   "unknown": [
+    "effect on the V-total patch path which only matters when the two immediates are patched"
+   ]
+  },
+  {
+   "id": "hdmi_audio_lpcm",
+   "description": "Any HDMI row plus an LPCM audio stream: audio InfoFrame (CT 1), audio sample packets and ACR seen",
+   "status": "proposed",
+   "applies_to": "same as the base row",
+   "precondition": "base HDMI row active (any HDMI row that reaches state 4)",
+   "sets": [
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "bit 1 (audio InfoFrame 0x84) in addition",
+     "tag": "C",
+     "note": "packet seen since the last acknowledge; the monitor step reads it and writes 0xFFFF back (0x213826)"
+    },
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "bit 5 (audio sample packets) in addition",
+     "tag": "C",
+     "note": "packet seen since the last acknowledge; the monitor step reads it and writes 0xFFFF back (0x213826)"
+    },
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "bit 6 (audio clock regeneration) in addition",
+     "tag": "C",
+     "note": "packet seen since the last acknowledge; the monitor step reads it and writes 0xFFFF back (0x213826)"
+    },
+    {
+     "reg": "hdmi.rx_audio_if",
+     "value": "PB1..PB5 = 10 00 00 00 00 (CT 1 = LPCM, CC 0 = refer to stream header)",
+     "tag": "I",
+     "note": "byte 0 & 0xE0 = 0 (0x215ed5 in the gate 0x23e47e)"
+    }
+   ],
+   "expect": [
+    {
+     "var": "audio gate 0x23e47e",
+     "value": "non-zero (1 or 2): the UI task keeps 0x10",
+     "tag": "I"
+    },
+    {
+     "var": "UI state 0x46e088",
+     "value": "0x12 then 0x10 as for the base row",
+     "tag": "I"
+    }
+   ],
+   "unknown": [
+    "whether 0x1730b4 bit 6 (the second audio gate input, inverse read by 0x215b2c) is 0 on a real stream with audio samples: served 0 (hdmi.rx_ev_b4 default)",
+    "CC (channel count) and the real audio InfoFrame bytes"
+   ]
+  },
+  {
+   "id": "hdmi_audio_nonpcm",
+   "description": "Any HDMI row plus a compressed (non-LPCM) audio stream announced by the audio InfoFrame (CT 2 = AC-3)",
+   "status": "proposed",
+   "applies_to": "same as the base row",
+   "precondition": "base HDMI row active (any HDMI row that reaches state 4)",
+   "sets": [
+    {
+     "reg": "hdmi.rx_pkt_flags",
+     "value": "bit 1 (audio InfoFrame 0x84) in addition",
+     "tag": "C",
+     "note": "packet seen since the last acknowledge; the monitor step reads it and writes 0xFFFF back (0x213826)"
+    },
+    {
+     "reg": "hdmi.rx_audio_if",
+     "value": "PB1..PB5 = 20 00 00 00 00 (CT 2 = AC-3, CC 0)",
+     "tag": "I",
+     "note": "byte 0 & 0xE0 != 0 with 0x173002 bit 1 set makes the audio gate 0x23e47e return 0 (listing 0x23e533-0x23e543)"
+    }
+   ],
+   "expect": [
+    {
+     "var": "audio gate 0x23e47e",
+     "value": "0",
+     "tag": "C"
+    },
+    {
+     "var": "UI state 0x46e088",
+     "value": "0xC (0x2720cb: gate 0 -> UI 0xC)",
+     "tag": "C"
+    }
+   ],
+   "unknown": [
+    "what UI state 0xC means to the user (the OSD text of the state was not traced)",
+    "whether a real source announces CT 2 with these flags; the CT field position (bits 7:4) is the public CTA-861 layout, not read from the firmware [I]"
+   ]
+  }
+ ],
+ "cannot_derive": [
+  {
+   "id": "M1",
+   "what": "values of the capture-engine counters for an HDMI source (h period units, status byte 0x79 bits, 0x40 bits 1 and 3)",
+   "why": "the firmware only compares them with themselves; no code names the unit",
+   "cheapest_measurement": "read-only CC A8 reads of B+0x40/0x79/0x7C/0x80 with a known HDMI source, recorded for two modes",
+   "risk": "a wrong handle hung the unit once: use only handles from this spec's census-confirmed list"
+  },
+  {
+   "id": "M2",
+   "what": "whether 0x171062 bit 6, 0x171202 bit 0 and 0x170264 &0x8888 are the real lock/clock/event bits",
+   "why": "meaning inferred from use",
+   "cheapest_measurement": "same read path: read the three handles with the cable unplugged, plugged with no source, and with a source locked (three reads)",
+   "risk": "read-only"
+  },
+  {
+   "id": "M3",
+   "what": "GCP/AVI/SPD/DRM byte placement inside the 0x1730xx windows (e.g. is 0x173080 PB1 or the checksum)",
+   "why": "the code treats 0x173080 bits 6:5 as Y, which matches PB1; the SPD layout is [I] from the FreeSync check",
+   "cheapest_measurement": "read the AVI window (13 bytes) with a known source and compare with the source's InfoFrame (a PC tool such as Linux drm_info or Windows CRU shows the AVI)",
+   "risk": "read-only"
+  },
+  {
+   "id": "M4",
+   "what": "TMDS clock counter calibration (count vs MHz)",
+   "why": "unit assumed from the shared pixel-clock variable",
+   "cheapest_measurement": "read 0x170278 with a 1080p60 source and a 4K30 source: count should be 1584 and 3168 if the formula holds",
+   "risk": "read-only"
+  },
+  {
+   "id": "M5",
+   "what": "HPD / 5 V electrical behaviour of 0x2f40 bit ladder, 5 V sense wiring of RIU byte 0x904 / 0x90C",
+   "why": "bits named by order only",
+   "cheapest_measurement": "unplug test with a multimeter on pin 18 (+5 V) while reading 0x904/0x90C once a second via the existing vendor read (experiment C style)",
+   "risk": "needs a meter on the connector; no writes"
+  },
+  {
+   "id": "M6",
+   "what": "physical mapping of the four records to connectors and the rx3 / port 0 cable-detect (always 0 in code)",
+   "why": "the code returns 'no cable' for rx >= 3 whatever the registers say",
+   "cheapest_measurement": "Get VCP 0x60 while switching each connector in turn, as the row 2",
+   "risk": "none"
+  },
+  {
+   "id": "M7",
+   "what": "audio gate effect on UI state 0xC (does a real HDMI source with audio land in state 0xC?)",
+   "why": "gate meaning inferred",
+   "cheapest_measurement": "HDMI source with and without audio: Get VCP 0x60 / OSD screenshot of the state, Get capabilities unchanged",
+   "risk": "none"
+  },
+  {
+   "id": "M8",
+   "what": "SCDC read-back (does the firmware ever read SCDC status registers, e.g. scrambler status)",
+   "why": "only writes found in the code read so far; the indirect port completion is U",
+   "cheapest_measurement": "none needed first: static search of reads from the 0x1804-0x1807 window",
+   "risk": "none"
+  },
+  {
+   "id": "M9",
+   "what": "standby wake on signal, CEC, 8051 PM 5 V/HPD handling",
+   "why": "the PM 8051 code is outside the AEON listing",
+   "cheapest_measurement": "the time from cable unplug to standby, plus an 8051 analysis of the PM ROM for the 0x904/0x90C pins",
+   "risk": "none for the first"
+  }
+ ],
+ "cross_firmware": {
+  "method": "function matches (matches_<fw>.tsv) + handle constants rebuilt from movhi/ori pairs in each listing",
+  "firmwares": {
+   "ktc": {
+    "matched_high_confidence_functions": 49,
+    "functions_with_identical_handle_set": 49,
+    "dell_handles_in_them": 157,
+    "found_unchanged_in_counterpart": 157,
+    "bank_0x17_handles_only_in_this_firmware": 77,
+    "new_block_families": [
+     "0x172c",
+     "0x172d"
+    ],
+    "same_ip": "yes [I]: the HDMI receiver handle map (0x1700xx..0x173axx) is the same bank layout; matched functions use the same handles"
+   },
+   "gp27u": {
+    "matched_high_confidence_functions": 49,
+    "functions_with_identical_handle_set": 49,
+    "dell_handles_in_them": 157,
+    "found_unchanged_in_counterpart": 157,
+    "bank_0x17_handles_only_in_this_firmware": 82,
+    "new_block_families": [
+     "0x172c",
+     "0x172d"
+    ],
+    "same_ip": "yes [I]: the HDMI receiver handle map (0x1700xx..0x173axx) is the same bank layout; matched functions use the same handles"
+   }
+  },
+  "identical_offsets_examples": [
+   "0x173002",
+   "0x173004",
+   "0x173080",
+   "0x1730ca",
+   "0x170278",
+   "0x173966",
+   "0x162710",
+   "0x16271c",
+   "0x161d5c"
+  ],
+  "note": "KTC and GP27U carry 55 extra handles in banks 0x172c/0x172d (a second receiver or PHY block; one init function near run-time 0x21a000 writes constants only). They are not used by the Dell code and are not part of this spec."
+ },
+ "capture_engine": {
+  "note": "Capture-engine rows an HDMI row serves (spec 1.1.0; in 1.0.0 only the prose 'same rows as the DP 4K60 row'). Offsets are bytes from the port's capture_base_byte (ports[]). Shape reference: the DisplayPort 4K60 row of inputsignal (port 1, base 0xA0260800). Every value is I or U: capture counters of a real HDMI source were never read (M1). Spec 1.2.0: a field may carry `blocks` (port classes `HDMI` and/or `DP`, default `HDMI`); latch fields with `DP` are also owned at the DisplayPort capture base of a dp_* row. Spec 1.2.1: h_total follows the pixel factor (rule htotal/pixel_factor-1). Spec 1.2.1: h_total follows the pixel factor (rule htotal/pixel_factor-1).",
+  "fields": [
+   {
+    "offset": "0x40",
+    "bytes": 1,
+    "name": "status",
+    "rule": "const",
+    "value": "0x02",
+    "tag": "C",
+    "note": "bit 1 set, bit 3 clear: polled by port_wait_status_bits during window set-up (the DP row; meaning U)"
+   },
+   {
+    "offset": "0x79",
+    "bytes": 1,
+    "name": "stable_status",
+    "rule": "const",
+    "value": "0x00",
+    "tag": "I",
+    "note": "bits 1:0 only compared for stability (+0x3d of the handle block)"
+   },
+   {
+    "offset": "0x7c",
+    "bytes": 2,
+    "name": "v_total",
+    "rule": "vtotal",
+    "tag": "C",
+    "note": "13 bits; 0 sets status bit 8 (fault 0xc in +0x1c)"
+   },
+   {
+    "offset": "0x48",
+    "bytes": 2,
+    "name": "v_start",
+    "rule": "const",
+    "value": "0",
+    "tag": "C"
+   },
+   {
+    "offset": "0x4c",
+    "bytes": 2,
+    "name": "h_start",
+    "rule": "const",
+    "value": "0",
+    "tag": "C"
+   },
+   {
+    "offset": "0x50",
+    "bytes": 2,
+    "name": "v_end",
+    "rule": "vactive-1",
+    "tag": "C",
+    "note": "height minus 1"
+   },
+   {
+    "offset": "0x54",
+    "bytes": 2,
+    "name": "h_end",
+    "rule": "hactive/pixel_factor-1",
+    "tag": "C",
+    "note": "width = (h_end - h_start + 1) * rec+0x5d * (rec+0x5c + 1) (listing 0x221b5e); rec+0x5d for a kind-4 HDMI port is pixel_factor, see pixel_factor"
+   },
+   {
+    "offset": "0x80",
+    "bytes": 2,
+    "name": "h_period",
+    "rule": "const",
+    "value": "0x8200",
+    "tag": "U",
+    "note": "the DP row value (0x200 with the 1/8 unit flag, bit 15); the firmware accepts 10..0x3ffe and only compares it with itself; NOT scaled by line rate"
+   },
+   {
+    "offset": "0xa0",
+    "bytes": 2,
+    "name": "h_total",
+    "rule": "htotal/pixel_factor-1",
+    "tag": "C",
+    "note": "listing 0x220792 reads handle +0x50 (byte +0xa0), adds 1, multiplies by the record's pixel factors (rec+0x5c + 1) * rec+0x5d and subtracts 1; so the register holds htotal / pixel_factor - 1 and the firmware's own h total is htotal - 1 (2199 at 1080p60 with factor 1: 0x0897; 4399 at 4K60 4:4:4 with factor 2: register 2199) [C code, C run]. [I: whether the real register holds htotal - 1 or htotal]; 0 makes the classifier skip the rate step and flag the stream 0x20. (spec 1.1.0 rule: htotal-1, factor 4 for the width only)"
+   },
+   {
+    "offset": "0x09",
+    "bytes": 1,
+    "name": "reg05",
+    "rule": "latch",
+    "tag": "C",
+    "note": "handle +0x05: pipe_mask_set_reg05_bit2 sets/clears bit 2 (read-modify-write); firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x0c",
+    "bytes": 1,
+    "name": "input_status_06",
+    "rule": "latch",
+    "tag": "I",
+    "note": "handle +0x06: bit 6 is read by pipe_input_status_bit6_read (0x22047d) in input_timing_changed and port_wait_status_bits; 1 would mean 'input changed' / abort, 0 is the stable case: reads 0; firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x1d",
+    "bytes": 1,
+    "name": "reg0f_11",
+    "rule": "latch",
+    "tag": "C",
+    "note": "handle +0x0F (and +0x11, byte 0x22): pipe_input_vfactor_bits_apply sets/clears bit 7 by the source factor rec+0x5d; firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x20",
+    "bytes": 2,
+    "name": "reg10",
+    "rule": "latch",
+    "tag": "C",
+    "note": "handle +0x10: pipe_capture_format_apply (bit 2); firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x84",
+    "bytes": 2,
+    "name": "reg42",
+    "rule": "latch",
+    "tag": "C",
+    "note": "handle +0x42: pipe_capture_format_apply capture control; firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x8d",
+    "bytes": 1,
+    "name": "reg47",
+    "rule": "latch",
+    "tag": "C",
+    "note": "handle +0x47: pipe_capture_format_apply (written); firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x120",
+    "bytes": 2,
+    "name": "reg90",
+    "rule": "latch",
+    "tag": "C",
+    "note": "handle +0x90: pipe_mask_set_reg90_* set/clear bits 1-6 per pipe (read-modify-write, 374 read-write pairs in 14,000 ticks); firmware configuration, the latch answers"
+   },
+   {
+    "offset": "0x24",
+    "bytes": 1,
+    "name": "frame_sync_mode",
+    "rule": "latch",
+    "blocks": [
+     "HDMI",
+     "DP"
+    ],
+    "tag": "C",
+    "note": "handle +0x12 low byte: output_frame_sync_set_mode (0x2233ee) mask-writes its low nibble (0x24269f(base + 0x12, mode, 0xf)) at 0x2235f0 and 0x22402f, where the base is window_pipe_source_register_base(1) (the capture block of the input the second pipe follows). Write-only; reached by the FreeSync rows when the frame-sync mode changes; the latch answers"
+   },
+   {
+    "offset": "0x70",
+    "bytes": 2,
+    "name": "frame_sync_cfg",
+    "rule": "latch",
+    "blocks": [
+     "HDMI",
+     "DP"
+    ],
+    "tag": "C",
+    "note": "handle +0x38: output_frame_sync_set_mode mask-writes 0x20 under mask 0x3f0 (0x24280e(base + 0x38, 0x20, 0x3f0)) at 0x2235ff, next to the +0x12 write above. Write-only configuration; the latch answers"
+   }
+  ],
+  "pixel_factor": {
+   "register": "hdmi.cap_pixmode",
+   "field": "bits 6:5",
+   "map": {
+    "0": 4,
+    "1": 2,
+    "2": 1,
+    "3": 4
+   },
+   "tag": "C code, U for what a real receiver reports",
+   "note": "`register` / `map` (0xA02C4164 bits 6:5, read by 0x2154ef(3) through 0x2133da) is the pixel mode of the DisplayPort receiver: the firmware reaches it only for port class 4 (the DP ports, 0x2133da is called with ports 4 and 5 in a run), not for the HDMI ports. For an HDMI port (class 2 of 0x211467) the firmware takes the factor from 0x232a7d -> 0x22f236 -> 0x214295 on the HDMI record (+0x54 + 0x24): the word is 2 -> 2, 3 -> 4, anything else -> 1. That word is written by hdmi_phy_rate_class_apply (0x217ddd; reached from the rate tracking step 0x21a504 only when the 1/40 clock ratio flag 0x170360 bit 3 is set, class 0 gives 2) and stays 0 otherwise, so a link without the ratio flag has factor 1 and one with it factor 2 [C run: rec+0x5d = 1 at 1080p60, 2 at 4K60 4:4:4; I: the rate class that would give 4 is never produced in the model]. `hdmi` below is what the HDMI ports use; the 1.1.0 factor of 4 made the width the firmware reads 480 (1080p) and the h total 4x too long at 4K.",
+   "hdmi": {
+    "selector": "hdmi.rx_ratio40",
+    "mask": "0x08",
+    "map": {
+     "0": 1,
+     "1": 2
+    },
+    "tag": "C code and run, I for classes other than 0",
+    "ycbcr420": {
+     "register": "hdmi.rx_avi",
+     "byte": 0,
+     "mask": "0x60",
+     "value": "0x60",
+     "multiplier": 2,
+     "tag": "C run (rec+0x5c = 1 only in the 4:2:0 row), I that AVI Y = 3 is what sets it",
+     "note": "The input record's horizontal multiplier rec+0x5c + 1 (0x240136: set when the port-info colour word is 3) multiplies the capture h end and h total (0x221b5e, 0x220792) like the pixel factor; the 4:2:0 row (AVI PB1 Y = 3) has it at 1, so its total capture multiplier is 2 even without the ratio flag. Without the multiplier the 4:2:0 row reads width 7680 and htotal 8800 and is flagged 0x20."
+    }
+   }
+  }
+ },
+ "timing_model": {
+  "note": "Model choices the rows leave open: ticks are emulator ticks (1 tick = 1 ms [I]). Both ports take these numbers; every one is U, none is measured.",
+  "frame_ticks": {
+   "value": 17,
+   "tag": "I",
+   "note": "one 60 Hz frame: a source sends its InfoFrames every frame, so a packet flag the firmware cleared (write-1-to-clear) is raised again this many ticks later; the register summary says 'one bit per packet type seen since the last read'"
+  },
+  "unplug_tick": {
+   "value": 8000,
+   "tag": "U",
+   "note": "hdmi_unplug_replug: cable pull"
+  },
+  "replug_tick": {
+   "value": 12000,
+   "tag": "U",
+   "note": "hdmi_unplug_replug: cable back"
+  },
+  "source_switch_tick": {
+   "value": 12000,
+   "tag": "U",
+   "note": "source_switch_dp_to_hdmi: the DisplayPort receiver is turned off and HDMI 1 plugged"
+  },
+  "varying_half_period_ticks": {
+   "value": 20,
+   "tag": "I",
+   "note": "dp_freesync: the vtotal changes every 20 ticks (the watcher tolerates 4 lines every 20 ticks)"
+  },
+  "varying_delta_lines": {
+   "value": 2,
+   "tag": "I",
+   "note": "dp_freesync: lines the vtotal moves by (inside the watcher tolerance 4)"
+  }
+ }
+}

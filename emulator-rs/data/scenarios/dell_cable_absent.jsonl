@@ -1,0 +1,25 @@
+{"scenario": "dell-cable_absent", "description": "cable walk (no source): the monitor boots with nothing plugged, waits through the no-signal path, opens the menu, then a DP source arrives and leaves, then HDMI 1; strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "run", "ticks": 60000}
+{"expect": "record", "ui": 2, "page": 0, "focus": 65535, "digest": "6d0e220720305a8d19da23ae0f2466fb3f2c78d919bac58d6dd597da8ab5a591", "name": "no source"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 4, "page": 0, "focus": 65535, "digest": "59cb7f4e9185951376c62668905eb7262ddd45f86ac870524da0af37afa3b4ff", "name": "step 2: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 2, "page": 0, "focus": 65535, "digest": "59cb7f4e9185951376c62668905eb7262ddd45f86ac870524da0af37afa3b4ff", "name": "step 3: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 4, "page": 0, "focus": 65535, "digest": "59cb7f4e9185951376c62668905eb7262ddd45f86ac870524da0af37afa3b4ff", "name": "step 4: down"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 2, "page": 0, "focus": 65535, "digest": "59cb7f4e9185951376c62668905eb7262ddd45f86ac870524da0af37afa3b4ff", "name": "step 5: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 4, "page": 0, "focus": 65535, "digest": "59cb7f4e9185951376c62668905eb7262ddd45f86ac870524da0af37afa3b4ff", "name": "step 6: back"}
+{"op": "run", "ticks": 100000}
+{"expect": "record", "ui": 2, "page": 0, "focus": 65535, "digest": "59cb7f4e9185951376c62668905eb7262ddd45f86ac870524da0af37afa3b4ff", "name": "still no source"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 1000}, "do": "plug", "port": "dp1", "signal": "uhd"}, {"at": {"ticks": 90000}, "do": "unplug", "port": "dp1"}]}}
+{"op": "run", "ticks": 100000}
+{"op": "run", "ticks": 50000}
+{"expect": "record", "ui": 2, "page": 4, "focus": 29, "digest": "6d0e220720305a8d19da23ae0f2466fb3f2c78d919bac58d6dd597da8ab5a591", "name": "dp arrived and left"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"h1": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "h1"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 1000}, "do": "plug", "port": "hdmi1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 80000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi arrived"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

@@ -1,0 +1,14 @@
+{
+ "board": "cooler-master-gp27u",
+ "status": "proposed",
+ "note": "DDC poll function (loop over ports, state 5 = complete); found by static read",
+ "main_loop": "0x20b3c2",
+ "buffers": "0x4f3610",
+ "buffer_size": "0x80",
+ "lengths": "0x44924c",
+ "states": "0x448cb2",
+ "complete": 5,
+ "parser": "0x27c92b",
+ "checksummed": "0x20afa0",
+ "pass_limit": 600000000
+}

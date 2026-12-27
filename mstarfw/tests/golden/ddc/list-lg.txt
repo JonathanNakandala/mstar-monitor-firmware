@@ -1,0 +1,59 @@
+exit=0
+LG 28MQ780: 47 sub-command(s)
+reference only: this tool never talks to a monitor; safety classes are documentation, not advice to send anything
+family lg from family name [I]; source reading of the DDC/CI dispatch code of each firmware
+F0/F1: On the MStar vendor path (KTC, GP27U, Dough, LG) the router starts `sfnei r4,0xcc` / `bnf`: CC enters the sub-command tiers and F0 and F1 return 0 at once (emulator on KTC, GP27U and LG 28MQ780, `CC 3A` gets a reply, `F0 3A` and `F1 3A` get the null message; Dough read statically only [I]). The vendor sub-commands are therefore reached with CC, and only the sub-command number decides whether one writes [C].
+
+Tier 1
+sub  safety        handler   tag                                                                   what
+20   writes state  0x263ace  I                                                                     Pattern engine A off/on (arg-based): 204641(0,0,0,0) then 2044e5(arg,0,0,0)
+21   writes state  0x263afc  I                                                                     Pattern engine A colour: 2044e5(1,r,g,b) from buf[3..5]
+30   writes state  0x263b23  I                                                                     Pattern engine B on/off: 204641(flag,..) (KTC puts the on/off form in 0x30 and colour in 0x31 as well; LG s...
+31   writes state  0x263b45  I                                                                     Pattern engine B colour: 204641(1,r,g,b)
+34   writes state  0x263b6c  C flow, I meaning                                                     Window/pattern fill off or on (buf[3] flag, RAM 0x43a018): 20483e(port,0/1,...) writes per-window registers...
+35   writes state  0x263b98  C flow, I meaning                                                     Window colour: copies 6 arg bytes to RAM 0x43a00d.., calls 20483e(port,1,3 x 16-bit values)
+36   read-only     0x263bee  C (string read from image)                                            Reply = C string "MST9U4_Panel..." (panel config name) from the application image
+37   writes state  0x263c47  I                                                                     Backlight/PWM: buf[3]!=0 -> 246247(0x2000000, buf[4]) ; differs from KTC (no 0x01/0x02 sub-modes)
+38   writes state  0x263d0b  C                                                                     buf[3]==0: reply 1 byte RAM variable; else store buf[4] into that RAM variable (no hardware effect in handler)
+3a   read-only     0x263c6a  C                                                                     Reply 6 bytes "1.1.6" + NUL (constant, protocol/tool version string)
+3b   writes state  0x263c99  C flow, I meaning (video mute)                                        Blank/restore: asks 243a3c(port) for a bit mask; arg 0 restores saved register bytes (RAM 0x4419BC..) via 2...
+3c   writes state  0x263d30  C flow, I meaning                                                     Pattern/gradient setup: saves 8 bytes (276ac2 -> RAM 0x4419A8), then 8 iterations of 20478c(port,args,index...
+8e   read-only     0x263e82  C                                                                     Reply u16 from RAM word 0x43a018 (shared scratch)
+8f   read-only     0x263e59  C                                                                     Reply u16 from RAM word 0x43a016 (0xd3 handler stores 0xd3 there)
+90   writes state  0x263e8c  C flow, U meaning                                                     Stores buf[3] into RAM, non-zero calls 2833f5 (28dd53 modifies a per-port control bit16 flag, then 282b8e s...
+a7   DANGEROUS     0x263d81  C flow                                                                Arbitrary register write: 32-bit register address (buf[3..6] big-endian) + data byte buf[7]; 276b75 loops o...
+a8   read-only     0x263dca  C flow                                                                Arbitrary register read: 32-bit address buf[3..6] -> reply 1 byte (276b2b -> 243067)
+a9   read-only     0x263e15  C                                                                     Reply 1 byte RAM flag 0x43b19f (set by 0x90)
+d0   writes state  0x263e35  I                                                                     Backlight/PWM: arg 1 -> 23b766(1)+23b762(0x460), else 23b766(0)+23b762(0x640) (tail-jumps into 23b1xx PWM s...
+d1   writes state  0x263eba  I                                                                     Panel/enable pair: arg 1 clears bits via 243304 on 0x10902f5e/0x10902b5e... and 23b75e(1), else 23b75e(0)
+d2   writes state  0x264110  I                                                                     Backlight ramp: reads current level (23b9b9(0xcc)), sub-mode buf[3] 0/1/2/3 steps/ramp through 23b74a/23b75...
+f0   read-only     0x2640a5  C                                                                     Reply 4 bytes = RAM staging-buffer base pointer (word at 0x3b15c0, high bit masked)
+f1   read-only     0x2640e3  C                                                                     Reply constant EF CD AB 89 (handshake/ID)
+f2   writes state  0x263f39  C flow                                                                Update-session start: u32 size buf[3..6] -> RAM 0x4419B4; memset(staging buffer,0xFF,size) via 27903a; clea...
+f3   read-only     0x263fb0  C                                                                     Reply u32 size from RAM 0x4419B4
+f4   writes state  0x263feb  C flow                                                                Write chunk into the RAM staging buffer: n = (buf[0]&0x7f)-2 bytes from buf[3..] to buffer+offset (offset w...
+f5   read-only     0x264056  C                                                                     Reply u32 offset + u16 running sum (6 bytes)
+f6   writes state  0x263ef5  C                                                                     Set staging offset u32 buf[3..6]; clear sum
+f7   DANGEROUS     0x2642ba  C for call chain and ISP command bytes, I for "image from address 0"  Program SPI flash from the staging buffer: clears status, calls 24b239(1,0,buffer,length,0) -> 278e10 (watc...
+f8   read-only     0x264280  C                                                                     Reply 1 byte status 0x3b15e8
+f9   read-only     0x2642a1  C                                                                     Reply constant 00 (1 byte)
+fa   DANGEROUS     0x264157  C for call to 24a8aa, I for compare-then-write                        Block-wise flash update/verify: reads u32 fields, uses staging-buffer struct 0x3b15c0.. and 276cd7/276caa/2...
+fb   DANGEROUS     0x2642e7  C writes, I effect (reboot)                                           Writes the watchdog registers 0x5810=0x1b00, 0x5814=0xb7 (same pair the reset function 24b283 writes before...
+fd   read-only     0x264264  C                                                                     Reply constant 00 00 (2 bytes)
+fe   read-only     0x2642f0  C                                                                     Reply 2 bytes: (buf[3]+buf[4])&0xff; echo/self-test
+
+Tier 3
+sub  safety        handler   tag                     what
+9f   read-only     0x23771f  C flow, U which memory  Reads 6 bytes at an address u32 (buf[3..6]) via 0x237456 (byte read through 0x2ef247) and a debug print 0x3...
+a0   read-only     0x237797  C flow                  Reply u16 = XOR checksum over byte 0 of 0x2288 records of stride 0x10 starting at RAM/ROM 0x592581 (0x2363b...
+a2   writes state  0x2377a8  C flow, U effect        u32 from buf[3..6] -> 0x237469 (reads a header from that address: u16 + bytes) then 0x2373fa (retry loop ar...
+a3   writes state  0x2377e9  C flow, U effect        0x236c5e then store 0xa3 as last result
+a4   writes state  0x2377f7  C flow, U effect        Checksum-verified 8-byte block (buf[3..0xb], xor == buf[0xb]) -> 0x236ba4
+a5   writes state  0x23783a  C flow, U effect        0x237029(buf[3])
+a6   writes state  0x237852  C flow, U effect        0x23694f(u16 buf[3..4])
+aa   read-only     0x237876  C                       Reply "2.2.0" (6 bytes)
+ab   read-only     0x2378a5  C                       Reply 4 bytes 82 0E 40 00 constant (also clears a RAM word at 0x54.. -0x7a98)
+b0   read-only     0x2378d5  C                       Reply 2 bytes 0A 00
+b1   read-only     0x2378f1  C                       Reply 2 bytes 0B 40
+c0   writes state  0x237911  C flow, U effect        sub-modes buf[3] 0/1/2: stores 2 arg bytes to RAM, calls 0x25c794/0x2606f6
+safety: 20 read-only, 23 writes state, 4 DANGEROUS

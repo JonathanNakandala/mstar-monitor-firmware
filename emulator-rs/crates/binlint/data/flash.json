@@ -1,0 +1,54 @@
+{
+ "note": "Flash guard of Dell UP2718Q M2T102, run-time addresses. Read by binlint (rule `flash`, compiled in). `forbidden`: routines no patch may enter. `conditional`: may be entered at the start only, with a constant in the named register. `frozen`: bytes that decide what those do. `callers`: stock sets the constant here, so a change there is NOT CHECKED. `registers`: controller registers no patch may store to; `pointers`: words it may not load.",
+ "forbidden": [
+  {"addr": "0x29e851", "len": 195, "what": "flash write dispatcher (types 16-21)"},
+  {"addr": "0x29e6c4", "len": 397, "what": "NOR erase and program"},
+  {"addr": "0x29e4ad", "len": 421, "what": "NAND erase and program"},
+  {"addr": "0x2483b8", "len": 632, "what": "spi_flash_sector_erase"},
+  {"addr": "0x248178", "len": 576, "what": "spi_nand_block_erase"},
+  {"addr": "0x247304", "len": 455, "what": "spi_nand_page_program"},
+  {"addr": "0x2468ef", "len": 709, "what": "spi_flash_desc_command_run"},
+  {"addr": "0x246c3e", "len": 234, "what": "flash write enable (command 06)"},
+  {"addr": "0x246d28", "len": 273, "what": "flash_cmd_24"},
+  {"addr": "0x246e39", "len": 793, "what": "spi_flash_write_status_issi"},
+  {"addr": "0x247c8b", "len": 67, "what": "spi_flash_status_clear_if_set"},
+  {"addr": "0x247cce", "len": 70, "what": "spi_flash_status_set_e0_c0"},
+  {"addr": "0x247d14", "len": 100, "what": "spi_flash_status_set_94"},
+  {"addr": "0x247db8", "len": 305, "what": "spi_flash_status_protect_by_device"},
+  {"addr": "0x247ee9", "len": 64, "what": "spi_flash_status_protect_e8"},
+  {"addr": "0x247f29", "len": 64, "what": "flash status write 94"},
+  {"addr": "0x247f69", "len": 172, "what": "spi_flash_protect_apply"},
+  {"addr": "0x248015", "len": 118, "what": "flash_status_write_variant"},
+  {"addr": "0x24808b", "len": 237, "what": "flash_unprotect_by_vendor"},
+  {"addr": "0x24890f", "len": 358, "what": "spi_controller_fixed_transaction (any command)"}
+ ],
+ "conditional": [
+  {"addr": "0x29e9d7", "len": 187, "reg": 6, "allow": [0, 3], "what": "bdma_copy_by_type, type in r6: 0 flash to DRAM, 3 DRAM to DRAM; 16-21 erase and program flash"},
+  {"addr": "0x2a30a9", "len": 621, "reg": 6, "allow": [0, 5], "what": "block copy by DMA, device pair in r6: 0 DRAM to DRAM, 5 flash to DRAM"},
+  {"addr": "0x2a33af", "len": 169, "reg": 7, "allow": [0], "what": "bdma_transfer_simple, destination device in r7: 0 DRAM"},
+  {"addr": "0x2a3a20", "len": 140, "reg": 6, "allow": [0], "what": "flash copy, destination device in r6: 0 DRAM"}
+ ],
+ "frozen": [
+  {"addr": "0x29e174", "len": 158, "what": "type to device pair of bdma_copy_by_type"},
+  {"addr": "0x36b04c", "len": 108, "what": "jump table of the type to device pair"},
+  {"addr": "0x36b0b8", "len": 108, "what": "jump table of bdma_copy_by_type"},
+  {"addr": "0x36b124", "len": 24, "what": "jump table of the copy selector 0x29ea92"},
+  {"addr": "0x2a3316", "len": 44, "what": "flash read helper"},
+  {"addr": "0x2a3342", "len": 62, "what": "flash read helper"},
+  {"addr": "0x2a3380", "len": 47, "what": "RAM copy helper"}
+ ],
+ "callers": [
+  {"addr": "0x29ea92", "len": 152, "what": "copy selector"},
+  {"addr": "0x29f447", "len": 1005, "what": "reads a string that is stored in flash"},
+  {"addr": "0x29fb47", "len": 272, "what": "boot_logo_partition_load"},
+  {"addr": "0x29fc57", "len": 272, "what": "partition loader 0x29fc57"}
+ ],
+ "registers": [
+  {"addr": "0xa0001380", "len": 128, "what": "SPI command engine and program mode"},
+  {"addr": "0xa0001b80", "len": 128, "what": "second SPI instance (SPI NAND)"},
+  {"addr": "0xa000084c", "len": 6, "what": "flash write-protect pin (PM 0x426, 0x428)"}
+ ],
+ "pointers": [
+  {"addr": "0x46a4f4", "len": 4, "what": "base of the flash controller registers"}
+ ]
+}

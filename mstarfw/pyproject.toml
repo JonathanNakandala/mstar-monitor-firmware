@@ -1,0 +1,37 @@
+# mstarfw: a standalone library and command line for MStar scaler firmware images. It needs nothing else from this
+# repository, so this folder can be installed on its own (`pip install ./mstarfw`).
+[project]
+name = "mstarfw"
+version = "0.1.0"
+description = "Read, extract, re-encode and rebuild MStar MST9U-class scaler firmware images"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.15"
+dependencies = ["structlog>=25.1", "typer>=0.12"]
+
+[project.optional-dependencies]
+png = ["pillow>=11"]
+analysis = ["numpy>=2.1"]  # `mstarfw matrix` function matching only
+
+[project.scripts]
+mstarfw = "mstarfw.cli:app"
+
+[build-system]
+requires = ["poetry-core>=2"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "mstarfw", from = "src" }]
+
+# `poetry run pytest mstarfw/tests` from the repository root uses this file as its configuration, not the one in the root.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
+filterwarnings = ["error"]
+markers = [
+    "slow: more than ~15 s; skipped unless MSTARFW_SLOW=1 or -m slow",
+    "needs_dump: reads a real firmware image; skipped when the file is absent",
+    "golden: compares CLI output with tests/golden/**; rewrite with --update-golden",
+    "needs_emu: runs the real emu binary on a real image; skipped when either is absent",
+]

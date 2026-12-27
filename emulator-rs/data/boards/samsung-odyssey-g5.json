@@ -1,0 +1,405 @@
+{
+ "schema": "emu.board/1",
+ "extends": "lg-28mq780",
+ "id": "samsung-odyssey-g5",
+ "name": "Samsung Odyssey G5 LC34G55T (1005.3 and 1012.1 update images)",
+ "family": "samsung-odyssey-g5",
+ "soc": "MST9U4",
+ "monitor": "samsung-odyssey-g5-lc34g55t",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x11000",
+  "partition_table_offset": "0x33080",
+  "checks": [
+   {
+    "at": "0x11000",
+    "hex": "80100300"
+   },
+   {
+    "at": "0x33080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4f63742020362032303230"
+   }
+  ]
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 2752512,
+  "fill": "0xff"
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this board's own image (1005.3; 1012.1 takes the same three steps): stage 2 at instruction 10,173, prefix at 72,898,501, application entry at 73,210,505"
+ },
+ "dma": {
+  "status": "measured",
+  "withheld": [],
+  "withheld_partitions": [
+   "0109"
+  ],
+  "boot_blob_partition": "0109"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": null,
+  "tick_word": null,
+  "notes": "handler and tick_word: found in the application, then watched in a run of both images: every step of the clock word was written by this handler, one at a time. sr_mask, instructions_per_tick, return_address and budget are the emulator's own defaults."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": null,
+  "delay_ms": null,
+  "assert": null,
+  "flash_read": null,
+  "main_loop": "0x2101a3"
+ },
+ "builds": [
+  {
+   "id": "1005.3",
+   "checks": [
+    {
+     "at": "0x11014",
+     "hex": "f39a1b4c"
+    }
+   ],
+   "application": {"at": "0x34880", "len": "0x12bf83", "crc32": "0x40c8fec8"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2f5ebc",
+    "tick_word": "0x4ebfe0"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x2c703a",
+    "delay_ms": "0x2c7267",
+    "assert": "0x2f6768",
+    "flash_read": null,
+    "standby": "0x21387e",
+    "key_release_wait": "0x24dfe6"
+   }
+  },
+  {
+   "id": "1012.1",
+   "checks": [
+    {
+     "at": "0x11014",
+     "hex": "9bfd46cc"
+    }
+   ],
+   "application": {"at": "0x34880", "len": "0x12ca6f", "crc32": "0x7b77eed8"},
+   "interrupt": {
+    "status": "measured",
+    "handler": "0x2f6660",
+    "tick_word": "0x4ef340"
+   },
+   "hooks": {
+    "status": "proposed",
+    "delay_busy": "0x2c77db",
+    "delay_ms": "0x2c7a08",
+    "assert": "0x2f6f0c",
+    "flash_read": null,
+    "standby": "0x21387e",
+    "key_release_wait": "0x24e33c"
+   }
+  }
+ ],
+ "notes": "Samsung Odyssey G5 LC34G55T, two update images held (1005.3 and 1012.1, one profile, two builds). LG-layout MST9U4 board: extends lg-28mq780 (identity offsets, the 0x2845 no-op mode, the destination mask, the register tables). Per-build interrupt and hook addresses come from instruction fingerprints and are selected by the descriptor CRC word. The application (1005.3: getter 0x2bf3ff, global 0x4ebfb4) dereferences a pointer that nothing assigned yet, so it reads address 0 and then +0x208; Hooks.main_loop 0x2101a3 is shared by both builds (same address, same hit count, 693 hits, as the loop head 0x20f774: once per pass, first reached at 120,993,053 (1005.3) and 135,211,194 (1012.1) instructions; the loop runs in two bursts and the application then parks in the standby routine at 0x2138d2) [C run]. Hooks.standby 0x21387e in both builds is the never-returning power-down routine (writes the 0x2b08..0x2b38 masks, waits on 0x10fc, then `bt.j self` at 0x2138d2 on both paths [C code]); without it a run with no source ended as `stuck` at 0x2138d2 [C run]; with it a session returns from the routine as on the Dell. Not set: pm_read, key events (the PM bridge read candidates only read addresses 0 and 4 and 0..3, no key byte). without the source_present event the application parks at 0x2138d2 (tick word 153,375 on 1005.3 in a key walk; a 700 M instruction run also ends there) and key presses before about tick 115,000 have no effect; with it no park through 400,000 session ticks. Without dram-low-zero both builds stop on a load from 0x5a5a5c62 (1005.3 pc 0x2bf3ff, 1012.1 pc 0x2bfba0). The boot-stub device dram-low-zero makes the first 0x1000 bytes of DRAM read as zeros instead of the emulator's 0x5a poison [I: hardware content of address 0 is unknown].",
+ "registers": {
+  "status": "learned",
+  "table": "emulator-rs/data/boards/dell-up2718q/registers.json",
+  "extra": [
+   "registers/lg-28mq780.registers.json",
+   "registers/samsung-odyssey-g5.registers.json"
+  ],
+  "provenance": "Dell table plus the LG 28MQ780 delta (same layout) plus this delta: emu learn on both held builds from an empty table (union), minus what the other two already allow; not hardware checked"
+ },
+ "memory_windows": [
+  {
+   "base": "0xe0000000",
+   "size": "0x10000",
+   "fill": "0x0",
+   "role": "the application stores bytes through a pointer 0xe0000000 held in a driver descriptor (pc 0x2ba0a6 in 1005.3); device not identified [U], modelled as scratch RAM so the run can go on"
+  }
+ ],
+ "devices": [
+  {
+   "id": "dram-controller",
+   "kind": "dram-controller",
+   "base": "0xa0244000",
+   "present": true,
+   "component": "memory",
+   "model": "fixed-read poll bits",
+   "status": "measured"
+  },
+  {
+   "id": "delay-timer",
+   "kind": "timer",
+   "base": "0xa0005840",
+   "present": true,
+   "model": "fixed-read done bit",
+   "status": "measured"
+  },
+  {
+   "id": "bdma",
+   "kind": "dma",
+   "base": "0xa0201200",
+   "present": true,
+   "model": "emu-machine::dma (copy, crc, withheld range)",
+   "status": "measured"
+  },
+  {
+   "id": "tick-interrupt",
+   "kind": "interrupt",
+   "present": true,
+   "model": "emu-machine::tick (nested handler call)",
+   "status": "measured"
+  },
+  {
+   "id": "pm8051",
+   "kind": "pm8051",
+   "present": true,
+   "component": "cpu",
+   "model": "emu-i8051",
+   "status": "measured"
+  },
+  {
+   "id": "ddc-host",
+   "kind": "ddc",
+   "present": true,
+   "model": "emu-machine::ddc_host",
+   "status": "measured"
+  },
+  {
+   "id": "eeprom",
+   "kind": "eeprom",
+   "present": true,
+   "model": "emu-devices::eeprom (optional, attached by the host)",
+   "status": "proposed"
+  },
+  {
+   "id": "ldm-dma",
+   "kind": "dma",
+   "base": "0xa0202000",
+   "present": true,
+   "model": "emu-devices::ldm_dma (optional, attached by the host): one-shot DMA of the LED packet, RIU bank 0x1010",
+   "status": "proposed"
+  },
+  {
+   "id": "mspi-cs",
+   "kind": "spi",
+   "base": "0xa020237c",
+   "present": true,
+   "model": "emu-devices::mspi (optional, attached by the host): chip select bit 0 of RIU 0x1011BE, drives the 24 LED driver chips; clock and mode registers stay in the register table",
+   "status": "proposed"
+  },
+  {
+   "id": "secure-r2",
+   "kind": "secure-coprocessor",
+   "present": true,
+   "component": "cpu",
+   "model": "none: bytes withheld",
+   "status": "measured"
+  },
+  {
+   "id": "dram-low-zero",
+   "kind": "boot-stub",
+   "base": "0x0",
+   "present": true,
+   "component": "memory",
+   "model": "dram-low-zero",
+   "status": "proposed"
+  }
+ ],
+ "events": {
+  "status": "proposed",
+  "notes": "Samsung G5 keys reach the AP through its own SAR ADC (channels 0 and 1 at 0xa0007440 and 0xa0007444), not through the PM XDATA window (the only pm bridge reader, 1005.3 0x2137ad, serves the DDC FIFO). Code 0x10 and 0x80 (the first channel) and 0x0c, 0x0f, 0x08, 0x04 (the second channel) are the six codes of the decoder; the button roles and the power key (PM GPIO, not on the AP) are [U].",
+  "events": {
+   "key_press_code_10": {
+    "what": "Press the key the ladder decodes as code 0x10 (role of the button [U]): channel 0 reads 0x0, channel 1 reads 0x3fc (10 bit).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 0,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 <= 0x10 and ch1 within 0x10 of 0xff. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x10 [C code]; run: the dispatch block for that code executes [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 <= 0x10 and ch1 within 0x10 of 0xff. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x10 [C code]; run: the dispatch block for that code executes [C run]."
+     }
+    ]
+   },
+   "key_press_code_80": {
+    "what": "Press the key the ladder decodes as code 0x80 (role of the button [U]): channel 0 reads 0x1a4, channel 1 reads 0x3fc (10 bit).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 420,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 in 0x52..0x80 and ch1 near 0xff. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x80 [C code]; run: the dispatch block for that code executes [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 in 0x52..0x80 and ch1 near 0xff. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x80 [C code]; run: the dispatch block for that code executes [C run]."
+     }
+    ]
+   },
+   "key_press_code_0c": {
+    "what": "Press the key the ladder decodes as code 0x0c (joystick left: highlights the source item of the mode-3 guide [C run]; the physical direction is [I]): channel 0 reads 0x3fc, channel 1 reads 0x37c (10 bit).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 in 0xcf..0xef. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x0c [C code]; run: the dispatch block for that code executes [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 892,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 in 0xcf..0xef. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x0c [C code]; run: the dispatch block for that code executes [C run]."
+     }
+    ]
+   },
+   "key_press_code_0f": {
+    "what": "Press the key the ladder decodes as code 0x0f (role of the button [U]): channel 0 reads 0x3fc, channel 1 reads 0x2a0 (10 bit).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 in 0x98..0xb8. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x0f [C code]; run: the dispatch block for that code executes [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 672,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 in 0x98..0xb8. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x0f [C code]; run: the dispatch block for that code executes [C run]."
+     }
+    ]
+   },
+   "key_press_code_08": {
+    "what": "Press the key the ladder decodes as code 0x08 (joystick down: highlights the power item of the mode-3 guide [C run]; the physical direction is [I]): channel 0 reads 0x3fc, channel 1 reads 0x1a4 (10 bit).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 in 0x59..0x79. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x08 [C code]; run: the dispatch block for that code executes [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 420,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 in 0x59..0x79. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x08 [C code]; run: the dispatch block for that code executes [C run]."
+     }
+    ]
+   },
+   "key_press_code_04": {
+    "what": "Press the key the ladder decodes as code 0x04 (joystick up: highlights the menu item of the mode-3 guide [C run]; the physical direction is [I]): channel 0 reads 0x3fc, channel 1 reads 0x0 (10 bit).",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 <= 0x10. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x04 [C code]; run: the dispatch block for that code executes [C run]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 0,
+      "width": 2,
+      "mode": "level",
+      "reads": "AP-side SAR ladder: the ADC read (1005.3 0x24963b, 1012.1 0x249930; register 0x3a20 + 2*channel = 0xa0007440 + 4*channel, 16 bit, result >> 2) is averaged 6 times with the extremes dropped (channel 0: 1005.3 0x28aaf0, 1012.1 0x28b19c; channel 1: 0x28aa8a, 0x28b136) and decoded by 1005.3 0x28ab59 (1012.1 0x28b205): ch0 near 0xff and ch1 <= 0x10. The debounce 0x28ac12 (1012.1 0x28b2be) reads twice and dispatches code 0x04 [C code]; run: the dispatch block for that code executes [C run]."
+     }
+    ]
+   },
+   "key_release_all": {
+    "what": "Release the ladder: both channels read the idle level 0x3fc (what an unpressed ladder reads, [I]); the board's all-zero default decodes as no key as well.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa0007440",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "the same ADC read and decode: both channels near 0xff (10-bit 0x3fc) is the released ladder (decode result 0xff, no key) [C code]."
+     },
+     {
+      "kind": "write",
+      "address": "0xa0007444",
+      "value": 1020,
+      "width": 2,
+      "mode": "level",
+      "reads": "the same ADC read and decode: both channels near 0xff (10-bit 0x3fc) is the released ladder (decode result 0xff, no key) [C code]."
+     }
+    ]
+   },
+   "source_present": {
+    "what": "A source is present: the connector-detect GPIO input at 0xa000095c reads bit 0 set (the idle value is 0). This alone starts the application mode engine (mode word 0x4cebe4, little-endian, 1012.1 0x4d1f44: 0 to 1 at about tick 1,500); without it the engine starts by itself only after about 110,000 virtual ticks.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa000095c",
+      "value": 1,
+      "width": 1,
+      "mode": "level",
+      "reads": "1005.3 0x216aac (via 0x216a7d, called from 0x215f0b with the connector class 0x2151e2 gives 1) reads the byte at 0xa000095c and xors bit 0 with 1: with the bit clear the answer is nonzero and 0x214323 returns 4, the port-state check 0x24a72e then returns 1 and the source scan 0x245dfe skips the port; with the bit set it returns 0 and the scan goes on to 0x245ee3 [C run: hooks]. A connector-detect line read as a GPIO input [I]; its pin and polarity are [U]."
+     }
+    ]
+   },
+   "source_absent": {
+    "what": "The source goes away: the GPIO input at 0xa000095c reads its idle value 0 again.",
+    "effects": [
+     {
+      "kind": "write",
+      "address": "0xa000095c",
+      "value": 0,
+      "width": 1,
+      "mode": "level",
+      "reads": "the same read, bit 0 clear (the idle value) [C code]."
+     }
+    ]
+   }
+  }
+ }
+}

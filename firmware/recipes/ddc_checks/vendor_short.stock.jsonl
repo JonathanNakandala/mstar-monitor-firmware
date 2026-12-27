@@ -1,0 +1,23 @@
+{"scenario": "ddc-checks-vendor-short-stock", "description": "vendor_short.jsonl as the fixes mean it: refused requests left out. Stock runs it; see ../GATE.md."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03100020", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "cc3700aa", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "f0300004000055667788", "allow_writes": true}
+{"op": "ddc", "payload": "f13000040000", "allow_writes": true}
+{"op": "ddc", "payload": "f13000040000", "allow_writes": true}
+{"op": "ddc", "payload": "c01103", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "c800160050", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "c60016", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "c60016", "allow_writes": true}
+{"op": "run", "ticks": 40000}
+{"op": "ddc", "payload": "0110"}
+{"op": "state"}

@@ -1,0 +1,112 @@
+exit=0
+{
+ "application": {
+  "file": "application.bin",
+  "inflated": 6000,
+  "offset": 211072,
+  "sha256": "5d965a18c9211fb6c790a15e96d9b5d23d3ea8c3d5e0d8f5bbf1058dee98d491",
+  "stored": 1987
+ },
+ "codec": "gzip133 (gzip 1.3.3 level 9)",
+ "family": {
+  "ddc_family": null,
+  "ddc_model": null,
+  "pm_banks": [
+   {
+    "bank_at": 65536,
+    "bytes": 65408,
+    "code_end": 131072,
+    "code_start": 65664,
+    "sha256": "22d46313f122e4cdfc6d168155b6740ea53ba28c9ce6943269d32bd2d3b24d2d"
+   },
+   {
+    "bank_at": 131072,
+    "bytes": 65408,
+    "code_end": 196608,
+    "code_start": 131200,
+    "sha256": "22d46313f122e4cdfc6d168155b6740ea53ba28c9ce6943269d32bd2d3b24d2d"
+   }
+  ],
+  "possible_signature_hex": 0,
+  "trailer_bytes": 64,
+  "vcp_codes": 0
+ },
+ "partitions": [
+  {
+   "carried": true,
+   "codec": "raw",
+   "flags": 0,
+   "id": "0109",
+   "length": 131080,
+   "offset": 213069,
+   "opaque": "Secure R2 CPU firmware (off limits)",
+   "sha256": "2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6"
+  },
+  {
+   "codec": "gzip133",
+   "container": "tnof-font",
+   "content_length": 134,
+   "file": "parts/0110.bin",
+   "flags": 4,
+   "id": "0110",
+   "length": 40,
+   "offset": 344149,
+   "sha256": "a3a6beae63c25abe9f6807669106a6ba743b4812b7e9d23a277a58f9677c4cc5",
+   "stored_budget": 40
+  },
+  {
+   "codec": "gzip133",
+   "container": "tnof-font",
+   "content_length": 1694,
+   "file": "parts/0111.bin",
+   "flags": 4,
+   "id": "0111",
+   "length": 1656,
+   "offset": 344189,
+   "sha256": "d9196e52568f0ed83e2e6c1e15c1e0f8e1e569f48e9261ff1a560c1b1284270e",
+   "stored_budget": 1656
+  },
+  {
+   "codec": "gzip133",
+   "container": "mst-bitmaps",
+   "content_length": 350,
+   "file": "parts/0810.bin",
+   "flags": 4,
+   "id": "0810",
+   "length": 320,
+   "offset": 345845,
+   "sha256": "46e57580a65bb56674c34a08da3aaa8c911245856ae233199355ef8be9c76b74",
+   "stored_budget": 320
+  },
+  {
+   "codec": "gzip133",
+   "container": "mst-strings",
+   "content_length": 240,
+   "file": "parts/0820.bin",
+   "flags": 4,
+   "id": "0820",
+   "length": 128,
+   "offset": 346165,
+   "sha256": "19cf07d09744b609502ac609690b89871f93b2a57e7da810e10e781b6c157495",
+   "stored_budget": 128
+  },
+  {
+   "carried": true,
+   "codec": "raw",
+   "flags": 0,
+   "id": "d000",
+   "length": 8,
+   "offset": 346293,
+   "opaque": "end marker, 8 raw bytes",
+   "sha256": "a9bc3293a8964169ff9efb36352bc584719fa80edc7fbd181487b6842563fef6"
+  }
+ ],
+ "schema": "mstarfw.rebuild/1",
+ "source": {
+  "length": 346369,
+  "package": "update-package",
+  "path": "<src>",
+  "sha256": "58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d"
+ },
+ "tool": "mstarfw"
+}

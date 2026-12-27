@@ -1,0 +1,4 @@
+# Generated files and test data are compared byte for byte, and use LF.
+* text=auto eol=lf
+*.bin binary
+*.png binary

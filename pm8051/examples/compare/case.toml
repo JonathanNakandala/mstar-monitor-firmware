@@ -1,0 +1,17 @@
+# What pm_compare.py needs to know. Every setting is explained in pm8051/README.md.
+
+[original]
+asm = "original.asm"        # for a routine of your own dump, leave this out and give --pm and `bank`
+at = 0x0100
+args = ["R7", "R5"]         # where each argument is, first to last
+returns = "R7"
+
+[mine]
+source = "mine.c"
+function = "step_towards"
+
+[values]                    # try these often: the edges are where mistakes are
+0x8010 = [0, 1, 4, 255]
+
+[stubs]                     # do not run the routine at this address, only note the call and what it was given
+0x0180 = { args = ["R7"] }

@@ -1,0 +1,25 @@
+# The no-signal standby request (0x46bb54 bit 1) is lost when the window signal reset (0x23f694) runs in the
+# main-loop pass in which the countdown ends. Tried in the emulator only.
+#
+# The routine already keeps the countdown (0x46bb4e) and the blank while the no-signal debounce is armed (0x46a460 bit 2),
+# that is while this is only a re-check of a source that is still absent. It cleared the standby request regardless.
+# With this patch the request is kept under the same test. With the bit clear (a source was locked and is now changing)
+# it is cleared as before.
+name = "standby_race"
+description = "keep the no-signal standby request across the periodic window signal reset"
+
+[[instructions]]
+at = 0x23f78e
+expect = "bn.and r7,r6,r5\nbg.sh -0x44ac(r10),r7"
+asm = """
+bg.lwz r7,-0x5ba0(r10)      # 0x46a460
+bn.andi r7,r7,0x4           # no-signal debounce armed
+bn.bnei r7,0x0,.Lkeep
+bn.and r7,r6,r5             # the replaced clear of bit 1
+bg.sh -0x44ac(r10),r7
+.Lkeep:
+"""
+
+[check]
+behaviour = "differs"       # only with the debounce armed and a request pending; check.py requires equality otherwise
+script = "check.py"

@@ -1,0 +1,155 @@
+# The faults of the stock Dell UP2718Q program that a user would meet, fixed in one build. Tried in the emulator only.
+# One description, so that the patch kit lays all new code out once and nothing overlaps.
+#   clamp    one out-of-range stored picture byte stops every boot (../startup_check)
+#   ddc      short DDC frames, F1 write sub-codes, out-of-range Set VCP, CC D0 level (../ddc_checks)
+#   reset    Factory Reset no longer erases CAL1 and CAL2, unless the monitor is in factory mode
+#   logo     a damaged boot logo partition (0880) skips the logo instead of hanging the boot (../logo_guard)
+#   standby  the no-signal standby request is no longer lost to the input re-check (../standby_race, the block below is its copy)
+#   fslimit  FreeSync sources are followed only from 49 to 62 Hz and within the panel link rate (../freesync_limit, copied too)
+# The copies are compared with their recipes by check.py.
+# To add ddc_new_codes (VCP EC, ED, EE): add "../ddc_new_codes/ddc_new_codes.c" to sources and its [[instructions]] block.
+name = "fixes"
+description = "boot clamp, DDC checks, calibration slots survive Factory Reset outside factory mode, boot logo guard, standby request kept, FreeSync limit"
+sources = ["../startup_check/startup_check.c", "../ddc_checks/ddc_checks.c", "../logo_guard/logo_guard.c"]
+
+[[wrap]]
+function = "settings_sanitize_clamp"
+before = "clamp_record_select"
+proto = "void (void)"
+
+[[wrap]]
+function = "ddc_ci_command_dispatch"
+around = "ddc_checked_parse"
+proto = "uint32_t (uint32_t port)"
+
+[[wrap]]
+function = "dell_cal_subcode_dispatch"
+around = "ddc_checked_vendor"
+proto = "uint32_t (uint32_t type, uint32_t port)"
+
+# partition_load: for the logo partition 0880 only, zero its bitmap count and check its CRC-16 before decompressing.
+[[wrap]]
+function = 0x29e239
+around = "logo_load_guard"
+proto = "uint32_t (const void *info, void *destination, uint8_t *stream, void *work)"
+
+# Factory reset executor, shared by every reset route (OSD, VCP 04, DDM, factory menu Clear User Area, factory C8 request):
+# its one call of cal_slots_erase_all now happens only while factory mode is on (settings +0xC3B bit 1). That is the
+# deliberate way to erase. The first-boot path (no 0x27 marker at EEPROM 0x0C00) keeps its own unconditional call.
+[[instructions]]
+at = 0x270c0a
+expect = "bg.jal 20b91e"
+asm = """
+bg.movhi r7,0x3c
+bg.lwz r7,-0x290(r7)
+bg.lbz r7,0xc3b(r7)
+bn.andi r7,r7,0x2
+bn.beqi r7,0x0,.Lkeep_cal
+bg.jal stock_cal_slots_erase_all
+.Lkeep_cal:
+"""
+
+# STANDBY (../standby_race/patch.toml): the window signal reset clears the standby request only while the no-signal
+# debounce is not armed, the same test under which it already keeps the countdown and the blank.
+[[instructions]]
+at = 0x23f78e
+expect = "bn.and r7,r6,r5\nbg.sh -0x44ac(r10),r7"
+asm = """
+bg.lwz r7,-0x5ba0(r10)      # 0x46a460
+bn.andi r7,r7,0x4           # no-signal debounce armed
+bn.bnei r7,0x0,.Lkeep
+bn.and r7,r6,r5             # the replaced clear of bit 1
+bg.sh -0x44ac(r10),r7
+.Lkeep:
+"""
+
+# FREESYNC LIMIT (../freesync_limit/patch.toml).
+# Frame sync routine (0x2233ee), before it first looks at the requested mode (r11). r10 = window, r14 = that window's input,
+# r15 = 0x480000. For mode 8 on window 1 only, drop to mode 0 when either
+#   - the input rate, computed and rounded as the routine does, is below 49 Hz or above 62 Hz, or
+#   - the line rate would need more than 576 MHz: clock = line rate x 4000 x 2160 / (input height / i), so
+#     3 * i * L > 2 * height, L = line rate in 100 Hz units, i = 2 for interlaced. This also covers a variable source that
+#     is slow at this moment but has the line timing of a faster one.
+# The rates are those at the moment the mode is chosen; a source that lengthens or shortens its frames later is not watched.
+# Everything after this point then runs as for a mode 0 request, the stock treatment of a source outside 58-62 Hz. It has
+# to be here: further on the routine has already written one register differently for a mode 8 request. A record with a
+# zero figure is left as stock.
+[[instructions]]
+at = 0x22345a
+expect = "bg.beqi r11,0x5,223dab"
+clobbers = ["r11"]          # the routine's requested mode (saved by its prologue); writing it is the change
+asm = """
+.set fs_mode5, 0x223dab
+bg.bnei r10,0x1,.Ldone
+bg.bnei r11,0x8,.Ldone
+bn.ori r7,r0,0x60
+bn.mul r7,r14,r7
+bg.movhi r5,0x3c
+bg.addi r5,r5,-0x10ec
+bt.add r7,r5                # signal record
+bn.lhz r5,0x1e(r7)          # line period
+bn.lhz r6,0x20(r7)          # vertical total
+bn.beqi r5,0x0,.Ldone
+bn.beqi r6,0x0,.Ldone
+bn.lbz r7,0x1c(r7)
+bn.andi r7,r7,0x10
+bn.sfeqi r7,0x0
+bn.cmovii r7,0x1,0x2        # i
+bn.srli r4,r5,0x1
+bt.movhi r8,0x1
+bg.ori r8,r8,0xd4c0         # 120000
+bt.add r4,r8
+bn.divu r4,r4,r5            # L
+bg.lhz r8,0x7d32(r15)       # input height of window 1
+bn.beqi r8,0x0,.Lrate
+bn.mul r5,r4,r7
+bn.slli r23,r5,0x1
+bt.add r5,r23               # 3 * i * L
+bn.slli r8,r8,0x1
+bg.bleu r5,r8,.Lrate
+bt.movi r11,0x0
+.Lrate:
+bg.ori r8,r0,0x3e8
+bn.mul r4,r4,r8
+bn.srli r5,r6,0x1
+bt.add r4,r5
+bn.divu r4,r4,r6
+bt.addi r4,0x5
+bt.movi r5,0xa
+bn.divu r4,r4,r5
+bn.mul r4,r4,r7             # rate in Hz
+bg.addi r4,r4,-0x31         # 49, the floor
+bg.ori r5,r0,0xd            # 62 - 49; 62 is the top of the stock lock window
+bg.bleu r4,r5,.Ldone        # unsigned: a rate below 49 wraps and is outside too
+bt.movi r11,0x0
+.Ldone:
+bg.bnei r11,0x5,.Lnot5      # the replaced branch
+bg.j fs_mode5
+.Lnot5:
+"""
+
+# Mode 8's own clock request: never more than 576000 kHz (17.28 Gbit/s of panel link at 30 bits a pixel), also when the
+# measured figures the routine uses differ from the signal record read above. r10 is the routine's copy of the clock.
+[[instructions]]
+at = 0x223f93
+expect = "bt.mov r10,r3\nbg.jal 22322d"
+asm = """
+bg.movhi r4,0x8
+bg.ori r4,r4,0xca00         # 576000
+bn.sfgtu r3,r4
+bn.cmov r3,r4,r3
+bt.mov r10,r3
+bg.jal stock_output_pixel_clock_set
+"""
+
+[lint]
+# The stores into stock RAM: ddc_checks, the level byte of a received CC D0 01 frame (buffer of port p at
+# 0x4878e2 + p * 0x40); logo_guard, the bitmap count of the loaded logo container.
+writes = [{ addr = 0x4878e2, len = 0x100, why = "lower the CC D0 01 level in the receive buffer to 0x64" },
+          { addr = 0x89881040, len = 2, why = "zero the 0880 bitmap count before the load" }]
+
+[check]
+behaviour = "differs"   # refused frames, CC D0 01 above 0x64, a stored table byte above 2, a standby request at a re-check,
+                        # FreeSync below 49 Hz; check.py requires equality otherwise
+result = "differs"      # a refused frame returns 0; check.py requires the stock result otherwise
+script = "check.py"

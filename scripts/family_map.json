@@ -1,0 +1,44 @@
+{
+ "about": "What gen_family_map.py needs beyond monitor_tables.json and table_sharing.json, written by hand from the pages. Each entry names its page under docs/ and words that stand there.",
+ "monitors": [
+  {"key": "dell-up2718q", "name": "Dell UP2718Q", "versions": "M2T102", "note": "the only one ever written to",
+   "sharing": "Dell UP2718Q", "page": "firmwares.md", "says": ["M2T102", "**Flashing** is only done on the Dell UP2718Q"]},
+  {"key": "dell-up3218k", "name": "Dell UP3218K", "versions": "M2T102, M2T204", "note": "8K; its M2T102 is its own",
+   "sharing": "Dell UP3218K", "page": "monitors/dell-up3218k.md", "says": ["M2T102 and M2T204", "This M2T102 is not the UP2718Q's", "8K monitor"]},
+  {"key": "ktc-m27p20p", "name": "KTC M27P20P", "versions": "M2720 2.0.3A",
+   "sharing": "KTC M27P20P", "page": "monitors/ktc-m27p20p.md", "says": ["M2720 2.0.3A"]},
+  {"key": "cooler-master-gp27u", "name": "Cooler Master GP27U", "versions": "V1.45",
+   "sharing": "Cooler Master GP27U", "page": "monitors/cooler-master-gp27u.md", "says": ["V1.45"]},
+  {"key": "lg-28mq780", "name": "LG 28MQ780", "versions": "3.03",
+   "sharing": "LG 28MQ780", "page": "monitors/lg.md", "says": ["| 28MQ780 | 3.03 |"]},
+  {"key": "lg-27gp950", "name": "LG 27GP950", "versions": "4.04",
+   "sharing": "LG 27GP950", "page": "monitors/lg.md", "says": ["| 27GP950 | 4.04 |"]},
+  {"key": "dough-es07d03", "name": "Dough Spectrum One", "versions": "ES07D02, ES07D03, ES07DC9", "note": "two panels: 1440p and 4K",
+   "sharing": "Dough ES07D03", "page": "monitors/dough-spectrum-one.md", "says": ["ES07D02, ES07D03 and", "ES07DC9 can be read", "two panels"]},
+  {"key": "samsung-g5", "name": "Samsung Odyssey G5", "versions": "1005.3, 1012.1",
+   "sharing": "Samsung G5", "page": "monitors/samsung-odyssey-g5.md", "says": ["| 1005.3 |", "| 1012.1 |"]},
+  {"key": "hp-u28", "name": "HP U28 4K HDR", "versions": "1.0.4.0", "note": "signature checked at start",
+   "sharing": "HP U28", "page": "monitors/hp-u28.md", "says": ["| 1.0.4.0 |", "start-up code checks a", "signature"]},
+  {"key": "lg-27gl850", "name": "LG 27GL850", "versions": "3.3 (others' notes)", "note": "LG: also see the two above",
+   "page": "monitors/lg.md", "says": ["3.3 (from other people's notes)", "MST9U5 (code)"]},
+  {"key": "dell-s718ql", "name": "Dell S718QL", "versions": "M0R005, M0R006", "note": "a laser projector",
+   "sharing": "Dell S718QL", "page": "monitors/dell-s718ql.md", "says": ["M0R005 and", "M0R006", "laser projector"]},
+  {"key": "dell-u2718q", "name": "Dell U2718Q", "versions": "M2B102", "chip": "MST9U3", "inferred": true, "note": "chip inferred; no board file",
+   "sharing": "Dell U2718Q", "page": "firmwares.md", "says": ["| Dell U2718Q | M2B102 | MST9U3 (inferred) |"]},
+  {"key": "dell-xps-one-2720", "name": "Dell XPS One 2720", "versions": "all-in-one PC", "chip": "unknown", "inferred": true, "note": "8051 only; MStar inferred",
+   "page": "firmwares.md", "says": ["XPS One 2720", "The chip is not named", "that it is an MStar comes from its update program (inferred)"]}
+ ],
+ "relations": [
+  {"a": "ktc-m27p20p", "b": "cooler-master-gp27u", "words": ["nearly the same program"],
+   "page": "monitors/cooler-master-gp27u.md", "says": ["very nearly the same program as the [KTC M27P20P]"]},
+  {"a": "dell-up2718q", "b": "ktc-m27p20p", "words": ["close: with the KTC, 59 of 61", "picture tables are identical"],
+   "page": "monitors/ktc-m27p20p.md", "says": ["close to the Dell UP2718Q's", "59 of the 61 picture tables that this firmware and the Dell's both have are identical"]},
+  {"a": "dell-up2718q", "b": "dell-up3218k", "words": ["a relative, without HDR"],
+   "page": "monitors/dell-up3218k.md", "says": ["a relative of the UP2718Q but without HDR"]}
+ ],
+ "left_out": {
+  "monitors/index.md": "the list of monitor pages",
+  "monitors/compared.md": "the comparison that holds the map",
+  "monitors/edids.md": "one subject across monitors"
+ }
+}

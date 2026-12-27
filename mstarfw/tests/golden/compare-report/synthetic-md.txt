@@ -1,0 +1,85 @@
+exit=0
+# firmware comparison: a vs b
+
+Subject: `<TMP>/a.bin, <TMP>/b.bin`
+
+## Findings
+
+- **INFO** `left-out`: a: 1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else) [C]
+- **INFO** `left-out`: b: 1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else) [C]
+
+## Images
+
+| label | size | app inflated | app sha256 | parts | checks | resources |
+|---|---|---|---|---|---|---|
+| a | 346369 | 6000 | 5d965a18c921 | 6 | ok | 4 containers |
+| b | 346369 | 6000 | 5d965a18c921 | 6 | ok | 4 containers |
+
+## Partitions
+
+sizes are inflated content bytes; * = opaque partition (stored length only, never compared); differing = bytes that differ when the sizes match
+
+| partition | relation | size a | size b | differing | resource |
+|---|---|---|---|---|---|
+| application | identical | 6000 | 6000 |  |  |
+| 0109 | opaque (not compared) | 131080* | 131080* |  |  |
+| 0110 | identical | 134 | 134 |  | tnof-font |
+| 0111 | identical | 1694 | 1694 |  | tnof-font |
+| 0810 | different | 350 | 350 | 254 | mst-bitmaps |
+| 0820 | identical | 240 | 240 |  | mst-strings |
+| d000 | opaque (not compared) | 8* | 8* |  |  |
+
+## Resource containers
+
+| partition | kind | status | note |
+|---|---|---|---|
+| 0110 | tnof-font | identical |  |
+| 0111 | tnof-font | identical |  |
+| 0810 | mst-bitmaps | different |  |
+| 0820 | mst-strings | identical |  |
+
+## Bitmaps
+
+| partition | count A / B | identical | differing | only in A | only in B |
+|---|---|---|---|---|---|
+| 0810 | 4 / 4 | 0 | 4 | 0 | 0 |
+
+## Picture-mode tables
+
+0 tables in both (0 identical, 0 scaled, 0 different, 0 shape-differs); only in A: 0, only in B: 0; the table lists the ones that are not identical
+
+| table | status | max error | mean error | note |
+|---|---|---|---|---|
+
+## Application: shared runs and changed regions
+
+Application of a (6,000 B inflated) against b (6,000 B); runs of at least 128 B. 1 shared runs, 6,000 B = 100.0% of A and 100.0% of B; 0 changed regions of A, 0 B (0.0%).
+
+*largest 1 shared runs*
+
+| rank | A offset | length | B offset |
+|---|---|---|---|
+| 1 | 0x0 | 6,000 | 0x0 |
+
+*largest 0 changed regions of A*
+
+| rank | A offset | length |
+|---|---|---|
+
+## a: Left out by mstarfw
+
+| in | from | to | bytes | grade | what it is |
+|---|---|---|---|---|---|
+| file | 0x3404d | 0x54055 | 131080 | precaution | partition 0109, known only by its number: on known monitors the firmware of the secure processor |
+
+## b: Left out by mstarfw
+
+| in | from | to | bytes | grade | what it is |
+|---|---|---|---|---|---|
+| file | 0x3404d | 0x54055 | 131080 | precaution | partition 0109, known only by its number: on known monitors the firmware of the secure processor |
+
+identical applications: a, b
+stamp hints are regex matches in the application (dates, vN.N); hints only, not a parsed version field
+evidence: sizes, hashes and diffs are [C] (computed from the files); the function index overlap is [I] (index labels assumed to match A)
+
+Result: **info** (exit code 0)

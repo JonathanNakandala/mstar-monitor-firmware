@@ -1,0 +1,57 @@
+{
+ "schema": "nxp2.companion/1",
+ "note": "What the LG companion microcontroller sends to the scaler at start-up, written from the reading of its two builds. Bytes start at the source byte; the checksum (XOR of 0x6E and every byte) is added by the sender. reply_len is the number of bytes the microcontroller reads back, checksum included. Only messages that read; nothing here writes a setting. Used by emu-machine/tests/companion.rs. Emulator only: never send these to a device from this file without the vendor-read check.",
+ "boards": {
+  "lg-28mq780": {
+   "image_dir": "firmware-library/mstar/mst9u4/lg-28mq780",
+   "image_name_has": "3.03_update-image",
+   "rx_base": "0x4880",
+   "tx_base": "0x4b00",
+   "bridge_read": "0x20c71f",
+   "bridge_write": "0x20c65f",
+   "handler": "0x2e8e34",
+   "dispatcher": "0x29770e",
+   "dispatcher_code": ["0x29770e", "0x298100"],
+   "panel_type_fn": "0x294987"
+  },
+  "lg-27gp950": {
+   "image_dir": "firmware-library/extracted/27gp950/Scaler",
+   "image_name_has": "27GP950_MSTAR",
+   "rx_base": "0x4780",
+   "tx_base": "0x4a00",
+   "buffer": "0x5612f4",
+   "state": "0x53cdd0",
+   "bridge_read": "0x20c47f",
+   "bridge_write": "0x20c3bf",
+   "handler": "0x2df4fa",
+   "dispatcher": "0x29b76f",
+   "dispatcher_code": ["0x29b76f", "0x29c100"],
+   "panel_type_fn": "0x2990f3",
+   "own_port_fn": "0x29a1f0",
+   "reply_fn": ["0x281c18", "0x281e6d"],
+   "request_line_write": "0x2a70bf"
+  }
+ },
+ "fifo": { "size": "0x80" },
+ "startup": [
+  { "id": "scaler_version", "bytes": "51 82 01 c9", "reply_len": 11, "kind": "vcp" },
+  { "id": "model_name", "bytes": "50 84 03 ca 00 00", "reply_len": 11, "kind": "side" },
+  { "id": "product_id", "bytes": "50 84 03 c8 00 00", "reply_len": 3, "kind": "side" },
+  { "id": "serial_number", "bytes": "50 84 03 78 00 00", "reply_len": 14, "kind": "side", "secret": true },
+  { "id": "fan_and_sensor_table", "bytes": "50 84 03 c7 00 00", "reply_len": 21, "kind": "side" },
+  { "id": "tcp_flag", "bytes": "51 82 01 e6", "reply_len": 11, "kind": "vcp" },
+  { "id": "factory_mode_flag", "bytes": "50 84 03 e3 00 00", "reply_len": 6, "kind": "side" },
+  { "id": "luminance", "bytes": "51 8a 01 10 00 00 00 00 00 00 00 00", "reply_len": 16, "kind": "vcp" }
+ ],
+ "status": { "id": "status_word", "bytes": "50 83 02 cc 0a", "reply_len": 3, "kind": "side", "boards": ["lg-27gp950"] },
+ "skipped": [
+  { "bytes": "50 83 02 cc 0c", "why": "a get, but its handler also sets a RAM byte: not a pure read" },
+  { "bytes": "50 85 04 cb ..", "why": "lighting reports, acknowledgements, settings and microcontroller version: writes" },
+  { "bytes": "50 8f 0e cb 60 ..", "why": "lighting settings: write" },
+  { "bytes": "50 85 04 c0 ..", "why": "temperature and fan reports: writes" },
+  { "bytes": "50 85 04 c7 00 03 df", "why": "fan failure: powers the scaler off" },
+  { "bytes": "50 86 03 c9 ..", "why": "microcontroller version: write" },
+  { "bytes": "51 8a 03 10 ..", "why": "set luminance: write" },
+  { "bytes": "5x 84 03 c1 ..", "why": "light sensor level: write" }
+ ]
+}

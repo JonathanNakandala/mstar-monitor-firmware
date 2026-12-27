@@ -1,0 +1,46 @@
+# Dell UP2718Q: registers as the standby 8051 (PM) uses them. Documentation only:
+# nothing reads this file, and a row here does not make a register safe to write. Never write any of them on the monitor.
+# Columns as register_meanings.tsv. written_by/read_by: pm = bank-relative 8051 code addresses; app = listing labels.
+first	last	address	name	meaning	bits	written_by	read_by	values	confidence	hurt
+0x385	0x386	0xa0000709	pm_wake_status_385	polled by the wake detector (0x521f); which source each bit is not traced	-	-	pm 521f		unknown	unknown
+0x38a	0x38a	0xa0000714	pm_ctrl_38a	hand-over between the CPUs: bit 7 set to release the AEON, bits 7:6 = 01 on take-back	6-7	pm stub,a019,ac8c; app	-		inferred	hang: CPU release
+0x38b	0x38b	0xa0000715	pm_wake_status_38b	polled by the wake detector	-	-	pm 521f		unknown	unknown
+0x3a2	0x3a3	0xa0000744	pm_wake_status_3a2	polled by the wake detector	-	-	pm 521f		unknown	unknown
+0x406	0x407	0xa000080c	pm_pads_406	pad settings cleared by the PM on entering standby or off	406:4 407:3	pm 6d30	-	0	unknown	unknown
+0x416	0x416	0xa000082c	pm_pads_416	pad setting cleared on entering standby or off (the app uses it with audio)	all	pm 6d30	-	0	unknown	unknown
+0x420	0x420	0xa0000840	gpio_eeprom_level	bits 4,5: the settings EEPROM bit-bang lines (I2C, device A0h), shared with the app. Bit 7 (fan switch) is not written by the PM	4-5	pm 2cc5,34e9 and other EEPROM code	-	0	confirmed (bits 4,5: tests run the routines); inferred (no bit 7 write)	data: EEPROM
+0x422	0x422	0xa0000844	gpio_eeprom_enable	output enables for 0x420 (1 = input): bits 4,5 I2C; bit 7 set to 1 on entering standby or off, which releases the fan pin	4-5,7	pm 2cc5 and other EEPROM code; 6d30 (bit 7)	-	bit 7: 1	inferred	hardware,data: fan pin; EEPROM
+0x424	0x424	0xa0000848	gpio_420_input	input levels: bits 4,5 EEPROM lines; bits 0,1 host detect for the USB hub policy	0-1,4-5	-	pm 6fba,I2C code		inferred	none (read only)
+0x428	0x428	0xa0000850	gpio_428_enable	bit 6 set (released) on entering standby or off	6	pm 6d30	-	1	unknown	unknown
+0x42c	0x42c	0xa0000858	gpio_hub_led_level	USB hub control: bit 7 hub reset (low pulse about 15 ms), bits 5,2 hub power, bits 1,4 port choice; bit 0 = power LED per the app (it may instead be an EEPROM write protect: not settled)	0-2,4,5,7	pm 6fba,70a3,af07,af26,9d50,4c9f; app	pm 6fba		inferred	hardware: hub power and reset; USB recovery path
+0x42e	0x42e	0xa000085c	gpio_hub_led_enable	output enables for 0x42c, 1 = input	0,2,4,5,7	pm 6fba,a0eb,9d50,4c9f	-	0	inferred	hardware: hub
+0x434	0x434	0xa0000868	gpio_main_rail_level	bit 7: supply of the chip area outside the standby domain. The PM sets it at power-up and for input checks during standby, clears it on standby together with its own permission to access non-zero register pages. Bit 6 (panel) is not written by the PM	7	pm 4c9f (4e2e),6be7,6bc1; app 241ec0	-	1 on, 0 standby	inferred	hardware,hang: registers of the app side unreachable or unpowered
+0x436	0x436	0xa000086c	gpio_main_rail_enable	output enable for 0x434 bit 7 (0 = output); the PM writes 0 both when switching on and off	7	pm 4e34,6bf6,6be3; app	-	0	inferred	hardware
+0x43a	0x43a	0xa0000874	gpio_accel_i2c_level	bit 2 SCL, bit 3 SDA of the PM bit-bang bus to the orientation sensor (I2C 7-bit 0x29): level register, only ever written 0 (open drain by the enable)	2-3	pm 2b01,2b99,343e,310c	-	0	confirmed (run of pm 8c63 against a fake device)	none known; the bus carries only this sensor in the code
+0x43b	0x43b	0xa0000875	gpio_accel_i2c_enable	output enables of the sensor bus: 1 releases the line, 0 drives it low	2-3	pm 2b01,2b99,343e,310c,a0eb	-	0,1	confirmed (run of pm 8c63)	none known
+0x43c	0x43c	0xa0000878	gpio_accel_i2c_input	input levels: bit 2 SCL, bit 3 SDA. Bit 4 (fan request, read by the app at 27ba49) is never read or written by the PM	2-4	-	pm 2b99,310c,3520; app 27ba49 (bit 4)		confirmed (bits 2,3); inferred (PM never uses bit 4)	none (read only)
+0x440	0x440	0xa0000880	gpio_sar_pads_level	output level of the SAR-pad GPIO group; bit 4 high on standby, low at power-up	4	pm 4c9f,6a94	-		unknown	unknown
+0x441	0x441	0xa0000881	gpio_sar_pads_enable	direction of the SAR-pad GPIO group, 1 = input: all inputs at power-up (0x3f), bit 2 (power key) input at init, bits 0-3 set by wake-source selector on standby; bit 4 output on standby. Not a supply switch	0-5	pm a0eb,b00d,56a8,4c9f,6a94; app 241ec0 (bits 2,3)	-	0x3f	inferred	unknown: buttons and wake
+0x442	0x442	0xa0000884	gpio_sar_pads_input	input levels of the SAR pads: bit 2 power key (low = pressed), bit 3 another key	2-3	-	pm 8a5b,958c		inferred	none (read only)
+0x580	0x581	0xa0000b00	pwm_enables	PWM enables: the PM enable routine (0x7925) is called only with an empty channel mask, so it changes nothing	-	pm 7925 (no effect)	-		inferred	hardware: fan PWM enable is 581 bit 4
+0x591	0x591	0xa0000b21	pwm_standby_led	duty of the standby LED, written by the timer ISR from the ramp table at code 0x28fc	0-7	pm 22e1,4f1e,9c7a	-	0..255	inferred	none known
+0x592	0x5b6	0xa0000b24	pwm_block	PWM duty and period registers reachable by the PM library writers (0x9408); their only call passes an empty channel mask, so the PM never sets the fan PWM (8)	-	pm 9408 (no effect)	-		inferred	hardware: fan speed (592, 5ae)
+0x3a20	0x3a23	0xa0007440	sar_adc_ch0_1	front button ladders: 10-bit SAR results, channels 0 and 1, read >> 2. Not a temperature	0-9	-	pm 2837 from 8a5b,958c		inferred (from code and the emulator model)	none (read only)
+0x3a34	0x3a37	0xa0007468	sar_adc_ch8_9	cable / 5 V sense of two video inputs (channels 8 and 9), read by both CPUs. Not a temperature	0-9	-	pm 2837 from 8db2,abb4,7c5a,88ca; app 23ef74	app threshold 0x9a	inferred	none (read only)
+0x3a62	0x3a62	0xa00074c4	sar_pad_select	bits 0-3: which SAR pads are used as GPIO/wake source on standby (same selector as 0x441)	0-3	pm 56a8,5815-58a9	-	0..0xe	inferred	unknown: buttons and wake
+0x3a67	0x3a67	0xa00074cd	sar_control	bit 4 set before each ADC read (start/enable)	2-4	pm 2837,56a8; app	-	0x10	inferred	unknown
+0x3a68	0x3a69	0xa00074d0	sar_wake_mask	16-bit SAR setting written around standby (0xffff) and power-up (0x000f)	0-15	pm 5815-58a9,b00d	-	0x000f,0xffff	unknown	unknown
+0x11c4	0x11c5	0xa0002388	rx_port_status	input receiver port 0 status (ports 1, 2 at +0x100): polled to detect a source; 11c5 bit 6 cleared	11c4:0,4 11c5:6,7	pm bank1 76cd	pm bank1 76cd		inferred	picture: input detection
+# --- receiver and port registers the standby code touches (from the resolved sites; meanings carried over from the application rows, not read in the standby code).
+0x1720	0x1726	0xa0002e40	hdmi_port_gates	per-port gate bytes (0x1720 + 2 * port): the standby code changes them on its own at power state changes; app meaning: bit 0 port off	-	pm 0:3942,0:3f5c,0:3fcc,0:6e33,0:6e55,0:7575,0:759f,0:75ca	-		inferred	picture (an input stops)
+0x1804	0x1808	0xa0003008	hdmi_port_scdc_access	the SCDC indirect access registers of each port (0x1804, 0x1808 + 0x100 * port): 16-bit write then byte read	-	pm 0:875f	pm 0:8770		inferred	none for hardware (what the source is told)
+0x180f	0x180f	0xa000301d	hdmi_port_scdc_event_clear	event clear byte of each port (+ 0x100 * port)	-	pm 0:a8a9	-		inferred	none for hardware (input side)
+0x2f40	0x2f43	0xa0005e80	port_ddc_hotplug_control	per-port DDC and hot-plug control (0x2f40, 0x2f43 + 0x200 * port), changed in standby	-	pm 0:9d4c,0:8498	-		inferred	picture (an input stops)
+0x170264	0x1702e8	0xa02e04c8	hdmi_phy_clock_detect	PHY bytes 64, 68, c0, c2, e8 of all four receiver indexes (bank + 2 * port): clock event latch and rate bits, used in standby (to notice an HDMI clock for wake, inferred)	-	pm 0:a554,c:3661,0:9bcf,0:7366	-		inferred	none for hardware (input side)
+0x171030	0x171031	0xa02e2060	hdmi_decoder_status	decoder status word of each receiver (banks 0x1710, 0x1713, 0x1718, 0x171b), read in standby	-	-	pm 0:a353		inferred	none (read only)
+0x173906	0x173997	0xa02e720c	rx_top_setup	receiver top bank: the standby code writes 06, 0e, 10, 22, 24, 32-38, 42, 52, 70, 88 and reads and writes 92, 93, 96, 97. Same registers as the app's init; single meanings as in the app rows	-	pm 0:3e30,0:3f0d,0:3f1b,0:3f4f,0:3f8f,0:3fa9,0:3feb,1:6e50,1:6e97,1:7bcd,1:7bf7	pm 1:7bc0,1:7be8,1:9116		inferred	picture (inputs)
+0x17300d	0x17300d	0xa02e6019	hdmi_packet_0d	byte 0d of each receiver's packet bank (0x1730, 0x1732, 0x1734, 0x1736) and a0 of the second bank, changed in standby	-	pm 0:3ef7,0:3ec3	-		unknown	unknown (input side)
+0x1c00	0x1c84	0xa0003800	dp_rx_analog_trim	DisplayPort receiver analog block, three instances 0x40 apart (00-05, 40-45, 80-84); the app writes its trim bytes 01, 41, 81 at start	-	pm 1:38be-1:3915,1:3e43-1:3e7e,1:41ec-1:424c	-		inferred	picture (DisplayPort inputs)
+0x11ae	0x14ae	0xa000235c	dp_rx_aux_ae	byte ae of the four DisplayPort receiver blocks (0x11-0x14), written in two groups	-	pm 0:6612,0:6641	-		unknown	unknown (input side)
+0x14e4	0x14e9	0xa00029c8	bank14_e4	bytes e4, e5 written and e9 read by bank-1 code; role unknown	-	pm 1:4265,1:4271,1:4e82,1:4e8e,1:4ea1,1:7b48,1:7b53,1:8a10	pm 1:7b3d		unknown	unknown
+0x10e0	0x10e6	0xa00021c0	bank10_e0	four bytes written in one routine; role unknown	-	pm 0:a4b6,0:a4c1,0:a4cc,0:a4d7	-		unknown	unknown

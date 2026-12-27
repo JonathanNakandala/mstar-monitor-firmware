@@ -1,0 +1,27 @@
+exit=1
+--stdout--
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>first breaking edit: #6 of 8 (app+0x12c) after 4 run(s)</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}th{background:#eee}.ok{color:#176f2c}.info{color:#0b5b7a}.warn{color:#9a6a00}.fail{color:#b00020;font-weight:600}code,pre{background:#f3f3f3;padding:0 .2rem}pre{padding:.5rem;overflow:auto}</style></head><body>
+<h1>first breaking edit: #6 of 8 (app+0x12c) after 4 run(s)</h1>
+<p>Subject: <code><tmp>/orig.bin + <tmp>/p.toml</code></p>
+<h2>Findings</h2>
+<ul>
+<li><span class="fail">FAIL</span> <code>breaking-edit</code>: edit #6 (app+0x12c, 6 bytes) is the first edit whose addition turns a passing prefix (edits 1..5) into a breaking one; it breaks the run by itself (0x20392c) [C]</li>
+</ul>
+<h2>Runs</h2>
+<table>
+<tr><th>step</th><th>purpose</th><th>edits applied</th><th>result</th><th>emulator</th></tr>
+<tr><td>1</td><td>baseline</td><td>1..0</td><td>ok</td><td>ran to the end of the run</td></tr>
+<tr><td>2</td><td>full set</td><td>1..8</td><td>broken</td><td>stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)</td></tr>
+<tr><td>3</td><td>bisect</td><td>1..4</td><td>ok</td><td>ran to the end of the run</td></tr>
+<tr><td>4</td><td>bisect</td><td>1..6</td><td>broken</td><td>stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)</td></tr>
+<tr><td>5</td><td>bisect</td><td>1..5</td><td>ok</td><td>ran to the end of the run</td></tr>
+<tr><td>6</td><td>culprit alone</td><td>#6 only</td><td>broken</td><td>stopped early, exit 1: emu: emulation stopped: no memory at 0xfffffffc (Word) (pc 0x203900, icount 5); only the stop pc is known (counted as a 4-byte instruction)</td></tr>
+</table>
+<p>emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool</p>
+<p>a candidate is broken when its emulated run stops early (boot + 3 ticks); EMULATOR_CORE=rust</p>
+<p>Result: <span class="fail">fail</span> (exit code 1)</p>
+</body></html>
+
+
+--stderr--

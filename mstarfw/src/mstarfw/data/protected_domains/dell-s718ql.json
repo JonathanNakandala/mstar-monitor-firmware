@@ -1,0 +1,346 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "dell-s718ql",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, the PM code span, Secure R2 0107/0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0107"
+  ],
+  "reason": "family-neutral rule by id; 0107 is the Secure R2 slot of this MST9U3 layout by position, size and id analogy [I]; protected until resolved"
+ },
+ "images": [
+  {
+   "name": "dell-s718ql_unversioned_update-image_0e752afa5440.bin",
+   "image_sha256": "0e752afa54400c0a599dfd9c1638ac4a8aff93ac5210f2b9204c5285bb5a94e9",
+   "prefix": "0x20080",
+   "table": "0x22080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0107",
+     "start": "0xa9d00",
+     "end": "0xb9d08",
+     "length": 65544,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[I]",
+     "reason": "first partition after the application, 0x10008 bytes like the Secure R2 slot of the LG 27GL850 (010a) and the Dell (0109, 0x20008); id 0107 is not in any other family; never opened, never patched",
+     "catalogue_row": "x.s718ql-0107",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0107: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       },
+       {
+        "kind": "consumer",
+        "source": "read from the code: label 0x20af9c stores u16 0x107, then clears RIU 0x103300..0x10337f and stores the loader pattern at 0x206600, the Dell 0109 Secure R2 loader shape",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "the code that reads it is confirmed; stays P2 protected, no release"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-code-span-unresolved",
+     "start": "0x10100",
+     "end": "0x196c0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[U]",
+     "reason": "the 8051 PM code (one bank at 0x10000, no second bank) names the HDCP key and BKSV in its debug strings; the key blob is not located (mstarfw cannot parse this layout), so the whole PM code span after the descriptor is protected until it is",
+     "catalogue_row": "x.s718ql-pm",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-code-span-unresolved: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[U]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "library_sha12": "0e752afa5440",
+   "pin_note": "sha256 not pinned on purpose: mstarfw layout/identify cannot read this image yet (descriptor load address 0x180000), and the protected-domain tests require a pinned image to be readable."
+  },
+  {
+   "name": "dell-s718ql_M0R006_update-image_f5d3d1094704.bin",
+   "image_sha256": "f5d3d10947049f970ce98cb253667dd9f312397d8efa186b41013e46b4ce48c4",
+   "prefix": "0x20080",
+   "table": "0x22080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0107",
+     "start": "0xad088",
+     "end": "0xbd090",
+     "length": 65544,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[I]",
+     "reason": "first partition after the application, 0x10008 bytes like the Secure R2 slot of the LG 27GL850 (010a) and the Dell (0109, 0x20008); id 0107 is not in any other family; never opened, never patched",
+     "catalogue_row": "x.s718ql-0107",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "metadata",
+        "source": "partition table of this file; offsets, lengths and ids only",
+        "grade": "[C]"
+       },
+       {
+        "kind": "transfer",
+        "source": "same id, length and position (first after the application) as in the listed M0R005 image; the code of this version was not looked up",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "stays P2 protected, no release"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-code-span-unresolved",
+     "start": "0x10100",
+     "end": "0x196c0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[U]",
+     "reason": "the whole standby program after the descriptor (one bank), as in the listed M0R005 image: where its key area lies is not known",
+     "catalogue_row": "x.s718ql-pm",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "metadata",
+        "source": "descriptor position and end of the standby program in this file; offsets and lengths only",
+        "grade": "[U]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "closed whole as a precaution, as in M0R005"
+     }
+    }
+   ],
+   "library_sha12": "f5d3d1094704"
+  }
+ ],
+ "partition_tables": [
+  {
+   "table": "0x22080",
+   "ids": "0107 c100 c500 d000"
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[I]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively",
+   "catalogue_row": "x.s718ql-riu",
+   "note": "MST9U3 register map assumed to follow MST9U4; unverified (no register evidence for this chip yet)",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[I]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition",
+   "catalogue_row": "x.s718ql-riu",
+   "note": "MST9U3 register map assumed to follow MST9U4; unverified (no register evidence for this chip yet)",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[I]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2)",
+   "catalogue_row": "x.s718ql-riu",
+   "note": "MST9U3 register map assumed to follow MST9U4; unverified (no register evidence for this chip yet)",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[I]",
+   "reason": "Secure-R2-to-main interrupt (bit 1)",
+   "catalogue_row": "x.s718ql-riu",
+   "note": "MST9U3 register map assumed to follow MST9U4; unverified (no register evidence for this chip yet)",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[U]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved",
+   "catalogue_row": "x.s718ql-riu",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "image is third-party (origin not recorded) and its partition table has no 0817/0827 key partitions: the HDCP keys of this projector are not in this image or are inside 0107 or the PM span [U]",
+  "PM key range not discovered (no second PM bank; pm discovery does not parse this layout)",
+  "HDMI/DP HDCP engine blocks unmapped; MST9U3 register map assumed to follow MST9U4",
+  "dangerous domains (light-engine, laser or panel timing) not yet catalogued: none listed, so patch tools should treat the whole application as unreviewed"
+ ],
+ "evidence": "`mstarfw list` and `pm info` on the listed images; offsets, lengths and ids only",
+ "partition_classes": [
+  {
+   "id": "c100",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: label 0x1ec805 (id 0xc100), region set-up and scaled copy",
+      "grade": "[I]"
+     },
+     {
+      "kind": "document",
+      "source": "13 JPEG end-of-image markers, OSD pictures",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-5",
+    "notes": "raw (flags 0); released by record REL-5 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "c500",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: label 0x1ec5be (id 0xc500), XIP pointer handed to a decoder helper",
+      "grade": "[I]"
+     },
+     {
+      "kind": "document",
+      "source": "begins with a JFIF header, one JPEG",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-5",
+    "notes": "raw (flags 0): the compressed-container metadata argument does not apply; released by record REL-5 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  }
+ ]
+}

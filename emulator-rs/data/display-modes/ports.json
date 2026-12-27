@@ -1,0 +1,49 @@
+{
+ "schema": "emu.display-port-map/1",
+ "note": "Which socket and setting serve which EDID, per application (SHA-256 of the inflated application). Only what an analysis of that firmware supports.",
+ "profiles": [
+  {
+   "name": "dell-up2718q-m2t102",
+   "app_sha256": ["1a9f57c7d185155d38977fe0568c1621f378e696e208972146a36a69d36bb7be"],
+   "method": "slot-table",
+   "app_offset": "0x1e3f4a",
+   "load_base": "0x203800",
+   "entries": 16,
+   "confidence": "confirmed",
+   "evidence": "slot table read in the application image",
+   "served_from": "DisplayPort: the copy in the main EEPROM when its checksums are good, else this built-in default. HDMI: external EEPROMs on the DDC lines, programmed from these defaults. A unit may hold other bytes.",
+   "ids": {
+    "0x37": ["DisplayPort A (SoC input source 5; DP or mDP socket not determined)", "Smart HDR on"],
+    "0x38": ["DisplayPort A (SoC input source 5; DP or mDP socket not determined)", "DP 1.2 or later, SDR"],
+    "0x39": ["DisplayPort A (SoC input source 5; DP or mDP socket not determined)", "DP 1.1"],
+    "0x3a": ["DisplayPort A (SoC input source 5; DP or mDP socket not determined)", "PIP/PBP"],
+    "0x41": ["DisplayPort B (SoC input source 6; DP or mDP socket not determined)", "Smart HDR on"],
+    "0x42": ["DisplayPort B (SoC input source 6; DP or mDP socket not determined)", "DP 1.2 or later, SDR"],
+    "0x43": ["DisplayPort B (SoC input source 6; DP or mDP socket not determined)", "DP 1.1"],
+    "0x44": ["DisplayPort B (SoC input source 6; DP or mDP socket not determined)", "PIP/PBP"],
+    "0x0d": ["HDMI 1", "Smart HDR on"],
+    "0x0e": ["HDMI 1", "SDR"],
+    "0x0f": ["HDMI 1", "30 Hz (marked do-not-program)"],
+    "0x10": ["HDMI 1", "PIP/PBP"],
+    "0x17": ["HDMI 2", "Smart HDR on"],
+    "0x18": ["HDMI 2", "SDR"],
+    "0x19": ["HDMI 2", "30 Hz (marked do-not-program)"],
+    "0x1a": ["HDMI 2", "PIP/PBP"]
+   }
+  },
+  {
+   "name": "dell-up3218k",
+   "app_sha256": ["44f8c037abdec2f1a39fb044412cd7c554ffa0a2c04c7e1e5f840acc9530f9c3", "c78a17aaa725ff18737c8c33c2002317b3f04f7450d7359e15ff5ef231f8ea51"],
+   "method": "pointer-tables",
+   "load_base": "0x203800",
+   "tables": ["0x12a824", "0x12a840", "0x12a85c"],
+   "entry_ports": {
+    "4": "DisplayPort, first (table entry 4; socket not determined)",
+    "5": "DisplayPort, second (table entry 5; socket not determined)"
+   },
+   "confidence": "inferred",
+   "evidence": "Pointer tables of the same shape as the UP2718Q's, where entries 4 and 5 are its two DisplayPort inputs. The UP3218K code that picks a table was not read.",
+   "served_from": "Built-in defaults; whether an EEPROM copy overrides them was not checked for this model."
+  }
+ ]
+}

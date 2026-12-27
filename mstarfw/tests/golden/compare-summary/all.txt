@@ -1,0 +1,17 @@
+exit=0
+--stdout--
+label                             size app inflated app sha256     parts checks  resources
+synthetic                       346369         6000 5d965a18c921       6 ok      4 containers; stamp hints none
+synthetic-dough                 349754         6000 5d965a18c921      11 ok      6 containers; stamp hints none
+identical applications: synthetic, synthetic-dough
+stamp hints are regex matches in the application (dates, vN.N); hints only, not a parsed version field
+
+synthetic: 1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else)
+  file 0x3404d-0x54055  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)
+synthetic-dough: 4 areas left out, 135,712 bytes: 4 precaution (closed to be safe, it may be something else)
+  file 0x3404e-0x54056  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)
+  file 0x54416-0x54556  left out by mstarfw: precaution (partition 0817, known only by its number: menu pictures on known monitors, called a key partition in one document)
+  file 0x54556-0x5462e  left out by mstarfw: precaution (partition 0827, known only by its number: menu texts on known monitors, called a key partition in one document)
+  file 0x5462e-0x5562e  left out by mstarfw: precaution (partition 010f, known only by its number: on known monitors the firmware of an input chip)
+
+--stderr--

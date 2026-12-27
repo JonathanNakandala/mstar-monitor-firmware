@@ -1,0 +1,266 @@
+site_name: MStar monitor firmware
+site_description: Understanding and changing the firmware of monitors built on MStar scaler chips
+docs_dir: docs
+site_url: https://jonathannakandala.github.io/mstar-monitor-firmware/
+repo_url: https://github.com/JonathanNakandala/mstar-monitor-firmware
+
+theme:
+  name: material
+  font: false  # the reader's own fonts; nothing is loaded from Google
+  favicon: images/favicon.svg
+  icon:
+    logo: lucide/monitor
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: lucide/sun
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: lucide/moon
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+
+extra_css:
+  - stylesheets/fonts.css
+
+plugins:
+  - search
+  - meta-descriptions  # from the first paragraph of each page
+  # Puts the diagram program into the site while it is built. The excluded ones are never used here.
+  - privacy:
+      assets_exclude:
+        - cdn.jsdelivr.net/*
+        - cdn.plyr.io/*
+        - unpkg.com/ace-builds*
+        - unpkg.com/glightbox*
+        - unpkg.com/pyodide*
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.quotes:  # > [!WARNING], as GitHub shows it
+      callouts: true
+
+nav:
+  - Start:
+      - index.md
+      - Getting set up: setup.md
+      - Where to put firmware files: firmware-files.md
+      - Start with your monitor: start-with-your-monitor.md
+      - Common questions: questions.md
+      - What works today:
+          - Features: features.md
+          - By monitor: support.md
+          - Firmwares: firmwares.md
+      - Tutorials:
+          - examples/index.md
+          - Hello world: examples/hello.md
+          - A first patch: tools/first-patch.md
+          - Compile your first function: examples/first-function.md
+          - Find and fix a fault: examples/find-and-fix.md
+          - An unknown firmware: examples/unknown-firmware.md
+          - Adding a monitor: tools/add-monitor.md
+      - Glossary: glossary.md
+  - Dell UP2718Q:
+      - dell-up2718q/index.md
+      - Using it:
+          - Best settings, no flashing: dell-up2718q/best-settings.md
+          - Menu map: dell-up2718q/menu-map.md
+          - Control from a computer: dell-up2718q/control.md
+          - Overscan: dell-up2718q/overscan.md
+          - Stock faults: dell-up2718q/stock-faults.md
+          - Dell's own software: dell-up2718q/dell-software.md
+      - Custom firmware:
+          - Overview: dell-up2718q/custom-firmware.md
+          - What it can do: dell-up2718q/capabilities.md
+          - Before and after: dell-up2718q/before-and-after.md
+          - Building the menu: dell-up2718q/build-the-menu.md
+          - Patch recipes: dell-up2718q/patch-recipes.md
+          - Developer mode: dell-up2718q/developer-mode.md
+      - HDR and calibration:
+          - HDR modes: dell-up2718q/hdr-modes.md
+          - HLG: dell-up2718q/hlg.md
+          - Picture pipelines: dell-up2718q/picture-pipelines.md
+          - Calibration results: dell-up2718q/calibration.md
+          - How it was reached: dell-up2718q/calibration-story.md
+          - Live calibration: dell-up2718q/live-calibration.md
+          - Stored calibration: dell-up2718q/stored-calibration.md
+          - 3D colour table: dell-up2718q/colour-table.md
+      - Inside the firmware:
+          - Dell's program: dell-up2718q/inside-the-program.md
+          - EEPROM map: dell-up2718q/eeprom.md
+          - Factory mode: dell-up2718q/factory-mode.md
+          - Function reference:
+              - dell-up2718q/functions.md
+              - Checked descriptions: dell-up2718q/functions/checked.md
+              - Menu logic: dell-up2718q/functions/menu.md
+              - Menu drawing and fonts: dell-up2718q/functions/drawing.md
+              - Video path and timing: dell-up2718q/functions/video.md
+              - Colour and HDR: dell-up2718q/functions/colour.md
+              - Inputs and messages: dell-up2718q/functions/inputs.md
+              - Hardware and memories: dell-up2718q/functions/hardware.md
+              - Start-up and library: dell-up2718q/functions/system.md
+              - Part not known: dell-up2718q/functions/unsorted.md
+  - Other monitors:
+      - monitors/index.md
+      - Side by side: other-monitors.md
+      - Compared by subject: monitors/compared.md
+      - What each reports (EDID): monitors/edids.md
+      - One by one:
+          - KTC M27P20P: monitors/ktc-m27p20p.md
+          - Cooler Master GP27U: monitors/cooler-master-gp27u.md
+          - Dough Spectrum One: monitors/dough-spectrum-one.md
+          - LG, three models: monitors/lg.md
+          - HP U28: monitors/hp-u28.md
+          - Samsung Odyssey G5: monitors/samsung-odyssey-g5.md
+          - Dell UP3218K: monitors/dell-up3218k.md
+          - Dell S718QL: monitors/dell-s718ql.md
+      - Control codes:
+          - control-codes/index.md
+          - Adding a monitor's codes: control-codes/adding-a-monitor.md
+          - Dell UP2718Q: control-codes/monitors/dell-up2718q.md
+          - Dell UP3218K: control-codes/monitors/dell-up3218k.md
+          - KTC M27P20P: control-codes/monitors/ktc-m27p20p.md
+          - Cooler Master GP27U: control-codes/monitors/cooler-master-gp27u.md
+          - Samsung Odyssey G5: control-codes/monitors/samsung-odyssey-g5.md
+          - Dough Spectrum One: control-codes/monitors/dough-spectrum-one.md
+          - LG 28MQ780: control-codes/monitors/lg-28mq780.md
+      - Other people's work:
+          - other-work/index.md
+          - Dell S718QL: other-work/dell-s718ql.md
+          - Dough Spectrum One: other-work/dough-es07d03.md
+          - LG 27GL850: other-work/lg-27gl850.md
+          - Samsung LC34G55T: other-work/samsung-lc34g55t.md
+  - How it works:
+      - architecture/index.md
+      - From cable to picture: architecture/signal-to-picture.md
+      - What runs when: architecture/what-runs-when.md
+      - Transfers and speeds: architecture/transfers.md
+      - The firmware file format: architecture/file-format.md
+      - The chip:
+          - chip/index.md
+          - Selectable modes: chip/modes.md
+          - Pins and buses: chip/pins.md
+          - Chip family: chip/family.md
+      - Processor and memory:
+          - The processors: chip/processors.md
+          - Start-up and interrupts: chip/running.md
+          - Memory map: chip/memory.md
+          - Memory wear: chip/memory-wear.md
+          - Instructions in use: chip/instructions.md
+          - Instruction reference: chip/instruction-reference.md
+          - Special registers: chip/special-registers.md
+      - Picture and colour:
+          - Picture hardware: chip/picture-hardware.md
+          - Colour basics: chip/colour-basics.md
+          - Colour and HDR blocks: chip/colour.md
+          - Colour matrices: chip/colour-matrices.md
+          - Tone curves: chip/tone-curves.md
+          - Backlight and dimming: chip/backlight.md
+      - Timing:
+          - Latency and refresh: chip/latency.md
+          - Low latency mode: chip/low-latency.md
+          - Overdrive: chip/overdrive.md
+      - Inputs and power:
+          - Inputs, windows and USB: chip/inputs.md
+          - Several inputs at once: chip/windows.md
+          - Standby and power: chip/power.md
+      - Standby processor:
+          - standby/index.md
+          - Inside the program: standby/inside.md
+          - Changing the program: standby/changing.md
+      - On-screen menus:
+          - osd/index.md
+          - How they are made: osd/approaches.md
+          - Changing a menu: osd/changing.md
+          - Pictures and logo: osd/pictures.md
+          - Fonts and characters: osd/fonts.md
+          - Drawing on the screen: osd/drawing.md
+          - Drawing demos: osd/demos.md
+      - Registers:
+          - Overview: chip/registers.md
+          - Register reference:
+              - chip/register-reference.md
+              - Pins, fans, buttons, lights: chip/register-reference/pins.md
+              - Start-up, flash, clocks: chip/register-reference/system.md
+              - Inputs and capture: chip/register-reference/inputs.md
+              - Video scaler: chip/register-reference/scaler.md
+              - Backlight: chip/register-reference/backlight.md
+              - Menu drawing: chip/register-reference/drawing.md
+              - Panel output and sound: chip/register-reference/output.md
+  - Tools:
+      - Firmware files:
+          - Firmware tool: tools/firmware-tool.md
+          - Inspecting a firmware: tools/inspecting.md
+          - Finding code: tools/finding-code.md
+          - Picture tables: tools/picture-tables.md
+          - Board files: tools/boards.md
+          - Messages and refusals: tools/messages.md
+      - Emulator:
+          - tools/emulator.md
+          - What it emulates: tools/emulator-coverage.md
+          - Debugger: tools/debugger.md
+      - Menus on your computer:
+          - osd/tools.md
+          - Menu emulation: osd/emulation.md
+          - Menu simulator: tools/menu-simulator.md
+      - Backlight simulator:
+          - tools/backlight-simulator.md
+          - All options: tools/backlight-programs.md
+      - Compiler:
+          - tools/compiler.md
+          - Testing the compiler: tools/compiler-tests.md
+      - Measuring and calibrating:
+          - Measure any monitor: tools/measure-your-monitor.md
+          - Draw your own charts: tools/draw-for-your-monitor.md
+          - Calibration tools: tools/calibration-tools.md
+          - SDR calibration: tools/sdr-calibration.md
+          - Calibrating from a Mac: tools/calibration-on-a-mac.md
+          - Without a monitor: tools/colour-without-a-monitor.md
+      - Control message check: tools/ddc-check.md
+      - Other small programs: tools/small-programs.md
+      - Command reference:
+          - reference/index.md
+          - mstarfw: reference/mstarfw.md
+          - emu: reference/emu.md
+          - fwtool: reference/fwtool.md
+  - Flashing:
+      - Safety first: safety.md
+      - Making flashing safe: recovery.md
+      - Signature checking: signatures.md
+      - Flash tool: tools/flash-tool.md
+      - After a bad write: after-a-bad-write.md
+  - Research:
+      - How it was checked:
+          - how/index.md
+          - Reading the firmware: how/reading.md
+          - Trust in the emulator: how/emulator-trust.md
+          - Patches and the compiler: how/patch-testing.md
+          - Faults during a write: how/write-faults.md
+          - What did not work: how/what-did-not-work.md
+      - Open questions:
+          - open-questions.md
+          - Backlight and panels: open-questions/backlight-and-panels.md
+          - Colour, latency and inputs: open-questions/picture.md
+          - The chip and the tools: open-questions/chip-and-tools.md
+          - Other monitors: open-questions/other-monitors.md
+      - References: references.md

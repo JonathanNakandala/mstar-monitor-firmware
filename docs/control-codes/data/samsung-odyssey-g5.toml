@@ -1,0 +1,138 @@
+[monitor]
+name = "Samsung Odyssey G5 (LC34G55T)"
+firmware = "1012.1"
+page = "../../monitors/samsung-odyssey-g5.md"
+commands = "01 02 03 07 0C E3 F3"
+vcp = "02 04 05 08 10 12 14(05 08 0B 0C) 16 18 1A 52 60(12 0F 10) AA(01 02 03 FF) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 02 03 05) DF FD"
+read_sweep = false
+notes = [
+  "Its list of supported codes is badly formed (the maker's word is joined to the next tag), so strict programs may not read it.",
+  "Its list of inputs names values that do nothing when set, and asked for the input, it names the one the question came from (emulator).",
+  "Brightness and the input are answered in the emulator. The other codes were not asked.",
+]
+sources = [
+  "Advertised: the list in the firmware file (`mstarfw matrix --only vcp`).",
+  "The older 1005.3 file advertises the same list.",
+  "No message was sent to a real monitor of this model by this project.",
+]
+
+[[code]]
+code = "02"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "04"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "05"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "08"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "10"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "12"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "14"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "16"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "18"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "1A"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "52"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "60"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AA"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "AC"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "AE"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "B2"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "B6"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "C6"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "C8"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "C9"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "D6"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "DC"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "DF"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "FD"
+name = "Not known"
+read = "unknown"
+set = "unknown"

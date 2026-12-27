@@ -1,0 +1,21 @@
+exit=1
+--stdout--
+<unsigned>: 346369 bytes, sha256 58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d
+  [OK  ] table-magic: partition table magic at 0x32080 (prefix 0x30080), 6 entries [C]
+  [INFO] image-size: image is 346369 bytes, smaller than the 16 MiB flash (an update package or a trimmed image; a flash dump is 16777216 bytes) [C]
+  [INFO] sum16: 16-bit byte sum of the file = 0xdde8 [C]
+  [OK  ] boot-crc32: boot CRC-32 over [0x30080, 0x34049) = 0x42e2ed0d matches the descriptor [C]
+  [INFO] boot-range: boot-checked range is [0x30080, 0x34049) [C]
+  [OK  ] app-inflate: application inflates (1987 -> 6000 bytes) and its size field matches [C]
+  [WARN] part-0109: partition 0109 (opaque): CRC-16 does not match (raw partitions are not all CRC-terminated [U]) [U]
+  [OK  ] part-0110: partition 0110: stream, size field, BE EF and CRC-16 all good (134 bytes inflated) [C]
+  [OK  ] part-0111: partition 0111: stream, size field, BE EF and CRC-16 all good (1694 bytes inflated) [C]
+  [OK  ] part-0810: partition 0810: stream, size field, BE EF and CRC-16 all good (350 bytes inflated) [C]
+  [OK  ] part-0820: partition 0820: stream, size field, BE EF and CRC-16 all good (240 bytes inflated) [C]
+  [OK  ] part-d000: partition d000 (opaque): CRC-16 good [C]
+  [OK  ] trailer-crc32: trailer CRC-32 over [0, 0x548bd) = 0x4d818b14 matches [C]
+result: warnings
+
+--stderr--
+
+(advice)

@@ -1,0 +1,8 @@
+exit=0
+--stdout--
+<TMP>/synthetic-dough.bin: 349754 bytes, sha256 a40a46c2ee0fdce6a3fcbd821fe413548f813f5da2df15ab6f61a485d642a6a6
+result: ok
+
+--stderr--
+
+(advice)

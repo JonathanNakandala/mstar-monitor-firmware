@@ -1,0 +1,492 @@
+{
+ "spec_version": "1.0.0",
+ "firmware": {
+  "image": "Dell UP2718Q application (label = run-time - 0x3800)",
+  "scope_exclusions": "HDCP keys, Secure R2 (0109): not read"
+ },
+ "emulation_method": "Probe programs called the stock functions on the booted main-loop state; no EEPROM, OSD never opened, so GOP window tables are zero.",
+ "settings": [
+  {
+   "offset": "0xc76",
+   "name": "transparency",
+   "range": "0..5 (sanitiser: value modulo 6)",
+   "default": 1,
+   "step_fn": "0x268bc0(dir) via 0x266b04(dir,cur,0,5,1)",
+   "ddc": "vendor 0x80 with prefix 0xEA: min(v,100)/20",
+   "eeprom": "0x0C76",
+   "tag": "C run"
+  },
+  {
+   "offset": "0xc7b",
+   "name": "osd_timer_s",
+   "range": "menu 5..60 step 1; the DDC write (0x83) clamps only the top: stores 0..60 without the lower bound",
+   "default": 20,
+   "step_fn": "0x263c95(dir) via 0x266b04(dir,cur,5,60,1)",
+   "ddc": "vendor 0x83 with prefix 0xEA; writes the value, then if the OSD is in states 0x18..0x23 sets the state to 0x10 and posts event 0x18",
+   "eeprom": "0x0C7B",
+   "tag": "C"
+  }
+ ],
+ "registers": [
+  {
+   "id": "gop.alpha",
+   "byte": "0xA0240628",
+   "handle": "0x120314",
+   "width_bits": 8,
+   "access": "RMW",
+   "tag": "C run, I meaning",
+   "summary": "GOP window constant alpha. The stock code read-modify-writes the byte so that bits 7:2 = alpha (0x3f - 8*level, 63 opaque) and bits 1:0 are kept. Run: level 2 -> 0xbd, level 4 -> 0x7d, level 5 -> 0x5d (read value 0xdd).",
+   "expected_values": {
+    "0": "0xfd",
+    "1": "0xdd",
+    "2": "0xbd",
+    "3": "0x9d",
+    "4": "0x7d",
+    "5": "0x5d"
+   },
+   "note_values": "assuming the old low bits are 01 as in the run"
+  },
+  {
+   "id": "gop.bank_select",
+   "byte": "0xA0240600",
+   "handle": "0x120300",
+   "width_bits": 16,
+   "access": "RMW",
+   "tag": "C run",
+   "summary": "bank/window select read and written back unchanged (0x4061 in the run)."
+  },
+  {
+   "id": "gop.latch",
+   "byte": "0xA02405FC",
+   "handle": "0x1202fe",
+   "width_bits": 16,
+   "access": "RW",
+   "tag": "C run",
+   "summary": "latch/trigger: written 0x100 then 0 around the alpha write (two window writes per level change); reads 0 then 0x100."
+  },
+  {
+   "id": "gop.per_window_bases",
+   "tag": "C",
+   "summary": "0x2ac135 writes per-window registers at stride 0x40, bases 0x11F00 and 0x41F00 (0x71F00/0xA1F00 for later windows); the run with the OSD closed saw one address twice, so per-window addressing was not exercised [U]."
+  },
+  {
+   "id": "riu.lock_203034",
+   "byte": "0xA0203034",
+   "tag": "C",
+   "summary": "helper semaphore, see usb spec; present in every run."
+  }
+ ],
+ "state_vars": [
+  {
+   "id": "ui_state",
+   "address": "0x46e088",
+   "size": 1,
+   "tag": "C",
+   "meaning": "OSD UI state; 8 after the emulated boot"
+  },
+  {
+   "id": "timeout_seconds",
+   "address": "0x46bb34",
+   "size": 4,
+   "tag": "C run",
+   "meaning": "remaining seconds; 0 after boot"
+  },
+  {
+   "id": "second_tick_flag",
+   "address": "0x46bb31",
+   "size": 1,
+   "tag": "C",
+   "meaning": "set once a second by the timer ISR (0x3bef0e counts 1000); consumed (cleared) by the countdown"
+  },
+  {
+   "id": "timeout_event",
+   "address": "0x46a45c bit0",
+   "size": 4,
+   "tag": "C run",
+   "meaning": "set when the counter reaches 0 from 1; 0x256e08 then calls 0x256902 [OsdTimeoutHandler]"
+  },
+  {
+   "id": "longpress_counter",
+   "address": "0x46bb5d",
+   "size": 1,
+   "tag": "C run",
+   "meaning": "while nonzero the countdown decrements this instead (run: 5 -> 4, seconds unchanged)"
+  },
+  {
+   "id": "save_pending",
+   "address": "0x46bb6d bit0",
+   "size": 1,
+   "tag": "C",
+   "meaning": "set by a confirmed slider step; the OSD close turns it into 0x46bb16 and 0x2621fe saves 0x0C3B (0xB0 bytes)"
+  }
+ ],
+ "sequences": [
+  {
+   "id": "SEQ-reload",
+   "fn": "0x2565fa",
+   "tag": "C run",
+   "steps": [
+    "per UI state: user timer in states 0x0d,0x17-0x2d,0x2f-0x3a,0x3d; 3 s in 2,9-0xb,0x11-0x14,0x3b,0x3c,0x3e,0x3f; 5 in 5,7,0xe; 8 in 3; 10 in 4,0xc; 240 in 6; 300 in 0x16; 0 in 0,1,8,0xf,0x10,0x15,0x2e",
+    "run with timer 37: states 0xd/0x17/0x2f -> 37, 2 -> 3, 5 -> 5, 3 -> 8, 4 -> 10, 6 -> 240, 0x16 -> 300, 0 -> 0"
+   ]
+  },
+  {
+   "id": "SEQ-countdown",
+   "fn": "0x260b8b",
+   "tag": "C run",
+   "steps": [
+    "no tick flag: nothing (3 stays 3)",
+    "tick flag: clear it, seconds-1; reaching 0 from 1 sets 0x46a45c bit 0",
+    "seconds already 0: nothing happens (0 = never times out)",
+    "long-press counter nonzero: decrement that, leave seconds alone"
+   ]
+  },
+  {
+   "id": "SEQ-timeout",
+   "fn": "0x256e08 -> 0x256902 -> 0x255f80(0x18)",
+   "tag": "C (doc), not run",
+   "steps": [
+    "log [OsdTimeoutHandler]",
+    "choose next UI state; state 0x10 calls 0x2818e8 OSD teardown (log __shutdown__); some states go to another screen"
+   ]
+  },
+  {
+   "id": "SEQ-transparency-step",
+   "fn": "0x268bc0",
+   "tag": "C run",
+   "steps": [
+    "new = clamp(cur +/- 1, 0, 5) via 0x266b04; delay 0x96 (0x245a83)",
+    "if changed: store, 0x2ab3ee(1), for the two OSD windows 0x2a617e(window,1,0x3f-8*level), 0x2ab3ee(0); return 1; else return 0"
+   ]
+  },
+  {
+   "id": "SEQ-sanitise",
+   "fn": "0x26141b",
+   "tag": "C run",
+   "steps": [
+    "timer outside 5..60 -> 20 (run: 3 -> 20, 61 -> 20)",
+    "transparency modulo 6 (run: 9 -> 3, 6 -> 0)"
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "transparency_level_0",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc76",
+     "value": "0"
+    }
+   ],
+   "ddc_value_0x80": "0..19 (value/20; 100 -> 5)",
+   "expected_records": {
+    "gop_alpha_argument": 63,
+    "alpha_percent_opaque": 100,
+    "step_up_result": {
+     "changed": true,
+     "new_level": 1
+    },
+    "step_down_result": {
+     "changed": false,
+     "new_level": 0
+    },
+    "eeprom": "0x0C76 written when the deferred save runs (0xB0 bytes from 0x0C3B)"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "transparency_level_1",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc76",
+     "value": "1"
+    }
+   ],
+   "ddc_value_0x80": "20..39 (value/20; 100 -> 5)",
+   "expected_records": {
+    "gop_alpha_argument": 55,
+    "alpha_percent_opaque": 87,
+    "step_up_result": {
+     "changed": true,
+     "new_level": 2
+    },
+    "step_down_result": {
+     "changed": true,
+     "new_level": 0
+    },
+    "eeprom": "0x0C76 written when the deferred save runs (0xB0 bytes from 0x0C3B)"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "transparency_level_2",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc76",
+     "value": "2"
+    }
+   ],
+   "ddc_value_0x80": "40..59 (value/20; 100 -> 5)",
+   "expected_records": {
+    "gop_alpha_argument": 47,
+    "alpha_percent_opaque": 75,
+    "step_up_result": {
+     "changed": true,
+     "new_level": 3
+    },
+    "step_down_result": {
+     "changed": true,
+     "new_level": 1
+    },
+    "eeprom": "0x0C76 written when the deferred save runs (0xB0 bytes from 0x0C3B)"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "transparency_level_3",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc76",
+     "value": "3"
+    }
+   ],
+   "ddc_value_0x80": "60..79 (value/20; 100 -> 5)",
+   "expected_records": {
+    "gop_alpha_argument": 39,
+    "alpha_percent_opaque": 62,
+    "step_up_result": {
+     "changed": true,
+     "new_level": 4
+    },
+    "step_down_result": {
+     "changed": true,
+     "new_level": 2
+    },
+    "eeprom": "0x0C76 written when the deferred save runs (0xB0 bytes from 0x0C3B)"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "transparency_level_4",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc76",
+     "value": "4"
+    }
+   ],
+   "ddc_value_0x80": "80..99 (value/20; 100 -> 5)",
+   "expected_records": {
+    "gop_alpha_argument": 31,
+    "alpha_percent_opaque": 49,
+    "step_up_result": {
+     "changed": true,
+     "new_level": 5
+    },
+    "step_down_result": {
+     "changed": true,
+     "new_level": 3
+    },
+    "eeprom": "0x0C76 written when the deferred save runs (0xB0 bytes from 0x0C3B)"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "transparency_level_5",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc76",
+     "value": "5"
+    }
+   ],
+   "ddc_value_0x80": "100..119 (value/20; 100 -> 5)",
+   "expected_records": {
+    "gop_alpha_argument": 23,
+    "alpha_percent_opaque": 37,
+    "step_up_result": {
+     "changed": false,
+     "new_level": 5
+    },
+    "step_down_result": {
+     "changed": true,
+     "new_level": 4
+    },
+    "eeprom": "0x0C76 written when the deferred save runs (0xB0 bytes from 0x0C3B)"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "timer_5s",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc7b",
+     "value": "5"
+    }
+   ],
+   "expected_records": {
+    "step_up": 6,
+    "step_down": 5,
+    "step_rule_run_at": "5,6,20,59,60",
+    "reload_seconds_in_user_states": 5,
+    "eeprom": "0x0C7B at the deferred save"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "timer_20s",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc7b",
+     "value": "20"
+    }
+   ],
+   "expected_records": {
+    "step_up": 21,
+    "step_down": 19,
+    "step_rule_run_at": "5,6,20,59,60",
+    "reload_seconds_in_user_states": 20,
+    "eeprom": "0x0C7B at the deferred save"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "timer_37s",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc7b",
+     "value": "37"
+    }
+   ],
+   "expected_records": {
+    "step_up": 38,
+    "step_down": 36,
+    "step_rule_run_at": "5,6,20,59,60",
+    "reload_seconds_in_user_states": 37,
+    "eeprom": "0x0C7B at the deferred save"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "timer_60s",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc7b",
+     "value": "60"
+    }
+   ],
+   "expected_records": {
+    "step_up": 60,
+    "step_down": 59,
+    "step_rule_run_at": "5,6,20,59,60",
+    "reload_seconds_in_user_states": 60,
+    "eeprom": "0x0C7B at the deferred save"
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "timer_expiry_user_state",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc7b",
+     "value": "5"
+    },
+    {
+     "reg": "ram.0x46e088",
+     "value": "0x17"
+    }
+   ],
+   "expected_records": "reload gives 5; after 5 tick flags the event bit is set and 0x256902 runs; OSD closes",
+   "tag": "C run (parts), C doc"
+  },
+  {
+   "id": "timer_zero_by_ddc",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc7b",
+     "value": "0"
+    }
+   ],
+   "expected_records": "reload 0, countdown never fires: the OSD never auto-hides in user-timer states",
+   "tag": "C run (countdown), I (consequence)"
+  },
+  {
+   "id": "timer_save_roundtrip",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "step + confirm",
+     "value": "37 and level 3"
+    }
+   ],
+   "expected_records": "EEPROM 0x0C7B = 0x25, 0x0C76 = 0x03 after the OSD closes (0x2621fe)",
+   "tag": "C (doc), not run"
+  },
+  {
+   "id": "factory_mode_not_saved",
+   "status": "proposed",
+   "expected_records": "in factory mode the deferred save writes 0x0C05..0x0C3A only, so both settings are lost",
+   "tag": "C (doc)"
+  }
+ ],
+ "strict_stops_expected": [
+  {
+   "note": "none seen: all registers (0xa0240600, 0xa0240628, 0xa02405fc, 0xa0202001) are in registers.json (the OSD init at boot learns them). The OSD-open path in a real session adds GOP bases 0x11F00/0x41F00 groups for later windows [U]"
+  },
+  {
+   "addr": "pc 0x245a7a-type delay",
+   "when": "the 0x96 delay in the transparency step needs the timer ISR (same loop as the USB pulse); without ISR delivery the step never returns",
+   "tag": "C"
+  }
+ ],
+ "cannot_derive": [
+  {
+   "id": "O1",
+   "what": "exact bit fields of the GOP alpha register (6-bit alpha in bits 7:2 is read from the code; datasheet not consulted)",
+   "cheapest_measurement": "read 0xA0240628 handle 0x120314 at levels 0..5 with the OSD open"
+  },
+  {
+   "id": "O2",
+   "what": "whether the 1 ms timer ISR really gives 1 s ticks (0x3bef0e counts 1000)",
+   "cheapest_measurement": "stopwatch an OSD timeout at Timer 5 and 60"
+  },
+  {
+   "id": "O3",
+   "what": "which physical button is code 14 (raises or lowers a bar)",
+   "cheapest_measurement": "press and watch (Transparency)"
+  },
+  {
+   "id": "O4",
+   "what": "EEPROM write-through for the two bytes (static only)",
+   "cheapest_measurement": "read-back needs factory mode (does not run it)"
+  },
+  {
+   "id": "O5",
+   "what": "the DDC session handshake 0x26f6ed expects before 0x80/0x83 take effect",
+   "cheapest_measurement": "static trace; do not send"
+  }
+ ],
+ "executed_in_existing_runs": {
+  "osd_timer_reload 0x2565fa": true,
+  "osd_timer_countdown 0x260b8b": true,
+  "osd_timeout_handler 0x256902": true,
+  "main_osd_handler 0x256e08": true,
+  "transparency_step 0x268bc0": false,
+  "timer_step 0x263c95": false,
+  "gop_set_blending 0x2a617e": true,
+  "gop_set_alpha 0x2ac135": true,
+  "sanitiser 0x26141b": true,
+  "settings_save 0x2621fe": true,
+  "osd_teardown 0x2818e8": true
+ }
+}

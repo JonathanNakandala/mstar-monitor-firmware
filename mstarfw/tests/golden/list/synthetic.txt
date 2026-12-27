@@ -1,0 +1,17 @@
+exit=0
+--stdout--
+<TMP>/synthetic.bin: 346369 bytes, sha256 58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d
+prefix 0x30080, table 0x32080, image end 0x34049, checks {'descriptor_crc32': True, 'trailer_crc32': True, 'descriptor_trailer_position': True}
+application: 1987 stored, 6000 inflated
+  0109  0x003404d    131080  opaque (Secure R2 CPU firmware (off limits))
+  0110  0x0054055        40  deflate
+  0111  0x005407d      1656  deflate
+  0810  0x00546f5       320  deflate
+  0820  0x0054835       128  deflate
+  d000  0x00548b5         8  opaque (end marker, 8 raw bytes)
+1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else)
+  file 0x3404d-0x54055  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)
+
+--stderr--
+
+(advice)

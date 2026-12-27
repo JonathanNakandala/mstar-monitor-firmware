@@ -1,0 +1,103 @@
+//! The board-library table of `board_library.rs`, kept apart so that file stays under the size limit.
+
+/// `(file name fragment, board, build, [stage 2, prefix, application] instruction counts, application pc)`, from
+/// `boot_matrix.tsv` (strict register mode, auto-detected board).
+pub(crate) const CASES: &[(&str, &str, &str, [u64; 3], u32)] = &[
+    ("cooler-master-gp27u_1.45", "cooler-master-gp27u", "", [10_908, 63_408_227, 64_377_671], 0x28_0c61),
+    ("dell-up2718q_M2T102_update-image", "dell-up2718q-update", "", [11_039, 67_324_393, 68_349_997], 0x29_dd5b),
+    (
+        "dough-spectrum-one_es07d02-101",
+        "dough-spectrum-one",
+        "es07d02-101",
+        [56_782, 52_956_980, 53_257_444],
+        0x27_1b52,
+    ),
+    (
+        "dough-spectrum-one_es07d02-Beta01-rev1167",
+        "dough-spectrum-one",
+        "es07d02-Beta01-rev1167",
+        [56_782, 52_966_436, 53_266_900],
+        0x27_1b94,
+    ),
+    (
+        "dough-spectrum-one_es07d03-102",
+        "dough-spectrum-one",
+        "es07d03-102",
+        [56_782, 59_612_772, 59_915_396],
+        0x27_42da,
+    ),
+    (
+        "dough-spectrum-one_es07d03-104",
+        "dough-spectrum-one",
+        "es07d03-104",
+        [56_782, 59_133_593, 59_433_937],
+        0x26_d2ba,
+    ),
+    (
+        "dough-spectrum-one_es07d03-105",
+        "dough-spectrum-one",
+        "es07d03-105",
+        [56_782, 59_008_660, 59_309_004],
+        0x26_d800,
+    ),
+    (
+        "dough-spectrum-one_es07d03-106",
+        "dough-spectrum-one",
+        "es07d03-106",
+        [56_782, 58_967_706, 59_268_070],
+        0x26_e20a,
+    ),
+    (
+        "dough-spectrum-one_es07d03-107",
+        "dough-spectrum-one",
+        "es07d03-107",
+        [56_782, 59_032_006, 59_332_450],
+        0x26_e4fd,
+    ),
+    (
+        "dough-spectrum-one_es07d03-108",
+        "dough-spectrum-one",
+        "es07d03-108",
+        [56_782, 59_544_217, 59_844_681],
+        0x27_0718,
+    ),
+    (
+        "dough-spectrum-one_es07d03-Beta-03",
+        "dough-spectrum-one",
+        "es07d03-Beta-03",
+        [56_782, 59_671_948, 59_972_412],
+        0x26_f528,
+    ),
+    (
+        "dough-spectrum-one_es07d03-Beta01-rev1149",
+        "dough-spectrum-one",
+        "es07d03-Beta01-rev1149",
+        [56_782, 59_538_740, 59_839_204],
+        0x27_075a,
+    ),
+    (
+        "dough-spectrum-one_es07d03-Beta02-rev1169",
+        "dough-spectrum-one",
+        "es07d03-Beta02-rev1169",
+        [56_782, 59_497_709, 59_798_193],
+        0x26_f100,
+    ),
+    (
+        "dough-spectrum-one_es07dc9-100",
+        "dough-spectrum-one",
+        "es07dc9-100",
+        [56_782, 59_044_094, 59_344_538],
+        0x26_e514,
+    ),
+    (
+        "dough-spectrum-one_es07dc9-101",
+        "dough-spectrum-one",
+        "es07dc9-101",
+        [56_782, 59_539_827, 59_840_291],
+        0x27_0735,
+    ),
+    ("ktc-m27p20p_M2720-2.0.3A", "ktc-m27p20p", "", [10_908, 58_422_067, 59_391_471], 0x27_8e63),
+    ("lg-28mq780_3.03", "lg-28mq780", "", [9516, 85_464_439, 86_280_563], 0x27_1520),
+    ("samsung-odyssey-g5-lc34g55t_1005.3", "samsung-odyssey-g5", "1005.3", [10_173, 72_898_501, 73_210_505], 0x2a_a64c),
+    ("samsung-odyssey-g5-lc34g55t_1012.1", "samsung-odyssey-g5", "1012.1", [10_173, 73_275_947, 73_587_911], 0x2a_aded),
+];

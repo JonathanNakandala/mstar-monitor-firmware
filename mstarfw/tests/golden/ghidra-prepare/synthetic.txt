@@ -1,0 +1,99 @@
+exit=1
+GhidraApply.java 4202 bfddac85c93e6f22
+aeon_main_app.bin 6000 5d965a18c9211fb6
+ghidra_plan.json 549 1f41c5425d14107b
+memory_map.json 2028 9f90725a0fee06e3
+run_ghidra_headless.sh 681 b11b09162d18aaab
+--memory_map--
+{
+  "kind": "mstarfw.ghidra_memory_map",
+  "version": 1,
+  "language": "aeon:LE:32:default",
+  "image_file": "aeon_main_app.bin",
+  "image_base": 2111488,
+  "label_to_run": 14336,
+  "application": {
+    "flash_offset": 211072,
+    "size": 6000,
+    "code_end_offset": null
+  },
+  "blocks": [
+    {
+      "name": "code",
+      "start": 2111488,
+      "end": 2117488,
+      "executable": true
+    },
+    {
+      "name": "ram",
+      "start": 2117488,
+      "end": 6291456,
+      "initialised": false
+    },
+    {
+      "name": "riu",
+      "start": 2684354560,
+      "end": 2692743168,
+      "initialised": false,
+      "volatile": true
+    }
+  ],
+  "left_out": [],
+  "boot_prefix": {
+    "flash_offset": 196736,
+    "length": 14336,
+    "exported": false,
+    "why": "boot and PM area; the PM bank holds an HDCP key blob and is never exported here"
+  },
+  "partitions": [
+    {
+      "id": "0109",
+      "flash_offset": 213069,
+      "length": 131080,
+      "opaque": true,
+      "exported": false,
+      "why": "left out by mstarfw: precaution (known only by its number: on known monitors the firmware of the secure processor)",
+      "grade": "precaution"
+    },
+    {
+      "id": "0110",
+      "flash_offset": 344149,
+      "length": 40,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0111",
+      "flash_offset": 344189,
+      "length": 1656,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0810",
+      "flash_offset": 345845,
+      "length": 320,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "0820",
+      "flash_offset": 346165,
+      "length": 128,
+      "opaque": false,
+      "exported": false,
+      "why": "not an input of the exporter"
+    },
+    {
+      "id": "d000",
+      "flash_offset": 346293,
+      "length": 8,
+      "opaque": true,
+      "exported": false,
+      "why": "end marker"
+    }
+  ]
+}

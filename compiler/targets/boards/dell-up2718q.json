@@ -1,0 +1,59 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "dell-up2718q",
+  "profile": "emulator-rs/data/boards/dell-up2718q.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "abi": "aeon-r2-stock",
+  "memory_map": {
+    "status": "measured",
+    "regions": [
+      {"id": "flash-image", "kind": "flash", "base": 0, "size": null, "size_from_profile": "flash.size", "tag": "C", "evidence": "flat image address equals flash offset; size comes from the profile"},
+      {"id": "flash-xip", "kind": "flash-xip", "base": "0xc0000000", "size": null, "size_from_profile": "flash.size", "tag": "C", "evidence": "the flash can be read directly at 0xc0000000"},
+      {"id": "dram-uncached-alias", "kind": "ram-alias", "base": "0x80000000", "size": null, "tag": "C", "evidence": "the 0x80000000 uncached DRAM alias; size not fixed here"},
+      {"id": "mmio", "kind": "mmio", "base": "0xa0000000", "size": null, "tag": "C", "evidence": "register addresses in the board profile fixed_reads and devices start at 0xa0000000; window size unknown"},
+      {"id": "app-run", "kind": "ram", "base": "0x203800", "size": null, "tag": "C", "evidence": "the application image is inflated to 0x203800"},
+      {"id": "feature", "kind": "slot", "base": "0x534000", "size": 58608, "tag": "C", "evidence": "fixed run address of a loaded module, up to the loader's 64 KB heap reservation"},
+      {"id": "flash-slot-a", "kind": "slot", "base": "0xa10000", "size": "0x10000", "tag": "C", "evidence": "flash offset of the loader's slot A"},
+      {"id": "flash-slot-b", "kind": "slot", "base": "0xa20000", "size": "0x10000", "tag": "C", "evidence": "flash offset of the loader's slot B"},
+      {"id": "stack", "kind": "stack", "base": null, "size": null, "tag": "U", "evidence": "initial stack top is set at run time by stock startup; not recorded as a constant here"}
+    ],
+    "notes": "Entry points (reset, stage2, prefix, app_entry), flash size and fill are NOT repeated: read them from the profile."
+  },
+  "link": {
+    "status": "measured",
+    "template": "flat-blob-fixed-address/1",
+    "load_region": "feature",
+    "entry_symbol": null,
+    "stock_symbol_include": "stock.ld",
+    "symbol_prefix": "_",
+    "relocation_whitelist": null,
+    "notes": "A module is linked for one fixed address (absolute movhi+lwz, -G0, no small-data); stock symbols come from the stock-link layer. relocation_whitelist: the relocation types the flat-blob path accepts are not listed yet."
+  },
+  "stock_link": {
+    "status": "measured",
+    "reference": "compiler/patchkit/README.md",
+    "symbols": 214,
+    "prototypes": 82,
+    "image_family": "dell-up2718q-m2t102"
+  },
+  "compiler_evidence": {
+    "status": "inferred",
+    "compiler": "gcc-4.1.2",
+    "flags": ["-march=aeonR2", "-EL", "-mhard-mul", "-mhard-div", "-mredzone-size=4", "-G0"],
+    "tag": "I",
+    "evidence": "152 Dell functions are byte-identical to objects built with GCC 4.1.2; flags inferred; the Dell uses subb/addc so -mno-subb does not apply; optimisation level unknown"
+  },
+  "confidence": {
+    "evidence": "own",
+    "inherit_from": null,
+    "notes": "executed set exists for this board (3,029 executed encodings); tiers under boards.dell-up2718q in the core's confidence file"
+  },
+  "mmio_windows": [
+    {"id": "dram-controller", "kind": "device", "base": "0xa0244000", "size": null, "tag": "C", "evidence": "board profile devices[dram-controller] (measured): fixed-read poll bits; size not recorded"},
+    {"id": "delay-timer", "kind": "device", "base": "0xa0005840", "size": null, "tag": "C", "evidence": "board profile devices[delay-timer] (measured): fixed-read done bit; size not recorded"},
+    {"id": "bdma", "kind": "device", "base": "0xa0201200", "size": 64, "tag": "C", "evidence": "board profile devices[bdma] (measured): emu-machine::dma (copy, crc, withheld range); size from emu-devices bdma.rs SIZE"},
+    {"id": "ldm-dma", "kind": "device", "base": "0xa0202000", "size": 256, "tag": "I", "evidence": "board profile devices[ldm-dma] (proposed): emu-devices::ldm_dma (optional, attached by the host): one-shot DMA of the LED packet, RIU bank 0x1010; size from emu-devices ldm_dma.rs: the first 0x100 bytes of RIU bank 0x1010"},
+    {"id": "mspi-cs", "kind": "device", "base": "0xa020237c", "size": 2, "tag": "I", "evidence": "board profile devices[mspi-cs] (proposed): emu-devices::mspi (optional, attached by the host): chip select bit 0 of RIU 0x1011BE, drives the 24 LED driver chips; clock and mode registers stay in the register table; size from emu-devices mspi.rs SIZE"}
+  ]
+}

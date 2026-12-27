@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 992" width="760" height="992" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>Monitor family map: monitors by scaler chip and nearest relatives</title>
+<rect width="760" height="992" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">Monitor family map</text>
+<text x="16.0" y="48.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Boxes are grouped by scaler chip. Find a monitor, then look at what it is joined or framed with.</text>
+<rect x="16" y="62" width="728" height="596" rx="6" fill="none" stroke="#c2c2c2"/>
+<text x="28.0" y="84.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">MST9U4</text>
+<text x="96.0" y="84.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">(read in the code)</text>
+<rect x="490" y="230" width="246" height="194" rx="6" fill="#cfe2fb"/>
+<rect x="24" y="428" width="488" height="108" rx="6" fill="#cfe2fb"/>
+<text x="613.0" y="416.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">same backlight curves</text>
+<text x="268.0" y="524.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">same maker; same backlight curves and panel corner points</text>
+<polyline points="310.0,166.0 310.0,188.0 147.0,188.0 147.0,238.0" fill="none" stroke="#191919" stroke-width="2.0"/>
+<text x="157.0" y="208.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">a relative, without HDR</text>
+<polyline points="450.0,166.0 450.0,188.0 613.0,188.0 613.0,238.0" fill="none" stroke="#191919" stroke-width="2.0"/>
+<text x="603.0" y="207.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">close: with the KTC, 59 of 61</text>
+<text x="603.0" y="224.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">picture tables are identical</text>
+<line x1="528.0" y1="304.0" x2="528.0" y2="332.0" stroke="#191919" stroke-width="2"/>
+<text x="538.0" y="323.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">nearly the same program</text>
+<text x="28.0" y="564.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">MST9U4, no closer relative stated</text>
+<rect x="16" y="672" width="240" height="194" rx="6" fill="none" stroke="#c2c2c2"/>
+<text x="26.0" y="696.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">MST9U5</text>
+<rect x="260" y="672" width="240" height="194" rx="6" fill="none" stroke="#c2c2c2"/>
+<text x="270.0" y="696.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">MST9U3</text>
+<rect x="504" y="672" width="240" height="194" rx="6" fill="none" stroke="#c2c2c2"/>
+<text x="514.0" y="696.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">Chip unknown</text>
+<rect x="265" y="100" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="275.0" y="121.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Dell UP2718Q</text>
+<text x="275.0" y="140.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">M2T102</text>
+<text x="275.0" y="157.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">the only one ever written to</text>
+<rect x="32" y="238" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="42.0" y="259.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Dell UP3218K</text>
+<text x="42.0" y="278.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">M2T102, M2T204</text>
+<text x="42.0" y="295.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">8K; its M2T102 is its own</text>
+<rect x="498" y="238" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="508.0" y="259.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">KTC M27P20P</text>
+<text x="508.0" y="278.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">M2720 2.0.3A</text>
+<rect x="498" y="332" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="508.0" y="353.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Cooler Master GP27U</text>
+<text x="508.0" y="372.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">V1.45</text>
+<rect x="32" y="436" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="42.0" y="457.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">LG 28MQ780</text>
+<text x="42.0" y="476.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">3.03</text>
+<rect x="274" y="436" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="284.0" y="457.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">LG 27GP950</text>
+<text x="284.0" y="476.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">4.04</text>
+<rect x="32" y="580" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="42.0" y="601.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Dough Spectrum One</text>
+<text x="42.0" y="620.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">ES07D02, ES07D03, ES07DC9</text>
+<text x="42.0" y="637.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">two panels: 1440p and 4K</text>
+<rect x="265" y="580" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="275.0" y="601.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Samsung Odyssey G5</text>
+<text x="275.0" y="620.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">1005.3, 1012.1</text>
+<text x="275.0" y="637.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">its own overdrive table</text>
+<rect x="498" y="580" width="230" height="66" rx="6" fill="#ffffff" stroke="#5c5c5c"/>
+<text x="508.0" y="601.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">HP U28 4K HDR</text>
+<text x="508.0" y="620.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">1.0.4.0</text>
+<text x="508.0" y="637.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">signature checked at start</text>
+<rect x="26" y="712" width="220" height="66" rx="6" fill="#f4f4f4" stroke="#5c5c5c"/>
+<text x="36.0" y="733.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">LG 27GL850</text>
+<text x="36.0" y="752.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">3.3 (others' notes)</text>
+<text x="36.0" y="769.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">LG: also see the two above</text>
+<rect x="270" y="712" width="220" height="66" rx="6" fill="#f4f4f4" stroke="#5c5c5c"/>
+<text x="280.0" y="733.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Dell S718QL</text>
+<text x="280.0" y="752.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">M0R005, M0R006</text>
+<text x="280.0" y="769.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">a laser projector</text>
+<rect x="270" y="788" width="220" height="66" rx="6" fill="#f4f4f4" stroke="#5c5c5c" stroke-dasharray="5 4"/>
+<text x="280.0" y="809.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Dell U2718Q</text>
+<text x="280.0" y="828.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">M2B102</text>
+<text x="280.0" y="845.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">chip inferred; no board file</text>
+<rect x="514" y="712" width="220" height="66" rx="6" fill="#f4f4f4" stroke="#5c5c5c" stroke-dasharray="5 4"/>
+<text x="524.0" y="733.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Dell XPS One 2720</text>
+<text x="524.0" y="752.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">all-in-one PC</text>
+<text x="524.0" y="769.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">8051 only; MStar inferred</text>
+<rect x="16" y="884" width="18" height="14" rx="6" fill="#cfe2fb"/>
+<text x="42.0" y="896.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Shaded: same backlight curves, and same panel corner points where found</text>
+<line x1="16.0" y1="913.0" x2="34.0" y2="913.0" stroke="#191919" stroke-width="2"/>
+<text x="42.0" y="918.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Line: close or related programs, from reading the files</text>
+<rect x="16" y="928" width="18" height="14" rx="6" fill="none" stroke="#5c5c5c" stroke-dasharray="4 3"/>
+<text x="42.0" y="940.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Dashed box: the chip or its maker is inferred</text>
+<text x="16.0" y="964.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">A shared program or table does not show that the hardware is the same or that a patch carries over.</text>
+<text x="16.0" y="981.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">Dell's addresses and patches do not work on any other monitor here.</text>
+</svg>

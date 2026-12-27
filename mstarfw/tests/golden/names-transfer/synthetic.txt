@@ -1,0 +1,26 @@
+exit=0
+--stdout--
+name transfer <TMP>/fw.bin -> <TMP>/fw.bin: 6 proposal row(s) from 6 matched of 6 functions
+method: relocation-masked instruction 4-grams + alignment + call graph
+evidence [I]: a name carried over by structural similarity is an inference about the target; review before use. Nothing is merged into any index.
+proposal TSV: <TMP>/proposals.tsv
+A listing or a raw code file is read as it is: mstarfw cannot tell which areas of it hold copy protection.
+
+Result
+by status
+status    rows
+proposed  6
+by confidence (all matched named functions)
+confidence  rows
+high        6
+
+First rows
+target      name      score  confidence  status    collisions
+0x002fc800  osd_fn_3  1.0    high        proposed
+0x002fc87a  osd_fn_4  1.0    high        proposed
+0x002fc8f4  osd_fn_5  1.0    high        proposed
+0x002fc96e  osd_fn_0  1.0    high        proposed
+0x002fc9e8  osd_fn_1  1.0    high        proposed
+0x002fca62  osd_fn_2  1.0    high        proposed
+
+--stderr--

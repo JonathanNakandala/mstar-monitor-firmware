@@ -1,0 +1,67 @@
+{"scenario": "dell-ddc_identity", "description": "DDC walk: read-only identity traffic on DP 4K60: the capabilities string in 0x22-byte chunks (offsets 0 to 0x154), the timing report and Get VCP of the standard MCCS codes; strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "picture"}
+{"op": "ddc", "payload": "f30000"}
+{"expect": "result", "path": "reply", "equals": "a3e300002870726f74286d6f6e69746f722974797065286c6364296d6f64656c2855503220", "name": "capabilities offset 0x0"}
+{"op": "ddc", "payload": "f30022"}
+{"expect": "result", "path": "reply", "equals": "a3e30022385129636d64732830312030322030332030372030432045332046332976637016", "name": "capabilities offset 0x22"}
+{"op": "ddc", "payload": "f30044"}
+{"expect": "result", "path": "reply", "equals": "a3e30044322030342030352030382031302031322031342830312030342030352030362028", "name": "capabilities offset 0x44"}
+{"op": "ddc", "payload": "f30066"}
+{"expect": "result", "path": "reply", "equals": "a3e3006620303920304220304329203136203138203141203532203630283131203132206d", "name": "capabilities offset 0x66"}
+{"op": "ddc", "payload": "f30088"}
+{"expect": "result", "path": "reply", "equals": "a3e300882031302920414128303120303229204143204145204232204236204336204338f0", "name": "capabilities offset 0x88"}
+{"op": "ddc", "payload": "f300aa"}
+{"expect": "result", "path": "reply", "equals": "a3e300aa3920443628303120303420303529204443283030203033203035202920444620bc", "name": "capabilities offset 0xaa"}
+{"op": "ddc", "payload": "f300cc"}
+{"expect": "result", "path": "reply", "equals": "a3e300cc2045312045322830302030322030342030372030422030432030442030462031aa", "name": "capabilities offset 0xcc"}
+{"op": "ddc", "payload": "f300ee"}
+{"expect": "result", "path": "reply", "equals": "a3e300ee3131203133203134203141203142203143203144203041203135292045342045fb", "name": "capabilities offset 0xee"}
+{"op": "ddc", "payload": "f30110"}
+{"expect": "result", "path": "reply", "equals": "a3e30110453720453820453928303020323120323220323429204541204630283030203072", "name": "capabilities offset 0x110"}
+{"op": "ddc", "payload": "f30132"}
+{"expect": "result", "path": "reply", "equals": "a3e30132303520303620303920304120304220304329204631204632204644296d63637328", "name": "capabilities offset 0x132"}
+{"op": "ddc", "payload": "f30154"}
+{"expect": "result", "path": "reply", "equals": "95e30154657228322e31296d737768716c283129290023", "name": "capabilities offset 0x154"}
+{"op": "ddc", "payload": "07"}
+{"expect": "result", "path": "reply", "equals": "864e00000a0001fd", "name": "dp 4K60: timing report"}
+{"op": "ddc", "payload": "0102"}
+{"expect": "result", "path": "reply", "equals": "880200020100020002b7", "name": "dp 4K60: get VCP 0x02"}
+{"op": "ddc", "payload": "0110"}
+{"expect": "result", "path": "reply", "equals": "88020010000064004b8b", "name": "dp 4K60: get VCP 0x10"}
+{"op": "ddc", "payload": "0111"}
+{"expect": "result", "path": "reply", "equals": "8802011101ffff0000a5", "name": "dp 4K60: get VCP 0x11"}
+{"op": "ddc", "payload": "0112"}
+{"expect": "result", "path": "reply", "equals": "88020012000064004b89", "name": "dp 4K60: get VCP 0x12"}
+{"op": "ddc", "payload": "0114"}
+{"expect": "result", "path": "reply", "equals": "8802001400000c0005a9", "name": "dp 4K60: get VCP 0x14"}
+{"op": "ddc", "payload": "0116"}
+{"expect": "result", "path": "reply", "equals": "880200160000640064a2", "name": "dp 4K60: get VCP 0x16"}
+{"op": "ddc", "payload": "0118"}
+{"expect": "result", "path": "reply", "equals": "880200180000640064ac", "name": "dp 4K60: get VCP 0x18"}
+{"op": "ddc", "payload": "011a"}
+{"expect": "result", "path": "reply", "equals": "8802001a0000640064ae", "name": "dp 4K60: get VCP 0x1a"}
+{"op": "ddc", "payload": "0152"}
+{"expect": "result", "path": "reply", "equals": "880200520100ff00140c", "name": "dp 4K60: get VCP 0x52"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "dp 4K60: get VCP 0x60"}
+{"op": "ddc", "payload": "01aa"}
+{"expect": "result", "path": "reply", "equals": "880200aa0100ff0001e1", "name": "dp 4K60: get VCP 0xaa"}
+{"op": "ddc", "payload": "01ac"}
+{"expect": "result", "path": "reply", "equals": "880200ac01000000647d", "name": "dp 4K60: get VCP 0xac"}
+{"op": "ddc", "payload": "01ae"}
+{"expect": "result", "path": "reply", "equals": "880200ae01000000011a", "name": "dp 4K60: get VCP 0xae"}
+{"op": "ddc", "payload": "01b2"}
+{"expect": "result", "path": "reply", "equals": "880200b201000800010e", "name": "dp 4K60: get VCP 0xb2"}
+{"op": "ddc", "payload": "01b6"}
+{"expect": "result", "path": "reply", "equals": "880200b6010005000305", "name": "dp 4K60: get VCP 0xb6"}
+{"op": "ddc", "payload": "01d6"}
+{"expect": "result", "path": "reply", "equals": "880200d60100ff00019d", "name": "dp 4K60: get VCP 0xd6"}
+{"op": "ddc", "payload": "01dc"}
+{"expect": "result", "path": "reply", "equals": "880200dc0000ff000097", "name": "dp 4K60: get VCP 0xdc"}
+{"op": "ddc", "payload": "01df"}
+{"expect": "result", "path": "reply", "equals": "880200df0100ff020196", "name": "dp 4K60: get VCP 0xdf"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

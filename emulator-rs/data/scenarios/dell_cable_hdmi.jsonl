@@ -1,0 +1,27 @@
+{"scenario": "dell-cable_hdmi", "description": "cable walk (HDMI): HDMI 1 4K60, a mode change to 1080p60, hot-plug, unplug, HDMI 2 in and out, both ports back with different timings; strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"h1": {"kind": "pc", "link": "hdmi"}, "h2": {"kind": "pc", "link": "hdmi"}}, "ports": {"hdmi1": "h1", "hdmi2": "h2"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "hdmi1", "signal": "uhd"}, {"at": {"ticks": 50000}, "do": "mode", "port": "hdmi1", "signal": "fhd"}, {"at": {"ticks": 90000}, "do": "hotplug", "port": "hdmi1", "gap_ticks": 600}, {"at": {"ticks": 140000}, "do": "unplug", "port": "hdmi1"}, {"at": {"ticks": 180000}, "do": "plug", "port": "hdmi2", "signal": "fhd"}, {"at": {"ticks": 240000}, "do": "unplug", "port": "hdmi2"}, {"at": {"ticks": 270000}, "do": "plug", "port": "hdmi1", "signal": "uhd30"}, {"at": {"ticks": 300000}, "do": "plug", "port": "hdmi2", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 30000"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 60000"}
+{"op": "run", "ticks": 24984}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 85000"}
+{"op": "run", "ticks": 14991}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 100000"}
+{"op": "run", "ticks": 29986}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 130000"}
+{"op": "run", "ticks": 29991}
+{"expect": "record", "ui": 2, "page": 0, "focus": 65535, "digest": "6d0e220720305a8d19da23ae0f2466fb3f2c78d919bac58d6dd597da8ab5a591", "name": "hdmi timeline at 160000"}
+{"op": "run", "ticks": 39987}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 200000"}
+{"op": "run", "ticks": 49970}
+{"expect": "record", "ui": 8, "page": 0, "focus": 65535, "digest": "e87160774386d9821214d2ab9f4eb72fe7c509053b6102698c8691e08a20ed0a", "name": "hdmi timeline at 250000"}
+{"op": "run", "ticks": 29958}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 280000"}
+{"op": "run", "ticks": 39979}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 320000"}
+{"op": "run", "ticks": 39974}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "hdmi timeline at 360000"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

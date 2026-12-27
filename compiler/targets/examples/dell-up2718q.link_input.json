@@ -1,0 +1,94 @@
+{
+  "schema": "aeon.link_input/1",
+  "board": "dell-up2718q",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "profile": "emulator-rs/data/boards/dell-up2718q.json",
+  "profile_sha256": "82658735db51db9c075edcbe0830f32e1363ebe5f7ac6efc6ede9db89e97afdf",
+  "inherited": {},
+  "template": "flat-blob-fixed-address/1",
+  "load": {
+    "region": "feature",
+    "address": "0x534000",
+    "max_size": "0xe4f0"
+  },
+  "regions": [
+    {
+      "id": "flash-image",
+      "kind": "flash",
+      "base": "0x0",
+      "size": "0x1000000",
+      "tag": "C"
+    },
+    {
+      "id": "flash-xip",
+      "kind": "flash-xip",
+      "base": "0xc0000000",
+      "size": "0x1000000",
+      "tag": "C"
+    },
+    {
+      "id": "dram-uncached-alias",
+      "kind": "ram-alias",
+      "base": "0x80000000",
+      "size": null,
+      "tag": "C"
+    },
+    {
+      "id": "mmio",
+      "kind": "mmio",
+      "base": "0xa0000000",
+      "size": null,
+      "tag": "C"
+    },
+    {
+      "id": "app-run",
+      "kind": "ram",
+      "base": "0x203800",
+      "size": null,
+      "tag": "C"
+    },
+    {
+      "id": "feature",
+      "kind": "slot",
+      "base": "0x534000",
+      "size": "0xe4f0",
+      "tag": "C"
+    },
+    {
+      "id": "flash-slot-a",
+      "kind": "slot",
+      "base": "0xa10000",
+      "size": "0x10000",
+      "tag": "C"
+    },
+    {
+      "id": "flash-slot-b",
+      "kind": "slot",
+      "base": "0xa20000",
+      "size": "0x10000",
+      "tag": "C"
+    },
+    {
+      "id": "stack",
+      "kind": "stack",
+      "base": null,
+      "size": null,
+      "tag": "U"
+    }
+  ],
+  "stock_symbol_include": "stock.ld",
+  "symbol_prefix": "_",
+  "entry_symbol": null,
+  "relocation_whitelist": null,
+  "abi": "aeon-r2-stock",
+  "unknown": [
+    "link.entry_symbol",
+    "link.relocation_whitelist",
+    "memory_map.app-run.size",
+    "memory_map.dram-uncached-alias.size",
+    "memory_map.mmio.size",
+    "memory_map.stack.base",
+    "memory_map.stack.size"
+  ]
+}

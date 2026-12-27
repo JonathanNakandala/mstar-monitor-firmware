@@ -1,0 +1,26 @@
+[package]
+name = "vpanel"
+description = "Virtual UP2718Q panel: video in, the firmware's local dimming in the emulator, modelled LED and LCD optics, PNG/GIF/HTML out"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+emu-aeon-exec.workspace = true
+emu-bus.workspace = true
+emu-core.workspace = true
+emu-devices.workspace = true
+emu-machine.workspace = true
+emu-source.workspace = true
+emu-window = { path = "../emu-window" }
+fald-core = { path = "../fald-core" }
+fald-sim = { path = "../fald-sim" }
+
+[dev-dependencies]
+emu-devices.workspace = true
+
+[lints]
+workspace = true

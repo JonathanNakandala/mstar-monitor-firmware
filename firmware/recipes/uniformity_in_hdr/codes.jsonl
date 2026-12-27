@@ -1,0 +1,18 @@
+{"scenario": "uniformity-in-hdr-codes", "description": "VCP E6: Get, Set on and off, refused values, and stock codes beside it."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "01e6"}
+{"op": "ddc", "payload": "03e60001", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e6"}
+{"op": "mem", "address": "0x533550", "length": 4}
+{"op": "ddc", "payload": "03e60002", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e6"}
+{"op": "ddc", "payload": "03e60000", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01e6"}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "01e4"}
+{"op": "ddc", "payload": "f30000"}

@@ -1,0 +1,28 @@
+{
+  "name": "app-version-marker",
+  "description": "Application-side marker: the three copies of the string M2T102 read M2T10B. Used to tell which slot booted. Which copy the factory menu shows is inferred. Changes boot-checked sectors when built into the primary slot.",
+  "firmware": "dell-up2718q/M2T102",
+  "patches": [
+    {
+      "target": "app",
+      "offset": 1552940,
+      "expected": "4d3254313032",
+      "replacement": "4d3254313042",
+      "note": "M2T102"
+    },
+    {
+      "target": "app",
+      "offset": 1978174,
+      "expected": "4d3254313032",
+      "replacement": "4d3254313042",
+      "note": "M2T102"
+    },
+    {
+      "target": "app",
+      "offset": 1982430,
+      "expected": "4d3254313032",
+      "replacement": "4d3254313042",
+      "note": "M2T102"
+    }
+  ]
+}

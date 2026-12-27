@@ -1,0 +1,30 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "cooler-master-gp27u",
+  "profile": "emulator-rs/data/boards/cooler-master-gp27u.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "inherits": {
+    "board": "dell-up2718q",
+    "groups": [
+      "memory_map",
+      "link",
+      "abi",
+      "stock_link",
+      "compiler_evidence"
+    ],
+    "state": "inherited-unverified",
+    "reason": "Dell-layout board of another maker; the Dell application layout is assumed, not measured here"
+  },
+  "confidence": {
+    "evidence": "inherited",
+    "inherit_from": "dell-up2718q",
+    "notes": "no tiers of its own yet; the tier file's boards.cooler-master-gp27u section, when present, overrides this"
+  },
+  "mmio_windows": [
+    {"id": "dram-controller", "kind": "device", "base": "0xa0244000", "size": null, "tag": "C", "evidence": "board profile devices[dram-controller] (measured): fixed-read poll bits; size not recorded"},
+    {"id": "delay-timer", "kind": "device", "base": "0xa0005840", "size": null, "tag": "C", "evidence": "board profile devices[delay-timer] (measured): fixed-read done bit; size not recorded"},
+    {"id": "bdma", "kind": "device", "base": "0xa0201200", "size": 64, "tag": "C", "evidence": "board profile devices[bdma] (measured): emu-machine::dma (copy, crc, withheld range); size from emu-devices bdma.rs SIZE"},
+    {"id": "mailbox-hello", "kind": "device", "base": "0xa0206780", "size": null, "tag": "I", "evidence": "board profile devices[mailbox-hello] (proposed): mailbox-hello:0x20; size not recorded"}
+  ]
+}

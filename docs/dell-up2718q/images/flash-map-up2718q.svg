@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1302" width="900" height="1302" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Flash chip of the Dell UP2718Q: stock and with the custom firmware</title>
+<desc>0x0 to 0x30000: boot and standby code (protected), never written by the flash tool; 0x30000 to 0x34000: loader, inside the program's first block, start-up depends on it: a wrong byte can stop the monitor; 0x34000 to 0x63000: Dell's program, start-up depends on it: a wrong byte can stop the monitor; 0x63000 to 0x64000: start-up check fix, start-up depends on it: a wrong byte can stop the monitor; 0x64000 to 0xc9000: Dell's program, start-up depends on it: a wrong byte can stop the monitor; 0xc9000 to 0xca000: start-up check fix, start-up depends on it: a wrong byte can stop the monitor; 0xca000 to 0x15e478: Dell's program, start-up depends on it: a wrong byte can stop the monitor; 0x15e478 to 0x17e480: partition 0109 (protected), never written by the flash tool; 0x17e480 to 0x2c2258: Dell's fonts, menu pictures and texts, outside the start-up check; 0x2c2258 to 0x2d0000: end marker, checksum, signature, never written by the flash tool; 0x374000 to 0x375000: menu manager, added by this project: skipped if damaged (emulator); 0xa03000 to 0xa04000: blank (practice sector for writes), unused (zeros); 0xa10000 to 0xa20000: menu, copy A, added by this project: skipped if damaged (emulator); 0xa20000 to 0xa30000: menu, copy B (newer, so it runs), added by this project: skipped if damaged (emulator); 0xa30000 to 0xa40000: place for stored calibration, copy A, added by this project: skipped if damaged (emulator); 0xa40000 to 0xa50000: place for stored calibration, copy B, added by this project: skipped if damaged (emulator); 0xff0000 to 0xff1000: blank (test sector for the first write), unused (zeros)</desc>
+<defs><pattern id="never" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#8a8a8a"/><rect width="2.5" height="6" fill="#e2e2e2"/></pattern></defs>
+<rect width="900" height="1302" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Flash chip of the Dell UP2718Q: stock and with the custom firmware</text>
+<text x="20.0" y="48.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">For this model only. No other monitor may be assumed to use these addresses.</text>
+<rect x="20.00" y="58.00" width="14.00" height="14.00" fill="url(#never)" stroke="#767676"/>
+<text x="40.0" y="70.0" font-size="13" fill="#191919" text-anchor="start">never written by the flash tool</text>
+<rect x="20.00" y="78.00" width="14.00" height="14.00" fill="#f28b8c" stroke="#767676"/>
+<text x="40.0" y="90.0" font-size="13" fill="#191919" text-anchor="start">start-up depends on it: a wrong byte can stop the monitor</text>
+<rect x="20.00" y="98.00" width="14.00" height="14.00" fill="#f9cf66" stroke="#767676"/>
+<text x="40.0" y="110.0" font-size="13" fill="#191919" text-anchor="start">outside the start-up check</text>
+<rect x="20.00" y="118.00" width="14.00" height="14.00" fill="#5fd3bc" stroke="#767676"/>
+<text x="40.0" y="130.0" font-size="13" fill="#191919" text-anchor="start">added by this project: skipped if damaged (emulator)</text>
+<rect x="20.00" y="138.00" width="14.00" height="14.00" fill="#efefef" stroke="#767676"/>
+<text x="40.0" y="150.0" font-size="13" fill="#191919" text-anchor="start">unused (zeros)</text>
+<text x="20.0" y="184.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">The whole chip to scale, 16 MiB</text>
+<text x="20.0" y="206.0" font-size="12" fill="#4d4d4d" text-anchor="start">stock monitor</text>
+<rect x="20.00" y="210.00" width="10.08" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="30.08" y="210.00" width="0.84" height="28.00" fill="#f28b8c"/>
+<rect x="30.92" y="210.00" width="9.87" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="40.79" y="210.00" width="0.21" height="28.00" fill="#f28b8c"/>
+<rect x="41.00" y="210.00" width="21.21" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="62.20" y="210.00" width="0.21" height="28.00" fill="#f28b8c"/>
+<rect x="62.41" y="210.00" width="31.13" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="93.54" y="210.00" width="6.72" height="28.00" fill="url(#never)"/>
+<rect x="100.26" y="210.00" width="68.00" height="28.00" fill="#f9cf66" stroke="#ffffff"/>
+<rect x="168.26" y="210.00" width="2.91" height="28.00" fill="url(#never)"/>
+<rect x="171.17" y="210.00" width="34.43" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="205.61" y="210.00" width="0.21" height="28.00" fill="#efefef"/>
+<rect x="205.82" y="210.00" width="352.31" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="558.13" y="210.00" width="0.21" height="28.00" fill="#efefef"/>
+<rect x="558.34" y="210.00" width="2.52" height="28.00" fill="#efefef"/>
+<rect x="560.86" y="210.00" width="3.36" height="28.00" fill="#efefef"/>
+<rect x="564.22" y="210.00" width="3.36" height="28.00" fill="#efefef"/>
+<rect x="567.58" y="210.00" width="3.36" height="28.00" fill="#efefef"/>
+<rect x="570.94" y="210.00" width="3.36" height="28.00" fill="#efefef"/>
+<rect x="574.30" y="210.00" width="302.34" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="876.64" y="210.00" width="0.21" height="28.00" fill="#efefef"/>
+<rect x="876.85" y="210.00" width="3.15" height="28.00" fill="#efefef"/>
+<rect x="20.00" y="210.00" width="860.00" height="28.00" fill="none" stroke="#767676"/>
+<text x="20.0" y="256.0" font-size="12" fill="#4d4d4d" text-anchor="start">with the custom firmware</text>
+<rect x="20.00" y="260.00" width="10.08" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="30.08" y="260.00" width="0.84" height="28.00" fill="#f28b8c"/>
+<rect x="30.92" y="260.00" width="9.87" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="40.79" y="260.00" width="0.21" height="28.00" fill="#f28b8c"/>
+<rect x="41.00" y="260.00" width="21.21" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="62.20" y="260.00" width="0.21" height="28.00" fill="#f28b8c"/>
+<rect x="62.41" y="260.00" width="31.13" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="93.54" y="260.00" width="6.72" height="28.00" fill="url(#never)"/>
+<rect x="100.26" y="260.00" width="68.00" height="28.00" fill="#f9cf66" stroke="#ffffff"/>
+<rect x="168.26" y="260.00" width="2.91" height="28.00" fill="url(#never)"/>
+<rect x="171.17" y="260.00" width="34.43" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="205.61" y="260.00" width="0.21" height="28.00" fill="#5fd3bc"/>
+<rect x="205.82" y="260.00" width="352.31" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="558.13" y="260.00" width="0.21" height="28.00" fill="#efefef"/>
+<rect x="558.34" y="260.00" width="2.52" height="28.00" fill="#efefef"/>
+<rect x="560.86" y="260.00" width="3.36" height="28.00" fill="#5fd3bc"/>
+<rect x="564.22" y="260.00" width="3.36" height="28.00" fill="#5fd3bc"/>
+<rect x="567.58" y="260.00" width="3.36" height="28.00" fill="#5fd3bc"/>
+<rect x="570.94" y="260.00" width="3.36" height="28.00" fill="#5fd3bc"/>
+<rect x="574.30" y="260.00" width="302.34" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="876.64" y="260.00" width="0.21" height="28.00" fill="#efefef"/>
+<rect x="876.85" y="260.00" width="3.15" height="28.00" fill="#efefef"/>
+<rect x="20.00" y="260.00" width="860.00" height="28.00" fill="none" stroke="#767676"/>
+<text x="20.0" y="306.0" font-size="12" fill="#4d4d4d" text-anchor="start">where the flash tool never writes (the hatched parts)</text>
+<rect x="20.00" y="310.00" width="860.00" height="12.00" fill="#ffffff" stroke="#767676"/>
+<rect x="20.00" y="310.00" width="10.08" height="12.00" fill="url(#never)"/>
+<rect x="93.54" y="310.00" width="6.72" height="12.00" fill="url(#never)"/>
+<rect x="168.26" y="310.00" width="2.91" height="12.00" fill="url(#never)"/>
+<rect x="530.62" y="310.00" width="6.72" height="12.00" fill="url(#never)"/>
+<rect x="577.66" y="310.00" width="6.72" height="12.00" fill="url(#never)"/>
+<rect x="594.45" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="614.61" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="641.48" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="668.36" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="688.52" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="742.27" y="310.00" width="6.72" height="12.00" fill="url(#never)"/>
+<rect x="759.06" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="775.86" y="310.00" width="3.36" height="12.00" fill="url(#never)"/>
+<rect x="782.58" y="310.00" width="6.72" height="12.00" fill="url(#never)"/>
+<path d="M20.0 328.0v6H171.2v-6" stroke="#191919" fill="none"/>
+<text x="20.0" y="348.0" font-size="12" fill="#191919" text-anchor="start">enlarged A</text>
+<path d="M557.5 328.0v6H577.7v-6" stroke="#191919" fill="none"/>
+<text x="577.7" y="348.0" font-size="12" fill="#191919" text-anchor="end">enlarged B</text>
+<path d="M205.6 320.0v36" stroke="#767676" fill="none"/>
+<text x="209.6" y="364.0" font-size="12" fill="#191919" text-anchor="start">menu manager, 4 KiB</text>
+<path d="M876.6 320.0v36" stroke="#767676" fill="none"/>
+<text x="872.6" y="364.0" font-size="12" fill="#191919" text-anchor="end">test sector</text>
+<text x="20.0" y="396.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">A: the start of the chip, 0 to 0x2d0000 (Dell's firmware)</text>
+<text x="20.0" y="419.0" font-size="12" fill="#4d4d4d" text-anchor="start">stock</text>
+<rect x="20.00" y="423.00" width="57.33" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="77.33" y="423.00" width="4.78" height="28.00" fill="#f28b8c"/>
+<rect x="82.11" y="423.00" width="56.14" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="138.25" y="423.00" width="1.19" height="28.00" fill="#f28b8c"/>
+<rect x="139.44" y="423.00" width="120.64" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="260.08" y="423.00" width="1.19" height="28.00" fill="#f28b8c"/>
+<rect x="261.28" y="423.00" width="177.11" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="438.39" y="423.00" width="38.22" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="476.61" y="423.00" width="386.84" height="28.00" fill="#f9cf66" stroke="#ffffff"/>
+<rect x="863.45" y="423.00" width="16.55" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="20.00" y="423.00" width="860.00" height="28.00" fill="none" stroke="#767676"/>
+<text x="20.0" y="466.0" font-size="12" fill="#4d4d4d" text-anchor="start">custom</text>
+<rect x="20.00" y="470.00" width="57.33" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="77.33" y="470.00" width="4.78" height="28.00" fill="#f28b8c"/>
+<rect x="82.11" y="470.00" width="56.14" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="138.25" y="470.00" width="1.19" height="28.00" fill="#f28b8c"/>
+<rect x="139.44" y="470.00" width="120.64" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="260.08" y="470.00" width="1.19" height="28.00" fill="#f28b8c"/>
+<rect x="261.28" y="470.00" width="177.11" height="28.00" fill="#f28b8c" stroke="#ffffff"/>
+<rect x="438.39" y="470.00" width="38.22" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="476.61" y="470.00" width="386.84" height="28.00" fill="#f9cf66" stroke="#ffffff"/>
+<rect x="863.45" y="470.00" width="16.55" height="28.00" fill="url(#never)" stroke="#ffffff"/>
+<rect x="20.00" y="470.00" width="860.00" height="28.00" fill="none" stroke="#767676"/>
+<path d="M48.7 499.0L48.7 509.0" stroke="#767676" fill="none"/>
+<text x="48.7" y="521.0" font-size="12" fill="#191919" text-anchor="middle">1</text>
+<path d="M79.7 499.0L79.7 509.0" stroke="#767676" fill="none"/>
+<text x="79.7" y="521.0" font-size="12" fill="#191919" text-anchor="middle">2</text>
+<path d="M110.2 499.0L110.2 509.0" stroke="#767676" fill="none"/>
+<text x="110.2" y="521.0" font-size="12" fill="#191919" text-anchor="middle">3</text>
+<path d="M138.8 499.0L138.8 509.0" stroke="#767676" fill="none"/>
+<text x="138.8" y="521.0" font-size="12" fill="#191919" text-anchor="middle">4</text>
+<path d="M199.8 499.0L199.8 509.0" stroke="#767676" fill="none"/>
+<text x="199.8" y="521.0" font-size="12" fill="#191919" text-anchor="middle">5</text>
+<path d="M260.7 499.0L260.7 509.0" stroke="#767676" fill="none"/>
+<text x="260.7" y="521.0" font-size="12" fill="#191919" text-anchor="middle">6</text>
+<path d="M349.8 499.0L349.8 509.0" stroke="#767676" fill="none"/>
+<text x="349.8" y="521.0" font-size="12" fill="#191919" text-anchor="middle">7</text>
+<path d="M457.5 499.0L457.5 509.0" stroke="#767676" fill="none"/>
+<text x="457.5" y="521.0" font-size="12" fill="#191919" text-anchor="middle">8</text>
+<path d="M670.0 499.0L670.0 509.0" stroke="#767676" fill="none"/>
+<text x="670.0" y="521.0" font-size="12" fill="#191919" text-anchor="middle">9</text>
+<path d="M871.7 499.0L871.7 509.0" stroke="#767676" fill="none"/>
+<text x="871.7" y="521.0" font-size="12" fill="#191919" text-anchor="middle">10</text>
+<text x="20.0" y="542.0" font-size="12" fill="#4d4d4d" text-anchor="start">no.</text>
+<text x="58.0" y="542.0" font-size="12" fill="#4d4d4d" text-anchor="start">address</text>
+<text x="222.0" y="542.0" font-size="12" fill="#4d4d4d" text-anchor="start">size</text>
+<text x="300.0" y="542.0" font-size="12" fill="#4d4d4d" text-anchor="start">stock monitor</text>
+<text x="610.0" y="542.0" font-size="12" fill="#4d4d4d" text-anchor="start">with the custom firmware</text>
+<text x="20.0" y="564.0" font-size="13" fill="#191919" text-anchor="start">1</text>
+<text x="58.0" y="564.0" font-size="13" fill="#191919" text-anchor="start">0x000000-0x030000</text>
+<text x="222.0" y="564.0" font-size="13" fill="#191919" text-anchor="start">192 KiB</text>
+<rect x="300.00" y="553.00" width="12.00" height="12.00" fill="url(#never)" stroke="#767676"/>
+<text x="317.0" y="564.0" font-size="13" fill="#191919" text-anchor="start">boot and standby code (protected)</text>
+<rect x="610.00" y="553.00" width="12.00" height="12.00" fill="url(#never)" stroke="#767676"/>
+<text x="627.0" y="564.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="586.0" font-size="13" fill="#191919" text-anchor="start">2</text>
+<text x="58.0" y="586.0" font-size="13" fill="#191919" text-anchor="start">0x030000-0x034000</text>
+<text x="222.0" y="586.0" font-size="13" fill="#191919" text-anchor="start">16 KiB</text>
+<rect x="300.00" y="575.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="317.0" y="586.0" font-size="13" fill="#191919" text-anchor="start">Dell's program</text>
+<rect x="610.00" y="575.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="627.0" y="586.0" font-size="13" fill="#191919" text-anchor="start">loader, inside the program's first block</text>
+<text x="20.0" y="608.0" font-size="13" fill="#191919" text-anchor="start">3</text>
+<text x="58.0" y="608.0" font-size="13" fill="#191919" text-anchor="start">0x034000-0x063000</text>
+<text x="222.0" y="608.0" font-size="13" fill="#191919" text-anchor="start">188 KiB</text>
+<rect x="300.00" y="597.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="317.0" y="608.0" font-size="13" fill="#191919" text-anchor="start">Dell's program</text>
+<rect x="610.00" y="597.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="627.0" y="608.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="630.0" font-size="13" fill="#191919" text-anchor="start">4</text>
+<text x="58.0" y="630.0" font-size="13" fill="#191919" text-anchor="start">0x063000-0x064000</text>
+<text x="222.0" y="630.0" font-size="13" fill="#191919" text-anchor="start">4 KiB</text>
+<rect x="300.00" y="619.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="317.0" y="630.0" font-size="13" fill="#191919" text-anchor="start">Dell's program</text>
+<rect x="610.00" y="619.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="627.0" y="630.0" font-size="13" fill="#191919" text-anchor="start">start-up check fix</text>
+<text x="20.0" y="652.0" font-size="13" fill="#191919" text-anchor="start">5</text>
+<text x="58.0" y="652.0" font-size="13" fill="#191919" text-anchor="start">0x064000-0x0c9000</text>
+<text x="222.0" y="652.0" font-size="13" fill="#191919" text-anchor="start">404 KiB</text>
+<rect x="300.00" y="641.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="317.0" y="652.0" font-size="13" fill="#191919" text-anchor="start">Dell's program</text>
+<rect x="610.00" y="641.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="627.0" y="652.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="674.0" font-size="13" fill="#191919" text-anchor="start">6</text>
+<text x="58.0" y="674.0" font-size="13" fill="#191919" text-anchor="start">0x0c9000-0x0ca000</text>
+<text x="222.0" y="674.0" font-size="13" fill="#191919" text-anchor="start">4 KiB</text>
+<rect x="300.00" y="663.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="317.0" y="674.0" font-size="13" fill="#191919" text-anchor="start">Dell's program</text>
+<rect x="610.00" y="663.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="627.0" y="674.0" font-size="13" fill="#191919" text-anchor="start">start-up check fix</text>
+<text x="20.0" y="696.0" font-size="13" fill="#191919" text-anchor="start">7</text>
+<text x="58.0" y="696.0" font-size="13" fill="#191919" text-anchor="start">0x0ca000-0x15e478</text>
+<text x="222.0" y="696.0" font-size="13" fill="#191919" text-anchor="start">593 KiB</text>
+<rect x="300.00" y="685.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="317.0" y="696.0" font-size="13" fill="#191919" text-anchor="start">Dell's program</text>
+<rect x="610.00" y="685.00" width="12.00" height="12.00" fill="#f28b8c" stroke="#767676"/>
+<text x="627.0" y="696.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="718.0" font-size="13" fill="#191919" text-anchor="start">8</text>
+<text x="58.0" y="718.0" font-size="13" fill="#191919" text-anchor="start">0x15e478-0x17e480</text>
+<text x="222.0" y="718.0" font-size="13" fill="#191919" text-anchor="start">128 KiB</text>
+<rect x="300.00" y="707.00" width="12.00" height="12.00" fill="url(#never)" stroke="#767676"/>
+<text x="317.0" y="718.0" font-size="13" fill="#191919" text-anchor="start">partition 0109 (protected)</text>
+<rect x="610.00" y="707.00" width="12.00" height="12.00" fill="url(#never)" stroke="#767676"/>
+<text x="627.0" y="718.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="740.0" font-size="13" fill="#191919" text-anchor="start">9</text>
+<text x="58.0" y="740.0" font-size="13" fill="#191919" text-anchor="start">0x17e480-0x2c2258</text>
+<text x="222.0" y="740.0" font-size="13" fill="#191919" text-anchor="start">1.3 MiB</text>
+<rect x="300.00" y="729.00" width="12.00" height="12.00" fill="#f9cf66" stroke="#767676"/>
+<text x="317.0" y="740.0" font-size="13" fill="#191919" text-anchor="start">Dell's fonts, menu pictures and texts</text>
+<rect x="610.00" y="729.00" width="12.00" height="12.00" fill="#f9cf66" stroke="#767676"/>
+<text x="627.0" y="740.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="762.0" font-size="13" fill="#191919" text-anchor="start">10</text>
+<text x="58.0" y="762.0" font-size="13" fill="#191919" text-anchor="start">0x2c2258-0x2d0000</text>
+<text x="222.0" y="762.0" font-size="13" fill="#191919" text-anchor="start">55 KiB</text>
+<rect x="300.00" y="751.00" width="12.00" height="12.00" fill="url(#never)" stroke="#767676"/>
+<text x="317.0" y="762.0" font-size="13" fill="#191919" text-anchor="start">end marker, checksum, signature</text>
+<rect x="610.00" y="751.00" width="12.00" height="12.00" fill="url(#never)" stroke="#767676"/>
+<text x="627.0" y="762.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="796.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">B: 0xa00000 to 0xa60000 (menu copies and calibration)</text>
+<text x="20.0" y="819.0" font-size="12" fill="#4d4d4d" text-anchor="start">stock</text>
+<rect x="20.00" y="823.00" width="26.88" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="46.88" y="823.00" width="8.96" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="55.83" y="823.00" width="107.50" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="163.33" y="823.00" width="143.33" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="306.67" y="823.00" width="143.33" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="450.00" y="823.00" width="143.33" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="593.33" y="823.00" width="143.33" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="736.67" y="823.00" width="143.33" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="20.00" y="823.00" width="860.00" height="28.00" fill="none" stroke="#767676"/>
+<text x="20.0" y="866.0" font-size="12" fill="#4d4d4d" text-anchor="start">custom</text>
+<rect x="20.00" y="870.00" width="26.88" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="46.88" y="870.00" width="8.96" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="55.83" y="870.00" width="107.50" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="163.33" y="870.00" width="143.33" height="28.00" fill="#5fd3bc" stroke="#ffffff"/>
+<rect x="306.67" y="870.00" width="143.33" height="28.00" fill="#5fd3bc" stroke="#ffffff"/>
+<rect x="450.00" y="870.00" width="143.33" height="28.00" fill="#5fd3bc" stroke="#ffffff"/>
+<rect x="593.33" y="870.00" width="143.33" height="28.00" fill="#5fd3bc" stroke="#ffffff"/>
+<rect x="736.67" y="870.00" width="143.33" height="28.00" fill="#efefef" stroke="#ffffff"/>
+<rect x="20.00" y="870.00" width="860.00" height="28.00" fill="none" stroke="#767676"/>
+<path d="M51.4 899.0L51.4 909.0" stroke="#767676" fill="none"/>
+<text x="51.4" y="921.0" font-size="12" fill="#191919" text-anchor="middle">12</text>
+<path d="M235.0 899.0L235.0 909.0" stroke="#767676" fill="none"/>
+<text x="235.0" y="921.0" font-size="12" fill="#191919" text-anchor="middle">13</text>
+<path d="M378.3 899.0L378.3 909.0" stroke="#767676" fill="none"/>
+<text x="378.3" y="921.0" font-size="12" fill="#191919" text-anchor="middle">14</text>
+<path d="M521.7 899.0L521.7 909.0" stroke="#767676" fill="none"/>
+<text x="521.7" y="921.0" font-size="12" fill="#191919" text-anchor="middle">15</text>
+<path d="M665.0 899.0L665.0 909.0" stroke="#767676" fill="none"/>
+<text x="665.0" y="921.0" font-size="12" fill="#191919" text-anchor="middle">16</text>
+<text x="20.0" y="942.0" font-size="12" fill="#4d4d4d" text-anchor="start">no.</text>
+<text x="58.0" y="942.0" font-size="12" fill="#4d4d4d" text-anchor="start">address</text>
+<text x="222.0" y="942.0" font-size="12" fill="#4d4d4d" text-anchor="start">size</text>
+<text x="300.0" y="942.0" font-size="12" fill="#4d4d4d" text-anchor="start">stock monitor</text>
+<text x="610.0" y="942.0" font-size="12" fill="#4d4d4d" text-anchor="start">with the custom firmware</text>
+<text x="20.0" y="964.0" font-size="13" fill="#191919" text-anchor="start">12</text>
+<text x="58.0" y="964.0" font-size="13" fill="#191919" text-anchor="start">0xa03000-0xa04000</text>
+<text x="222.0" y="964.0" font-size="13" fill="#191919" text-anchor="start">4 KiB</text>
+<rect x="300.00" y="953.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="964.0" font-size="13" fill="#191919" text-anchor="start">blank (practice sector for writes)</text>
+<rect x="610.00" y="953.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="627.0" y="964.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="986.0" font-size="13" fill="#191919" text-anchor="start">13</text>
+<text x="58.0" y="986.0" font-size="13" fill="#191919" text-anchor="start">0xa10000-0xa20000</text>
+<text x="222.0" y="986.0" font-size="13" fill="#191919" text-anchor="start">64 KiB</text>
+<rect x="300.00" y="975.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="986.0" font-size="13" fill="#191919" text-anchor="start">blank</text>
+<rect x="610.00" y="975.00" width="12.00" height="12.00" fill="#5fd3bc" stroke="#767676"/>
+<text x="627.0" y="986.0" font-size="13" fill="#191919" text-anchor="start">menu, copy A</text>
+<text x="20.0" y="1008.0" font-size="13" fill="#191919" text-anchor="start">14</text>
+<text x="58.0" y="1008.0" font-size="13" fill="#191919" text-anchor="start">0xa20000-0xa30000</text>
+<text x="222.0" y="1008.0" font-size="13" fill="#191919" text-anchor="start">64 KiB</text>
+<rect x="300.00" y="997.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="1008.0" font-size="13" fill="#191919" text-anchor="start">blank</text>
+<rect x="610.00" y="997.00" width="12.00" height="12.00" fill="#5fd3bc" stroke="#767676"/>
+<text x="627.0" y="1008.0" font-size="13" fill="#191919" text-anchor="start">menu, copy B (newer, so it runs)</text>
+<text x="20.0" y="1030.0" font-size="13" fill="#191919" text-anchor="start">15</text>
+<text x="58.0" y="1030.0" font-size="13" fill="#191919" text-anchor="start">0xa30000-0xa40000</text>
+<text x="222.0" y="1030.0" font-size="13" fill="#191919" text-anchor="start">64 KiB</text>
+<rect x="300.00" y="1019.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="1030.0" font-size="13" fill="#191919" text-anchor="start">blank</text>
+<rect x="610.00" y="1019.00" width="12.00" height="12.00" fill="#5fd3bc" stroke="#767676"/>
+<text x="627.0" y="1030.0" font-size="13" fill="#191919" text-anchor="start">place for stored calibration, copy A</text>
+<text x="20.0" y="1052.0" font-size="13" fill="#191919" text-anchor="start">16</text>
+<text x="58.0" y="1052.0" font-size="13" fill="#191919" text-anchor="start">0xa40000-0xa50000</text>
+<text x="222.0" y="1052.0" font-size="13" fill="#191919" text-anchor="start">64 KiB</text>
+<rect x="300.00" y="1041.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="1052.0" font-size="13" fill="#191919" text-anchor="start">blank</text>
+<rect x="610.00" y="1041.00" width="12.00" height="12.00" fill="#5fd3bc" stroke="#767676"/>
+<text x="627.0" y="1052.0" font-size="13" fill="#191919" text-anchor="start">place for stored calibration, copy B</text>
+<text x="20.0" y="1086.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Elsewhere in the unused flash</text>
+<text x="20.0" y="1110.0" font-size="12" fill="#4d4d4d" text-anchor="start">no.</text>
+<text x="58.0" y="1110.0" font-size="12" fill="#4d4d4d" text-anchor="start">address</text>
+<text x="222.0" y="1110.0" font-size="12" fill="#4d4d4d" text-anchor="start">size</text>
+<text x="300.0" y="1110.0" font-size="12" fill="#4d4d4d" text-anchor="start">stock monitor</text>
+<text x="610.0" y="1110.0" font-size="12" fill="#4d4d4d" text-anchor="start">with the custom firmware</text>
+<text x="20.0" y="1132.0" font-size="13" fill="#191919" text-anchor="start">11</text>
+<text x="58.0" y="1132.0" font-size="13" fill="#191919" text-anchor="start">0x374000-0x375000</text>
+<text x="222.0" y="1132.0" font-size="13" fill="#191919" text-anchor="start">4 KiB</text>
+<rect x="300.00" y="1121.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="1132.0" font-size="13" fill="#191919" text-anchor="start">blank</text>
+<rect x="610.00" y="1121.00" width="12.00" height="12.00" fill="#5fd3bc" stroke="#767676"/>
+<text x="627.0" y="1132.0" font-size="13" fill="#191919" text-anchor="start">menu manager</text>
+<text x="20.0" y="1154.0" font-size="13" fill="#191919" text-anchor="start">17</text>
+<text x="58.0" y="1154.0" font-size="13" fill="#191919" text-anchor="start">0xff0000-0xff1000</text>
+<text x="222.0" y="1154.0" font-size="13" fill="#191919" text-anchor="start">4 KiB</text>
+<rect x="300.00" y="1143.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="317.0" y="1154.0" font-size="13" fill="#191919" text-anchor="start">blank (test sector for the first write)</text>
+<rect x="610.00" y="1143.00" width="12.00" height="12.00" fill="#efefef" stroke="#767676"/>
+<text x="627.0" y="1154.0" font-size="13" fill="#191919" text-anchor="start">as stock</text>
+<text x="20.0" y="1188.0" font-size="13" fill="#4d4d4d" text-anchor="start">Addresses and limits: the flash tool's own data (code). The custom state: what its stages write.</text>
+<text x="20.0" y="1206.0" font-size="13" fill="#4d4d4d" text-anchor="start">The tool also puts no new data at 0x400000-0x940000. Higher up, some hatched blocks are unused:</text>
+<text x="20.0" y="1224.0" font-size="13" fill="#4d4d4d" text-anchor="start">there a lost byte would turn a write into a chip command.</text>
+<text x="20.0" y="1242.0" font-size="13" fill="#4d4d4d" text-anchor="start">Up there only the two menu copies, the two calibration copies and the two test sectors can be written.</text>
+<text x="20.0" y="1260.0" font-size="13" fill="#4d4d4d" text-anchor="start">No second copy of Dell's program is on this chip, stock or custom.</text>
+<text x="20.0" y="1278.0" font-size="13" fill="#4d4d4d" text-anchor="start">Damage being skipped was shown in the emulator, not on the monitor. No write is free of risk.</text>
+</svg>

@@ -1,0 +1,8 @@
+# A planted mistake for gate.py: DELIBERATELY BROKEN. Claims to be a transparent wrapper, one extra register write (0xa0000731). gate.py must report a difference.
+name = "mmio-extra"
+description = "planted mistake: one extra register write (0xa0000731)"
+sources = ["extra.c"]
+
+[[wrap]]
+function = "zui_invalidate_window"
+before = "once"

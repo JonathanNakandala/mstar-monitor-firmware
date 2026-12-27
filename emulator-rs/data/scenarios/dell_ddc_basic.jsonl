@@ -1,0 +1,7 @@
+{"scenario": "dell-ddc-basic", "description": "DDC/CI messages with expected replies and effects (emulator only).", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}}
+{"op": "ddc", "message": "get:10", "expect_reply": "88 02 00 10 .. .. .. .. .. ..", "expect": [{"eeprom": "unchanged"}, {"flash": "unchanged"}, {"screen": "unchanged"}]}
+{"op": "ddc", "message": "set:10:0028", "allow_writes": true, "after_ticks": 6000, "expect_reply": "80 be", "expect": [{"setting": "brightness", "equals": 40}, {"eeprom": "written"}, {"flash": "unchanged"}]}
+{"op": "ddc", "message": "get:10", "expect_reply": "88 02 00 10 00 00 64 00 28 .."}
+{"op": "ddc", "payload": "cc3a", "allow_writes": true, "expect": [{"flash": "unchanged"}, {"eeprom": "unchanged"}]}
+{"op": "ddc", "message": "c0:11:03", "allow_writes": true, "expect": [{"setting": "factory_flags", "size": 2, "mask": 2, "equals": 2}]}

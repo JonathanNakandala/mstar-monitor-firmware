@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" role="img"><title>The source picture with its trimmed border, and the enlarged rest on the screen</title><defs><clipPath id="s"><rect x="490" y="60" width="340" height="191"/></clipPath></defs><rect width="860" height="330" fill="#fff"/>
+<text x="200.0" y="40" font-size="16" text-anchor="middle" fill="#222" font-weight="bold" font-family="Helvetica, Arial, sans-serif">What the source sends</text>
+<rect x="30" y="60" width="340" height="191" fill="#dbe7f5"/>
+<rect x="31.5" y="61.5" width="337" height="188" fill="none" stroke="#c62828" stroke-width="3"/>
+<circle cx="200.0" cy="155.5" r="57.3" fill="none" stroke="#33506f" stroke-width="2"/>
+<path d="M200.0 60V251M30 155.5H370" stroke="#33506f" stroke-width="1"/>
+<path fill-rule="evenodd" d="M30 60h340v191h-340zM45.3 68.595v173.81h309.40000000000003v-173.81z" fill="#f2a03d" fill-opacity=".55"/>
+<rect x="31.5" y="61.5" width="337" height="188" fill="none" stroke="#c62828" stroke-width="3"/>
+<rect x="45.3" y="68.595" width="309.40000000000003" height="173.81" fill="none" stroke="#a65300" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="200.0" y="279" font-size="14" text-anchor="middle" fill="#222" font-weight="normal" font-family="Helvetica, Arial, sans-serif">Orange: cut off, 1.5 % at each edge</text>
+<text x="200.0" y="299" font-size="13" text-anchor="middle" fill="#555" font-weight="normal" font-family="Helvetica, Arial, sans-serif">(drawn three times too wide)</text>
+<path d="M385 155H465" stroke="#222" stroke-width="3"/><path d="M465 146L482 155L465 164z" fill="#222"/>
+<text x="430" y="140" font-size="14" text-anchor="middle" fill="#222" font-weight="normal" font-family="Helvetica, Arial, sans-serif">enlarged</text>
+<g clip-path="url(#s)">
+<rect x="473.1868131868132" y="50.55494505494506" width="373.6263736263736" height="209.89010989010987" fill="#dbe7f5"/>
+<rect x="474.6868131868132" y="52.05494505494506" width="370.6263736263736" height="206.89010989010987" fill="none" stroke="#c62828" stroke-width="3"/>
+<circle cx="660.0" cy="155.5" r="62.96703296703296" fill="none" stroke="#33506f" stroke-width="2"/>
+<path d="M660.0 50.55494505494506V260.44505494505495M473.1868131868132 155.5H846.8131868131868" stroke="#33506f" stroke-width="1"/>
+</g><rect x="490" y="60" width="340" height="191" fill="none" stroke="#222" stroke-width="4"/>
+<text x="660" y="40" font-size="16" text-anchor="middle" fill="#222" font-weight="bold" font-family="Helvetica, Arial, sans-serif">What the screen shows</text>
+<text x="660" y="279" font-size="14" text-anchor="middle" fill="#222" font-weight="normal" font-family="Helvetica, Arial, sans-serif">The red frame is gone, the rest is about 3 % larger</text>
+</svg>

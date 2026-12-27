@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/picture-viewer/picture_table.schema.json",
+  "title": "Picture table (picture-viewer table document, schema_version 1)",
+  "description": "One decoded table. Field-for-field the object that `mstarfw tables extract --format json` writes (kind mstarfw.picture_table, schema_version 1), so existing extractions validate unchanged.",
+  "type": "object",
+  "required": ["schema_version", "kind", "id", "group", "dtype", "shape", "scale", "units", "source", "raw", "values"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "mstarfw.picture_table"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.]*$"},
+    "title": {"type": "string"},
+    "group": {"enum": ["gamma", "tone", "hdr", "pq", "helper", "backlight", "matrix", "overdrive", "preset"]},
+    "dtype": {"enum": ["u8", "u16", "u32", "s16", "f32"]},
+    "shape": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1},
+    "scale": {"type": "number"},
+    "units": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["application_offset", "found_by", "confidence"],
+      "properties": {
+        "application_offset": {"type": "integer", "minimum": 0},
+        "run_time_address": {"type": "integer", "minimum": 0},
+        "found_by": {"type": "string"},
+        "confidence": {"enum": ["exact", "likely", "ambiguous"]},
+        "note": {"type": "string"},
+        "image_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "raw": {"type": "array", "items": {"type": "number"}, "minItems": 1},
+    "values": {"type": "array", "items": {"type": "number"}, "minItems": 1},
+    "inputs": {"type": "array", "items": {"type": "number"}},
+    "reference": {
+      "type": "object",
+      "required": ["name", "values"],
+      "properties": {"name": {"type": ["string", "null"]}, "values": {"type": "array", "items": {"type": "number"}},
+                     "max_abs_deviation": {"type": ["number", "null"]}}
+    },
+    "interpretation": {"type": "object"},
+    "matrix": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}
+  }
+}

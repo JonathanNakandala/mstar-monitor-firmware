@@ -1,0 +1,49 @@
+exit=1
+--stdout--
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>13 changed range(s): 1 executed, 1 untested path, 0 data, 11 not mapped</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}th{background:#eee}.ok{color:#176f2c}.info{color:#0b5b7a}.warn{color:#9a6a00}.fail{color:#b00020;font-weight:600}code,pre{background:#f3f3f3;padding:0 .2rem}pre{padding:.5rem;overflow:auto}</style></head><body>
+<h1>13 changed range(s): 1 executed, 1 untested path, 0 data, 11 not mapped</h1>
+<p>Subject: <code><TMP>/orig.bin + <TMP>/p.toml</code></p>
+<h2>Findings</h2>
+<ul>
+<li><span class="info">INFO</span> <code>boot-area</code>: 11 range(s), 15 bytes in the boot area head (descriptor, partition table, checksums: the writer&#x27;s fix-ups after an edit); no run-time mapping, not judged [U]</li>
+<li><span class="ok">OK</span> <code>executed</code>: app+0x64 (6 bytes): 1 instruction(s) executed in file boot.json (0x203864) [C]</li>
+<li><span class="warn">WARN</span> <code>untested-path</code>: app+0xbb8 (6 bytes): no emulated run executed it; it may be an unreached path or data read by code (0x2043b8) [U]</li>
+<li><span class="info">INFO</span> <code>left-out</code>: 1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else) [C]</li>
+</ul>
+<h2>Changed ranges</h2>
+<table>
+<tr><th>target</th><th>kind</th><th>offset</th><th>length</th><th>run-time</th><th>function</th><th>status</th><th>instructions</th><th>bytes executed</th><th>runs</th></tr>
+<tr><td>app</td><td>code</td><td>0x64</td><td>6</td><td>0x203864</td><td>-</td><td>executed</td><td>1</td><td>2</td><td>file boot.json</td></tr>
+<tr><td>app</td><td>code</td><td>0xbb8</td><td>6</td><td>0x2043b8</td><td>-</td><td>untested path</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x10008</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x1000c</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x10014</td><td>4</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x10020</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x311ca</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x32093</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x3209e</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x320a9</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x320b3</td><td>2</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x320bf</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>boot</td><td>boot</td><td>0x320ca</td><td>1</td><td>-</td><td>-</td><td>unmapped</td><td>0</td><td>0</td><td>-</td></tr>
+</table>
+<h2>Runs</h2>
+<table>
+<tr><th>run</th><th>executed instructions</th><th>emulator</th></tr>
+<tr><td>file boot.json</td><td>1</td><td>executed set from a file</td></tr>
+</table>
+<h2>Left out by mstarfw</h2>
+<table>
+<tr><th>in</th><th>from</th><th>to</th><th>bytes</th><th>grade</th><th>what it is</th></tr>
+<tr><td>file</td><td>0x3404d</td><td>0x54055</td><td>131080</td><td>precaution</td><td>partition 0109, known only by its number: on known monitors the firmware of the secure processor</td></tr>
+</table>
+<p>emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool</p>
+<p>runs made: boot to the main loop plus ticks (with and without the DisplayPort 4K60 signal model). Menu, DDC and PM runs do not write an executed set in `emu`, so code only they reach shows as untested; add their `emu trace --executed` files with --executed-from [U]</p>
+<p>EMULATOR_CORE=rust</p>
+<p>A change inside a left-out partition is not looked at and not reported: `mstarfw preflight` checks that those partitions are untouched.</p>
+<p>Result: <span class="warn">warn</span> (exit code 1)</p>
+</body></html>
+
+
+--stderr--

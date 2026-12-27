@@ -1,0 +1,258 @@
+The name, ELF machine number, relocation types and data layout of AEON R2. The code generator itself is compiler/Aeon.
+
+diff --git a/llvm/include/llvm/BinaryFormat/ELF.h b/llvm/include/llvm/BinaryFormat/ELF.h
+index 3f1889f23..ea78713c3 100644
+--- a/llvm/include/llvm/BinaryFormat/ELF.h
++++ b/llvm/include/llvm/BinaryFormat/ELF.h
+@@ -214,6 +214,7 @@ enum {
+   EM_ARC_COMPACT = 93,   // ARC International ARCompact processor (old
+                          // spelling/synonym: EM_ARC_A5)
+   EM_XTENSA = 94,        // Tensilica Xtensa Architecture
++  EM_AEON = 0x8466,      // MStar/MediaTek AEON R2 (the number found in existing AEON objects)
+   EM_VIDEOCORE = 95,     // Alphamosaic VideoCore processor
+   EM_TMM_GPP = 96,       // Thompson Multimedia General Purpose Processor
+   EM_NS32K = 97,         // National Semiconductor 32000 series
+@@ -1103,6 +1104,11 @@ enum {
+ #include "ELFRelocs/Xtensa.def"
+ };
+ 
++// ELF Relocation types for AEON R2
++enum {
++#include "ELFRelocs/Aeon.def"
++};
++
+ #undef ELF_RELOC
+ 
+ // Section header.
+diff --git a/llvm/include/llvm/BinaryFormat/ELFRelocs/Aeon.def b/llvm/include/llvm/BinaryFormat/ELFRelocs/Aeon.def
+new file mode 100644
+index 000000000..6b88406eb
+--- /dev/null
++++ b/llvm/include/llvm/BinaryFormat/ELFRelocs/Aeon.def
+@@ -0,0 +1,36 @@
++#ifndef ELF_RELOC
++#error "ELF_RELOC must be defined"
++#endif
++
++// AEON R2 relocation types. The numbers were measured on what the vendor's assembler and linker write; the names are ours: role
++// and field of each type. Types 152, 154 and 69 are named but not supported by lld.
++//
++// Names: HI/UHI = high half without/with the carry of a signed low half; PCRELn = pc-relative field of n bits (halfword
++// scaled); OFFnSk = absolute displacement of n bits scaled by 2^k; the MOVHI suffix marks the 24-bit window of bg.movhi.
++ELF_RELOC(R_AEON_NONE, 0)
++ELF_RELOC(R_AEON_DATA32, 1)
++ELF_RELOC(R_AEON_LO16, 4)
++ELF_RELOC(R_AEON_HI16, 6)
++ELF_RELOC(R_AEON_UHI16, 7)
++ELF_RELOC(R_AEON_PCREL9, 30)
++ELF_RELOC(R_AEON_PCREL17, 32)
++ELF_RELOC(R_AEON_ABS16, 47)
++ELF_RELOC(R_AEON_ABS8, 48)
++ELF_RELOC(R_AEON_OFF7S1, 128)
++ELF_RELOC(R_AEON_OFF6S2, 133)
++ELF_RELOC(R_AEON_OFF15S1, 138)
++ELF_RELOC(R_AEON_OFF14S2, 143)
++ELF_RELOC(R_AEON_HI5, 144)
++ELF_RELOC(R_AEON_UHI5, 145)
++ELF_RELOC(R_AEON_HI13, 146)
++ELF_RELOC(R_AEON_UHI13, 147)
++ELF_RELOC(R_AEON_HI16_MOVHI, 148)
++ELF_RELOC(R_AEON_UHI16_MOVHI, 149)
++ELF_RELOC(R_AEON_PCREL7, 150)
++ELF_RELOC(R_AEON_BTB_PCREL_A, 152)
++ELF_RELOC(R_AEON_BTB_PCREL_B, 154)
++ELF_RELOC(R_AEON_PCREL12, 158)
++ELF_RELOC(R_AEON_PCREL15, 160)
++ELF_RELOC(R_AEON_PCREL22, 166)
++ELF_RELOC(R_AEON_PCREL24, 168)
++ELF_RELOC(R_AEON_69, 69)
+diff --git a/llvm/include/llvm/Object/ELFObjectFile.h b/llvm/include/llvm/Object/ELFObjectFile.h
+index 6d72741c3..29e843df1 100644
+--- a/llvm/include/llvm/Object/ELFObjectFile.h
++++ b/llvm/include/llvm/Object/ELFObjectFile.h
+@@ -1323,6 +1323,8 @@ StringRef ELFObjectFile<ELFT>::getFileFormatName() const {
+       return "elf32-loongarch";
+     case ELF::EM_XTENSA:
+       return "elf32-xtensa";
++    case ELF::EM_AEON:
++      return "elf32-aeon";
+     default:
+       return "elf32-unknown";
+     }
+@@ -1456,6 +1458,9 @@ template <class ELFT> Triple::ArchType ELFObjectFile<ELFT>::getArch() const {
+   case ELF::EM_XTENSA:
+     return Triple::xtensa;
+ 
++  case ELF::EM_AEON:
++    return Triple::aeon;
++
+   default:
+     return Triple::UnknownArch;
+   }
+diff --git a/llvm/include/llvm/TargetParser/Triple.h b/llvm/include/llvm/TargetParser/Triple.h
+index c5af23252..dc1f63d81 100644
+--- a/llvm/include/llvm/TargetParser/Triple.h
++++ b/llvm/include/llvm/TargetParser/Triple.h
+@@ -95,6 +95,7 @@ public:
+     x86_64,         // X86-64: amd64, x86_64
+     xcore,          // XCore: xcore
+     xtensa,         // Tensilica: Xtensa
++    aeon,           // AEON R2: MStar/MediaTek 32-bit core, little endian data
+     nvptx,          // NVPTX: 32-bit
+     nvptx64,        // NVPTX: 64-bit
+     amdil,          // AMDIL
+diff --git a/llvm/lib/BinaryFormat/ELF.cpp b/llvm/lib/BinaryFormat/ELF.cpp
+index 4b430bc28..521ff45fb 100644
+--- a/llvm/lib/BinaryFormat/ELF.cpp
++++ b/llvm/lib/BinaryFormat/ELF.cpp
+@@ -94,6 +94,7 @@ uint16_t ELF::convertArchNameToEMachine(StringRef Arch) {
+       .Case("openrisc", EM_OPENRISC)
+       .Case("arc_compact", EM_ARC_COMPACT)
+       .Case("xtensa", EM_XTENSA)
++      .Case("aeon", EM_AEON)
+       .Case("videocore", EM_VIDEOCORE)
+       .Case("tmm_gpp", EM_TMM_GPP)
+       .Case("ns32k", EM_NS32K)
+@@ -262,6 +263,8 @@ uint16_t ELF::convertTripleArchTypeToEMachine(Triple::ArchType ArchType) {
+     return EM_XCORE;
+   case Triple::xtensa:
+     return EM_XTENSA;
++  case Triple::aeon:
++    return EM_AEON;
+   }
+ }
+ 
+@@ -424,6 +427,8 @@ StringRef ELF::convertEMachineToArchName(uint16_t EMachine) {
+     return "arc_compact";
+   case EM_XTENSA:
+     return "xtensa";
++  case EM_AEON:
++    return "aeon";
+   case EM_VIDEOCORE:
+     return "videocore";
+   case EM_TMM_GPP:
+diff --git a/llvm/lib/Object/ELF.cpp b/llvm/lib/Object/ELF.cpp
+index 5dbdecc99..dd81978ed 100644
+--- a/llvm/lib/Object/ELF.cpp
++++ b/llvm/lib/Object/ELF.cpp
+@@ -183,6 +183,13 @@ StringRef llvm::object::getELFRelocationTypeName(uint32_t Machine,
+       break;
+     }
+     break;
++  case ELF::EM_AEON:
++    switch (Type) {
++#include "llvm/BinaryFormat/ELFRelocs/Aeon.def"
++    default:
++      break;
++    }
++    break;
+   default:
+     break;
+   }
+diff --git a/llvm/lib/TargetParser/TargetDataLayout.cpp b/llvm/lib/TargetParser/TargetDataLayout.cpp
+index 18f0c1390..9ba10cdc0 100644
+--- a/llvm/lib/TargetParser/TargetDataLayout.cpp
++++ b/llvm/lib/TargetParser/TargetDataLayout.cpp
+@@ -633,6 +633,8 @@ std::string Triple::computeDataLayout(StringRef ABIName) const {
+     return "e-m:e-p:32:32-i1:8:32-i8:8:32-i16:16:32-i64:32-f64:32-a:0:32-n32";
+   case Triple::xtensa:
+     return "e-m:e-p:32:32-i8:8:32-i16:16:32-i64:64-n32";
++  case Triple::aeon:
++    return "e-m:e-p:32:32-i8:8:32-i16:16:32-i64:64-f64:64-a:0:32-n32";
+   case Triple::nvptx:
+   case Triple::nvptx64:
+     return computeNVPTXDataLayout(*this, ABIName);
+diff --git a/llvm/lib/TargetParser/Triple.cpp b/llvm/lib/TargetParser/Triple.cpp
+index 2e4fe7ce7..4a9255bc8 100644
+--- a/llvm/lib/TargetParser/Triple.cpp
++++ b/llvm/lib/TargetParser/Triple.cpp
+@@ -164,6 +164,8 @@ StringRef Triple::getArchTypeName(ArchType Kind) {
+     return "xcore";
+   case xtensa:
+     return "xtensa";
++  case aeon:
++    return "aeon";
+   }
+ 
+   llvm_unreachable("Invalid ArchType!");
+@@ -417,6 +419,8 @@ StringRef Triple::getArchTypePrefix(ArchType Kind) {
+ 
+   case xtensa:
+     return "xtensa";
++  case aeon:
++    return "aeon";
+   }
+ }
+ 
+@@ -569,6 +573,7 @@ Triple::ArchType Triple::getArchTypeForLLVMName(StringRef Name) {
+       .Case("loongarch64", loongarch64)
+       .Case("dxil", dxil)
+       .Case("xtensa", xtensa)
++      .Case("aeon", aeon)
+       .Default(UnknownArch);
+ }
+ 
+@@ -724,6 +729,7 @@ Triple::ArchType Triple::parseArch(StringRef ArchName) {
+                   "dxilv1.9"},
+                  Triple::dxil)
+           .Case("xtensa", Triple::xtensa)
++          .Case("aeon", Triple::aeon)
+           .Default(Triple::UnknownArch);
+ 
+   // Some architectures require special parsing logic just to compute the
+@@ -1051,6 +1057,7 @@ static Triple::ObjectFormatType getDefaultFormat(const Triple &T) {
+   case Triple::ve:
+   case Triple::xcore:
+   case Triple::xtensa:
++  case Triple::aeon:
+     return Triple::ELF;
+ 
+   case Triple::mipsel:
+@@ -1817,6 +1824,7 @@ unsigned Triple::getArchPointerBitWidth(llvm::Triple::ArchType Arch) {
+   case llvm::Triple::x86:
+   case llvm::Triple::xcore:
+   case llvm::Triple::xtensa:
++  case llvm::Triple::aeon:
+     return 32;
+ 
+   case llvm::Triple::aarch64:
+@@ -1928,6 +1936,7 @@ Triple Triple::get32BitArchVariant() const {
+   case Triple::x86:
+   case Triple::xcore:
+   case Triple::xtensa:
++  case Triple::aeon:
+     // Already 32-bit.
+     break;
+ 
+@@ -2012,6 +2021,7 @@ Triple Triple::get64BitArchVariant() const {
+   case Triple::tce:
+   case Triple::xcore:
+   case Triple::xtensa:
++  case Triple::aeon:
+     T.setArch(UnknownArch);
+     break;
+ 
+@@ -2152,6 +2162,7 @@ Triple Triple::getBigEndianArchVariant() const {
+   case Triple::ve:
+   case Triple::csky:
+   case Triple::xtensa:
++  case Triple::aeon:
+ 
+   // ARM is intentionally unsupported here, changing the architecture would
+   // drop any arch suffixes.
+@@ -2298,6 +2309,7 @@ bool Triple::isLittleEndian() const {
+   case Triple::x86_64:
+   case Triple::xcore:
+   case Triple::xtensa:
++  case Triple::aeon:
+     return true;
+   default:
+     return false;
+@@ -2548,6 +2560,7 @@ ExceptionHandling Triple::getDefaultExceptionHandling() const {
+   case Triple::systemz:
+   case Triple::xcore:
+   case Triple::xtensa:
++  case Triple::aeon:
+     return ExceptionHandling::DwarfCFI;
+   default:
+     break;

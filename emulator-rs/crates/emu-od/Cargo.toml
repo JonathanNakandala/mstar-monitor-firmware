@@ -1,0 +1,20 @@
+[package]
+name = "emu-od"
+description = "Scaler overdrive table: stored format, SRAM capture from register writes, edits and an assumed blend model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+emu-machine.workspace = true
+emu-devices.workspace = true
+emu-core.workspace = true
+
+[lints]
+workspace = true

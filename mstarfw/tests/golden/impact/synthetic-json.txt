@@ -1,0 +1,466 @@
+exit=1
+--stdout--
+{
+  "schema": "mstarfw.report/1",
+  "command": "impact",
+  "title": "13 changed range(s): 1 executed, 1 untested path, 0 data, 11 not mapped",
+  "subject": "<TMP>/orig.bin + <TMP>/p.toml",
+  "exit_code": 1,
+  "worst": "warn",
+  "result": "1 untested",
+  "findings": [
+    {
+      "severity": "info",
+      "code": "boot-area",
+      "message": "11 range(s), 15 bytes in the boot area head (descriptor, partition table, checksums: the writer's fix-ups after an edit); no run-time mapping, not judged",
+      "evidence": "[U]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "executed",
+      "message": "app+0x64 (6 bytes): 1 instruction(s) executed in file boot.json",
+      "evidence": "[C]",
+      "location": "0x203864"
+    },
+    {
+      "severity": "warn",
+      "code": "untested-path",
+      "message": "app+0xbb8 (6 bytes): no emulated run executed it; it may be an unreached path or data read by code",
+      "evidence": "[U]",
+      "location": "0x2043b8"
+    },
+    {
+      "severity": "info",
+      "code": "left-out",
+      "message": "1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else)",
+      "evidence": "[C]",
+      "location": ""
+    }
+  ],
+  "sections": [
+    {
+      "title": "Changed ranges",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "target",
+            "kind",
+            "offset",
+            "length",
+            "run-time",
+            "function",
+            "status",
+            "instructions",
+            "bytes executed",
+            "runs"
+          ],
+          "rows": [
+            [
+              "app",
+              "code",
+              "0x64",
+              6,
+              "0x203864",
+              "-",
+              "executed",
+              1,
+              2,
+              "file boot.json"
+            ],
+            [
+              "app",
+              "code",
+              "0xbb8",
+              6,
+              "0x2043b8",
+              "-",
+              "untested path",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x10008",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x1000c",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x10014",
+              4,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x10020",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x311ca",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x32093",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x3209e",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x320a9",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x320b3",
+              2,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x320bf",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ],
+            [
+              "boot",
+              "boot",
+              "0x320ca",
+              1,
+              "-",
+              "-",
+              "unmapped",
+              0,
+              0,
+              "-"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Runs",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "run",
+            "executed instructions",
+            "emulator"
+          ],
+          "rows": [
+            [
+              "file boot.json",
+              1,
+              "executed set from a file"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Left out by mstarfw",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "in",
+            "from",
+            "to",
+            "bytes",
+            "grade",
+            "what it is"
+          ],
+          "rows": [
+            [
+              "file",
+              "0x3404d",
+              "0x54055",
+              131080,
+              "precaution",
+              "partition 0109, known only by its number: on known monitors the firmware of the secure processor"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "notes": [
+    "emulator only: the image is run in a model, nothing is sent to any device; the `emu` binary is never built by this tool",
+    "runs made: boot to the main loop plus ticks (with and without the DisplayPort 4K60 signal model). Menu, DDC and PM runs do not write an executed set in `emu`, so code only they reach shows as untested; add their `emu trace --executed` files with --executed-from [U]",
+    "EMULATOR_CORE=rust",
+    "A change inside a left-out partition is not looked at and not reported: `mstarfw preflight` checks that those partitions are untouched."
+  ],
+  "data": {
+    "emulator_core": "rust",
+    "counts": {
+      "executed": 1,
+      "untested": 1,
+      "data": 0,
+      "unmapped": 11
+    },
+    "changes": [
+      {
+        "target": "app",
+        "kind": "code",
+        "offset": 100,
+        "length": 6,
+        "address": 2111588,
+        "status": "executed",
+        "instructions": 1,
+        "bytes_executed": 2,
+        "runs": [
+          "file boot.json"
+        ],
+        "function": ""
+      },
+      {
+        "target": "app",
+        "kind": "code",
+        "offset": 3000,
+        "length": 6,
+        "address": 2114488,
+        "status": "untested",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 65544,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 65548,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 65556,
+        "length": 4,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 65568,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 201162,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 204947,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 204958,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 204969,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 204979,
+        "length": 2,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 204991,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      },
+      {
+        "target": "boot",
+        "kind": "boot",
+        "offset": 205002,
+        "length": 1,
+        "address": null,
+        "status": "unmapped",
+        "instructions": 0,
+        "bytes_executed": 0,
+        "runs": [],
+        "function": ""
+      }
+    ],
+    "runs": [
+      {
+        "name": "file boot.json",
+        "instructions": 1
+      }
+    ],
+    "left_out": [
+      {
+        "in": "file",
+        "start": 213069,
+        "end": 344149,
+        "bytes": 131080,
+        "what": "partition 0109, known only by its number: on known monitors the firmware of the secure processor",
+        "grade": "precaution"
+      }
+    ]
+  }
+}
+
+--stderr--

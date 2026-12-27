@@ -1,0 +1,4 @@
+{
+"0xa020578c": {"access": "w", "phase": "app", "assumed_zero": false, "grade": "I", "note": "Widened from read-only. Handle 0x102bc6 (scaler window bank, the third byte of the statistics counter at 0x102bc4 that listed as a read). Written with 0 through the byte store 0x2b1452 (r3 = 0x102bc6, r4 = 0) from the swap path (return address 0x24b3f8, a register-script loop): a counter clear, no read-back needed beyond the row [I]. Not HDCP, key, mailbox, Secure R2 or PM key: bank 0x102b is the scaler window bank."},
+"0xa020578d": {"access": "w", "phase": "app", "assumed_zero": false, "grade": "I", "note": "Widened from read-only. Handle 0x102bc7, top byte of the same counter; written with 0 by the same register-script store as 0xa020578c [I]. Scaler window bank 0x102b, not HDCP, key, mailbox, Secure R2 or PM key."}
+}

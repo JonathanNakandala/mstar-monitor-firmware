@@ -1,0 +1,12 @@
+exit=1
+--stdout--
+<TMP>/synthetic-dough.bin vs <TMP>/synthetic-dough.bin: 0 differing PM code byte(s) outside key ranges
+  [WARN] no-key-range: bank 0: discovery found no key-shaped material, the comparison covers every byte (offsets only are shown) [I]
+  [WARN] no-key-range: bank 1: discovery found no key-shaped material, the comparison covers every byte (offsets only are shown) [I]
+
+Banks
+bank  present in  differing bytes  runs  masked ranges
+0     both        0                none  none
+1     both        0                none  none
+
+--stderr--

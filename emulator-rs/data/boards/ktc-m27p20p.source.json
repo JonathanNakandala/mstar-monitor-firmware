@@ -1,0 +1,68 @@
+{
+ "schema": "emu.source-map/1",
+ "board": "ktc-m27p20p",
+ "notes": "Lock is located on all four inputs: the firmware reads the Dell's receiver registers. hdmi1 is receiver 3, hdmi2 receiver 2. dp1 is the connector the menu labels Type-C (receiver 1), dp2 the one it labels DP (receiver 0). A source file, a preset, the window's start-up plug and its F1 (direct_rows) compute the rows; an event posted without rows still attaches the Dell's fixed 4K60 rows, whose constant h period reads 83 Hz on the info page.",
+ "ports": {
+  "dp1": {
+   "class": "dp",
+   "rx": 1,
+   "capture_base": "0xA0260800",
+   "status": "located",
+   "source": {
+    "events": [
+     "source_plug_dp1",
+     "source_unplug_dp1"
+    ],
+    "fixed_timing": "cta:97",
+    "rows": "dp_msa",
+    "direct_rows": true
+   },
+   "reads": "labelled Type-C by the KTC menu and info page [C run]; rows of emu-source dp_rows; port record state 4, flags 0x40, vrate from the computed h period [C run: tests/ktcsignal.rs]"
+  },
+  "dp2": {
+   "class": "dp",
+   "rx": 0,
+   "capture_base": "0xA0260400",
+   "status": "located",
+   "source": {
+    "events": [
+     "source_plug_dp1",
+     "source_unplug_dp1"
+    ],
+    "fixed_timing": "cta:97",
+    "rows": "dp_msa"
+   },
+   "reads": "labelled DP [C run]; dp_rows_on moves the receiver 1 rows to receiver 0 and capture bank 0xA0260400 [C run]; rows in registers/ktc-m27p20p.dp_rx0.registers.json"
+  },
+  "hdmi1": {
+   "class": "hdmi",
+   "rx": 3,
+   "capture_base": "0xA0262000",
+   "status": "located",
+   "source": {
+    "events": [
+     "source_plug_dp1",
+     "source_unplug_dp1"
+    ],
+    "rows": "hdmi",
+    "attach": "lock"
+   },
+   "reads": "labelled HDMI1 by the KTC menu and info page [C run]; rows of emu-source hdmi_rows at receiver 3; register rows in registers/ktc-m27p20p.hdmi_rx23.registers.json; port record state 4, flags 0x40 [C run: tests/ktcsignal_hdmi.rs]"
+  },
+  "hdmi2": {
+   "class": "hdmi",
+   "rx": 2,
+   "capture_base": "0xA0261C00",
+   "status": "located",
+   "source": {
+    "events": [
+     "source_plug_dp1",
+     "source_unplug_dp1"
+    ],
+    "rows": "hdmi",
+    "attach": "lock"
+   },
+   "reads": "labelled HDMI2 by the KTC menu and info page [C run]; rows of emu-source hdmi_rows at receiver 2; register rows in registers/ktc-m27p20p.hdmi_rx23.registers.json; port record state 4, flags 0x40 [C run: tests/ktcsignal_hdmi.rs]"
+  }
+ }
+}

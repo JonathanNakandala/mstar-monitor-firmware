@@ -1,0 +1,57 @@
+exit=0
+KTC M27P20 Pro vs Cooler Master GP27U: 39 shared tier-1 number(s)
+reference only: this tool never talks to a monitor; safety classes are documentation, not advice to send anything
+source reading of the DDC/CI dispatch code of each firmware
+
+Shared sub-command numbers (tier 1; for the Dell its dispatch table)
+sub  ktc safety    ktc what                                                      gp27u safety  gp27u what                                                    relation
+30   writes state  Test-pattern/solid fill on-off: buf[3] kept in RAM word 0...  writes state  Test-pattern/solid fill on-off: buf[3] kept in RAM word 0...  ktc: present | gp27u: same (identical flow, only address bases differ)
+31   writes state  Solid colour: args buf[3..5] -> RAM 0x43a010.., 2072ce th...  writes state  Solid colour: args buf[3..5] -> RAM 0x43a010.., 2072ce th...  ktc: present | gp27u: same (identical flow, only address bases differ)
+34   writes state  Window/pattern fill off or on (buf[3] flag, RAM 0x43a018)...  writes state  Window/pattern fill off or on (buf[3] flag, RAM 0x43a018)...  ktc: present | gp27u: same (identical flow, only address bases differ)
+35   writes state  Window colour: copies 6 arg bytes to RAM 0x43a00d.., call...  writes state  Window colour: copies 6 arg bytes to RAM 0x43a00d.., call...  ktc: present | gp27u: same (identical flow, only address bases differ)
+36   read-only     Reply = C string "MST9U4_Panel..." (panel config name) fr...  read-only     Reply = C string "MST9U4_Panel..." (panel config name) fr...  ktc: present | gp27u: same (identical flow, only address bases differ)
+37   writes state  Backlight/PWM level: arg 0 no-op; 1 = 23e3a5(u16 buf[4..5...  writes state  Backlight/PWM level: arg 0 no-op; 1 = 23e3a5(u16 buf[4..5...  ktc: present | gp27u: same (identical flow, only address bases differ)
+38   writes state  buf[3]==0: reply 1 byte RAM variable; else store buf[4] i...  writes state  buf[3]==0: reply 1 byte RAM variable; else store buf[4] i...  ktc: present | gp27u: same (identical flow, only address bases differ)
+3a   read-only     Reply 6 bytes "1.1.6" + NUL (constant, protocol/tool vers...  read-only     Reply 6 bytes "1.1.6" + NUL (constant, protocol/tool vers...  ktc: present | gp27u: same (identical flow, only address bases differ)
+3b   writes state  Blank/restore: asks 243a3c(port) for a bit mask; arg 0 re...  writes state  Blank/restore: asks 243a3c(port) for a bit mask; arg 0 re...  ktc: present | gp27u: same (identical flow, only address bases differ)
+3c   writes state  Pattern/gradient setup: saves 8 bytes (276ac2 -> RAM 0x44...  writes state  Pattern/gradient setup: saves 8 bytes (276ac2 -> RAM 0x44...  ktc: present | gp27u: same (identical flow, only address bases differ)
+3e   writes state  Brightness/OSD-level: buf[3] kept in RAM word, 23e38f -> ...  writes state  Brightness/OSD-level: buf[3] kept in RAM word, 23e38f -> ...  ktc: present | gp27u: same (identical flow, only address bases differ)
+3f   read-only     Reply = C string from RAM 0x4f34cf (runtime-filled; lengt...  read-only     Reply = C string from RAM 0x4f34cf (runtime-filled; lengt...  ktc: present | gp27u: same (identical flow, only address bases differ)
+8d   read-only     Reply 8 bytes from RAM 0x4419A8.. (the bytes stored by 0x3c)  read-only     Reply 8 bytes from RAM 0x4419A8.. (the bytes stored by 0x3c)  ktc: present | gp27u: same (identical flow, only address bases differ)
+8e   read-only     Reply u16 from RAM word 0x43a018 (shared scratch)             read-only     Reply u16 from RAM word 0x43a018 (shared scratch)             ktc: present | gp27u: same (identical flow, only address bases differ)
+8f   read-only     Reply u16 from RAM word 0x43a016 (0xd3 handler stores 0xd...  read-only     Reply u16 from RAM word 0x43a016 (0xd3 handler stores 0xd...  ktc: present | gp27u: same (identical flow, only address bases differ)
+90   writes state  Store buf[3] into RAM flag 0x43b19f; no reply                 writes state  Store buf[3] into RAM flag 0x43b19f; no reply                 ktc: present | gp27u: same (identical flow, only address bases differ)
+a7   DANGEROUS     Arbitrary register write: 32-bit register address (buf[3....  DANGEROUS     Arbitrary register write: 32-bit register address (buf[3....  ktc: present | gp27u: same (identical flow, only address bases differ)
+a8   read-only     Arbitrary register read: 32-bit address buf[3..6] -> repl...  read-only     Arbitrary register read: 32-bit address buf[3..6] -> repl...  ktc: present | gp27u: same (identical flow, only address bases differ)
+a9   read-only     Reply 1 byte RAM flag 0x43b19f (set by 0x90)                  read-only     Reply 1 byte RAM flag 0x43b19f (set by 0x90)                  ktc: present | gp27u: same (identical flow, only address bases differ)
+ac   read-only     Reply 6 bytes RAM 0x43a010.. (the colour bytes stored by ...  read-only     Reply 6 bytes RAM 0x43a010.. (the colour bytes stored by ...  ktc: present | gp27u: same (identical flow, only address bases differ)
+d0   writes state  Backlight/PWM: arg 1 -> 23b766(1)+23b762(0x460), else 23b...  writes state  Backlight/PWM: arg 1 -> 23b766(1)+23b762(0x460), else 23b...  ktc: present | gp27u: same (identical flow, only address bases differ)
+d1   writes state  Panel/enable pair: arg 1 clears bits via 243304 on 0x1090...  writes state  Panel/enable pair: arg 1 clears bits via 243304 on 0x1090...  ktc: present | gp27u: same (identical flow, only address bases differ)
+d2   writes state  Backlight ramp: reads current level (23b9b9(0xcc)), sub-m...  writes state  Backlight ramp: reads current level (23b9b9(0xcc)), sub-m...  ktc: present | gp27u: same (identical flow, only address bases differ)
+d3   writes state  Sends a 2-byte message {table[a].b4, table[b].b8} through...  writes state  Sends a 2-byte message {table[a].b4, table[b].b8} through...  ktc: present | gp27u: same (identical flow, only address bases differ)
+f0   read-only     Reply 4 bytes = RAM staging-buffer base pointer (word at ...  read-only     Reply 4 bytes = RAM staging-buffer base pointer (word at ...  ktc: present | gp27u: same (identical flow, only address bases differ)
+f1   read-only     Reply constant EF CD AB 89 (handshake/ID)                     read-only     Reply constant EF CD AB 89 (handshake/ID)                     ktc: present | gp27u: same (identical flow, only address bases differ)
+f2   writes state  Update-session start: u32 size buf[3..6] -> RAM 0x4419B4;...  writes state  Update-session start: u32 size buf[3..6] -> RAM 0x4419B4;...  ktc: present | gp27u: same (identical flow, only address bases differ)
+f3   read-only     Reply u32 size from RAM 0x4419B4                              read-only     Reply u32 size from RAM 0x4419B4                              ktc: present | gp27u: same (identical flow, only address bases differ)
+f4   writes state  Write chunk into the RAM staging buffer: n = (buf[0]&0x7f...  writes state  Write chunk into the RAM staging buffer: n = (buf[0]&0x7f...  ktc: present | gp27u: same (identical flow, only address bases differ)
+f5   read-only     Reply u32 offset + u16 running sum (6 bytes)                  read-only     Reply u32 offset + u16 running sum (6 bytes)                  ktc: present | gp27u: same (identical flow, only address bases differ)
+f6   writes state  Set staging offset u32 buf[3..6]; clear sum                   writes state  Set staging offset u32 buf[3..6]; clear sum                   ktc: present | gp27u: same (identical flow, only address bases differ)
+f7   DANGEROUS     Program SPI flash from the staging buffer: clears status,...  DANGEROUS     Program SPI flash from the staging buffer: clears status,...  ktc: present | gp27u: same (identical flow, only address bases differ)
+f8   read-only     Reply 1 byte status 0x3b15e8                                  read-only     Reply 1 byte status 0x3b15e8                                  ktc: present | gp27u: same (identical flow, only address bases differ)
+f9   read-only     Reply constant 00 (1 byte)                                    read-only     Reply constant 00 (1 byte)                                    ktc: present | gp27u: same (identical flow, only address bases differ)
+fa   DANGEROUS     Block-wise flash update/verify: reads u32 fields, uses st...  DANGEROUS     Block-wise flash update/verify: reads u32 fields, uses st...  ktc: present | gp27u: same (identical flow, only address bases differ)
+fb   DANGEROUS     Writes the watchdog registers 0x5810=0x1b00, 0x5814=0xb7 ...  DANGEROUS     Writes the watchdog registers 0x5810=0x1b00, 0x5814=0xb7 ...  ktc: present | gp27u: same (identical flow, only address bases differ)
+fd   read-only     Reply constant 00 00 (2 bytes)                                read-only     Reply constant 00 00 (2 bytes)                                ktc: present | gp27u: same (identical flow, only address bases differ)
+fe   read-only     Reply 2 bytes: (buf[3]+buf[4])&0xff; echo/self-test           read-only     Reply 2 bytes: (buf[3]+buf[4])&0xff; echo/self-test           ktc: present | gp27u: same (identical flow, only address bases differ)
+ff   read-only     Reply 6 bytes: input timing/measurement record for the se...  read-only     Reply 6 bytes: input timing/measurement record for the se...  ktc: present | gp27u: same (identical flow, only address bases differ)
+
+Numbers in only one family
+only ktc (0): -
+only gp27u (0): -
+
+Also shared outside tier 1 [I, derived from the same tables]
+32 33 39 42 52 53 56 57 58 59 5a 5b 5c 5d 5e 5f 80 84 9a a0 a1 a2 a3 a4 a5 a6 aa ab b0 b1
+
+F0 / F1
+ktc: On the MStar vendor path (KTC, GP27U, Dough, LG) the router starts `sfnei r4,0xcc` / `bnf`: CC enters the sub-command tiers and F0 and F1 return 0 at once (emulator on KTC, GP27U and LG 28MQ780, `CC 3A` gets a reply, `F0 3A` and `F1 3A` get the null message; Dough read statically only [I]). The vendor sub-commands are therefore reached with CC, and only the sub-command number decides whether one writes [C].
+A Mac-tool 'get' can be a write on this monitor: on the Dell F0 writes and F1 reads only where gated. [C]

@@ -1,0 +1,45 @@
+{"scenario": "dell-ddc-map", "description": "the command map's corrected rows and the rows that needed a precondition.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 100}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 60000}
+{"op": "snapshot", "name": "base"}
+# any Set VCP arms the deferred save, unlisted codes too
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "03210001", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "written"}]}
+# value 0 is ignored by 04
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "03100020", "allow_writes": true, "after_ticks": 4000}
+{"op": "ddc", "payload": "03040000", "allow_writes": true, "after_ticks": 4000, "expect": [{"setting": 3210, "equals": 32}]}
+# D6, E0, E1: only from the port that feeds the active window (D6 also in factory mode). Port 0 is HDMI1; DP1 is shown
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "03d60004", "receiver": true, "allow_writes": true, "after_ticks": 12000, "expect": [{"eeprom": "unchanged"}]}
+{"op": "ddc", "payload": "03e00001", "receiver": true, "allow_writes": true, "after_ticks": 4000, "expect": [{"setting": "flags_c41", "mask": 64, "equals": 0}]}
+# the same with source 1 (DP1) recorded for the port
+{"op": "restore", "name": "base"}
+{"op": "write_mem", "address": "0x46a31f", "hex": "01"}
+{"op": "ddc", "payload": "03e00001", "allow_writes": true, "after_ticks": 4000, "expect": [{"setting": "flags_c41", "mask": 64, "equals": 64}]}
+{"op": "ddc", "payload": "03e10001", "allow_writes": true, "after_ticks": 4000, "expect": [{"setting": "flags_c41", "mask": 144, "equals": 144}]}
+{"op": "restore", "name": "base"}
+{"op": "write_mem", "address": "0x46a31f", "hex": "01"}
+{"op": "ddc", "payload": "03d60005", "allow_writes": true, "after_ticks": 12000, "expect": [{"eeprom": "written"}]}
+# the LUT port busy bit: F0 35 and F1 35 finish
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "f13501", "allow_writes": true, "after_ticks": 4000, "expect_reply": "80 be"}
+{"op": "ddc", "payload": "f03501000000", "allow_writes": true, "after_ticks": 4000, "expect_reply": "80 be"}
+# CC A4 writes only with a matching XOR
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "cca4010203040506070809", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "unchanged"}]}
+{"op": "ddc", "payload": "cca4010203040506070808", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "written"}]}
+# F0 30 writes the LUT staging buffer, F1 30 reads it back
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "f0300004000011223344", "allow_writes": true, "after_ticks": 4000}
+{"op": "ddc", "payload": "f13000040000", "allow_writes": true, "after_ticks": 4000, "expect_reply": "84 11 22 33 44 .."}
+# F0 40 stores a date record only with a valid date
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "f04001000000", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "unchanged"}]}
+{"op": "ddc", "payload": "f040010c071a0a1e", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "written"}]}
+# F0 02 does the CAL1 write only with CAL1 selected
+{"op": "restore", "name": "base"}
+{"op": "ddc", "payload": "f00201000000", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "unchanged"}]}
+{"op": "ddc", "payload": "03f00005", "allow_writes": true, "after_ticks": 8000}
+{"op": "ddc", "payload": "f00201000000", "allow_writes": true, "after_ticks": 4000, "expect": [{"eeprom": "written"}]}

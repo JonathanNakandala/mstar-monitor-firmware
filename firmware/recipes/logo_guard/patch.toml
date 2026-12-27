@@ -1,0 +1,16 @@
+# The boot logo guard alone, to compare against stock. The same source is part of ../fixes. Tried in the emulator only.
+name = "logo-guard"
+description = "damaged boot logo partition 0880: skip the logo instead of hanging"
+sources = ["logo_guard.c"]
+
+[[wrap]]
+function = 0x29e239          # partition_load(info, destination, stream buffer, work buffer)
+around = "logo_load_guard"
+proto = "uint32_t (const void *info, void *destination, uint8_t *stream, void *work)"
+
+[lint]
+# The one store into stock RAM: the logo bitmap count, before the load.
+writes = [{ addr = 0x89881040, len = 2, why = "zero the 0880 bitmap count before the load" }]
+
+# No vectors: a call of partition_load from the main-loop state asserts in the flash read with stock too. Build with
+# --skip-vectors (the patch kit then says "incomplete").

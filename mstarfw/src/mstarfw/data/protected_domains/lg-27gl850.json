@@ -1,0 +1,278 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "lg-27gl850",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, Secure R2 0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "010a",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id; 0817 label is disputed, protected"
+ },
+ "images": [
+  {
+   "name": "third-party dump, first 2 MiB (not in the library)",
+   "image_sha256": null,
+   "prefix": "0x31080",
+   "table": "0x33080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "010a",
+     "start": "0x1a0008",
+     "end": "0x1b0010",
+     "length": 65544,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 partition on the MST9U5 layout; never opened, never patched",
+     "catalogue_row": "GL85-034",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 010a: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0817",
+     "start": "0x1b1bb8",
+     "end": "0x1e3038",
+     "length": 201856,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "key-container-or-content",
+     "tag": "[U]",
+     "reason": "label disputed between sources; protected until resolved",
+     "catalogue_row": "GL85-035",
+     "classification": {
+      "class": "U",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0817: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[U]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0827",
+     "start": "0x1e3038",
+     "end": "0x1e36a8",
+     "length": 1648,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "key-container",
+     "tag": "[I]",
+     "reason": "named HDCP key material by an ES07D03 document; never opened, never patched",
+     "catalogue_row": "GL85-035",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0827: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "dangerous": [
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "fald-config-struct",
+     "start": "0x1ca990",
+     "end": "0x1ca9d8",
+     "extent": "covers the fields read so far; may be larger",
+     "tag": "[C]",
+     "reason": "FALD config: needs a catalogue approval id",
+     "catalogue_row": "GL85-015",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row GL85-015",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    }
+   ]
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[I]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively",
+   "catalogue_row": "GL85-036",
+   "note": "MST9U5 register map assumed to follow MST9U4; unverified",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[I]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition",
+   "catalogue_row": "GL85-036",
+   "note": "MST9U5 register map assumed to follow MST9U4; unverified",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[I]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2)",
+   "catalogue_row": "GL85-036",
+   "note": "MST9U5 register map assumed to follow MST9U4; unverified",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[I]",
+   "reason": "Secure-R2-to-main interrupt (bit 1)",
+   "catalogue_row": "GL85-036",
+   "note": "MST9U5 register map assumed to follow MST9U4; unverified",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[U]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved",
+   "catalogue_row": "GL85-036",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "image is third-party and absent from the library: no sha256, no hash check possible",
+  "PM key range not discovered",
+  "HDMI/DP HDCP engine blocks unmapped"
+ ],
+ "evidence": "`mstarfw list` and `pm info` on the listed images; offsets and lengths only"
+}

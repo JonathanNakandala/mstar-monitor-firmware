@@ -1,0 +1,113 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mstarfw.rebase-report/1: the result of rebasing a recipe onto a new base image (offsets, classes, hashes; never image bytes)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "rebase_id", "recipe", "old_base", "new_base", "gates", "patches", "counts", "verifiers", "judge", "outcome", "new_recipe", "unknowns"],
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "sha16": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+  "hexoffset": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+  "image_kind": {"enum": ["full-dump", "update-image", "unknown", null]},
+  "base": {
+   "type": "object",
+   "required": ["sha256_image", "version", "library_id", "image_kind", "size"],
+   "properties": {
+    "sha256_image": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "version": {"type": ["string", "null"]},
+    "library_id": {"type": ["string", "null"]},
+    "image_kind": {"$ref": "#/$defs/image_kind"},
+    "size": {"type": ["integer", "null"], "minimum": 0},
+    "family_id": {"type": ["string", "null"]},
+    "signature_family": {"type": ["string", "null"]}
+   },
+   "additionalProperties": false
+  }
+ },
+ "properties": {
+  "schema": {"const": "mstarfw.rebase-report/1"},
+  "rebase_id": {"$ref": "#/$defs/sha256", "description": "sha256 of the canonical JSON of every other key; two rebases compare by this line"},
+  "recipe": {
+   "type": "object",
+   "required": ["name", "kind", "sha256", "family_id", "bases"],
+   "additionalProperties": false,
+   "properties": {
+    "name": {"type": "string"},
+    "kind": {"enum": ["patch", "manifest"]},
+    "sha256": {"$ref": "#/$defs/sha256"},
+    "family_id": {"type": ["string", "null"]},
+    "bases": {"type": "array", "items": {"$ref": "#/$defs/sha256"}}
+   }
+  },
+  "old_base": {"$ref": "#/$defs/base"},
+  "new_base": {"$ref": "#/$defs/base"},
+  "gates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "status", "detail"],
+    "additionalProperties": false,
+    "properties": {"id": {"enum": ["family", "image-kind", "layout", "protected"]}, "status": {"enum": ["pass", "fail"]}, "detail": {"type": "string"}}
+   }
+  },
+  "patches": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "target", "old_offset", "new_offset", "delta", "class", "anchor", "old_bytes_at_new_site", "protected"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string"},
+     "target": {"type": "string"},
+     "old_offset": {"oneOf": [{"$ref": "#/$defs/hexoffset"}, {"type": "null"}]},
+     "new_offset": {"oneOf": [{"$ref": "#/$defs/hexoffset"}, {"type": "null"}]},
+     "delta": {"type": ["integer", "null"]},
+     "class": {"enum": ["unchanged-location", "moved", "changed-context", "missing"]},
+     "anchor": {
+      "type": "object",
+      "required": ["kind", "score", "window_sha256_16_old", "window_sha256_16_new"],
+      "additionalProperties": false,
+      "properties": {
+       "kind": {"enum": ["shape", "window", "field", "partition", "none"]},
+       "score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+       "window_sha256_16_old": {"oneOf": [{"$ref": "#/$defs/sha16"}, {"type": "null"}]},
+       "window_sha256_16_new": {"oneOf": [{"$ref": "#/$defs/sha16"}, {"type": "null"}]}
+      }
+     },
+     "old_bytes_at_new_site": {"enum": ["equal", "differs", "n/a"]},
+     "protected": {"type": "string", "pattern": "^(none|hdcp|dangerous:.+)$"}
+    }
+   }
+  },
+  "counts": {
+   "type": "object",
+   "required": ["unchanged-location", "moved", "changed-context", "missing"],
+   "additionalProperties": false,
+   "properties": {"unchanged-location": {"type": "integer", "minimum": 0}, "moved": {"type": "integer", "minimum": 0},
+    "changed-context": {"type": "integer", "minimum": 0}, "missing": {"type": "integer", "minimum": 0}}
+  },
+  "verifiers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "status", "summary", "evidence_sha256_16"],
+    "additionalProperties": false,
+    "properties": {"id": {"type": "string"}, "status": {"enum": ["pass", "warn", "fail", "skip"]}, "summary": {"type": "string"}, "evidence_sha256_16": {"$ref": "#/$defs/sha16"}}
+   }
+  },
+  "judge": {
+   "type": "object",
+   "required": ["ran", "verdict", "report_sha256_16"],
+   "additionalProperties": false,
+   "properties": {"ran": {"type": "boolean"}, "verdict": {"type": ["string", "null"]}, "report_sha256_16": {"oneOf": [{"$ref": "#/$defs/sha16"}, {"type": "null"}]}}
+  },
+  "outcome": {"enum": ["manifest-written", "patch-written", "stopped-changed-context", "stopped-missing", "refused-gate"]},
+  "new_recipe": {
+   "oneOf": [
+    {"type": "null"},
+    {"type": "object", "required": ["file", "sha256"], "additionalProperties": false, "properties": {"file": {"type": "string", "description": "file name only, never a path"}, "sha256": {"$ref": "#/$defs/sha256"}}}
+   ]
+  },
+  "unknowns": {"type": "array", "items": {"type": "string"}}
+ }
+}

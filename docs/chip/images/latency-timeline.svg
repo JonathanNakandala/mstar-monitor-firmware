@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 850" width="720" height="850" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>Timeline of one frame on the Dell UP2718Q: arriving, waiting, drawn top to bottom, pixels changing. As sold about 25 ms; with low latency either about 8 or still 25 ms, which is unknown</title>
+<rect width="720" height="850" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">One frame of a 60 Hz signal, line by line (not measured by this project)</text>
+<line x1="16.0" y1="46.0" x2="38.0" y2="46.0" stroke="#257de0" stroke-width="3"/>
+<text x="45.0" y="50.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">arrives over the cable</text>
+<line x1="206.0" y1="46.0" x2="228.0" y2="46.0" stroke="#f47230" stroke-width="3"/>
+<text x="235.0" y="50.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">panel draws the line</text>
+<rect x="382.0" y="39.0" width="22.0" height="14.0" fill="#fbd3bd"/>
+<text x="411.0" y="50.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">pixels changing</text>
+<rect x="16.0" y="61.0" width="22.0" height="14.0" fill="#e2e2e2"/>
+<text x="45.0" y="72.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">stored frame: waits</text>
+<rect x="206.0" y="61.0" width="22.0" height="14.0" fill="#b9b9b9"/>
+<text x="235.0" y="72.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">left over (see below)</text>
+<text x="16.0" y="108.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">As sold: sync mode 5, the previous stored frame is shown</text>
+<polygon points="84.0,138.0 289.3,138.0 488.9,234.0 283.6,234.0" fill="#e2e2e2"/>
+<polygon points="289.3,138.0 330.4,138.0 530.0,234.0 488.9,234.0" fill="#b9b9b9"/>
+<polygon points="330.4,138.0 392.0,138.0 591.6,234.0 530.0,234.0" fill="#fbd3bd"/>
+<line x1="84.0" y1="138.0" x2="84.0" y2="234.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="289.3" y1="138.0" x2="289.3" y2="234.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="494.7" y1="138.0" x2="494.7" y2="234.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="700.0" y1="138.0" x2="700.0" y2="234.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="84.0" y1="138.0" x2="283.6" y2="234.0" stroke="#257de0" stroke-width="3"/>
+<line x1="330.4" y1="138.0" x2="530.0" y2="234.0" stroke="#f47230" stroke-width="3"/>
+<text x="76.0" y="143.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">top line</text>
+<text x="76.0" y="238.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">bottom line</text>
+<line x1="84.0" y1="126.0" x2="392.0" y2="126.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="84.0" y1="121.0" x2="84.0" y2="131.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="392.0" y1="121.0" x2="392.0" y2="131.0" stroke="#191919" stroke-width="1.2"/>
+<text x="398.0" y="130.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">about 25 ms (review)</text>
+<line x1="283.6" y1="247.0" x2="591.6" y2="247.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="283.6" y1="242.0" x2="283.6" y2="252.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="591.6" y1="242.0" x2="591.6" y2="252.0" stroke="#191919" stroke-width="1.2"/>
+<text x="597.6" y="251.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">same delay</text>
+<text x="352.4" y="215.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">waits in memory</text>
+<line x1="84.0" y1="247.0" x2="283.6" y2="247.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="84.0" y1="242.0" x2="84.0" y2="252.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="283.6" y1="242.0" x2="283.6" y2="252.0" stroke="#191919" stroke-width="1.2"/>
+<text x="289.6" y="251.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal"></text>
+<text x="84.0" y="268.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">bottom line: 16 ms later (calculated)</text>
+<rect x="12.0" y="284.0" width="696.0" height="46.0" fill="#ffffff" stroke="#191919"/>
+<text x="24.0" y="303.0" font-size="14" text-anchor="start" fill="#191919" font-weight="bold">Low latency (mode 9): which of the next two happens is UNKNOWN.</text>
+<text x="24.0" y="321.0" font-size="14" text-anchor="start" fill="#191919" font-weight="normal">Neither was measured. No gain has been shown.</text>
+<text x="16.0" y="352.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">Low latency, IF the chip stops waiting for the stored frame</text>
+<polygon points="84.0,382.0 84.0,382.0 283.6,478.0 283.6,478.0" fill="#e2e2e2"/>
+<polygon points="84.0,382.0 125.1,382.0 324.7,478.0 283.6,478.0" fill="#b9b9b9"/>
+<polygon points="125.1,382.0 186.7,382.0 386.3,478.0 324.7,478.0" fill="#fbd3bd"/>
+<line x1="84.0" y1="382.0" x2="84.0" y2="478.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="289.3" y1="382.0" x2="289.3" y2="478.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="494.7" y1="382.0" x2="494.7" y2="478.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="700.0" y1="382.0" x2="700.0" y2="478.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="84.0" y1="382.0" x2="283.6" y2="478.0" stroke="#257de0" stroke-width="3"/>
+<line x1="125.1" y1="382.0" x2="324.7" y2="478.0" stroke="#f47230" stroke-width="3"/>
+<text x="76.0" y="387.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">top line</text>
+<text x="76.0" y="482.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">bottom line</text>
+<line x1="84.0" y1="370.0" x2="186.7" y2="370.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="84.0" y1="365.0" x2="84.0" y2="375.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="186.7" y1="365.0" x2="186.7" y2="375.0" stroke="#191919" stroke-width="1.2"/>
+<text x="192.7" y="374.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">about 8 ms (calculated)</text>
+<line x1="283.6" y1="491.0" x2="386.3" y2="491.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="283.6" y1="486.0" x2="283.6" y2="496.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="386.3" y1="486.0" x2="386.3" y2="496.0" stroke="#191919" stroke-width="1.2"/>
+<text x="392.3" y="495.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">same delay</text>
+<text x="16.0" y="522.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">Low latency, IF the chip still reads a stored frame</text>
+<polygon points="84.0,552.0 289.3,552.0 488.9,648.0 283.6,648.0" fill="#e2e2e2"/>
+<polygon points="289.3,552.0 330.4,552.0 530.0,648.0 488.9,648.0" fill="#b9b9b9"/>
+<polygon points="330.4,552.0 392.0,552.0 591.6,648.0 530.0,648.0" fill="#fbd3bd"/>
+<line x1="84.0" y1="552.0" x2="84.0" y2="648.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="289.3" y1="552.0" x2="289.3" y2="648.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="494.7" y1="552.0" x2="494.7" y2="648.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="700.0" y1="552.0" x2="700.0" y2="648.0" stroke="#c2c2c2" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="84.0" y1="552.0" x2="283.6" y2="648.0" stroke="#257de0" stroke-width="3"/>
+<line x1="330.4" y1="552.0" x2="530.0" y2="648.0" stroke="#f47230" stroke-width="3"/>
+<text x="76.0" y="557.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">top line</text>
+<text x="76.0" y="652.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">bottom line</text>
+<line x1="84.0" y1="540.0" x2="392.0" y2="540.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="84.0" y1="535.0" x2="84.0" y2="545.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="392.0" y1="535.0" x2="392.0" y2="545.0" stroke="#191919" stroke-width="1.2"/>
+<text x="398.0" y="544.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">about 25 ms (inferred)</text>
+<line x1="283.6" y1="661.0" x2="591.6" y2="661.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="283.6" y1="656.0" x2="283.6" y2="666.0" stroke="#191919" stroke-width="1.2"/>
+<line x1="591.6" y1="656.0" x2="591.6" y2="666.0" stroke="#191919" stroke-width="1.2"/>
+<text x="597.6" y="665.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">same delay</text>
+<text x="352.4" y="629.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">waits in memory</text>
+<line x1="84.0" y1="676.0" x2="84.0" y2="682.0" stroke="#5c5c5c" stroke-width="1.0"/>
+<text x="84.0" y="697.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">0</text>
+<line x1="207.2" y1="676.0" x2="207.2" y2="682.0" stroke="#5c5c5c" stroke-width="1.0"/>
+<text x="207.2" y="697.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">10</text>
+<line x1="330.4" y1="676.0" x2="330.4" y2="682.0" stroke="#5c5c5c" stroke-width="1.0"/>
+<text x="330.4" y="697.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">20</text>
+<line x1="453.6" y1="676.0" x2="453.6" y2="682.0" stroke="#5c5c5c" stroke-width="1.0"/>
+<text x="453.6" y="697.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">30</text>
+<line x1="576.8" y1="676.0" x2="576.8" y2="682.0" stroke="#5c5c5c" stroke-width="1.0"/>
+<text x="576.8" y="697.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">40</text>
+<line x1="700.0" y1="676.0" x2="700.0" y2="682.0" stroke="#5c5c5c" stroke-width="1.0"/>
+<text x="700.0" y="697.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">50</text>
+<line x1="84.0" y1="676.0" x2="700.0" y2="676.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="392.0" y="715.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">ms since the top line of the frame began to arrive (dashed lines: every 16.7 ms, one frame)</text>
+<text x="16.0" y="746.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">What the 25 ms holds, for any one line (as sold)</text>
+<rect x="16.0" y="756.0" width="458.7" height="40.0" fill="#e2e2e2" stroke="#ffffff"/>
+<text x="245.3" y="773.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">stored frame: 17 ms</text>
+<text x="245.3" y="789.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">inferred</text>
+<rect x="474.7" y="756.0" width="91.7" height="40.0" fill="#b9b9b9" stroke="#ffffff"/>
+<text x="520.5" y="773.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">3 to 4 ms</text>
+<text x="520.5" y="789.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">left over</text>
+<rect x="566.4" y="756.0" width="137.6" height="40.0" fill="#fbd3bd" stroke="#ffffff"/>
+<text x="635.2" y="773.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">pixels: 5 ms</text>
+<text x="635.2" y="789.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">review</text>
+<text x="16.0" y="817.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Left over: line buffers, panel electronics and measuring error. Its place on the axis is only for adding up.</text>
+<text x="16.0" y="835.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">Colour, scaling, sharpness and HDR curves: under 1 ms (inferred), too thin to draw.</text>
+</svg>

@@ -1,0 +1,1525 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "dell-up2718q",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, Secure R2 0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0109",
+   "010a",
+   "010f",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id: a partition with one of these ids is protected wherever it sits"
+ },
+ "images": [
+  {
+   "name": "full 16 MiB flash dump, stock M2T102",
+   "image_sha256": null,
+   "prefix": "0x30080",
+   "table": "0x32080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0109",
+     "start": "0x15e478",
+     "end": "0x17e480",
+     "length": 131080,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 coprocessor firmware (HDCP / content protection); never opened, never patched",
+     "catalogue_row": "DELL-034",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0109: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x12568",
+     "end": "0x12709",
+     "discovered_start": "0x125a8",
+     "discovered_end": "0x126c9",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank1-key-range",
+     "start": "0x22568",
+     "end": "0x22709",
+     "discovered_start": "0x225a8",
+     "discovered_end": "0x226c9",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank1-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x125a0",
+     "end": "0x126d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "documented PM key range 0x2520..0x264f in PM code addresses",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x225a0",
+     "end": "0x226d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "documented PM key range 0x2520..0x264f in PM code addresses",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "dangerous": [
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "fald-config-struct",
+     "start": "0x1ba76c",
+     "end": "0x1ba7b4",
+     "extent": "covers the fields read so far; may be larger",
+     "tag": "[C]",
+     "reason": "FALD config (zones, rise/fall, thresholds, weights, strength): needs a catalogue approval id",
+     "catalogue_row": "DELL-015",
+     "sha256_16": "531fb4eb3ff832d7",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-015",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-start-up-frames",
+     "start": "0x1ba7b8",
+     "end": "0x1bab0c",
+     "extent": "location inferred from a byte match with the wire capture (not confirmed)",
+     "tag": "[I]",
+     "reason": "LED start-up frames: needs a catalogue approval id",
+     "catalogue_row": "DELL-022",
+     "sha256_16": "45ce9822202b2cbd",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-022",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "zone-channel-map",
+     "start": "0x1baeee",
+     "end": "0x1bb1ee",
+     "extent": "table extent as far as read",
+     "tag": "[C]",
+     "reason": "zone to LED channel map: needs a catalogue approval id",
+     "catalogue_row": "DELL-038",
+     "sha256_16": "d38dd39e2c70af7f",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-038",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-device-table",
+     "start": "0x1bb1f0",
+     "end": "0x1bb250",
+     "extent": "table extent as far as read",
+     "tag": "[C]",
+     "reason": "LED device table: needs a catalogue approval id",
+     "catalogue_row": "DELL-021",
+     "sha256_16": "908bd544981a8e84",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-021",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-driver-init-table",
+     "start": "0x1bb250",
+     "end": "0x1bb272",
+     "extent": "table extent as far as read",
+     "tag": "[C]",
+     "reason": "LED driver init table: needs a catalogue approval id",
+     "catalogue_row": "DELL-022",
+     "sha256_16": "32d7b0dc5e6f45b3",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-022",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "backlight-power",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-level-budget-pwm-words",
+     "start": "0x1bb274",
+     "end": "0x1bb27e",
+     "extent": "word extent as far as read",
+     "tag": "[C]",
+     "reason": "LED status, level16, budget and PWM scale words: needs a catalogue approval id",
+     "catalogue_row": "DELL-008",
+     "sha256_16": "78068abad09a4169",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-008",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    }
+   ]
+  },
+  {
+   "name": "dell-up2718q_M2T102_update-image_8c11000b63e1.dat",
+   "image_sha256": "8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2",
+   "prefix": "0x30080",
+   "table": "0x32080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0109",
+     "start": "0x15e478",
+     "end": "0x17e480",
+     "length": 131080,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 coprocessor firmware (HDCP / content protection); never opened, never patched",
+     "catalogue_row": "DELL-034",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0109: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x12568",
+     "end": "0x12709",
+     "discovered_start": "0x125a8",
+     "discovered_end": "0x126c9",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank1-key-range",
+     "start": "0x22568",
+     "end": "0x22709",
+     "discovered_start": "0x225a8",
+     "discovered_end": "0x226c9",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank1-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x125a0",
+     "end": "0x126d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "documented PM key range 0x2520..0x264f in PM code addresses",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-key-range-documented",
+     "start": "0x225a0",
+     "end": "0x226d0",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[C]",
+     "reason": "documented PM key range 0x2520..0x264f in PM code addresses",
+     "catalogue_row": "DELL-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-key-range-documented: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "dangerous": [
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "fald-config-struct",
+     "start": "0x1ba76c",
+     "end": "0x1ba7b4",
+     "extent": "covers the fields read so far; may be larger",
+     "tag": "[C]",
+     "reason": "FALD config (zones, rise/fall, thresholds, weights, strength): needs a catalogue approval id",
+     "catalogue_row": "DELL-015",
+     "sha256_16": "531fb4eb3ff832d7",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-015",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-start-up-frames",
+     "start": "0x1ba7b8",
+     "end": "0x1bab0c",
+     "extent": "location inferred from a byte match with the wire capture (not confirmed)",
+     "tag": "[I]",
+     "reason": "LED start-up frames: needs a catalogue approval id",
+     "catalogue_row": "DELL-022",
+     "sha256_16": "45ce9822202b2cbd",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-022",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "zone-channel-map",
+     "start": "0x1baeee",
+     "end": "0x1bb1ee",
+     "extent": "table extent as far as read",
+     "tag": "[C]",
+     "reason": "zone to LED channel map: needs a catalogue approval id",
+     "catalogue_row": "DELL-038",
+     "sha256_16": "d38dd39e2c70af7f",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-038",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-device-table",
+     "start": "0x1bb1f0",
+     "end": "0x1bb250",
+     "extent": "table extent as far as read",
+     "tag": "[C]",
+     "reason": "LED device table: needs a catalogue approval id",
+     "catalogue_row": "DELL-021",
+     "sha256_16": "908bd544981a8e84",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-021",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-driver-init-table",
+     "start": "0x1bb250",
+     "end": "0x1bb272",
+     "extent": "table extent as far as read",
+     "tag": "[C]",
+     "reason": "LED driver init table: needs a catalogue approval id",
+     "catalogue_row": "DELL-022",
+     "sha256_16": "32d7b0dc5e6f45b3",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-022",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    },
+    {
+     "domain": "dangerous",
+     "subdomain": "backlight-power",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "led-level-budget-pwm-words",
+     "start": "0x1bb274",
+     "end": "0x1bb27e",
+     "extent": "word extent as far as read",
+     "tag": "[C]",
+     "reason": "LED status, level16, budget and PWM scale words: needs a catalogue approval id",
+     "catalogue_row": "DELL-008",
+     "sha256_16": "78068abad09a4169",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row DELL-008",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    }
+   ]
+  }
+ ],
+ "partition_tables": [
+  {
+   "table": "0x32080",
+   "ids": "0109 0110 0111 0112 0120 0121 0122 0810 0820 0880 d000"
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[C]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[C]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[C]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2)",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[C]",
+   "reason": "Secure-R2-to-main interrupt (bit 1)",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[U]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved",
+   "catalogue_row": "DELL-036",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "hdcp-mailbox-send",
+   "start": "0x232bc8",
+   "end": "0x232ce4",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "HDCP mailbox or Secure R2 loader function",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "G1",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-send: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "hdcp-mailbox-send-common",
+   "start": "0x2328e0",
+   "end": "0x232a1c",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "HDCP mailbox or Secure R2 loader function",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "G1",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-send-common: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "mailbox slot busy check",
+   "start": "0x232a8b",
+   "end": "0x232af2",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "HDCP mailbox or Secure R2 loader function",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "G1",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of mailbox slot busy check: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "mailbox slot argument address",
+   "start": "0x232af2",
+   "end": "0x232b5d",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "HDCP mailbox or Secure R2 loader function",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "G1",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of mailbox slot argument address: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "mailbox slot argument size",
+   "start": "0x232b5d",
+   "end": "0x232bc8",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "HDCP mailbox or Secure R2 loader function",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "G1",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of mailbox slot argument size: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "Secure R2 partition loader",
+   "start": "0x29a3f8",
+   "end": "0x29a55b",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "HDCP mailbox or Secure R2 loader function",
+   "catalogue_row": "DELL-036",
+   "classification": {
+    "class": "G1",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of Secure R2 partition loader: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [
+  {
+   "domain": "dangerous",
+   "subdomain": "backlight-power",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "backlight setter",
+   "start": "0x23b2f2",
+   "end": "0x23b32c",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain backlight-power: needs a catalogue approval id",
+   "catalogue_row": "DELL-008",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-008",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "backlight-power",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "brightness curve",
+   "start": "0x260a7d",
+   "end": "0x260b8b",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain backlight-power: needs a catalogue approval id",
+   "catalogue_row": "DELL-008",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-008",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "backlight-power",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "level16 conversion",
+   "start": "0x27b4e2",
+   "end": "0x27b502",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain backlight-power: needs a catalogue approval id",
+   "catalogue_row": "DELL-008",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-008",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "backlight-power",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "level store",
+   "start": "0x23a2ca",
+   "end": "0x23a2ec",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain backlight-power: needs a catalogue approval id",
+   "catalogue_row": "DELL-008",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-008",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED send handshake",
+   "start": "0x23d45d",
+   "end": "0x23d5b3",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-021",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-021",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED send chip select",
+   "start": "0x23d45d",
+   "end": "0x23d5b3",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-021",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-021",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED driver timer side",
+   "start": "0x23dd4b",
+   "end": "0x23deb5",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-021",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-021",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED driver set-up",
+   "start": "0x23a063",
+   "end": "0x23a10b",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-022",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-022",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED driver set-up",
+   "start": "0x239305",
+   "end": "0x239341",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-022",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-022",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED driver set-up",
+   "start": "0x2395bf",
+   "end": "0x239af3",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-022",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-022",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED driver set-up",
+   "start": "0x23a729",
+   "end": "0x23a896",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-022",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-022",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-drive",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "LED driver set-up",
+   "start": "0x23a57d",
+   "end": "0x23a609",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-drive: needs a catalogue approval id",
+   "catalogue_row": "DELL-022",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-022",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "panel-interface",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "panel link training",
+   "start": "0x2187d6",
+   "end": "0x218e03",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain panel-interface: needs a catalogue approval id",
+   "catalogue_row": "DELL-006",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-006",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "panel-timing",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "output timing writer",
+   "start": "0x2190fe",
+   "end": "0x2191ae",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain panel-timing: needs a catalogue approval id",
+   "catalogue_row": "DELL-001",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-001",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "panel-timing",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "output timing writer",
+   "start": "0x21dc99",
+   "end": "0x21df28",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain panel-timing: needs a catalogue approval id",
+   "catalogue_row": "DELL-001",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-001",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "panel-timing",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "output timing writer (mode 8)",
+   "start": "0x21fbee",
+   "end": "0x22088e",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain panel-timing: needs a catalogue approval id",
+   "catalogue_row": "DELL-002",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-002",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "panel-timing",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "output vtotal writer",
+   "start": "0x21e7f7",
+   "end": "0x21e9a5",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain panel-timing: needs a catalogue approval id",
+   "catalogue_row": "DELL-002",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-002",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "backlight-power",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "backlight_set_hdr_mode",
+   "start": "0x27a682",
+   "end": "0x27a854",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain backlight-power: HDR backlight mode; needs a catalogue approval id",
+   "catalogue_row": "DELL-009",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-009",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  },
+  {
+   "domain": "dangerous",
+   "subdomain": "fald-power-limit",
+   "kind": "image",
+   "space": "ap-code",
+   "id": "backlight_thermal_fallback",
+   "start": "0x27a854",
+   "end": "0x27a9ec",
+   "extent": "function extent from the disassembly (address and size); the whole containing function is protected",
+   "tag": "[C]",
+   "reason": "dangerous domain fald-power-limit: thermal fallback; needs a catalogue approval id",
+   "catalogue_row": "DELL-025",
+   "classification": {
+    "class": "G1",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record, catalogue row DELL-025",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "BASE-1",
+    "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+   }
+  }
+ ],
+ "unresolved": [
+  "HDMI/DP HDCP engine register blocks unmapped (see family_ranges)"
+ ],
+ "evidence": "`mstarfw list`, `pm info` and `fald info` on the listed images; offsets, lengths and ids only",
+ "partition_classes": [
+  {
+   "id": "0810",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: loaders at Dell label 0x29c247/0x29c347 store u16 0x810, walker 0x29f3f7, inflate 0x29aa39, picture registration 0x29b1d7; bdma callers run-time 0x29fc3c/0x29fc51; no HDCP sink in the direct-call closure",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 81,688 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "OSD icon atlas, 169 bitmaps round-trip identical (earlier decode, not re-run)",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "OSD icon atlas; released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "0820",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: loader label 0x29c034 (id store 0x29c046), inflate helper special case 0x29aa71, flash loader run-time 0x29f8c8; no HDCP sink in the closure",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 23,312 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "mstarfw strings: 8 languages x 334 strings, round trip identical",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "OSD string container; released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "0880",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: loaders label 0x29c158 and 0x29c46d (header 0x50 bytes, 24 frames), caller 0x280c68 picks 0880 or 0810, logo drawing code 0x295e51",
+      "grade": "[C]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 1,155,088 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "24-frame logo fade-in, a rebuild gives the same inflated bytes",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "boot logo frames; released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  }
+ ]
+}

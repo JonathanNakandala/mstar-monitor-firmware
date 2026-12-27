@@ -1,0 +1,24 @@
+exit=1
+# <TMP>/candidate.bin: 1 sector(s) swept against <TMP>/base.bin; 1 case(s) do not reach the application entry
+
+Subject: `<TMP>/candidate.bin`
+
+## Findings
+
+- **OK** `endpoint`: base (nothing written yet): app [C]
+- **WARN** `torn-write-stuck`: sector 0x0 torn at 0x200: crc-loop (0xdeadbeef over flash 0x30080+0x12e3f4), 12345 instructions (0x0) [C]
+- **WARN** `endpoint`: candidate (write completed): crc-loop (0xdeadbeef over flash 0x30080+0x12e3f4) [C]
+
+## Cases
+
+| label | sector | position | cut | fill | result | detail | instructions |
+|---|---|---|---|---|---|---|---|
+| base (nothing written yet) |  |  |  |  | app |  | 22222 |
+| sector 0x0 torn at 0x0 | 0x0 | 1/1 | 0x0 | erased | app |  | 22222 |
+| sector 0x0 torn at 0x200 | 0x0 | 1/1 | 0x200 | erased | crc-loop | 0xdeadbeef over flash 0x30080+0x12e3f4 | 12345 |
+| candidate (write completed) |  |  |  |  | crc-loop | 0xdeadbeef over flash 0x30080+0x12e3f4 | 12345 |
+
+builds torn-write images in memory and asks the Rust emulator's boot judge (`emu boot`) what each would do; nothing is written and nothing is contacted
+covers a torn write (power lost mid-sector) of every sector a write would touch, plus the two clean endpoints; the module-load, stock-flash-read and no-signal-sleep cases of the Rust fixture (21 of its 31) are not covered here, only the boot/torn-write cases (its other 10, generalised from the fixed loader sector to any candidate image's sectors)
+
+Result: **warn** (exit code 1)

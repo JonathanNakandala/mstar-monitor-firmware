@@ -1,0 +1,45 @@
+#!/bin/sh
+# The rules for one commit, used by commit-msg and pre-push.
+#
+#   check-commit MESSAGE_FILE AUTHOR_EMAIL COMMITTER_EMAIL
+#
+# Exit 1, with the reasons on stderr, when a rule is broken.
+set -eu
+export LC_ALL=C
+
+# The only address commits are made with. A fork puts its own here.
+allowed_email='2791272+JonathanNakandala@users.noreply.github.com'
+types='feat|fix|perf|refactor|docs|test|build|chore|style|revert'
+
+message=$1
+failed=0
+fail() { printf '  %s\n' "$1" >&2; failed=1; }
+
+# What git keeps: nothing below the scissors line, no comment lines.
+text=$(sed -e '/^# -* >8 -*$/,$d' -e '/^#/d' "$message")
+subject=$(printf '%s\n' "$text" | sed -n '/[^[:space:]]/{p;q;}')
+second=$(printf '%s\n' "$text" | awk 'seen { print; exit } /[^[:space:]]/ { seen = 1 }')
+
+# Git's own subjects for merges and reverts are let through.
+if ! printf '%s\n' "$subject" | grep -Eq '^(Merge |Revert ")'; then
+    printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^[:space:]]" ||
+        fail "subject is not 'type(scope): Subject' with type one of: $(echo "$types" | tr '|' ' ')"
+    printf '%s\n' "$subject" | grep -Eq '\.$' && fail "subject ends with a full stop"
+    [ "${#subject}" -le 100 ] || fail "subject is ${#subject} characters long (at most 100)"
+fi
+[ -z "$second" ] || fail "no empty line between the subject and the text"
+
+# No attribution to an AI tool, whichever tool it is.
+ai='claude|anthropic|copilot|openai|chatgpt|gpt-?[0-9][a-z0-9.-]*|codex|gemini|devin|aider|windsurf|codeium|deepseek|mistral|llama|grok|qwen|amazon q|jules'
+edge='([^[:alnum:]]|$)'
+if printf '%s\n' "$text" | grep -Eiq "^[[:space:]]*[a-z-]+-(by|with|session|session-id):(.*[^[:alnum:]])?($ai|cursor|cursoragent)$edge" ||
+    printf '%s\n' "$text" | grep -Eiq "^[[:space:]]*($ai)-[a-z-]+:" ||
+    printf '%s\n' "$text" | grep -Eiq "^[^[:alnum:]]*(co-)?(generated|created|written|authored|made|assisted) (with|by|using) (.*[^[:alnum:]])?($ai|ai)$edge" ||
+    printf '%s\n' "$text" | grep -Eiq '@(anthropic|openai|cursor)\.com|(claude\.(ai|com)|cursor\.com)/|generated (with|by) \[?cursor' ||
+    printf '%s\n' "$text" | grep -q "$(printf '\360\237\244\226')"; then
+    fail "message credits an AI tool: remove that line"
+fi
+
+[ "$2" = "$allowed_email" ] || fail "author email is not $allowed_email"
+[ "$3" = "$allowed_email" ] || fail "committer email is not $allowed_email"
+exit $failed

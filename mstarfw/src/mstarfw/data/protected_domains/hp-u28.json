@@ -1,0 +1,445 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "hp-u28",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (key partitions 0817/0827, PM key ranges, Secure R2 0109/010a/010f, unresolved extents) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0109",
+   "010a",
+   "010f",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id: a partition with one of these ids is protected wherever it sits"
+ },
+ "images": [
+  {
+   "name": "hp-u28-4k-hdr_1.0.4.0_update-image_4034a08de61c.bin",
+   "image_sha256": "4034a08de61c867128336d9d40497ec06ef801cafbe84f0a531ce53e7bf84303",
+   "prefix": "0x40080",
+   "table": "0x42080",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "partition",
+     "space": "flash",
+     "id": "0109",
+     "start": "0x165f08",
+     "end": "0x185f10",
+     "length": 131080,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "secure-r2-firmware",
+     "tag": "[C]",
+     "reason": "Secure R2 coprocessor firmware (HDCP / content protection); never opened, never patched",
+     "catalogue_row": "HP-034",
+     "classification": {
+      "class": "P2",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of 0109: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x13237",
+     "end": "0x133e9",
+     "discovered_start": "0x13277",
+     "discovered_end": "0x133a9",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "HP-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank0-key-range",
+     "start": "0x1475b",
+     "end": "0x14a89",
+     "discovered_start": "0x1479b",
+     "discovered_end": "0x14a49",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "HP-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank0-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    },
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "pm-bank1-key-range",
+     "start": "0x221d2",
+     "end": "0x22397",
+     "discovered_start": "0x22212",
+     "discovered_end": "0x22357",
+     "margin": 64,
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "pm-key-range",
+     "tag": "[I]",
+     "reason": "PM key material masked by mstarfw pm extract; discovery is a heuristic outside the Dell, so a margin is added; never read",
+     "catalogue_row": "HP-037",
+     "classification": {
+      "class": "P1",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of pm-bank1-key-range: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[I]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ],
+   "dangerous": [
+    {
+     "domain": "dangerous",
+     "subdomain": "fald-drive",
+     "kind": "image",
+     "space": "app-offset",
+     "id": "fald-config-struct",
+     "start": "0x1b15c8",
+     "end": "0x1b1610",
+     "extent": "covers the fields read so far; may be larger",
+     "tag": "[C]",
+     "reason": "FALD config (zones, rise/fall, thresholds, weights, strength): needs a catalogue approval id",
+     "catalogue_row": "HP-015",
+     "sha256_16": "7207e1a879c7bd4b",
+     "hash_status": "filled",
+     "classification": {
+      "class": "G3",
+      "state": "general",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record, catalogue row HP-015",
+        "grade": "[C]"
+       }
+      ],
+      "release_decision": "BASE-1",
+      "notes": "not secret; modification is gated by the catalogue row and an OX8 approval (default NO)."
+     }
+    }
+   ]
+  }
+ ],
+ "partition_tables": [
+  {
+   "table": "0x42080",
+   "ids": "0109 b001 b003 b005 b007 c002 d000"
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x103300",
+   "end": "0x103400",
+   "cpu_alias": "0xa0206600..0xa0206800",
+   "role": "hdcp-mailbox-bank",
+   "tag": "[C]",
+   "reason": "HDCP 2.2 mailbox bank 0x1033 (10 per-port slots plus common command); the PM mailbox 0x103380..0x10338D shares the bank and is covered conservatively",
+   "catalogue_row": "HP-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdcp-mailbox-bank: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100e80",
+   "end": "0x100e81",
+   "role": "secure-r2-release",
+   "tag": "[C]",
+   "reason": "register the AP writes to release the Secure R2 core after copying its partition",
+   "catalogue_row": "HP-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-release: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x100544",
+   "end": "0x100545",
+   "role": "secure-r2-doorbell",
+   "tag": "[C]",
+   "reason": "main-to-Secure-R2 interrupt (bit 2)",
+   "catalogue_row": "HP-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-doorbell: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "unit": "riu-index",
+   "start": "0x10054c",
+   "end": "0x10054d",
+   "role": "secure-r2-interrupt",
+   "tag": "[C]",
+   "reason": "Secure-R2-to-main interrupt (bit 1)",
+   "catalogue_row": "HP-036",
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of secure-r2-interrupt: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  },
+  {
+   "domain": "hdcp",
+   "kind": "register",
+   "space": "riu",
+   "role": "hdmi-dp-hdcp-engines",
+   "tag": "[U]",
+   "start": null,
+   "end": null,
+   "reason": "HDMI/DP HDCP receiver and transmitter register blocks (banks around 0x1702 and 0x1730) are not mapped; unknown extents are protected until resolved",
+   "catalogue_row": "HP-036",
+   "banks": [
+    "0x1702",
+    "0x1730"
+   ],
+   "classification": {
+    "class": "P3",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of hdmi-dp-hdcp-engines: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "partition c002 (flash 0x1a0c18, length 262152): role unknown, not claimed to be HDCP",
+  "HDMI/DP HDCP engine register blocks unmapped (see family_ranges)"
+ ],
+ "evidence": "`mstarfw list`, `pm info` and `fald info` on the listed images; offsets, lengths and ids only",
+ "partition_classes": [
+  {
+   "id": "b001",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: HP app label 0x271519 stores u16 0xb001, walker 0x297052, inflate 0x2964dc into DRAM, pictures drawn with centring against 3840x2160 (0x23f03e); direct callees outside the HDCP register clusters (code [C], role [I])",
+      "grade": "[I]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 35,152 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "64_hpfirmware_extract: inflated size suggests bitmap/string resources",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "picture container (boot logo or animation role [I]); released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "b003",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: HP app label 0x2715e1 stores u16 0xb003, walker 0x297052, inflate 0x2964dc into DRAM, pictures drawn with centring against 3840x2160 (0x23f03e); direct callees outside the HDCP register clusters (code [C], role [I])",
+      "grade": "[I]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 35,272 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "64_hpfirmware_extract: inflated size suggests bitmap/string resources",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "picture container (boot logo or animation role [I]); released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "b005",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: HP app label 0x27140b stores u16 0xb005, walker 0x297052, inflate 0x2964dc into DRAM, pictures drawn with centring against 3840x2160 (0x23f03e); direct callees outside the HDCP register clusters (code [C], role [I])",
+      "grade": "[I]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 36,584 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "64_hpfirmware_extract: inflated size suggests bitmap/string resources",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "picture container (boot logo or animation role [I]); released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "b007",
+   "classification": {
+    "class": "G5",
+    "state": "general",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: HP app label 0x2716b8 stores u16 0xb007, walker 0x297052, inflate 0x2964dc into DRAM, pictures drawn with centring against 3840x2160 (0x23f03e); direct callees outside the HDCP register clusters (code [C], role [I])",
+      "grade": "[I]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x4 (compressed bit), CRC-16 trailer passes in existing `mstarfw check` runs; length 2,824 (mstarfw classify, catalog metadata)",
+      "grade": "[C]"
+     },
+     {
+      "kind": "document",
+      "source": "64_hpfirmware_extract: inflated size suggests bitmap/string resources",
+      "grade": "[I]"
+     }
+    ],
+    "release_decision": "REL-1",
+    "notes": "picture container (boot logo or animation role [I]); released by record REL-1 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)"
+   }
+  },
+  {
+   "id": "c002",
+   "classification": {
+    "class": "G6",
+    "state": "provisional",
+    "evidence": [
+     {
+      "kind": "consumer",
+      "source": "read from the code: HP app label 0x2761d5, 0x2763e2, 0x27648e look c002 up by id; read 32 bytes at +0xfc0 and a u16 at +0xfde via the XIP byte reader and compare with a serial-flash style read (cmd 0x03) of a second device; copy 0x40000 bytes to DRAM; erase 4 KB blocks (cmd 0x20) at device offsets 0x2e000/0x2f000; no HDCP sink among direct callees (code [C], role [I])",
+      "grade": "[I]"
+     },
+     {
+      "kind": "metadata",
+      "source": "partition table: flags 0x0 (raw), length 262,152 = 0x40008 (same +8 raw shape as 0109/010F); not the 25,362 byte hub image FW6921",
+      "grade": "[C]"
+     }
+    ],
+    "release_decision": "REL-4",
+    "notes": "second-device firmware or data pushed by the application; target chip [U]; modification stays refused until general; released by record REL-4 (read-side only; modification is governed by the protected-domain rule and the catalogue, unchanged)",
+    "stop_rule": "header and structure only first; if anything key-like appears stop and report offsets only; promotion to general needs a release record"
+   }
+  }
+ ]
+}

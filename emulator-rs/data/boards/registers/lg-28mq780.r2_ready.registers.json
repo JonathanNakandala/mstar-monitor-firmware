@@ -1,0 +1,8 @@
+{
+  "0xa0206600": {"access":"rw","phase":"app","assumed_zero":false},
+  "0xa0206601": {"access":"rw","phase":"app","assumed_zero":false},
+  "0xa0206604": {"access":"rw","phase":"app","assumed_zero":false},
+  "0xa0206605": {"access":"rw","phase":"app","assumed_zero":false},
+  "0xa02066f4": {"access":"rw","phase":"app","assumed_zero":false},
+  "0xa02066f5": {"access":"rw","phase":"app","assumed_zero":false}
+}

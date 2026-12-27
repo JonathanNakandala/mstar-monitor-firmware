@@ -1,0 +1,95 @@
+{
+ "schema": "emu.board/1",
+ "extends": "lg-28mq780",
+ "id": "lg-27gp950",
+ "name": "LG 27GP950 (4.04 update image)",
+ "family": "lg-27gp950",
+ "soc": "MST9U4",
+ "monitor": "lg-27gp950",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x11000",
+  "partition_table_offset": "0x33080",
+  "checks": [
+   {
+    "at": "0x11000",
+    "hex": "80100300"
+   },
+   {
+    "at": "0x33080",
+    "hex": "54454c0958336900007b000000170109"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4465632020332032303230"
+   }
+  ]
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 7471104,
+  "fill": "0xff"
+ },
+ "dma": {
+  "status": "measured",
+  "withheld_partitions": [
+   "0109",
+   "0827"
+  ]
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this board's own image: stage 2 at instruction 11,067, prefix at 85,308,276, application entry at 86,112,960"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x31322c",
+  "tick_word": "0x560858",
+  "notes": "handler and tick_word: found in the application, then watched in a run of this board's image: every step of the clock word was written by this handler, one at a time. sr_mask, instructions_per_tick, return_address and budget are the emulator's own defaults."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": "0x2e4cea",
+  "delay_ms": "0x2e4f17",
+  "assert": "0x313ad8",
+  "flash_read": null,
+  "main_loop": "0x25ffee"
+ },
+ "notes": "Same prefix layout, SoC ident and boot path as lg-28mq780; told apart by the partition table's entry count (23 against 24). Handler and delay addresses are instruction fingerprints of the unpacked application (each a single hit); main_loop is the structural twin of the 28MQ780 call 0x25eb8e (called at 0x2602bf and 0x2602ea in the main function 0x260253). 0827 is withheld: no 27GP950 record releases it (read-side release is per fingerprint-matched image record). Register and fixed-read rows are those of the parent. No events (a parent's events are not inherited), so no key or DDC input yet. 27GP950 is not hardware checked.",
+ "quirks": {
+  "status": "proposed",
+  "entries": [
+   {
+    "kind": "ram_patch",
+    "id": "window-rate-branch-skip",
+    "evidence": "Workaround, cause unknown. At boot the routine at 0x2a9cd5 takes the branch at 0x2a9d0c (window property 4 is nonzero; the state block it reads was filled with 0xff at about instruction 89M, after reads of the erased flash sector at 0xfff000) and asks the frame rate of source index 50. That index is outside the descriptor table at 0x3f4098 (stride 0xb8), so the 64-bit divide helper gets a zero divisor and traps at 0x319604. The patch makes the branch fall through. That the 0xff settings decide the branch is inferred [I]; what a real monitor does here is unknown [U].",
+    "at": "0x2a9d0c",
+    "expect": "d0600a0e",
+    "replace": "80018001"
+   },
+   {
+    "kind": "note",
+    "id": "settings-sector-erased",
+    "evidence": "The user-settings reads at 0xfff000..0xffffff see 0xff: a vendor update image holds no settings, and flash writes are not known to persist in the model [U]."
+   }
+  ]
+ },
+ "registers": {
+  "status": "learned",
+  "extra": [
+   "registers/lg-28mq780.registers.json",
+   "registers/lg-27gp950.registers.json"
+  ],
+  "provenance": "the parent's tables plus the rows emu learn found on this image (2,000,000 ticks from an empty table, with the skip at 0x2a9d0c active) that they lack; rows in the HDCP mailbox bank are not added without a review; not hardware checked"
+ }
+}

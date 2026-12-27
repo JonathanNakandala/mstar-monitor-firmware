@@ -1,0 +1,13 @@
+exit=0
+'0x203810': 1 match(es) in 1 image(s)
+searched: decoded application, partitions, and boot code and standby program where their key areas are recorded; without the areas that are left out
+
+planted
+first image: the 16 bytes at this address are used to look for the same code in the other images [I]
+field         value
+region        app (inflated)
+offset        0x10
+file address  -
+stored at     0x33880
+run-time      0x203810
+index label   0x200010

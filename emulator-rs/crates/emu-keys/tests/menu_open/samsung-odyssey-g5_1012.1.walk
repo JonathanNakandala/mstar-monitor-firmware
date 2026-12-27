@@ -1,0 +1,28 @@
+# Samsung Odyssey G5 1012.1: REAL key presses and the menu flag moves WITHOUT any poke. One profile event, source_present at tick 100
+# (byte 0xa000095c). The engine cycles modes 1, 0x1c, 4 on timers; in mode 4 the ADC key code 0x10 posts message 0x24 (the key-code
+# to message table at 0x379b50: 0x10 -> 0x24), the mode-4 handler 0x29a9a5 requests mode 3 when the menu flag is 0; in mode 3 the
+# key handler arms timer 0x1b (0x32 polls) and holding code 0x0f over its expiry opens the menu (flag set, cursor advances while 0x0f is held).
+# Format: tap TICK CODE HOLD then the state sampled 100 ticks before the next tap (END for the last): MODE FLAG CURSOR FOCUS
+# (65535 = no focus). MODE is the page id. start = the state 100 ticks before the first tap. Ids and numbers only.
+build 1012.1
+addr mode 4d1f44 focus 44f194 flag 4d1dcb cursor 4d1dcc
+source_present 100
+end 110000
+start 4 0 0 65535
+tap 29000 10 1500 3 0 0 15
+tap 32000 0f 6500 1 1 3 65535
+tap 42000 0c 1000 27 1 0 19
+tap 46000 04 1000 27 1 0 15
+tap 50000 08 1000 27 1 0 19
+tap 54000 04 1000 27 1 0 15
+tap 58000 08 1000 27 1 0 19
+tap 62000 0f 1000 27 1 4 19
+tap 66000 0f 1000 27 1 3 19
+tap 70000 0c 1000 1 1 4 65535
+tap 74000 0c 1000 27 1 1 19
+tap 78000 80 1000 27 1 2 19
+tap 82000 0f 1000 27 1 0 19
+tap 86000 04 1000 27 1 0 15
+tap 90000 08 1000 27 1 0 19
+tap 94000 0c 1000 1 1 2 65535
+tap 98000 80 1000 1 1 2 65535

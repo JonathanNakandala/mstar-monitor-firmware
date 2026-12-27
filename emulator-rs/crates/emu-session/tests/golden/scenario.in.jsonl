@@ -1,0 +1,23 @@
+{"scenario":"fake board scenario","description":"every kind of line on the synthetic board","needs":[]}
+# a comment, then the load
+{"op":"load","image":"{FLASH}","board":"{BOARD}"}
+{"op":"run_until","ticks":20,"save":{"start_icount":"record.icount","start_tick":"record.tick"}}
+{"expect":"result","path":"reason","equals":"budget","name":"the run ended on its budget"}
+{"expect":"result","path":"ticks","equals":20,"name":"twenty ticks"}
+{"op":"run_until","ticks":1000,"until":[{"kind":"mem","address":"0xb0000008","size":4,"equals":7}],"save":{"icount_a":"record.icount"}}
+{"expect":"result","path":"reason","equals":"budget"}
+{"op":"write_mem","address":"0xb0000008","hex":"07000000","expect_old":"5a5a5a5a"}
+{"op":"run_until","ticks":1000,"until":[{"kind":"mem","address":"0xb0000008","size":4,"equals":7}],"save":{"icount_b":"record.icount"}}
+{"expect":"result","path":"reason","equals":"predicate","name":"the poked word is seen at once"}
+{"expect":"result","path":"instructions","at_most":0}
+{"expect":"memory","address":"0xb0000008","size":4,"equals":7,"name":"poke landed"}
+{"expect":"icount","at_least_var":"start_icount","name":"time moved on"}
+{"expect":"var","var":"icount_b","at_least_var":"icount_a"}
+{"expect":"var","var":"icount_b","equals_var":"icount_a","within":100000,"name":"close to the first"}
+{"expect":"tick","equals":1020,"within":5}
+{"expect":"record","key":0}
+{"expect":"no_halt"}
+{"op":"write_mem","address":"0xb0000008","hex":"01000000","expect_old":"00000000","expect_error":"guard"}
+{"op":"mem","address":"0xa0000000","length":4,"expect_error":"refused"}
+{"expect":"tick","equals":5,"message":"this one fails on purpose"}
+{"expect":"memory","address":"0xb0000008","size":4,"equals":7}

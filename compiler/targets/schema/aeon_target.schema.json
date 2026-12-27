@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aeon.target/1",
+  "title": "Toolchain target layers: core, soc, board overlay",
+  "description": "Three layer files (cores/, socs/, boards/) validated against the matching $defs entry, chosen by the file's `schema` value. Unknown is data: a value that has no evidence is the JSON null (or a {\"status\": \"unknown\"} object where a group is meant), never a default. Addresses are integers or 0x strings. A board overlay NEVER repeats a fact that lives in emulator-rs/data/boards/<id>.json; it points at it with `profile`.",
+  "oneOf": [
+    {"$ref": "#/$defs/core"},
+    {"$ref": "#/$defs/soc"},
+    {"$ref": "#/$defs/board"}
+  ],
+  "$defs": {
+    "addr": {"anyOf": [{"type": "integer", "minimum": 0}, {"type": "string", "pattern": "^0x[0-9a-fA-F]+$"}]},
+    "addr_or_null": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/addr"}]},
+    "tag": {"type": "string", "enum": ["C", "I", "U"], "description": "confirmed, inferred, unknown"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$"},
+    "string_or_null": {"anyOf": [{"type": "null"}, {"type": "string"}]},
+    "evidence": {"type": "string", "description": "free text"},
+    "feature_state": {"type": "string", "enum": ["present", "absent", "unknown"]},
+
+    "abi_variant": {
+      "type": "object",
+      "required": ["args", "result", "link_register", "stack_pointer", "never_allocated", "callee_saved", "frame_alignment", "mno_subb", "small_data", "symbol_prefix", "redzone_size", "tag"],
+      "additionalProperties": false,
+      "properties": {
+        "description": {"type": "string"},
+        "args": {"type": "array", "items": {"type": "string"}},
+        "result": {"type": "string"},
+        "result_wide": {"type": "string"},
+        "link_register": {"type": "string"},
+        "stack_pointer": {"type": "string"},
+        "frame_pointer": {"type": "null"},
+        "never_allocated": {"type": "array", "items": {"type": "string"}},
+        "callee_saved": {"type": "array", "items": {"type": "string"}},
+        "frame_alignment": {"type": "object", "required": ["modulus", "residue"], "additionalProperties": false,
+          "properties": {"modulus": {"type": "integer"}, "residue": {"type": "integer"}, "evidence": {"type": "string"}}},
+        "mno_subb": {"anyOf": [{"type": "null"}, {"type": "boolean"}]},
+        "small_data": {"type": "boolean"},
+        "symbol_prefix": {"type": "string"},
+        "redzone_size": {"type": "integer", "minimum": 0},
+        "codegen": {"type": "object", "required": ["stack_alignment", "max_function_bytes", "narrow_args", "narrow_results"], "additionalProperties": false,
+          "properties": {"stack_alignment": {"type": "integer", "minimum": 1},
+                         "max_function_bytes": {"type": "integer", "minimum": 1},
+                         "narrow_args": {"enum": ["caller-extends", "callee-extends"]},
+                         "narrow_results": {"enum": ["callee-extends", "caller-extends"]},
+                         "tag": {"$ref": "#/$defs/tag"}, "evidence": {"type": "string"}},
+          "description": "facts the LLVM code generator reads (generated into AeonGenAbi.inc by aeon-llvm/gen_td.py)"},
+        "store_below_sp": {"type": "boolean"},
+        "checker": {"type": "string", "description": "name of the checks that test this variant"},
+        "tag": {"$ref": "#/$defs/tag"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+
+    "core": {
+      "type": "object",
+      "required": ["schema", "id", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {"const": "aeon.target.core/1"},
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"type": "string", "enum": ["aeon", "mcs51"], "description": "instruction-set family; adding a family is a reviewed schema change"},
+        "name": {"type": "string"},
+        "isa_id": {"type": "string"},
+        "byte_order": {"type": "string", "enum": ["little", "big"], "description": "object and data byte order"},
+        "insn_bit_order": {"type": "string", "enum": ["big", "little"], "description": "bit order inside an instruction (AEON R2: big, inside little-endian objects)"},
+        "insn_lengths": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "delay_slots": {"type": "boolean"},
+        "registers": {"type": "object", "additionalProperties": false,
+          "properties": {"gpr_count": {"type": "integer"}, "flag": {"type": "boolean"},
+            "spr_groups": {"anyOf": [{"type": "null"}, {"type": "array", "items": {"$ref": "#/$defs/spr_group"}}], "description": "null: unknown. Else the SPRs the core is known to have, grouped; an SPR number that is not listed has an unknown effect and a scorer treats it as a side effect"},
+            "spr_rule": {"type": "string"}}},
+        "features": {"type": "object", "description": "named optional sets: name to {flag, forms_note}",
+          "additionalProperties": {"type": "object", "required": ["description"], "additionalProperties": false,
+            "properties": {"description": {"type": "string"}, "compiler_flag": {"$ref": "#/$defs/string_or_null"}, "assembler_flag": {"$ref": "#/$defs/string_or_null"}}}},
+        "abi_variants": {"type": "object", "additionalProperties": {"$ref": "#/$defs/abi_variant"}},
+        "confidence_file": {"$ref": "#/$defs/string_or_null"},
+        "forms_source": {"type": "object", "additionalProperties": false,
+          "properties": {"decoder_tables": {"type": "string"}, "sha256": {"$ref": "#/$defs/string_or_null"}}},
+        "notes": {"type": "string"}
+      }
+    },
+
+    "soc": {
+      "type": "object",
+      "required": ["schema", "id", "core", "features"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {"const": "aeon.target.soc/1"},
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "core": {"$ref": "#/$defs/id"},
+        "core_tag": {"$ref": "#/$defs/tag"},
+        "core_version_register": {"$ref": "#/$defs/addr_or_null"},
+        "features": {"type": "object", "description": "core feature name to state; absent evidence is unknown, never absent",
+          "additionalProperties": {"type": "object", "required": ["state", "tag"], "additionalProperties": false,
+            "properties": {"state": {"$ref": "#/$defs/feature_state"}, "tag": {"$ref": "#/$defs/tag"}, "evidence": {"$ref": "#/$defs/evidence"}}}},
+        "cache": {"anyOf": [{"type": "null"}, {"type": "object"}]},
+        "mmu": {"anyOf": [{"type": "null"}, {"type": "boolean"}]},
+        "peripheral_map": {"$ref": "#/$defs/string_or_null"},
+        "interrupt_controller": {"$ref": "#/$defs/string_or_null"},
+        "dma_engines": {"anyOf": [{"type": "null"}, {"type": "array", "items": {"type": "string"}}]},
+        "mmio_windows": {"type": "array", "items": {"$ref": "#/$defs/mmio_window"}, "description": "finer MMIO windows with evidence; a scorer takes the union of the SoC's and the board's"},
+        "tier_inheritance": {"type": "object", "required": ["cross_soc_max_tier"], "additionalProperties": false,
+          "properties": {"cross_soc_max_tier": {"type": "string", "enum": ["T0", "T1", "T2", "T3", "T4"]}, "family_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "note": {"type": "string"}}},
+        "notes": {"type": "string"}
+      }
+    },
+
+    "spr_group": {
+      "type": "object",
+      "required": ["id", "sprs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string"},
+        "sprs": {"type": "array", "items": {"type": "object",
+          "required": ["number", "name", "read", "write", "tag", "evidence"],
+          "additionalProperties": false,
+          "properties": {
+            "number": {"type": "string", "pattern": "^0x[0-9a-fA-F]+$"},
+            "name": {"type": "string"},
+            "read": {"$ref": "#/$defs/spr_effect"},
+            "write": {"$ref": "#/$defs/spr_effect"},
+            "tag": {"$ref": "#/$defs/tag"},
+            "evidence": {"$ref": "#/$defs/evidence"}}}}
+      }
+    },
+    "spr_effect": {"type": "string", "enum": ["pure", "side_effect", "unknown"], "description": "pure: the access has no effect beyond the register value; side_effect: it changes machine state; unknown: no evidence (a scorer counts it as a side effect)"},
+
+    "mmio_window": {
+      "type": "object",
+      "required": ["id", "base", "size", "tag", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"type": "string", "enum": ["register-space", "device", "documented-registers"]},
+        "base": {"$ref": "#/$defs/addr"},
+        "size": {"$ref": "#/$defs/addr_or_null", "description": "bytes; null when the extent is not known (never guessed)"},
+        "upper_bound": {"$ref": "#/$defs/addr", "description": "exclusive scan limit a scorer uses for a window of unknown size; a safety bound, not a size claim"},
+        "tag": {"$ref": "#/$defs/tag"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+
+    "region": {
+      "type": "object",
+      "required": ["id", "base", "size"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"type": "string", "enum": ["flash", "flash-xip", "ram", "ram-alias", "mmio", "slot", "stack", "other"]},
+        "base": {"$ref": "#/$defs/addr_or_null"},
+        "size": {"$ref": "#/$defs/addr_or_null"},
+        "size_from_profile": {"type": "string", "description": "dotted path in the emulator board profile (for example flash.size) that supplies size"},
+        "base_from_profile": {"type": "string", "description": "dotted path in the emulator board profile that supplies base"},
+        "end_from_profile": {"type": "string", "description": "dotted path in the emulator board profile that supplies the first address after the region; with it, write base or size and give null for the other"},
+        "tag": {"$ref": "#/$defs/tag"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+
+    "board": {
+      "type": "object",
+      "required": ["schema", "id", "profile", "core", "soc"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {"const": "aeon.target.board/1"},
+        "id": {"$ref": "#/$defs/id"},
+        "profile": {"type": "string", "description": "repository path of the emu.board/1 profile; the single place that names the board"},
+        "core": {"$ref": "#/$defs/id"},
+        "soc": {"$ref": "#/$defs/id"},
+        "inherits": {"type": "object", "required": ["board", "groups", "state"], "additionalProperties": false,
+          "properties": {"board": {"$ref": "#/$defs/id"}, "groups": {"type": "array", "items": {"type": "string", "enum": ["memory_map", "link", "abi", "stock_link", "compiler_evidence"]}}, "state": {"type": "string", "enum": ["inherited-unverified"]}, "reason": {"type": "string"}},
+          "description": "groups taken from another board overlay, visibly flagged; never silent"},
+        "mmio_windows": {"type": "array", "items": {"$ref": "#/$defs/mmio_window"}, "description": "finer MMIO windows with evidence; a scorer takes the union of the SoC's and the board's"},
+        "abi": {"$ref": "#/$defs/string_or_null"},
+        "instructions": {"$ref": "#/$defs/id", "description": "the instructions the compiler may use without an extra option. common: the forms found in every firmware image of the census (`common` in the core's confidence_file); a board id: the T0 forms of that board. Left out: the board's own tiers. This is an admission rule, not a tier"},
+        "soft_float": {"type": "string", "enum": ["stock", "ieee"], "description": "unsigned int to float, for programs linked with our runtime. stock (when left out): __floatunsisf rounds like the firmware routine it was compared with, which drops the lowest bit of values from 2^31 up. ieee: rounds to nearest, ties to even"},
+        "compile_as": {"$ref": "#/$defs/id", "description": "board id to give the compiler instead of this one, for a board the built compiler does not know; its T0 forms must be inside `instructions`"},
+        "memory_map": {"type": "object", "additionalProperties": false,
+          "properties": {"status": {"type": "string", "enum": ["measured", "inferred", "unknown"]}, "regions": {"type": "array", "items": {"$ref": "#/$defs/region"}}, "notes": {"type": "string"}}},
+        "link": {"type": "object", "additionalProperties": false,
+          "properties": {"status": {"type": "string", "enum": ["measured", "inferred", "unknown"]},
+            "template": {"type": "string", "description": "linker-script generator template id"},
+            "load_region": {"type": "string", "description": "id of a memory_map region the module is linked at"},
+            "entry_symbol": {"$ref": "#/$defs/string_or_null"},
+            "stock_symbol_include": {"$ref": "#/$defs/string_or_null"},
+            "symbol_prefix": {"$ref": "#/$defs/string_or_null"},
+            "relocation_whitelist": {"anyOf": [{"type": "null"}, {"type": "array", "items": {"type": "string"}}]},
+            "notes": {"type": "string"}}},
+        "stock_link": {"type": "object", "additionalProperties": false,
+          "properties": {"status": {"type": "string", "enum": ["measured", "inferred", "unknown"]}, "reference": {"type": "string"}, "symbols": {"anyOf": [{"type": "null"}, {"type": "integer"}]}, "prototypes": {"anyOf": [{"type": "null"}, {"type": "integer"}]}, "image_family": {"$ref": "#/$defs/string_or_null"}}},
+        "compiler_evidence": {"type": "object", "additionalProperties": false,
+          "properties": {"status": {"type": "string", "enum": ["measured", "inferred", "unknown"]}, "compiler": {"$ref": "#/$defs/string_or_null"}, "flags": {"anyOf": [{"type": "null"}, {"type": "array", "items": {"type": "string"}}]}, "tag": {"$ref": "#/$defs/tag"}, "evidence": {"$ref": "#/$defs/evidence"}}},
+        "confidence": {"type": "object", "required": ["evidence"], "additionalProperties": false,
+          "description": "where this board's per-instruction tier data plugs in; the tiers themselves live in the core's confidence_file under boards.<id>",
+          "properties": {
+            "evidence": {"type": "string", "enum": ["own", "inherited", "none"], "description": "own: tiers from this board's firmware traces; inherited: from inherit_from, flagged; none: nothing known"},
+            "inherit_from": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+            "section": {"type": "string", "description": "key under boards in the core's confidence_file, defaults to the board id"},
+            "notes": {"type": "string"}}},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

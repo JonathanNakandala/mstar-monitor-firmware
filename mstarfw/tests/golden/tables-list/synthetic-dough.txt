@@ -1,0 +1,95 @@
+exit=0
+--stdout--
+<TMP>/synthetic-dough.bin: application 6000 bytes sha256 5d965a18c9211fb6...; 0 tables found, 88 not found
+id                                    offset   address type shape     found by    confidence
+  not found: gamma_srgb: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: gamma_1.8: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: gamma_2.0: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: gamma_2.2: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: gamma_2.4: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: gamma_2.6: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: degamma_srgb: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: degamma_1.8: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: degamma_2.0: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: degamma_2.2: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: degamma_2.4: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: degamma_2.6: no gamma table equal to the sRGB, 1.8, 2.0, 2.2, 2.4 or 2.6 model was found
+  not found: tone_log100: no table equal to, or within 3 percent of, the model was found
+  not found: tone_log316: no table equal to, or within 3 percent of, the model was found
+  not found: tone_hlg: no table equal to, or within 3 percent of, the model was found
+  not found: ln1p: no table equal to, or within 3 percent of, the model was found
+  not found: exp: no table equal to, or within 3 percent of, the model was found
+  not found: big_exp: no table equal to, or within 3 percent of, the model was found
+  not found: log_table: no table equal to, or within 3 percent of, the model was found
+  not found: small_table: needs the log table as its anchor
+  not found: ycc_set_00: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_01: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_02: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_03: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_04: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_05: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_06: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_07: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_08: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_09: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_10: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_11: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_12: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_13: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_14: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: ycc_set_15: no float32 block of standard YCbCr matrices with a leading identity set was found
+  not found: rom_csc_601_limited: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_601_full: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_601_limited_chroma_1142: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_709_limited: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_709_full: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_709_limited_chroma_1142: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_601_full_swapped: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_709_full_swapped: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_2020_limited: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: rom_csc_2020_full: no run of at least 4 ROM YCC-to-RGB records was found
+  not found: gamut_srgb: no primaries record equal to the standard (as the Dell stores it) was found
+  not found: gamut_bt2020: no primaries record equal to the standard (as the Dell stores it) was found
+  not found: gamut_adobergb: no primaries record equal to the standard (as the Dell stores it) was found
+  not found: gamut_panel: searched near the ROM matrix block, which was not found
+  not found: lut1_static: no signature hit and no monotone u32[512] run starting at 0 with a peak above 50000
+  not found: nits_to_pq: the first bytes of the Dell table were not found (the table may exist with other values; no structural finder)
+  not found: dlc16_lift: the first bytes of the Dell table were not found (the table may exist with other values; no structural finder)
+  not found: dlc16_default: the first bytes of the Dell table were not found (the table may exist with other values; no structural finder)
+  not found: vivid_post_lut: the first bytes of the Dell table were not found (the table may exist with other values; no structural finder)
+  not found: select_table_set0_r: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set0_g: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set0_b: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set1_r: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set1_g: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set1_b: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set2_r: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set2_g: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: select_table_set2_b: the linear select table's first bytes were not found (absent from the Dough images)
+  not found: pow_exp_oetf: no pair of 386-entry exp tables 0x908 bytes apart was found
+  not found: pow_log_oetf: no pair of 386-entry exp tables 0x908 bytes apart was found
+  not found: pow_exp_knee: no pair of 386-entry exp tables 0x908 bytes apart was found
+  not found: pow_log_knee: no pair of 386-entry exp tables 0x908 bytes apart was found
+  not found: pq_eotf_shift: the segment-edge table (0, 1, 3, 7 ... 65535) was not found
+  not found: pq_eotf_mantissa: the segment-edge table (0, 1, 3, 7 ... 65535) was not found
+  not found: pq_segment_edges: the segment-edge table (0, 1, 3, 7 ... 65535) was not found
+  not found: pq_segment_counts: the segment-edge table (0, 1, 3, 7 ... 65535) was not found
+  not found: pq_eotf_lut0: the segment-edge table (0, 1, 3, 7 ... 65535) was not found
+  not found: fald_identity: no 0..255 identity ramp found
+  not found: fald_vivid_output: neither the Dell head bytes nor a monotone curve at the Dell offset from the identity ramp was found
+  not found: fald_normal_output: neither the Dell head bytes nor a monotone curve at the Dell offset from the identity ramp was found
+  not found: fald_test_image_input: neither the Dell head bytes nor a monotone curve at the Dell offset from the identity ramp was found
+  not found: overdrive_grid: no 1056-byte block whose decoded diagonal equals the code was found
+  not found: preset_matrix_standard: the Dell preset block (72 bytes of six-axis records before the Standard matrix) was not found; Dell-only layout
+  not found: preset_matrix_game: the Dell preset block (72 bytes of six-axis records before the Standard matrix) was not found; Dell-only layout
+  not found: preset_matrix_movie: the Dell preset block (72 bytes of six-axis records before the Standard matrix) was not found; Dell-only layout
+  not found: six_axis_other: the Dell preset block (72 bytes of six-axis records before the Standard matrix) was not found; Dell-only layout
+  not found: six_axis_movie: the Dell preset block (72 bytes of six-axis records before the Standard matrix) was not found; Dell-only layout
+  not found: six_axis_game: the Dell preset block (72 bytes of six-axis records before the Standard matrix) was not found; Dell-only layout
+  not found: color_settings_reset_defaults: not a data table: Gains 0xDB (219), offsets 50, hue 50, saturation 50, contrast 0x4b (75), preset to Standard; stored as instruction immediates at 0x26ca31, so no table finder can read them
+  not found: brightness_contrast_curves: not a data table: Piecewise-linear OSD to gain/backlight maps (contrast 25 -> 68, 75 -> 128, 100 -> 142; rt 0x2608bf, 0x2608e2, 0x26402a) computed from immediates
+  not found: hdr_3d_lut: not a data table: Stored in the program as a grid that changes nothing (4,913 points and padding); this tool does not extract it. What is built at run time (rt 0x2b8dcd) is the list in DRAM that hands it to the chip
+  not found: hdr_lut0_lut2: not a data table: Generated at run time (LUT 0 from the PQ tables above, LUT 2 by the knee generator 0x2b3664); not static data
+nothing left out: no protected area is recorded for the application of this file. That does not prove it has none
+
+--stderr--

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>Asking for the brightness, code 10, and the answer 75 of 100, byte by byte</title>
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="19" text-anchor="start" fill="#191919" font-weight="600">Asking for the brightness, byte by byte</text>
+<text x="20.0" y="52.0" font-size="14" text-anchor="start" fill="#5c5c5c" font-weight="normal">An example, not a recording: the monitor answers 75 of 100. All bytes are hexadecimal.</text>
+<rect x="20.0" y="68.0" width="16.0" height="16.0" fill="#ececec" stroke="#767676"/>
+<text x="42.0" y="81.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">address and length</text>
+<rect x="190.0" y="68.0" width="16.0" height="16.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="212.0" y="81.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">content: what the length counts</text>
+<rect x="460.0" y="68.0" width="16.0" height="16.0" fill="#f9cf66" stroke="#767676"/>
+<text x="482.0" y="81.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">checksum</text>
+<text x="20.0" y="122.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Question: computer to monitor</text>
+<rect x="21.0" y="136.0" width="76.0" height="44.0" fill="#ececec" stroke="#767676"/>
+<text x="59.0" y="165.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6E</text>
+<text x="59.0" y="199.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Address</text>
+<text x="59.0" y="216.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">of the</text>
+<text x="59.0" y="233.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">monitor</text>
+<rect x="99.0" y="136.0" width="76.0" height="44.0" fill="#ececec" stroke="#767676"/>
+<text x="137.0" y="165.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">51</text>
+<text x="137.0" y="199.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Source</text>
+<text x="137.0" y="216.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">computer</text>
+<rect x="177.0" y="136.0" width="76.0" height="44.0" fill="#ececec" stroke="#767676"/>
+<text x="215.0" y="165.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">82</text>
+<text x="215.0" y="199.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Length</text>
+<text x="215.0" y="216.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">80 + 2</text>
+<text x="215.0" y="233.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">bytes</text>
+<rect x="255.0" y="136.0" width="76.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="293.0" y="165.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">01</text>
+<text x="293.0" y="199.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Command</text>
+<text x="293.0" y="216.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">read a</text>
+<text x="293.0" y="233.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">setting</text>
+<rect x="333.0" y="136.0" width="76.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="371.0" y="165.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10</text>
+<text x="371.0" y="199.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Code</text>
+<text x="371.0" y="216.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">brightness</text>
+<rect x="411.0" y="136.0" width="76.0" height="44.0" fill="#f9cf66" stroke="#767676"/>
+<text x="449.0" y="165.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AC</text>
+<text x="449.0" y="199.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Checksum</text>
+<text x="20" y="264" font-size="15" fill="#191919" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6E ^ 51 ^ 82 ^ 01 ^ 10 = <tspan font-weight="700">AC</tspan></text>
+<text x="20.0" y="318.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Answer: monitor to computer</text>
+<text x="236.0" y="318.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">after a short wait; the computer fetches it with the address 6F</text>
+<rect x="21.0" y="332.0" width="76.0" height="44.0" fill="#ececec" stroke="#767676"/>
+<text x="59.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6E</text>
+<text x="59.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Source</text>
+<text x="59.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">monitor</text>
+<rect x="99.0" y="332.0" width="76.0" height="44.0" fill="#ececec" stroke="#767676"/>
+<text x="137.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">88</text>
+<text x="137.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Length</text>
+<text x="137.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">80 + 8</text>
+<text x="137.0" y="429.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">bytes</text>
+<rect x="177.0" y="332.0" width="76.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="215.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">02</text>
+<text x="215.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Command</text>
+<text x="215.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">answer to</text>
+<text x="215.0" y="429.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">read</text>
+<rect x="255.0" y="332.0" width="76.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="293.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">00</text>
+<text x="293.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Result</text>
+<text x="293.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">no error</text>
+<rect x="333.0" y="332.0" width="76.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="371.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10</text>
+<text x="371.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Code</text>
+<text x="371.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">brightness</text>
+<rect x="411.0" y="332.0" width="76.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="449.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">00</text>
+<text x="449.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Type</text>
+<text x="449.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">ordinary</text>
+<text x="449.0" y="429.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">value</text>
+<rect x="489.0" y="332.0" width="154.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="527.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">00</text>
+<text x="605.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">64</text>
+<text x="566.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Highest value</text>
+<text x="566.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">0064 = 100</text>
+<rect x="645.0" y="332.0" width="154.0" height="44.0" fill="#dbe7f5" stroke="#767676"/>
+<text x="683.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">00</text>
+<text x="761.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4B</text>
+<text x="722.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Value now</text>
+<text x="722.0" y="412.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">004B = 75</text>
+<rect x="801.0" y="332.0" width="76.0" height="44.0" fill="#f9cf66" stroke="#767676"/>
+<text x="839.0" y="361.0" font-size="20" fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8B</text>
+<text x="839.0" y="395.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">Checksum</text>
+<text x="20" y="460" font-size="15" fill="#191919" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">50 ^ 6E ^ 88 ^ 02 ^ 00 ^ 10 ^ 00 ^ 00 ^ 64 ^ 00 ^ 4B = <tspan font-weight="700">8B</tspan></text>
+<text x="20.0" y="502.0" font-size="14" text-anchor="start" fill="#191919" font-weight="normal">^ is XOR, bit by bit: the result has a 1 where the two bits differ. The checksum takes in every byte before it.</text>
+<text x="20.0" y="524.0" font-size="14" text-anchor="start" fill="#191919" font-weight="normal">In an answer the sum begins with 50, a byte that is not sent.</text>
+</svg>

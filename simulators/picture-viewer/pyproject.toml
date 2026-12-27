@@ -1,0 +1,18 @@
+# Only needed to install the command elsewhere: in this repository bin/picture-viewer runs it as it is.
+# The library (model, schema, exporters, report) is mstarfw.picture; this package is the command line for several firmwares.
+[project]
+name = "picture-viewer"
+version = "0.1.0"
+description = "Compares the picture tables (gamma, HDR curves, matrices, overdrive) of several monitor firmwares"
+requires-python = ">=3.15"
+dependencies = ["mstarfw"]
+
+[project.scripts]
+picture-viewer = "picture_viewer.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

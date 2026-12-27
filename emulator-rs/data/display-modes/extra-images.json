@@ -1,0 +1,22 @@
+{
+ "schema": "emu.display-extra-images/1",
+ "note": "Images in firmware-library/ that monitors.json does not list, or lists without a copy in its monitor folder.",
+ "images": [
+  {
+   "monitor": "LG 27GP950",
+   "maker": "LG",
+   "version": "4.04",
+   "kind": "scaler image from the vendor package",
+   "path": "extracted/27gp950/Scaler/27GP950_MSTAR_MST9W00V4_V4.4.0_0x3A35F468_shae20ba19_220124.bin",
+   "scan": "mstar"
+  },
+  {
+   "monitor": "Dell XPS One 2720",
+   "maker": "Dell",
+   "version": "A00",
+   "kind": "8051 display controller image",
+   "path": "extracted/xps2720/PIRELLI.BIN",
+   "scan": "whole"
+  }
+ ]
+}

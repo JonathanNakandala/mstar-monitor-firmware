@@ -1,0 +1,29 @@
+{"scenario": "dell-factory-burnin", "description": "Factory mode with no cable runs the burn-in colour cycle; a button leaves it, a cold start resumes it, a start by the power button ends factory mode.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171296, "size": 1, "equals": 39, "name": "the settings marker is stored"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: on, not in factory mode"}
+{"op": "ddc", "payload": "c01103", "allow_writes": true}
+{"expect": "result", "path": "reply", "equals": "83c111036e", "name": "reply to c01103"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: factory mode (bits 1 and 2)"}
+{"op": "event", "name": "cable_absent_all"}
+{"op": "event", "name": "source_unplug_dp1"}
+{"op": "counter", "action": "set", "name": "window", "address": 2143603, "length": 4}
+{"op": "run", "ticks": 20000}
+{"expect": "record", "ui": 128, "name": "burn-in"}
+{"expect": "memory", "address": 4635476, "size": 2, "equals": 304, "name": "flag bytes 30 01: burn-in running"}
+{"op": "snapshot", "name": "burn"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 4000}
+{"expect": "record", "ui": 43, "name": "button 1 leaves the cycle"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: still in factory mode"}
+{"op": "restore", "name": "burn"}
+{"op": "key", "key": "power", "action": "tap", "hold": 300, "gap": 4000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 32, "name": "flag word low byte: power clears factory mode"}

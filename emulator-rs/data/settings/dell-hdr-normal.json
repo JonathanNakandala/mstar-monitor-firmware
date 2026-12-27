@@ -1,0 +1,9 @@
+{
+  "schema": "emu.settings/1",
+  "board": "dell-up2718q",
+  "description": "Smart HDR Normal, Standard preset.",
+  "settings": {
+    "smart_hdr": "normal",
+    "preset": "standard"
+  }
+}

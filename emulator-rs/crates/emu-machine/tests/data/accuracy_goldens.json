@@ -1,0 +1,235 @@
+{
+ "bus": {
+  "lookup_r": false,
+  "lookup_w": true,
+  "reads": {
+   "0xa0203810/2": 0,
+   "0xa0203815/1": 0,
+   "0xa02038d0/1 after write 0xa02038cc": 0,
+   "0xa02038d0/1 after write 3": 3
+  },
+  "status": {
+   "0xa0007d8c/2": 0,
+   "0xa0007dd4/1": 0
+  },
+  "write_only_read_raises": true
+ },
+ "ddc": {
+  "absent_102f": {
+   "ended": "hang",
+   "hung_at": 2686475841,
+   "watchdog_touched": false
+  },
+  "messages": {
+   "get_vcp_10": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "88020010000064004b8b",
+    "sent": "0110"
+   },
+   "get_vcp_12": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "88020012000064004b89",
+    "sent": "0112"
+   },
+   "get_vcp_60": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "8802006000000e0f0fda",
+    "sent": "0160"
+   },
+   "get_vcp_df": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "880200df0100ff020196",
+    "sent": "01df"
+   },
+   "register_042e": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "8100bf",
+    "sent": "cca80000042e"
+   },
+   "register_bad_handle": {
+    "ended": "hang",
+    "hung_at": 2688597136,
+    "reply": "",
+    "sent": "cca82e902f48"
+   },
+   "register_weight0": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "815ce3",
+    "sent": "cca82e800048"
+   },
+   "set_vcp_10_30": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "80be",
+    "sent": "0310001e"
+   },
+   "vendor_cc_3a": {
+    "ended": "replied",
+    "hung_at": null,
+    "reply": "86312e312e310089",
+    "sent": "cc3a"
+   }
+  }
+ },
+ "emulator_key": "e6a53ab9737641729c18",
+ "menu": {
+  "module_diff": [
+   [
+    3620864,
+    "41454d44d90f4d521c6227c920255300020000000000000000000000000000008529ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   ]
+  ],
+  "presses": [
+   {
+    "button": "menu",
+    "ended": "time",
+    "key_indexes": [
+     4
+    ],
+    "ran": [
+     "main-loop handler",
+     "key scan",
+     "lock filter",
+     "message pump",
+     "window key lookup",
+     "key code map",
+     "key down"
+    ],
+    "ui_state": 18
+   },
+   {
+    "button": "menu",
+    "ended": "time",
+    "key_indexes": [],
+    "ran": [
+     "main-loop handler",
+     "key scan",
+     "lock filter",
+     "message pump"
+    ],
+    "ui_state": 16
+   },
+   {
+    "button": "button 2",
+    "ended": "time",
+    "key_indexes": [
+     1
+    ],
+    "ran": [
+     "main-loop handler",
+     "key scan",
+     "lock filter",
+     "message pump",
+     "window key lookup",
+     "key code map"
+    ],
+    "ui_state": 23
+   },
+   {
+    "button": "exit",
+    "ended": "time",
+    "key_indexes": [
+     3
+    ],
+    "ran": [
+     "main-loop handler",
+     "key scan",
+     "lock filter",
+     "message pump",
+     "window key lookup",
+     "key code map",
+     "key down"
+    ],
+    "ui_state": 16
+   }
+  ]
+ },
+ "service": {
+  "events": [
+   [
+    "status",
+    "bit45",
+    "bit3",
+    "status"
+   ],
+   [
+    "status",
+    "bit45",
+    "bit3",
+    "status"
+   ]
+  ],
+  "first_reply_prefix_86": true,
+  "port_record_flags": [
+   32
+  ],
+  "version_reply_prefix_86": true
+ },
+ "storage": {
+  "first_boot": {
+   "address_errors": 0,
+   "default_brightness_data": "020010000064004b",
+   "edid8": "00ffffffffffff00",
+   "marker": 39,
+   "reads": 7020,
+   "writes": 45
+  },
+  "saved": {
+   "brightness_byte_at_0c89": "1e",
+   "reload_brightness_data": "020010000064001e",
+   "save_ended": "replied",
+   "writes_after_save": 50,
+   "writes_after_set": 45,
+   "writes_at_set_start": 45,
+   "written_offsets": [
+    3132,
+    3137,
+    3209,
+    7436,
+    7471
+   ]
+  }
+ },
+ "wire": {
+  "byte_fed_rate_100khz": 0.0,
+  "byte_fed_rate_400khz": 1.0,
+  "checksum": {
+   "data": "88020010000064004b",
+   "passes": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "seed": 80
+  },
+  "checksum2": {
+   "check": 80,
+   "data": "010203",
+   "passes": [
+    false,
+    false,
+    false
+   ]
+  },
+  "long_late_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f400102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+  "long_on_time_equals_reply": true,
+  "preloaded_rates": {
+   "0.0": 0.0,
+   "1000.0": 0.0,
+   "20.0": 0.0
+  },
+  "stale_hex": "aaaaaaaaaa060708090a"
+ }
+}

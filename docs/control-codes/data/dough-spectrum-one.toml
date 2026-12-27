@@ -1,0 +1,354 @@
+[monitor]
+name = "Dough Spectrum One"
+firmware = "ES07D03 108"
+page = "../../monitors/dough-spectrum-one.md"
+commands = "01 02 03 07 0C E3 F3"
+vcp = "02 04 05 08 10 12 14(05 08 0B 0C) 16 18 1A 52 60(11 12 0F 10) 62 AA(01 02) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 02 03 05) DF FD E0 E1 E2 E4 E5 E7 E8 E9"
+read_sweep = true
+notes = [
+  "Its list of supported codes is badly formed (the maker's word is joined to the next tag), so strict programs may not read it.",
+  "Set was tried with ES07D03 Beta 02 and Beta 03: the codes marked so take a value and give it back. The four inputs of `60` were not taken, as no source was connected. For all the others it was not tried.",
+  "All 13 firmware versions read here answer for brightness, contrast, input and the list of codes. Only version 108 was asked for every code.",
+]
+sources = [
+  "Advertised: the list in the firmware file (`mstarfw matrix --only vcp`).",
+  "Read, emulator: all 256 codes asked, with empty settings.",
+  "Where the program handles messages: [dough_es07d03_firmware](https://github.com/niklas389/dough_es07d03_firmware) published two addresses for ES07D03 Beta 03. The others were read in each version's own code here.",
+  "No message was sent to a real monitor of this model by this project.",
+]
+
+[[code]]
+code = "02"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "04"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "05"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "06"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "08"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0B"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0C"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0E"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "10"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "12"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "14"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "16"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "18"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "1A"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "1E"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "20"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "30"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "3E"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "52"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "60"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "62"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "68"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "6C"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "6E"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "70"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "A8"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AA"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AC"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AE"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B2"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B4"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B6"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C0"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C6"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C8"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C9"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "CA"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "D6"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+danger = "do-not-send"
+effect = "It can lock the menu for good, see above"
+
+[[code]]
+code = "DC"
+name = "Not known"
+read = "emulator"
+set = "emulator"
+
+[[code]]
+code = "DF"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E0"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E1"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E2"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E3"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E4"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E5"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E6"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E7"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E8"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E9"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "ED"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FA"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FD"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FF"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[do_not_send]]
+what = "Messages that start with `CC`, above all sub-commands `A7`, `F2` to `F7`, `FA` and `FB`"
+why = "They write any register, erase and program the flash, or restart the monitor. The same numbers mean other things on a Dell"
+evidence = "code"
+
+[[do_not_send]]
+what = "`D6` (power mode), to switch the monitor to standby"
+why = "In ES07D03 Beta 03 the buttons do nothing afterwards. An owner reports that this stays after a power cut ([their patches](../../other-work/dough-es07d03.md)); that part was not tried here"
+evidence = "emulator"

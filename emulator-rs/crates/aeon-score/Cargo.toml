@@ -1,0 +1,29 @@
+[package]
+name = "aeon-score"
+description = "Hardware confidence-ladder scorer: per-function grade A..D for AEON R2 code on a chosen board, fail closed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "aeon_score"
+
+[[bin]]
+name = "aeon-score"
+path = "src/main.rs"
+
+[dependencies]
+aeon-confidence = { path = "../aeon-confidence" }
+aeon-target = { path = "../aeon-target" }
+emu-aeon-decode.workspace = true
+emu-core.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+emu-aeon-exec.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,16 @@
+{
+ "board": "lg-28mq780",
+ "status": "proposed",
+ "note": "the application main loop only calls its DDC poll when the gate byte 0x538f8d is nonzero and nothing in the emulator sets it without an incoming DDC command, so the per-message server routine is called directly after a fixed boot; found by static read; states corrected to 0x537570",
+ "main_loop": "0x20bdcd",
+ "server": "0x20bc74",
+ "boot_steps": 300000000,
+ "buffers": "0x55d734",
+ "buffer_size": "0x80",
+ "lengths": "0x537b24",
+ "states": "0x537570",
+ "complete": 5,
+ "parser": "0x261b9b",
+ "checksummed": "0x20b9ad",
+ "pass_limit": 600000000
+}

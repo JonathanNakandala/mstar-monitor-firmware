@@ -1,0 +1,40 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "bare-aeon",
+  "profile": "emulator-rs/data/boards/bare-aeon.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "memory_map": {
+    "status": "inferred",
+    "regions": [
+      {"id": "ram", "kind": "ram", "base": 0, "size": "0x10000000", "tag": "I", "evidence": "emu-bus map.rs DRAM_SIZE: the low 256 MiB is RAM once the flash view is off (the bare machine switches it off); same machine map as the Dell"},
+      {"id": "image", "kind": "slot", "base": "0x534000", "size": "0x2c0000", "tag": "I", "evidence": "harness choice: starts at the Dell feature-module load address (boards/dell-up2718q.json region feature [C]) so a program linked here is linked like a module; ends 0x7f4000, below the stack"},
+      {"id": "stack", "kind": "stack", "base": "0x7f4000", "size": "0xc000", "tag": "I", "evidence": "harness choice: emulator-rs/data/boards/bare-aeon.json harness.sp is 0x800000, the top of this region; grows down"},
+      {"id": "mmio", "kind": "mmio", "base": "0xa0000000", "size": "0x1000000", "tag": "C", "evidence": "emu-bus map.rs MMIO_SIZE; the only registers on this board are the two harness ports"},
+      {"id": "harness-ports", "kind": "mmio", "base": "0xa0ff0000", "size": 8, "tag": "I", "evidence": "HARNESS DEVICES, NOT HARDWARE: console port 0xa0ff0000 (store a byte), exit port 0xa0ff0004 (store the exit code); read from the profile's harness group"}
+    ],
+    "notes": "Synthetic board for running a freestanding program without firmware (emu bare). Nothing here was measured on a monitor; the memory map is the emulator's own."
+  },
+  "link": {
+    "status": "inferred",
+    "template": "flat-blob-fixed-address/1",
+    "load_region": "image",
+    "entry_symbol": null,
+    "stock_symbol_include": null,
+    "symbol_prefix": "_",
+    "relocation_whitelist": null,
+    "notes": "A program is linked for one fixed address like a module (absolute movhi+lwz, -G0). There are no stock symbols: nothing is stock-linked on this board."
+  },
+  "inherits": {
+    "board": "dell-up2718q",
+    "groups": ["abi", "compiler_evidence"],
+    "state": "inherited-unverified",
+    "reason": "the harness runs the same core with the Dell machine's instruction semantics; ABI and compiler evidence are the Dell's, not re-measured here"
+  },
+  "confidence": {
+    "evidence": "inherited",
+    "inherit_from": "dell-up2718q",
+    "notes": "no firmware of its own, so no tiers of its own: the emulator executes the same instruction semantics as the Dell machine, and the tiers are the Dell's capped at T1 as for every inherited board. the assembler takes the Dell board for T0 forms"
+  },
+  "mmio_windows": []
+}

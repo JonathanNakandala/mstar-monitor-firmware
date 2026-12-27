@@ -1,0 +1,16 @@
+{
+ "board": "samsung-odyssey-g5",
+ "status": "measured",
+ "note": "1012.1 update image (the plain samsung-odyssey-g5.json is 1005.3). Poll (0x212ea5), parser (0x271261) and checksummed-hook (0x212ceb) code are byte-identical to 1005.3 at these addresses; buffers, lengths and states are RAM addresses and shifted between the two firmware versions (decode cross-check). Confirmed with emu ddc: Get VCP 0x10/0x03, timing 0x07 and capabilities F3 all reply with the expected shapes.",
+ "main_loop": "0x212ea5",
+ "server": "0x212ea5",
+ "boot_steps": 440000000,
+ "buffers": "0x4ef978",
+ "buffer_size": 0,
+ "lengths": "0x4cc61c",
+ "states": "0x4c4cf2",
+ "complete": 5,
+ "parser": "0x271261",
+ "checksummed": "0x212ceb",
+ "pass_limit": 600000000
+}

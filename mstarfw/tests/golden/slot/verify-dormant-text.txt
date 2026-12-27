@@ -1,0 +1,8 @@
+second slot: dormant; the loader boots primary
+  [INFO] dormant: descriptor+0x18 is 0: the loader probes offset 0, falls back and boots the primary (one extra CRC pass) [C]
+planning and verifying only: no flash is written, no slot is armed, no file intended for flashing is produced; arming needs an external programmer
+
+Loader tests
+stage 2 second-slot tests in listing order (read from the boot code)
+test   what             value  result  tag
+armed  descriptor+0x18  0x0    FAIL    [C]

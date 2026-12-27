@@ -1,0 +1,17 @@
+[package]
+name = "emu-core"
+description = "Shared types, errors and the state-hash field set for the AEON/8051 emulator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

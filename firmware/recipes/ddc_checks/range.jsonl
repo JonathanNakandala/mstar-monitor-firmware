@@ -1,0 +1,75 @@
+{"scenario": "ddc-checks-range", "description": "Set VCP above a control's maximum is ignored; CC D0 01 xx answers as stock at any level."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03100032", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "03100100", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "03100032", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "03100065", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "0312002d", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0112"}
+{"op": "ddc", "payload": "03120100", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0112"}
+{"op": "ddc", "payload": "0316005a", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0116"}
+{"op": "ddc", "payload": "03160065", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0116"}
+{"op": "ddc", "payload": "0318005a", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0118"}
+{"op": "ddc", "payload": "03180065", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0118"}
+{"op": "ddc", "payload": "031a005a", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "011a"}
+{"op": "ddc", "payload": "031a0065", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "011a"}
+{"op": "ddc", "payload": "036c003c", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "016c"}
+{"op": "ddc", "payload": "036c0100", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "016c"}
+{"op": "ddc", "payload": "036e003c", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "016e"}
+{"op": "ddc", "payload": "036e0100", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "016e"}
+{"op": "ddc", "payload": "0370003c", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0170"}
+{"op": "ddc", "payload": "03700100", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0170"}
+{"op": "ddc", "payload": "ccd00164", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "ccd001ff", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "ccd000", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "030c0001", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "010c"}
+{"op": "ddc", "payload": "030c0003", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "010c"}
+{"op": "ddc", "payload": "030c00ff", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "010c"}

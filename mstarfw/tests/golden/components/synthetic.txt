@@ -1,0 +1,33 @@
+exit=0
+--stdout--
+6 components named by the image (0 hidden)
+  [INFO] left-out: 2 areas left out, 262,280 bytes: 2 precaution (closed to be safe, it may be something else) [C]
+presence: identity = the image states it; named = a lone reference; candidate = one of an option list (the firmware can drive it, the board may not carry it) [I]; driver = driver code or tables for the function are present
+
+cpu
+component                     detail                                              presence  evidence  source
+PM 8051 MCU code              2 bank(s), code 65408, 65408 bytes, build no stamp  identity  [C]       flash 0x10000/0x20000
+Secure R2 firmware partition  partition 0109, 131080 bytes, never opened          driver    [C]       partition 0109
+
+language
+component        detail                                                                          presence  evidence  source
+2 OSD languages  5 strings per language (language names are the tool's labels: lang0, lang1...)  identity  [C]       string partition
+
+osd
+component      detail                        presence  evidence  source
+OSD resources  4 bitmaps, 2 font partitions  identity  [C]       partitions 08xx/01xx
+
+toolchain
+component        detail                presence  evidence  source
+no source paths  no GCC: string found  identity  [U]       boot/app
+
+signature
+component  detail                                              presence  evidence  source
+tail none  0 chars after the trailer CRC; trailer fields none  identity  [C]       trailer
+
+Left out by mstarfw
+in    from     to       bytes   grade       what it is
+file  0x10000  0x30080  131200  precaution  8051 standby program area
+file  0x3404d  0x54055  131080  precaution  partition 0109, known only by its number: on known monitors the firmware of the secure processor
+
+--stderr--

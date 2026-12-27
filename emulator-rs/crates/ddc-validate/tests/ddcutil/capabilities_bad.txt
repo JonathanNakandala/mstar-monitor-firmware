@@ -1,0 +1,2 @@
+Unparsed capabilities string: (prot(monitor)type(lcd)ACMEcmds(01 02 03 07 0C E3 F3)vcp(1012 60(0F 11))mccs_ver(2.1))
+Model: Not specified

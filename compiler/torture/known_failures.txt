@@ -1,0 +1,257 @@
+# Known failures of GCC 16.2.0's C torture tests with our compiler, runtime and emulator.
+#
+# NAME LEVELS OUTCOME REASON      LEVELS is * for all of O0 O1 Os O2 O3
+#
+# torture.py prints failures that are not here as new, and entries here that pass as ready to remove.
+# "on a PC" means: the same test was built with the computer's own clang (on a Mac) and gave a wrong answer there too.
+# Reasons that start with BUG are ours to fix.
+
+# ---- Wrong answers ----
+alloca-1                 O1,Os,O2,O3  wrong-answer      clang aligns alloca less than the test asks, on a PC too
+builtins/memops-asm      *            wrong-answer      clang calls memcpy for __builtin_memcpy although the test renames it, on a PC too
+bitfld-3                 *            wrong-answer      clang computes long long bit-fields in 64 bits, GCC in the width of the field; fails with clang on a PC too
+bitfld-5                 *            wrong-answer      clang computes long long bit-fields in 64 bits, GCC in the width of the field; fails with clang on a PC too
+pr32244-1                *            wrong-answer      clang computes long long bit-fields in 64 bits, GCC in the width of the field; fails with clang on a PC too
+pr34971                  *            wrong-answer      clang computes long long bit-fields in 64 bits, GCC in the width of the field; fails with clang on a PC too
+alias-1                  O1,Os,O2,O3  wrong-answer      clang ignores the optimize attribute, without which the test is undefined; fails with clang on a PC too
+pr79043                  O1,Os,O2,O3  wrong-answer      clang ignores the optimize attribute, without which the test is undefined; fails with clang on a PC too
+20230630-2               *            wrong-answer      clang ignores the scalar_storage_order attribute; fails with clang on a PC too
+20230630-4               *            wrong-answer      clang ignores the scalar_storage_order attribute; fails with clang on a PC too
+builtins/strchr          O1,Os,O2,O3  wrong-answer      expects a call that GCC replaces at compile time; clang keeps it, on a PC too
+builtins/strncat         O1,Os,O2,O3  wrong-answer      expects a call that GCC replaces at compile time; clang keeps it, on a PC too
+builtins/strrchr         O1,Os,O2,O3  wrong-answer      expects a call that GCC replaces at compile time; clang keeps it, on a PC too
+builtins/uabs-1          *            wrong-answer      expects ulabs to be a built-in function; fails with clang on a PC too
+20031003-1               O0           wrong-answer      the test converts 2^31 to int, which C leaves undefined; clang on a PC gives another value too
+
+# ---- The compiler stops ----
+pr53645                  O1,Os,O2,O3  compiler-crash    BUG: a signed vector division by mixed constants stops the compiler
+pr53645-2                O1,Os,O2,O3  compiler-crash    BUG: a signed vector division by mixed constants stops the compiler
+20010122-1               *            compiler-crash    BUG: the code generator does not implement __builtin_return_address and __builtin_frame_address
+20030323-1               *            compiler-crash    BUG: the code generator does not implement __builtin_return_address and __builtin_frame_address
+20030811-1               *            compiler-crash    BUG: the code generator does not implement __builtin_return_address and __builtin_frame_address
+eeprof-1                 O0           compiler-crash    BUG: the code generator does not implement __builtin_return_address and __builtin_frame_address
+frame-address            *            compiler-crash    BUG: the code generator does not implement __builtin_return_address and __builtin_frame_address
+pr17377                  *            compiler-crash    BUG: the code generator does not implement __builtin_return_address and __builtin_frame_address
+20040302-1               *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+20041214-1               O0           compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+20071210-1               *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+20071220-1               O0           compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+920302-1                 *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+920501-3                 O0           compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+920501-4                 *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+920501-5                 *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+990208-1                 *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+comp-goto-1              *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+pr70460                  *            compiler-crash    BUG: the code generator does not implement computed goto (goto *p, &&label)
+
+# ---- The compiler refuses the program ----
+built-in-setjmp          *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/memcpy-chk      *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/memmove-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/mempcpy-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/memset-chk      *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/pr23484-chk     O0           compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/pr93262-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/snprintf-chk    *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/sprintf-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/stpcpy-chk      *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/stpncpy-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/strcat-chk      *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/strcpy-chk      *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/strncat-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/strncpy-chk     *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/vsnprintf-chk   *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+builtins/vsprintf-chk    *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+pr60003                  *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+pr64242                  *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+pr84521                  *            compiler-refused  __builtin_setjmp and __builtin_longjmp are not supported
+20001111-1               *            compiler-refused  a GCC built-in function that clang does not have
+20241029-1               *            compiler-refused  a GCC built-in function that clang does not have
+builtins/abs-3           *            compiler-refused  a GCC built-in function that clang does not have
+builtins/printf          *            compiler-refused  a GCC built-in function that clang does not have
+builtins/uabs-3          *            compiler-refused  a GCC built-in function that clang does not have
+pr103052                 *            compiler-refused  a GCC built-in function that clang does not have
+pr105984                 *            compiler-refused  a GCC built-in function that clang does not have
+pr115033                 *            compiler-refused  a GCC built-in function that clang does not have
+pr123864                 *            compiler-refused  a GCC built-in function that clang does not have
+pr39228                  *            compiler-refused  a GCC built-in function that clang does not have
+va-arg-pack-1            *            compiler-refused  a GCC built-in function that clang does not have
+pr108292                 *            compiler-refused  a GCC vector extension that clang does not have
+pr123753                 *            compiler-refused  a GCC vector extension that clang does not have
+pr85331                  *            compiler-refused  a GCC vector extension that clang does not have
+pr94591                  *            compiler-refused  a GCC vector extension that clang does not have
+float-floor              *            compiler-refused  a floating-point library operation (such as floor) that the code generator cannot call
+ieee/20010114-2          O0           compiler-refused  a floating-point library operation (such as floor) that the code generator cannot call
+ieee/cdivchkd            *            compiler-refused  a floating-point library operation (such as floor) that the code generator cannot call
+ieee/cdivchkf            *            compiler-refused  a floating-point library operation (such as floor) that the code generator cannot call
+pr92904                  O0           compiler-refused  a function larger than 30000 bytes is not supported
+20040805-1               O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+920410-1                 O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+921113-1                 O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+930106-1                 O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+980605-1                 O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+memcpy-1                 *            compiler-refused  a stack frame larger than 32 KiB is not supported
+multi-ix                 *            compiler-refused  a stack frame larger than 32 KiB is not supported
+pr20621-1                O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+pr23135                  O0           compiler-refused  a stack frame larger than 32 KiB is not supported
+pr28982b                 *            compiler-refused  a stack frame larger than 32 KiB is not supported
+20020412-1               *            compiler-refused  a variable-length array in a structure, which clang does not have
+20040308-1               *            compiler-refused  a variable-length array in a structure, which clang does not have
+20040423-1               *            compiler-refused  a variable-length array in a structure, which clang does not have
+20041218-2               *            compiler-refused  a variable-length array in a structure, which clang does not have
+20070919-1               *            compiler-refused  a variable-length array in a structure, which clang does not have
+align-nest               *            compiler-refused  a variable-length array in a structure, which clang does not have
+pr41935                  *            compiler-refused  a variable-length array in a structure, which clang does not have
+pr82210                  *            compiler-refused  a variable-length array in a structure, which clang does not have
+20040811-1               *            compiler-refused  alloca and variable-length arrays are not supported
+20070824-1               O0,O1        compiler-refused  alloca and variable-length arrays are not supported
+20221006-1               *            compiler-refused  alloca and variable-length arrays are not supported
+920721-2                 O0           compiler-refused  alloca and variable-length arrays are not supported
+920929-1                 O0           compiler-refused  alloca and variable-length arrays are not supported
+pr22061-1                O0           compiler-refused  alloca and variable-length arrays are not supported
+pr36321                  O0           compiler-refused  alloca and variable-length arrays are not supported
+pr43220                  *            compiler-refused  alloca and variable-length arrays are not supported
+pr86528                  *            compiler-refused  alloca and variable-length arrays are not supported
+vla-dealloc-1            *            compiler-refused  alloca and variable-length arrays are not supported
+pr28865                  *            compiler-refused  clang does not accept this initialiser of a flexible array member
+20001009-2               *            compiler-refused  inline assembly with operands is not supported
+20020107-1               *            compiler-refused  inline assembly with operands is not supported
+20030222-1               *            compiler-refused  inline assembly with operands is not supported
+20071220-1               O1,Os,O2,O3  compiler-refused  inline assembly with operands is not supported
+20071220-2               *            compiler-refused  inline assembly with operands is not supported
+960312-1                 *            compiler-refused  inline assembly with operands is not supported
+990130-1                 *            compiler-refused  inline assembly with operands is not supported
+builtins/pr23484-chk     O1,Os,O2,O3  compiler-refused  inline assembly with operands is not supported
+pr103376                 *            compiler-refused  inline assembly with operands is not supported
+pr108498-1               *            compiler-refused  inline assembly with operands is not supported
+pr110252-2               *            compiler-refused  inline assembly with operands is not supported
+pr38533                  *            compiler-refused  inline assembly with operands is not supported
+pr40022                  *            compiler-refused  inline assembly with operands is not supported
+pr40657                  *            compiler-refused  inline assembly with operands is not supported
+pr41239                  *            compiler-refused  inline assembly with operands is not supported
+pr43385                  *            compiler-refused  inline assembly with operands is not supported
+pr43560                  *            compiler-refused  inline assembly with operands is not supported
+pr45695                  *            compiler-refused  inline assembly with operands is not supported
+pr49279                  *            compiler-refused  inline assembly with operands is not supported
+pr49390                  *            compiler-refused  inline assembly with operands is not supported
+pr52286                  *            compiler-refused  inline assembly with operands is not supported
+pr53645                  O0           compiler-refused  inline assembly with operands is not supported
+pr53645-2                O0           compiler-refused  inline assembly with operands is not supported
+pr56866                  *            compiler-refused  inline assembly with operands is not supported
+pr65053-1                O0           compiler-refused  inline assembly with operands is not supported
+pr65053-2                *            compiler-refused  inline assembly with operands is not supported
+pr65648                  *            compiler-refused  inline assembly with operands is not supported
+pr65956                  *            compiler-refused  inline assembly with operands is not supported
+pr68328                  *            compiler-refused  inline assembly with operands is not supported
+pr80421                  *            compiler-refused  inline assembly with operands is not supported
+pr81588                  *            compiler-refused  inline assembly with operands is not supported
+pr82954                  *            compiler-refused  inline assembly with operands is not supported
+pr84524                  *            compiler-refused  inline assembly with operands is not supported
+pr85156                  *            compiler-refused  inline assembly with operands is not supported
+pr85756                  *            compiler-refused  inline assembly with operands is not supported
+pr88904                  *            compiler-refused  inline assembly with operands is not supported
+pr94130                  *            compiler-refused  inline assembly with operands is not supported
+stkalign                 *            compiler-refused  inline assembly with operands is not supported
+20010209-1               *            compiler-refused  nested functions, which clang does not have
+20010605-1               *            compiler-refused  nested functions, which clang does not have
+20030501-1               *            compiler-refused  nested functions, which clang does not have
+20040520-1               *            compiler-refused  nested functions, which clang does not have
+20061220-1               *            compiler-refused  nested functions, which clang does not have
+20090219-1               *            compiler-refused  nested functions, which clang does not have
+920415-1                 *            compiler-refused  nested functions, which clang does not have
+920721-4                 *            compiler-refused  nested functions, which clang does not have
+nest-align-1             *            compiler-refused  nested functions, which clang does not have
+nest-stdar-1             *            compiler-refused  nested functions, which clang does not have
+nestfunc-7               *            compiler-refused  nested functions, which clang does not have
+pr103405                 *            compiler-refused  nested functions, which clang does not have
+pr22061-3                *            compiler-refused  nested functions, which clang does not have
+pr22061-4                *            compiler-refused  nested functions, which clang does not have
+pr51447                  *            compiler-refused  nested functions, which clang does not have
+pr71494                  *            compiler-refused  nested functions, which clang does not have
+20050316-1               *            compiler-refused  vector types are only partly supported
+20050316-2               *            compiler-refused  vector types are only partly supported
+20050316-3               *            compiler-refused  vector types are only partly supported
+ieee/fp-cmp-cond-1       *            compiler-refused  vector types are only partly supported
+ieee/pr72824-2           O0           compiler-refused  vector types are only partly supported
+pr109040                 *            compiler-refused  vector types are only partly supported
+pr126405-3               O0           compiler-refused  vector types are only partly supported
+pr60960                  *            compiler-refused  vector types are only partly supported
+pr70903                  *            compiler-refused  vector types are only partly supported
+pr71626-1                *            compiler-refused  vector types are only partly supported
+pr71626-2                *            compiler-refused  vector types are only partly supported
+pr92618                  *            compiler-refused  vector types are only partly supported
+pr94524-1                O0           compiler-refused  vector types are only partly supported
+pr94524-2                *            compiler-refused  vector types are only partly supported
+simd-4                   O0           compiler-refused  vector types are only partly supported
+simd-6                   *            compiler-refused  vector types are only partly supported
+
+# ---- Library functions that our small runtime does not have ----
+builtins/abs-2           O1,Os,O2,O3  link-error        expects an optimisation that clang does not do here (link_error must vanish)
+builtins/uabs-2          O1,Os,O2,O3  link-error        expects an optimisation that clang does not do here (link_error must vanish)
+ieee/fp-cmp-7            O0           link-error        expects an optimisation that clang does not do here (link_error must vanish)
+medce-1                  O0           link-error        expects an optimisation that clang does not do here (link_error must vanish)
+complex-5                *            link-error        missing from our runtime: __divsc3
+ieee/mzero4              O0           link-error        missing from our runtime: atan, atanf, sin, sinf, tan, tanf
+ipa-sra-2                *            link-error        missing from our runtime: calloc, free
+20051113-1               *            link-error        missing from our runtime: calloc, malloc
+20020406-1               *            link-error        missing from our runtime: calloc, malloc, printf
+pr42614                  *            link-error        missing from our runtime: free, malloc
+pr84339                  *            link-error        missing from our runtime: free, malloc
+pr84478                  *            link-error        missing from our runtime: free, malloc
+991112-1                 *            link-error        missing from our runtime: isprint
+20000914-1               *            link-error        missing from our runtime: malloc
+20071018-1               *            link-error        missing from our runtime: malloc
+20071120-1               O0           link-error        missing from our runtime: malloc
+920810-1                 *            link-error        missing from our runtime: malloc
+960521-1                 *            link-error        missing from our runtime: malloc
+990628-1                 *            link-error        missing from our runtime: malloc
+pr111613                 *            link-error        missing from our runtime: malloc
+pr15262-1                O0           link-error        missing from our runtime: malloc
+pr36765                  *            link-error        missing from our runtime: malloc
+pr41395-1                *            link-error        missing from our runtime: malloc
+pr41395-2                *            link-error        missing from our runtime: malloc
+pr41463                  *            link-error        missing from our runtime: malloc
+pr43008                  *            link-error        missing from our runtime: malloc
+strlen-7                 *            link-error        missing from our runtime: malloc
+941014-2                 *            link-error        missing from our runtime: malloc, printf
+va-arg-21                *            link-error        missing from our runtime: malloc, vprintf
+memchr-1                 *            link-error        missing from our runtime: memchr, printf
+builtins/strnlen         O0           link-error        missing from our runtime: printf
+pr111863-1               *            link-error        missing from our runtime: printf
+pr71550                  *            link-error        missing from our runtime: printf
+pr79286                  O0           link-error        missing from our runtime: printf
+return-addr              *            link-error        missing from our runtime: printf
+strlen-2                 *            link-error        missing from our runtime: printf
+strlen-3                 *            link-error        missing from our runtime: printf
+strlen-4                 *            link-error        missing from our runtime: printf
+strlen-5                 *            link-error        missing from our runtime: printf
+strlen-6                 *            link-error        missing from our runtime: printf
+va-arg-24                *            link-error        missing from our runtime: printf
+20121108-1               *            link-error        missing from our runtime: printf, puts
+20141022-1               *            link-error        missing from our runtime: printf, puts
+pr69691                  *            link-error        missing from our runtime: printf, strchr
+20021120-3               *            link-error        missing from our runtime: sprintf
+20030626-1               O0           link-error        missing from our runtime: sprintf
+20030626-2               O0           link-error        missing from our runtime: sprintf
+20070201-1               *            link-error        missing from our runtime: sprintf
+920501-8                 *            link-error        missing from our runtime: sprintf
+920501-9                 *            link-error        missing from our runtime: sprintf
+920726-1                 *            link-error        missing from our runtime: sprintf
+930513-1                 *            link-error        missing from our runtime: sprintf
+960327-1                 O0           link-error        missing from our runtime: sprintf
+980605-1                 O1,Os,O2,O3  link-error        missing from our runtime: sprintf
+ieee/920810-1            *            link-error        missing from our runtime: sprintf
+pr78586                  *            link-error        missing from our runtime: sprintf
+struct-ret-1             *            link-error        missing from our runtime: sprintf
+ieee/20041213-1          *            link-error        missing from our runtime: sqrt
+20000112-1               O0,Os        link-error        missing from our runtime: strchr
+20000910-2               *            link-error        missing from our runtime: strchr
+builtins/strpbrk         O1,Os,O2,O3  link-error        missing from our runtime: strchr
+builtins/strstr-asm      *            link-error        missing from our runtime: strchr, strncmp
+string-opt-5             *            link-error        missing from our runtime: strchr, strncpy, strrchr
+20050218-1               *            link-error        missing from our runtime: strncmp
+string-opt-18            O0           link-error        missing from our runtime: strncmp
+strncmp-1                *            link-error        missing from our runtime: strncmp
+pr93249                  *            link-error        missing from our runtime: strncpy
+builtins/strspn          O0           link-error        missing from our runtime: strspn
+builtins/sprintf         *            link-error        missing from our runtime: vsprintf

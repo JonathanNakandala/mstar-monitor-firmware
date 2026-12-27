@@ -1,0 +1,248 @@
+{"scenario": "dell-factory-menu-values", "description": "Every value row of the factory menu: which byte button 3 lowers and button 2 raises again, and the Burnin row's bit.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 12}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 5171296, "size": 1, "equals": 39, "name": "the settings marker is stored"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: on, not in factory mode"}
+{"op": "ddc", "payload": "c01103", "allow_writes": true}
+{"expect": "result", "path": "reply", "equals": "83c111036e", "name": "reply to c01103"}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: factory mode (bits 1 and 2)"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 5000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 181, "name": "row 2: 0xc23 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 180, "name": "0xc23 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171331, "size": 1, "equals": 181, "name": "0xc23 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171332, "size": 1, "equals": 191, "name": "row 3: 0xc24 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171332, "size": 1, "equals": 190, "name": "0xc24 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171332, "size": 1, "equals": 191, "name": "0xc24 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171333, "size": 1, "equals": 219, "name": "row 4: 0xc25 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171333, "size": 1, "equals": 218, "name": "0xc25 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171333, "size": 1, "equals": 219, "name": "0xc25 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171328, "size": 1, "equals": 184, "name": "row 5: 0xc20 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171328, "size": 1, "equals": 183, "name": "0xc20 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171328, "size": 1, "equals": 184, "name": "0xc20 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171329, "size": 1, "equals": 195, "name": "row 6: 0xc21 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171329, "size": 1, "equals": 194, "name": "0xc21 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171329, "size": 1, "equals": 195, "name": "0xc21 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171330, "size": 1, "equals": 219, "name": "row 7: 0xc22 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171330, "size": 1, "equals": 218, "name": "0xc22 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171330, "size": 1, "equals": 219, "name": "0xc22 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171325, "size": 1, "equals": 201, "name": "row 8: 0xc1d before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171325, "size": 1, "equals": 200, "name": "0xc1d after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171325, "size": 1, "equals": 201, "name": "0xc1d after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171326, "size": 1, "equals": 207, "name": "row 9: 0xc1e before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171326, "size": 1, "equals": 206, "name": "0xc1e after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171326, "size": 1, "equals": 207, "name": "0xc1e after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171327, "size": 1, "equals": 219, "name": "row 10: 0xc1f before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171327, "size": 1, "equals": 218, "name": "0xc1f after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171327, "size": 1, "equals": 219, "name": "0xc1f after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171322, "size": 1, "equals": 218, "name": "row 11: 0xc1a before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171322, "size": 1, "equals": 217, "name": "0xc1a after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171322, "size": 1, "equals": 218, "name": "0xc1a after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171323, "size": 1, "equals": 219, "name": "row 12: 0xc1b before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171323, "size": 1, "equals": 218, "name": "0xc1b after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171323, "size": 1, "equals": 219, "name": "0xc1b after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171324, "size": 1, "equals": 219, "name": "row 13: 0xc1c before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171324, "size": 1, "equals": 218, "name": "0xc1c after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171324, "size": 1, "equals": 219, "name": "0xc1c after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171319, "size": 1, "equals": 219, "name": "row 14: 0xc17 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171319, "size": 1, "equals": 218, "name": "0xc17 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171319, "size": 1, "equals": 219, "name": "0xc17 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171320, "size": 1, "equals": 216, "name": "row 15: 0xc18 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171320, "size": 1, "equals": 215, "name": "0xc18 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171320, "size": 1, "equals": 216, "name": "0xc18 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171321, "size": 1, "equals": 205, "name": "row 16: 0xc19 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171321, "size": 1, "equals": 204, "name": "0xc19 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171321, "size": 1, "equals": 205, "name": "0xc19 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171316, "size": 1, "equals": 219, "name": "row 17: 0xc14 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171316, "size": 1, "equals": 218, "name": "0xc14 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171316, "size": 1, "equals": 219, "name": "0xc14 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171317, "size": 1, "equals": 210, "name": "row 18: 0xc15 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171317, "size": 1, "equals": 209, "name": "0xc15 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171317, "size": 1, "equals": 210, "name": "0xc15 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171318, "size": 1, "equals": 186, "name": "row 19: 0xc16 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171318, "size": 1, "equals": 185, "name": "0xc16 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171318, "size": 1, "equals": 186, "name": "0xc16 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171334, "size": 1, "equals": 219, "name": "row 20: 0xc26 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171334, "size": 1, "equals": 218, "name": "0xc26 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171334, "size": 1, "equals": 219, "name": "0xc26 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171335, "size": 1, "equals": 219, "name": "row 21: 0xc27 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171335, "size": 1, "equals": 218, "name": "0xc27 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171335, "size": 1, "equals": 219, "name": "0xc27 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171336, "size": 1, "equals": 174, "name": "row 22: 0xc28 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171336, "size": 1, "equals": 173, "name": "0xc28 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171336, "size": 1, "equals": 174, "name": "0xc28 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171345, "size": 1, "equals": 74, "name": "row 23: 0xc31 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171345, "size": 1, "equals": 73, "name": "0xc31 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171345, "size": 1, "equals": 74, "name": "0xc31 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171337, "size": 1, "equals": 74, "name": "row 24: 0xc29 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171337, "size": 1, "equals": 73, "name": "0xc29 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171337, "size": 1, "equals": 74, "name": "0xc29 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171343, "size": 1, "equals": 8, "name": "row 25: 0xc2f before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171343, "size": 1, "equals": 7, "name": "0xc2f after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171343, "size": 1, "equals": 8, "name": "0xc2f after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171344, "size": 1, "equals": 26, "name": "row 26: 0xc30 before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171344, "size": 1, "equals": 25, "name": "0xc30 after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171344, "size": 1, "equals": 26, "name": "0xc30 after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171342, "size": 1, "equals": 90, "name": "row 27: 0xc2e before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171342, "size": 1, "equals": 89, "name": "0xc2e after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171342, "size": 1, "equals": 90, "name": "0xc2e after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 128, "name": "row 28: 0xc3a before"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 127, "name": "0xc3a after button 3"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171354, "size": 1, "equals": 128, "name": "0xc3a after button 2"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 74, "name": "Burnin row"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 35, "name": "flag word low byte: Burnin toggled: bit 2 (latch) off"}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 39, "name": "flag word low byte: and on again"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button3", "action": "tap", "hold": 300, "gap": 2000}
+{"expect": "record", "page": 6, "focus": 76, "name": "EEPROMWP row"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "button2", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 3000}

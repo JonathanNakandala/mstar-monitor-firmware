@@ -1,0 +1,369 @@
+{
+  "name": "fixes-with-loader",
+  "description": "fixes.json plus the fail-safe loader of safe_loader.json (make it again if either changes). The menu manager goes to flash 0x374000 separately (the module sector). Never used on a monitor.",
+  "firmware": "dell-up2718q/M2T102",
+  "prefix_spare": 3964,
+  "module_area": 3620864,
+  "patches": [
+    {
+      "target": "prefix",
+      "offset": 4,
+      "expected_sha256_16": "ea659cdc838619b3",
+      "length": 54,
+      "replacement": "98bfc11db701c908832010c30044a53698e854c5014ca50940c03544c64444a5361ce7ffd0e0ff761c6301d464fefe98df4465368529",
+      "note": ".b_crc at RAM 0x200004"
+    },
+    {
+      "target": "prefix",
+      "offset": 58,
+      "expected_sha256_16": "140eda45fe001c0f",
+      "length": 47,
+      "replacement": "1c21f40d21080d4104e4001502e408389c0c6100c1400a61c94a24f00cea06d0e3049ad0e10b7ad0e04c22e40018f7",
+      "note": ".b_tick at RAM 0x20003a"
+    },
+    {
+      "target": "prefix",
+      "offset": 105,
+      "expected_sha256_16": "85759b3811ff7dc4",
+      "length": 44,
+      "replacement": "0cea12c0c889a1c8c64541d4e66b4e0cea1ac0d924e1c8c6621cd4e66ad60cea1e1cca30d4e66a86e4000009",
+      "note": ".b_load2 at RAM 0x200069"
+    },
+    {
+      "target": "prefix",
+      "offset": 149,
+      "expected_sha256_16": "85759b3811ff7dc4",
+      "length": 44,
+      "replacement": "0caa22fce5ffffc8c00fdfd4e669ed0cea26d4a769b1e40002961c63201c8a30e413c2bad0606922e4000e0f",
+      "note": ".b_load3 at RAM 0x200095"
+    },
+    {
+      "target": "prefix",
+      "offset": 193,
+      "expected_sha256_16": "859732b97382a085",
+      "length": 43,
+      "replacement": "1c21fc0d2100e40017fafd0a103008e801c0c00001c8c6ffff9862d4e61072c8c0534cd4e628b6e40003b9",
+      "note": ".b_gate at RAM 0x2000c1"
+    },
+    {
+      "target": "prefix",
+      "offset": 236,
+      "expected": "0000000000000000000000000000000000000000",
+      "replacement": "0cea26c8c00fdfd4e6668d98e40cea04e4000dd7",
+      "note": ".b_run at RAM 0x2000ec"
+    },
+    {
+      "target": "prefix",
+      "offset": 263,
+      "expected": "c0f40401",
+      "replacement": "e4001b7b",
+      "note": ".entry at RAM 0x200107"
+    },
+    {
+      "target": "prefix",
+      "offset": 460,
+      "expected_sha256_16": "094c4931fdb2f2af",
+      "length": 42,
+      "replacement": "c8605f80e402222c54e302d0e05f6ee41606e20cea0240633dc8e07530d4e357bd98e20cea04e40007ef",
+      "note": ".b_wait at RAM 0x2001cc"
+    },
+    {
+      "target": "prefix",
+      "offset": 502,
+      "expected": "00000000000000000000",
+      "replacement": "c06006e1c86340008529",
+      "note": ".b_module_addr at RAM 0x2001f6"
+    },
+    {
+      "target": "prefix",
+      "offset": 708,
+      "expected_sha256_16": "762b023699a0e48a",
+      "length": 38,
+      "replacement": "08e80308ca15d4e6010610e80410c80540c63cc8a000ffd4c518fe1c67ffd06218c5e4000009",
+      "note": ".b_gate2 at RAM 0x2002c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 746,
+      "expected": "00000000000000000000000000000000000000000000",
+      "replacement": "e4000db4fc8a10380c04000c0404e40013b4e4001191",
+      "note": ".b_take at RAM 0x2002ea"
+    },
+    {
+      "target": "prefix",
+      "offset": 964,
+      "expected_sha256_16": "85759b3811ff7dc4",
+      "length": 44,
+      "replacement": "c0e0011ffcc0ffe944c734c0c0011d9860c8802000c8a02002c065000d5c640d1c632023ffd9c0e0011d8529",
+      "note": ".icache at RAM 0x2003c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 1220,
+      "expected_sha256_16": "762b023699a0e48a",
+      "length": 38,
+      "replacement": "1c6a10c8802000e41bd7a2e7fffdeae41600f2fd0a10200c68000c08040c08089861e40011df",
+      "note": ".b_load5 at RAM 0x2004c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 1258,
+      "expected": "000000000000000000000000000000000000000000",
+      "replacement": "0cc401c0600021c863ff0098a2e40925a4e40011a5",
+      "note": ".b_mark3 at RAM 0x2004ea"
+    },
+    {
+      "target": "prefix",
+      "offset": 1476,
+      "expected_sha256_16": "ab24a95f44ceca5d",
+      "length": 37,
+      "replacement": "fd0a10200ce806d0e000e60c680ac0c9e961c8c64159d466006e98e10ce804e4000a018529",
+      "note": ".b_leaving2 at RAM 0x2005c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 1513,
+      "expected": "0000000000000000000000000000000000",
+      "replacement": "e4000bf2d060379a98e30cea04e4000dd5",
+      "note": ".b_start at RAM 0x2005e9"
+    },
+    {
+      "target": "prefix",
+      "offset": 1530,
+      "expected": "000000000000",
+      "replacement": "9860e4000fa3",
+      "note": ".b_gate_no at RAM 0x2005fa"
+    },
+    {
+      "target": "prefix",
+      "offset": 1732,
+      "expected_sha256_16": "6db65fd59fd356f6",
+      "length": 36,
+      "replacement": "c0600021c863ff021c84fe98a4e40921f0fc8a103008e401c8c0534cd4e6376ae7fffc0d",
+      "note": ".b_mark2 at RAM 0x2006c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 1768,
+      "expected": "000000000000000000000000000000000000000000000000",
+      "replacement": "c1400a61c94a24f00cea06d0e42f6e98e30cea04e4000391",
+      "note": ".b_back at RAM 0x2006e8"
+    },
+    {
+      "target": "prefix",
+      "offset": 1988,
+      "expected_sha256_16": "0d5535e13cc9708d",
+      "length": 35,
+      "replacement": "1c6a180c8a224084541c8430e7fff0680cea16d4673036e7fff1ccd0602ff2e7fff9c3",
+      "note": ".b_load4 at RAM 0x2007c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 2023,
+      "expected": "000000000000000000000000000000000000000000000000",
+      "replacement": "0c6a0a1ce3010cea080cea2640e7541ce73084e8e7fffddb",
+      "note": ".b_run2 at RAM 0x2007e7"
+    },
+    {
+      "target": "prefix",
+      "offset": 2244,
+      "expected_sha256_16": "7f9c9e31ac8256ca",
+      "length": 33,
+      "replacement": "fd0a10200c6808e415f902fd0a10200ce80240633dc8e0ea60d4e3201de4000009",
+      "note": ".b_health at RAM 0x2008c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 2277,
+      "expected": "0000000000000000000000000000000000000000000000000000",
+      "replacement": "0c680ac0c9e961c8c64159d4661f860ce806d0e01f4ee40007e7",
+      "note": ".b_health2 at RAM 0x2008e5"
+    },
+    {
+      "target": "prefix",
+      "offset": 2500,
+      "expected_sha256_16": "7f9c9e31ac8256ca",
+      "length": 33,
+      "replacement": "1c21fc0d2100fc8a103408ea150ce4ff186400c8e000ff40e71d18e401e7fff9c7",
+      "note": ".b_mark at RAM 0x2009c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 2533,
+      "expected": "00000000000000000000000000000000",
+      "replacement": "e415f6ce0c6a0098e10cea04e7ffefb7",
+      "note": ".b_first at RAM 0x2009e5"
+    },
+    {
+      "target": "prefix",
+      "offset": 2549,
+      "expected": "00000000000000000000",
+      "replacement": "9863e7ffff9ae40007a5",
+      "note": ".b_refill2 at RAM 0x2009f5"
+    },
+    {
+      "target": "prefix",
+      "offset": 2756,
+      "expected": "00000000000000000000000000000000000000000000000000000000000000",
+      "replacement": "c0e008e1ece7bae21ce7ff24e44bc1400a61c94a24f00cea06d0e3d73a8529",
+      "note": ".b_leaving at RAM 0x200ac4"
+    },
+    {
+      "target": "prefix",
+      "offset": 2787,
+      "expected": "0000000000000000000000000000000000000000000000000000000000",
+      "replacement": "1c21fc0d2100e40003b6fd0a103008e801c8c0534cd4e616aee7fffdf3",
+      "note": ".b_refill at RAM 0x200ae3"
+    },
+    {
+      "target": "prefix",
+      "offset": 3012,
+      "expected": "000000000000000000000000000000000000000000000000000000000000",
+      "replacement": "fd0a10300ce8020cc80ad4e6d16608e80508c80dd4e6d1169861e40003df",
+      "note": ".b_verify at RAM 0x200bc4"
+    },
+    {
+      "target": "prefix",
+      "offset": 3042,
+      "expected": "00000000000000000000000000000000000000000000000000000000",
+      "replacement": "1c21fc0d2100e7ffec1c1c8a1050a020e413ac40d0600f3ae7ffe8df",
+      "note": ".b_load at RAM 0x200be2"
+    },
+    {
+      "target": "prefix",
+      "offset": 3268,
+      "expected": "0000000000000000000000000000",
+      "replacement": "fc8a10300c04000c0404e4000009",
+      "note": ".b_ee_load at RAM 0x200cc4"
+    },
+    {
+      "target": "prefix",
+      "offset": 3282,
+      "expected": "0000000000000000000000000000",
+      "replacement": "c0600021c863ff0098a6e409159b",
+      "note": ".b_ee_read at RAM 0x200cd2"
+    },
+    {
+      "target": "prefix",
+      "offset": 3296,
+      "expected": "0000000000000000000000000000",
+      "replacement": "0c61020d41060d210a1c210c8529",
+      "note": ".b_out at RAM 0x200ce0"
+    },
+    {
+      "target": "prefix",
+      "offset": 3310,
+      "expected": "00000000000000000000000000",
+      "replacement": "98e10ce804e7fffbe0e7ffffd3",
+      "note": ".b_health3 at RAM 0x200cee"
+    },
+    {
+      "target": "prefix",
+      "offset": 3524,
+      "expected": "000000000000000000",
+      "replacement": "98e20cea04e7fffe2f",
+      "note": ".b_skip at RAM 0x200dc4"
+    },
+    {
+      "target": "prefix",
+      "offset": 3533,
+      "expected": "0000000000000000",
+      "replacement": "0d21021c21048529",
+      "note": ".b_gate_ret at RAM 0x200dcd"
+    },
+    {
+      "target": "prefix",
+      "offset": 3541,
+      "expected": "0000000000000000",
+      "replacement": "0d21021c21048529",
+      "note": ".b_load_ret at RAM 0x200dd5"
+    },
+    {
+      "target": "prefix",
+      "offset": 3549,
+      "expected": "000000000000",
+      "replacement": "9860e7ffffed",
+      "note": ".b_load_no at RAM 0x200ddd"
+    },
+    {
+      "target": "prefix",
+      "offset": 3780,
+      "expected_sha256_16": "56032f8926c17e27",
+      "length": 149,
+      "replacement": "c0600a61c86324f00c03000c03040c0308c06008c1c8639cd40c8302c0a00a61c8a524f0d4850092c0a00a81c8a524f05c850d200159c0c004c1c8c64bd1108600c0801ce4200111108601c0801f642000e9108602c08014242000c1108603c0801104200099c0800a81c88424f00c83005080e71886005080f31886015080681886025080d2188603f4000005c0f40401e7ffe36d",
+      "note": ".patch at RAM 0x200ec4"
+    },
+    {
+      "target": "app",
+      "offset": 35006,
+      "expected_sha256_16": "8b8b693a1edd91e9",
+      "length": 4,
+      "replacement": "e42d24ad",
+      "note": "hook at the entry of dell_cal_subcode_dispatch"
+    },
+    {
+      "target": "app",
+      "offset": 130138,
+      "expected_sha256_16": "7d47d0594f0ada0c",
+      "length": 4,
+      "replacement": "e42a37f5",
+      "note": "FreeSync limit: a FreeSync source below 49 Hz, above 62 Hz or above the link rate is synced as any other"
+    },
+    {
+      "target": "app",
+      "offset": 133011,
+      "expected_sha256_16": "25a90bdd56a427e6",
+      "length": 6,
+      "replacement": "e42a22958001",
+      "note": "FreeSync limit: the FreeSync clock request is at most 576 MHz"
+    },
+    {
+      "target": "app",
+      "offset": 245646,
+      "expected_sha256_16": "2887f4ca1ada7792",
+      "length": 7,
+      "replacement": "e426b163000000",
+      "note": "standby race: the window signal reset keeps the standby request while the no-signal debounce is armed"
+    },
+    {
+      "target": "app",
+      "offset": 398363,
+      "expected_sha256_16": "8448e14402a760f1",
+      "length": 5,
+      "replacement": "e42209b500",
+      "note": "hook at the entry of settings_sanitize_clamp"
+    },
+    {
+      "target": "app",
+      "offset": 447498,
+      "expected_sha256_16": "3dea9138c152dcff",
+      "length": 4,
+      "replacement": "e4208837",
+      "note": "CAL erase in the reset executor only in factory mode"
+    },
+    {
+      "target": "app",
+      "offset": 477650,
+      "expected_sha256_16": "e127b0a1f6fa1485",
+      "length": 6,
+      "replacement": "e41f9e738001",
+      "note": "hook at the entry of ddc_ci_command_dispatch"
+    },
+    {
+      "target": "app",
+      "offset": 633401,
+      "expected_sha256_16": "9a25cb545bdd20d7",
+      "length": 6,
+      "replacement": "e41ae2418001",
+      "note": "hook at the entry of partition_load: boot logo guard"
+    },
+    {
+      "target": "app",
+      "offset": 1513472,
+      "expected_sha256_16": "5286ef6bb75c095d",
+      "length": 1489,
+      "replacement": "9c340d4108e7ddf8371c21c80d2134e7e06393fc21ff74e7d2e1571c21e40d2118e7e5243dc0e00781ece7fd72f0e70c3b54e70220e01ce7d2d1cee7df77a7eceaa46254e70420e02a44e62ceceabb55e7d94e8bd14103eed16803ce50e06040ee3bc0a00781fca5ef148ce508a71f08c72120a17c20c17010e71c54e7105ce00148e1134c85099501c908d4c08c88408429e90f7d3321005040a43b4ee5088cb74d0808d4a800319960c90003e84084434ca6098c854084319c8598aa40842940843bfc84ffcfc8a0000dd48500319960d1650046e7d5d9ade7d5c70bc0800101c884ca005c641f4864188943e7d5c280e7d5dd511c21fc0d2100e4000856e7fffe020d21021c210485291c21fc0d21004c8330c0a00901c8a578e28ca4f085000010e50198c2c0e018a8200071c0e0196c200099c0e018c02000b5c0e019042000a998c590ead0e10742d0e30712c0e0180420005d90d9c0e019802000d1c0e01e6420001d98c390c754c7fec0c01e0420031d11050254c8fd5cc60920018198c6c0e01e042002a510c5049cc690a110e502c0e01428200071c0e014cc2000b5c0e014402000d1c0e0148420014d98cb907e5ce6a12001155ce7212000751cc017c0e010842000e59066c0e014e0200419c0e015042000a598c6905498c5c100164c2003655d08012003c15d0e81200101c100164023fdc190d898c890325507fd98c55d06212000a1c0e01a00200361c0e014c02000615ce6e920036910c50398e499035cc00148c838900498c454e47f9880d4c703f5108501208d2210850310c5041105021ce0645d02c12000a956e8f552f7085ee3012000791ee894d2e4009550e0ff9b014ef8bc56f71522e026d10c009698e24c844044c4359880d4c7019d108501c0801984200089108502c0801a0420006110850320844a1085045c8c932000251c8064188504e7fffaba888388640d21021c21048529c100166023fdbdc100168023fa7dc10016a023fd8598c2935c98c7935898c39908c0e01e0048c830934b10c50398e399045cc02148c838933c5507fb98c35d060123fcc998c29903c0e0120048c830c0e014a048c830931d1c21fc0d21004ca430c0c00901c8c678e48ca6f0c50000c0601e0420002de7fff9c288a39017d0c8ffc598a098e14cc734fce0011444c63c20c39888650d21021c210485291c21ec0d21100d410c0d61080d81040da10089468965898489a3086d01c0611004200631c0713101ec0310410cad0a0c6d06888be7e51d0a0c8d0a1c64fe9b00c0a006e19ae0d06307f9fcc555b0c8e0f0008918430b440f180257380f4f5821575a0f4f7761475ade4f5a088f460b5a014ef72046fabe47573c4f5a614739d64f39088f260b39014ef72046f7ce4f372046f73c4ef7614f5861575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f5841575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f58a1575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f5881575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f58e146fabe4ef7088ee60af70146f9be4f37a04f398146f73c4ef7614f18c157180f46f8be4ef7088ee60af70146f9be1f08049d08d503f889d478029140cbc440e4c59cfefca555b0c900f0004f17611326004f5921471ac64f18088f050b18014ef72046f8be4f17a04f188146f7444ef76157390f46f9be4ef7088ee50af70146f8be9cc19cff20e3168c8b1084ff8c6b1063004c63404483259860d6e40086886d888c88ab88cae7fff61a0da1020d81060d610a0d410e0d21121c21148529c0600781ec63fd72fc831cecfca30ce4fcc30c99fce30c8999009ae21f00649b248b44137a002768191afa001f5a239f3f2323ca4327441359005f4c932000191b19004326441359005f4c932000191b19004325441359005f4c932000191b1900fc84008c9d01d104fdc6fc631f1b1c80101ca06410c3005ccc9320001918a3009c619c9f2083c28529000005800f800a001b801e0014001180338036003c00398028002d802780220000",
+      "note": "code in the zero cave"
+    }
+  ]
+}

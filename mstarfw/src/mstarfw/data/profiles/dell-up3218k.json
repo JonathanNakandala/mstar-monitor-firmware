@@ -1,0 +1,32 @@
+{
+  "schema": "mstarfw.family/1",
+  "id": "dell-up3218k",
+  "name": "Dell UP3218K",
+  "soc": "MST9U4",
+  "evidence": "read from the two update images M2T102 and M2T204 (identify, list, check): descriptor 0x10000, table 0x32080, chip string at 0xff00 [C]; no monitor was read or written [U]",
+  "detect": {
+    "descriptor_at": "0x10000",
+    "table_at": "0x32080",
+    "signature_family": null
+  },
+  "layout_policy": null,
+  "field_table": "dell-up3218k",
+  "trust_map": null,
+  "signature": {
+    "family": null,
+    "checked_by": "unknown",
+    "policy": "read-only"
+  },
+  "chip": {
+    "jedec": null,
+    "flash_bytes": null,
+    "source": "unknown [U]: the update image ends at 2334756 bytes and no chip id was read; the emulator assumes 16 MiB"
+  },
+  "transport": "unknown",
+  "image_kind": "update image: trailer CRC-32 field zero, partition 0881 after it, CRC-32 of the whole file in the last 4 bytes",
+  "second_slot": "unknown",
+  "levels_allowed": [
+    "L0"
+  ],
+  "levels_note": "read only: no write policy, and nobody has tested a changed file on one, so a changed file is for the emulator only; who checks the CRC-32 of the whole file is unknown; areas outside the 2334756-byte image are unknown"
+}

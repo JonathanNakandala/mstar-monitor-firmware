@@ -1,0 +1,30 @@
+{"scenario": "ddc-new-codes-new-codes", "description": "EC, ED and EE: Get, Set, out of range and short."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "01ec"}
+{"op": "ddc", "payload": "01ed"}
+{"op": "ddc", "payload": "01ee"}
+{"op": "ddc", "payload": "03ec0001", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "01ec"}
+{"op": "ddc", "payload": "03ec0002", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "01ec"}
+{"op": "ddc", "payload": "03ec", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "01ec"}
+{"op": "ddc", "payload": "03ec0000", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "01ec"}
+{"op": "ddc", "payload": "03ed0001", "allow_writes": true}
+{"op": "run", "ticks": 60000}
+{"op": "ddc", "payload": "01ed"}
+{"op": "ddc", "payload": "01f2"}
+{"op": "ddc", "payload": "03ed0003", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "01ed"}
+{"op": "ddc", "payload": "03ed0000", "allow_writes": true}
+{"op": "run", "ticks": 60000}
+{"op": "ddc", "payload": "01ed"}
+{"op": "state"}

@@ -1,0 +1,195 @@
+{
+  "schema": "mstarfw.report/1",
+  "command": "regs who-touches",
+  "title": "register 0x173002: 2 sites in 2 firmwares",
+  "subject": "0x173002",
+  "exit_code": 0,
+  "worst": "ok",
+  "result": "",
+  "findings": [],
+  "sections": [
+    {
+      "title": "Named bits (names from this project)",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "handle",
+            "register",
+            "width",
+            "access",
+            "bits",
+            "field",
+            "meaning",
+            "tag"
+          ],
+          "rows": [
+            [
+              "0x173002",
+              "hdmi.rx_pkt_flags",
+              16,
+              "W1C",
+              "0",
+              "rx_mpeg_if",
+              "InfoFrame seen",
+              "C"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Dell bring-up sequence steps that name it",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "register",
+            "sequence",
+            "function",
+            "operation"
+          ],
+          "rows": [
+            [
+              "hdmi.rx_pkt_flags",
+              "SEQ-x",
+              "0x00213826",
+              "read"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Per firmware",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "family",
+            "firmware",
+            "sites",
+            "accessor functions",
+            "handles"
+          ],
+          "rows": [
+            [
+              "Dell UP2718Q",
+              "dell",
+              1,
+              1,
+              1
+            ],
+            [
+              "KTC",
+              "ktc",
+              1,
+              0,
+              1
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Sites",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "firmware",
+            "handle",
+            "site",
+            "kind",
+            "accessor",
+            "args"
+          ],
+          "rows": [
+            [
+              "dell",
+              "0x173002",
+              "0x100",
+              "const",
+              "0x2000",
+              "r4=0x1;r5=0x2"
+            ],
+            [
+              "ktc",
+              "0x173002",
+              "0x200",
+              "const",
+              "-",
+              "-"
+            ]
+          ],
+          "caption": "2 of 2 sites; `site` is the instruction that builds the constant, `accessor` the function called next [C]"
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "notes": [
+    "facts only: sites are constants built in the firmware listings; the access direction and per-port offsets added at run time are not known [I]",
+    "vendor names are not used; bit names are this project's"
+  ],
+  "data": {
+    "query": "0x173002",
+    "range": [
+      1519618,
+      1519618
+    ],
+    "spec_id": "hdmi.rx_pkt_flags",
+    "out_of_scope": [],
+    "named_bits": [
+      {
+        "handle": "0x173002",
+        "id": "hdmi.rx_pkt_flags",
+        "width_bits": 16,
+        "access": "W1C",
+        "tag": "C",
+        "fields": [
+          {
+            "bits": "0",
+            "name": "rx_mpeg_if",
+            "meaning": "InfoFrame seen",
+            "tag": "C"
+          }
+        ],
+        "sequences": [
+          {
+            "seq": "SEQ-x",
+            "fn": "0x00213826",
+            "op": "read"
+          }
+        ]
+      }
+    ],
+    "sites": [
+      {
+        "firmware": "dell",
+        "family": "Dell UP2718Q",
+        "handle": 1519618,
+        "site": 256,
+        "kind": "const",
+        "accessor": 8192,
+        "args": "r4=0x1;r5=0x2"
+      },
+      {
+        "firmware": "ktc",
+        "family": "KTC",
+        "handle": 1519618,
+        "site": 512,
+        "kind": "const",
+        "accessor": null,
+        "args": ""
+      }
+    ],
+    "site_count": 2
+  }
+}

@@ -1,0 +1,416 @@
+{
+ "schema": "emu.board/1",
+ "extends": "dell-up2718q",
+ "id": "cooler-master-gp27u",
+ "name": "Cooler Master GP27U (1.45 update image)",
+ "family": "cooler-master-gp27u",
+ "soc": "MST9U4",
+ "monitor": "cooler-master-gp27u",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x10000",
+  "partition_table_offset": "0x32080",
+  "checks": [
+   {
+    "at": "0x10000",
+    "hex": "80000300"
+   },
+   {
+    "at": "0x32080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4e6f762031352032303138"
+   },
+   {
+    "at": "0x20060",
+    "hex": "4d61722031342032303233"
+   }
+  ]
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 2031616,
+  "fill": "0xff"
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this board's own image: stage 2 at instruction 10,908, prefix at 63,408,227, application entry at 64,377,671"
+ },
+ "dma": {
+  "status": "measured",
+  "noop_modes": [],
+  "withheld": [],
+  "withheld_partitions": [
+   "010f"
+  ],
+  "boot_blob_partition": "010f"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x2c50f9",
+  "tick_word": "0x4f27b0",
+  "notes": "handler and tick_word: found in the application, then watched in a run of this board's image: every step of the clock word was written by this handler, one at a time. sr_mask, instructions_per_tick, return_address and budget are the emulator's own defaults."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": "0x2941e3",
+  "delay_ms": "0x2943b4",
+  "assert": "0x2c593d",
+  "flash_read": null,
+  "main_loop": "0x20b3c2",
+  "standby": "0x20c7cf",
+  "pm_read": "0x20c6e6",
+  "pm_key_xdata": "0x5f80",
+  "module_load": null
+ },
+ "notes": "Handler and hook addresses come from instruction fingerprints of the unpacked application. The application's 010f handshake is two exchanges, neither a Secure R2 exchange: a mailbox hello (mailbox bank 0x1033, class 0x70 command 0xff, needs the word 0x20 back, function 0x23cc5c in this build) is answered by the boot-stub device mailbox-hello [I: from the application's own comparison only; the 010f partition is never opened], which skips the bit-banged I2C download (SERDB/MSTAR strings, slave 0xb6/0xb7) the application falls back to when no reply comes; no pin-level I2C slave is needed. The three mailbox fixed reads were removed so the stub owns those registers. The front-end busy byte (lock) 0x449e1e, set to 1 by that hello, is released by firmware-executed events only, a DDC command bracket (CC 0x32, 0x33, 0x39) or the OSD reset 0x279db0 [C code], no timer or device; real-hardware timing is [U]. Device lut-port-start. GP27U 0x24d521..0x24d534 (poll) after the start write at 0x24d570..0x24d57b: the application writes 0x80 to the byte and polls bit 7 (sign test) until it clears; the latch kept the bit, so a held source wedged the application. The start bit reads 0 (the transfer completes at once). Handle 0x1c902ffd decoded in [I for the address].",
+ "fixed_reads": {
+  "status": "learned",
+  "add_entries": [
+   {
+    "addr": "0xa0202001",
+    "value": "0x0",
+    "role": "poll register: value found by a progress search (learn loop), role not decoded"
+   }
+  ]
+ },
+ "registers": {
+  "status": "learned",
+  "extra": [
+   "registers/cooler-master-gp27u.registers.json",
+   "registers/ktc-m27p20p.source_plugged.registers.json",
+   "registers/cooler-master-gp27u.source_plugged.registers.json",
+   "registers/ktc-m27p20p.dp_rx0.registers.json",
+   "registers/ktc-m27p20p.hdmi_rx23.registers.json"
+  ],
+  "provenance": "shared base table (inherited) plus a delta: emu learn on this image with this profile from an empty table, minus what the base table already allows; not hardware checked; with a source plugged the strict run stopped on 0xa02c5004, so the source-plugged sidecar (37 of the 41 rows the GP27U learn run lists, same firmware family, grades as in that file) is shared and a 4-row GP27U sidecar (grade U) adds the rest"
+ },
+ "devices": [
+  {
+   "id": "dram-controller",
+   "kind": "dram-controller",
+   "base": "0xa0244000",
+   "present": true,
+   "component": "memory",
+   "model": "fixed-read poll bits",
+   "status": "measured"
+  },
+  {
+   "id": "delay-timer",
+   "kind": "timer",
+   "base": "0xa0005840",
+   "present": true,
+   "model": "fixed-read done bit",
+   "status": "measured"
+  },
+  {
+   "id": "bdma",
+   "kind": "dma",
+   "base": "0xa0201200",
+   "present": true,
+   "model": "emu-machine::dma (copy, crc, withheld range)",
+   "status": "measured"
+  },
+  {
+   "id": "tick-interrupt",
+   "kind": "interrupt",
+   "present": true,
+   "model": "emu-machine::tick (nested handler call)",
+   "status": "measured"
+  },
+  {
+   "id": "pm8051",
+   "kind": "pm8051",
+   "present": true,
+   "component": "cpu",
+   "model": "emu-i8051",
+   "status": "measured"
+  },
+  {
+   "id": "ddc-host",
+   "kind": "ddc",
+   "present": true,
+   "model": "emu-machine::ddc_host",
+   "status": "measured"
+  },
+  {
+   "id": "eeprom",
+   "kind": "eeprom",
+   "present": true,
+   "model": "emu-devices::eeprom (optional, attached by the host)",
+   "status": "proposed"
+  },
+  {
+   "id": "secure-r2",
+   "kind": "secure-coprocessor",
+   "present": true,
+   "component": "cpu",
+   "model": "none: bytes withheld",
+   "status": "measured"
+  },
+  {
+   "id": "mailbox-hello",
+   "kind": "boot-stub",
+   "base": "0xa0206780",
+   "present": true,
+   "component": "mailbox",
+   "model": "mailbox-hello:0x20",
+   "status": "proposed"
+  },
+  {
+   "id": "lut-port-start",
+   "kind": "boot-stub",
+   "base": "0xa0205ff9",
+   "present": true,
+   "component": "lut-port",
+   "model": "self-clear:0xa0205ff9,0xa02057f9,0xa02057e9,0xa0205fe9:0x80",
+   "status": "proposed"
+  }
+ ],
+ "events": {
+  "status": "proposed",
+  "events": {
+   "source_plug_dp1": {
+    "what": "A DisplayPort 4K60 source appears on port 1.",
+    "effects": [
+     {
+      "kind": "signal",
+      "action": "attach",
+      "set": "displayport_4k60",
+      "reads": "rows of emu-devices inputsignal.rs (derived from the Dell's receiver reads); on this board attaching them and then removing them takes the application from the DDC poll to its standby routine 0x20c7cf [I: which GP27U function reads which row is not decoded; run: crates/emu-machine/tests/events_siblings.rs]"
+     }
+    ]
+   },
+   "source_unplug_dp1": {
+    "what": "The DisplayPort source goes away.",
+    "effects": [
+     {
+      "kind": "signal",
+      "action": "detach",
+      "set": "displayport_4k60",
+      "reads": "rows of emu-devices inputsignal.rs (derived from the Dell's receiver reads); on this board attaching them and then removing them takes the application from the DDC poll to its standby routine 0x20c7cf [I: which GP27U function reads which row is not decoded; run: crates/emu-machine/tests/events_siblings.rs]"
+     }
+    ]
+   },
+   "key_press_power": {
+    "what": "Press the key whose byte value is 0x01 (the Dell's power bit, [I] here). Run [C]: with no source the application reaches the standby routine about 1,200 ticks after the press; with a source plugged (UI state 6) it does too (standby at tick 26,078 for a press at 14,000 held to 30,000, on the default PM peer).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 1,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 1 takes the branch that sets key index 4 (('4', 'twin of KTC 0x26d47c')) and the UI walks to state 0; GP27U twin of KTC 0x26d46c."
+     }
+    ]
+   },
+   "key_press_raw_04": {
+    "what": "Press the key whose button-byte value is 0x04 (the role of the button is [U]; the scan maps it to key index 0).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 4,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 0x4 sets key index 0 at twin of KTC 0x26d3b6 [C code]; run: the index byte takes that value (events_input_siblings.rs)."
+     }
+    ]
+   },
+   "key_press_raw_08": {
+    "what": "Press the key whose button-byte value is 0x08 (the role of the button is [U]; the scan maps it to key index 1).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 8,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 0x8 sets key index 1 at twin of KTC 0x26d39d [C code]; run: the index byte takes that value (events_input_siblings.rs)."
+     }
+    ]
+   },
+   "key_press_raw_10": {
+    "what": "Press the key whose button-byte value is 0x10 (the role of the button is [U]; the scan maps it to key index 3).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 16,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 0x10 sets key index 3 at twin of KTC 0x26d461 [C code]; run: the index byte takes that value (events_input_siblings.rs)."
+     }
+    ]
+   },
+   "key_press_raw_20": {
+    "what": "Press the key whose button-byte value is 0x20 (the role of the button is [U]; the scan maps it to key index 5).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 32,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 0x20 sets key index 5 at twin of KTC 0x26d380 [C code]; run: the index byte takes that value (events_input_siblings.rs)."
+     }
+    ]
+   },
+   "key_press_raw_40": {
+    "what": "Press the key whose button-byte value is 0x40 (the role of the button is [U]; the scan maps it to key index 6).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 64,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 0x40 sets key index 6 at twin of KTC 0x26d3e2 [C code]; run: the index byte takes that value (events_input_siblings.rs)."
+     }
+    ]
+   },
+   "key_press_raw_02": {
+    "what": "Press the key whose button-byte value is 0x02 (role [U]; the KTC twin is called exit [I]).",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 2,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. Value 2 is stored as the key index itself (the 0x26f3.. twin of KTC 0x26d3e6); with a source the UI state byte moves to 0x16 [C run]."
+     }
+    ]
+   },
+   "key_release_all": {
+    "what": "Release every button.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "set",
+      "value": 0,
+      "reads": "key scan 0x26f1f0 (cached check of 0x450780 first) reads the standby CPU's button byte: pm_read 0x20c6e6 (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata). A nonzero value is accepted when it is read twice, 0x19 counts apart (debounce byte 0x450780, last raw 0x450781, key index 0x450782, 8 = none, 9 = ignore; UI state byte 0x45068c), same code shape as the Dell scan 0x2666ef. A zero byte clears the last raw value and sets key index 8 (none)."
+     }
+    ]
+   }
+  },
+  "notes": "Only events with a run behind them are defined: the sources, the seven keys (power included) and their release; the Dell's events are not inherited (`events` is per board). HPD, signal lock and a standby request are not defined [U]."
+ },
+ "pm_peer": {
+  "status": "proposed",
+  "pm_image": {
+   "flash_offset": {
+    "value": "0x10080",
+    "grade": "C",
+    "evidence": "pm.json of `mstarfw pm extract` : bank 0 flash = 0x10080 + code address."
+   },
+   "length": {
+    "value": "0xff80",
+    "grade": "C",
+    "evidence": "`window_length` 65408 of bank 0 in the same pm.json."
+   },
+   "masked": [
+    {
+     "offset": "0x163",
+     "length": 289,
+     "grade": "C",
+     "evidence": "`pm info` key-shaped blob in bank 0 (0x163..0x284; passed it as --key-range 0x163:289), same range in the KTC and GP27U images. The loader copies only the bytes around it and never reads the range; bank 1 is never opened."
+    }
+   ],
+   "fill": {
+    "value": "0xff",
+    "grade": "I",
+    "evidence": "Masked bytes and the tail of the 64 KiB code space read as erased flash, as in the pre-check."
+   },
+   "bank1_stub": {
+    "from": "0x2800",
+    "to": "0x3000",
+    "grade": "I",
+    "evidence": "Bank 1 is not opened (the mailbox server 0x522c and forwarder 0x6b18 are bank 0). The tick ISR 0x272d and others call banked helpers through the Keil trampoline 0x28ee -> 0x286a -> 0x2f10 (bank select by a write of 1 to XDATA 0x1019). The trampoline page 0x2800..0x2fff is copied from bank 0, every other bank-1 address is RET, so a banked helper returns at once and its result is not modelled [I]. run: the PM boots to its main loop with this stand-in."
+   }
+  },
+  "boot": {
+   "stop_pc": {
+    "value": "0xa55a",
+    "grade": "C",
+    "evidence": "PM main loop top: the SJMP at 0xa57b jumps back here after LCALL 0xad3a / 0xad7b (the mailbox server call). run: reached after 74236 PM instructions from reset."
+   },
+   "limit": {
+    "value": 1000000,
+    "grade": "I",
+    "evidence": "A bound for the boot window (the run needs about 74236)."
+   }
+  },
+  "timing": {
+   "osc_hz": {
+    "value": 12000000,
+    "grade": "I",
+    "evidence": "report: the serial model's default crystal; the PM's own S1CON/S1REL setup (0xac2f, reload 0x3d9) gives about 9600 baud at 12 MHz, the crystal itself is not visible in code [U]. The peer tolerates other values: it answers by frames, the PM waits for the reply."
+   },
+   "clocks_per_instruction": {
+    "value": 12,
+    "grade": "I",
+    "evidence": "Classic 8051 machine cycle; a wrong value only scales time."
+   },
+   "ap_instructions_per_pm_instruction": {
+    "value": 2,
+    "grade": "I",
+    "evidence": "Virtual time: the application's tick is 2000 instructions (interrupt.instructions_per_tick, taken as 1 ms) and the PM at 12 MHz / 12 clocks runs about 1000 instructions per ms. The hello needs about 330 thousand PM instructions (run), the application waits 1000 ticks for it."
+   }
+  },
+  "front_end": {
+   "ack_posted": [
+    {
+     "class": "0x20",
+     "command": "0x0c",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown (reply formats are decided by the front end). The application posts this request (fixture, 0x20/0x0c, no reply buffer) and the PM's forwarder waits for a reply frame up to 5000 ticks, so without any reply the PM stalls and the later hello fails (run). Remove this list for the evidence-only front end."
+    },
+    {
+     "class": "0x20",
+     "command": "0x10",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown (reply formats are decided by the front end). The application posts this request (fixture, 0x20/0x10, no reply buffer) and the PM's forwarder waits for a reply frame up to 5000 ticks, so without any reply the PM stalls and the later hello fails (run). Remove this list for the evidence-only front end."
+    },
+    {
+     "class": "0x40",
+     "command": "0x01",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown (reply formats are decided by the front end). The application posts this request (fixture, 0x40/0x01, no reply buffer) and the PM's forwarder waits for a reply frame up to 5000 ticks, so without any reply the PM stalls and the later hello fails (run). Remove this list for the evidence-only front end."
+    },
+    {
+     "class": "0x20",
+     "command": "0x00",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown (reply formats are decided by the front end). The application posts this request (fixture, 0x20/0x00, no reply buffer) and the PM's forwarder waits for a reply frame up to 5000 ticks, so without any reply the PM stalls and the later hello fails (run). Remove this list for the evidence-only front end."
+    },
+    {
+     "class": "0x20",
+     "command": "0x03",
+     "grade": "I",
+     "evidence": "Assumption [I]: empty mirror-frame acknowledgement; the real chip's answer is unknown (reply formats are decided by the front end). The application posts this request (fixture, 0x20/0x03, no reply buffer) and the PM's forwarder waits for a reply frame up to 5000 ticks, so without any reply the PM stalls and the later hello fails (run). Remove this list for the evidence-only front end."
+    }
+   ],
+   "answers": [
+    {
+     "class": "0x70",
+     "command": "0xff",
+     "payload": "00000020",
+     "grade": "I",
+     "evidence": "(the application accepts exactly the word 0x32 at 0x23ccc7 (function 0x23cc5c), one equality test), (the PM forwards class 0x70 command 0xff unchanged to the front end over UART 1, no class table in the PM) and an earlier study section 5 (the PM sends 00 07 00 70 ff 01 89; a mirror-layout reply carrying this word is accepted by the PM's own receiver with status 0x10, a changed class byte gives 0x50) [C by run]. That the real chip answers this word is [I]: the front end's firmware (partition 010f) is never opened."
+    }
+   ],
+   "status_codes": {
+    "accepted": {
+     "value": "0x10",
+     "grade": "C",
+     "evidence": "code of the PM program: the PM's forwarder returns 0x10 for a reply that echoes class, command and header."
+    },
+    "echo_mismatch": {
+     "value": "0x50",
+     "grade": "C",
+     "evidence": "code of the PM program: the forwarder returns 0x50 when the class byte of the reply differs."
+    }
+   }
+  }
+ }
+}

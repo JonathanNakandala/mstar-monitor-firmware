@@ -1,0 +1,46 @@
+{
+ "schema": "aeon.confidence_score_cases/1",
+ "note": "Table the scorer tests must pass of aeon-score. Each case starts from `base` (a grade A function: class pure, max_tier T0, 0 unseen shapes, flag off, rungs 0-5 pass, 6/7/8 n/a, tiers hash current) and applies `set`, a dotted-path to value map. 'MISSING' deletes the path. Expected result is the grade and the caps. The grade never improves on a case marked monotone.",
+ "base": {
+  "class": "pure",
+  "manager_callable": false,
+  "max_tier": "T0",
+  "banned_used": [],
+  "unseen_shapes": 0,
+  "unconfirmed_flag": "off",
+  "tiers_stale": false,
+  "rungs": {
+   "0": "pass", "1": "pass", "2": "pass", "3": "pass", "4": "pass", "5": "pass",
+   "6": "n/a", "7": "n/a", "8": "n/a"
+  }
+ },
+ "cases": [
+  {"id": "A-pure", "set": {}, "grade": "A", "caps": []},
+  {"id": "A-only-rung5", "set": {"rungs.4": "n/a"}, "grade": "A", "caps": [], "note": "4 or 5 is enough; 4 n/a is legal only with a reason in the real record"},
+  {"id": "A-stock-state-with-7", "set": {"class": "stock_state", "rungs.7": "pass", "rungs.8": "n/a"}, "grade": "A", "caps": []},
+  {"id": "C-stock-state-no-7", "set": {"class": "stock_state", "rungs.7": "not_run"}, "grade": "C", "caps": []},
+  {"id": "B-3-unseen-shapes", "set": {"unseen_shapes": 3, "unseen_shape_reasons": 3}, "grade": "B", "caps": []},
+  {"id": "C-4-unseen-shapes", "set": {"unseen_shapes": 4, "unseen_shape_reasons": 4}, "grade": "C", "caps": []},
+  {"id": "C-unseen-without-reason", "set": {"unseen_shapes": 1, "unseen_shape_reasons": 0}, "grade": "C", "caps": []},
+  {"id": "C-T2-form", "set": {"max_tier": "T2", "unconfirmed_flag": "T2"}, "grade": "C", "caps": ["flag-T2"]},
+  {"id": "D-T2-form-flag-off", "set": {"max_tier": "T2", "unconfirmed_flag": "off"}, "grade": "D", "caps": []},
+  {"id": "D-T1-flag-off", "set": {"max_tier": "T1", "unconfirmed_flag": "off"}, "grade": "D", "caps": [], "note": "default admits T0 only; a T1 form with the flag off means the record and the build disagree"},
+  {"id": "B-T1-flag-T1", "set": {"max_tier": "T1", "unconfirmed_flag": "T1"}, "grade": "B", "caps": ["flag-T1"]},
+  {"id": "D-T3-form", "set": {"max_tier": "T3", "unconfirmed_flag": "T2"}, "grade": "D", "caps": []},
+  {"id": "D-T4-unknown-mnemonic", "set": {"max_tier": "T4"}, "grade": "D", "caps": []},
+  {"id": "D-banned-used", "set": {"banned_used": ["bn.clz"], "max_tier": "T2", "unconfirmed_flag": "T2"}, "grade": "D", "caps": []},
+  {"id": "D-rung3-not-run", "set": {"rungs.3": "not_run"}, "grade": "D", "caps": []},
+  {"id": "D-rung2-fail", "set": {"rungs.2": "fail"}, "grade": "D", "caps": []},
+  {"id": "D-rung5-fail-rung4-pass", "set": {"rungs.5": "fail"}, "grade": "D", "caps": [], "note": "any failed rung is D"},
+  {"id": "C-no-rung4-5", "set": {"rungs.4": "not_run", "rungs.5": "not_run"}, "grade": "C", "caps": []},
+  {"id": "D-rung-record-missing", "set": {"rungs.3": "MISSING"}, "grade": "D", "caps": ["input-missing"]},
+  {"id": "D-artifact-hash-mismatch", "set": {"rungs.1": "hash-mismatch"}, "grade": "D", "caps": ["artifact-hash-mismatch"]},
+  {"id": "D-tiers-stale", "set": {"tiers_stale": true}, "grade": "D", "caps": ["tiers-stale"]},
+  {"id": "D-class-undetermined", "set": {"class": "MISSING"}, "grade": "D", "caps": ["class-undetermined"]},
+  {"id": "D-instruction-list-missing", "set": {"instructions": "MISSING"}, "grade": "D", "caps": ["input-missing"]},
+  {"id": "B-mmio-capped", "set": {"class": "mmio", "rungs.7": "pass", "rungs.8": "n/a"}, "grade": "B", "caps": ["mmio-no-model-evidence"]},
+  {"id": "B-mmio-T1", "set": {"class": "mmio", "max_tier": "T1", "unconfirmed_flag": "T1", "rungs.7": "pass"}, "grade": "B", "caps": ["mmio-no-model-evidence", "flag-T1"], "note": "caps do not stack below the letter already earned: B stays B"},
+  {"id": "C-mmio-T2", "set": {"class": "mmio", "max_tier": "T2", "unconfirmed_flag": "T2", "rungs.7": "pass"}, "grade": "C", "caps": ["mmio-no-model-evidence", "flag-T2"]},
+  {"id": "A-never-with-silicon-record-change", "set": {"silicon_record": "recorded"}, "grade": "A", "caps": [], "note": "A record from hardware is noted but never changes the letter"}
+ ]
+}

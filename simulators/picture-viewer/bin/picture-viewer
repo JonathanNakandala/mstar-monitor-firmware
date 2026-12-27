@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs picture-viewer from this repository without installing it. Paths you give are relative to the repository root.
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$ROOT" && PYTHONPATH="$ROOT/simulators/picture-viewer/src${PYTHONPATH:+:$PYTHONPATH}" exec poetry run python -m picture_viewer "$@"

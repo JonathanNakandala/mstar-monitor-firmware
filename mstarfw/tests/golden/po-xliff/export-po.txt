@@ -1,0 +1,58 @@
+--- lang0.po ---
+# String catalogue exported by mstarfw. msgctxt is the string id; do not edit it.
+msgid ""
+msgstr ""
+"Project-Id-Version: mstarfw strings\n"
+"Language: lang0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "0"
+msgid ""
+msgstr ""
+
+msgctxt "1"
+msgid "Menu %d"
+msgstr "Menu %d"
+
+msgctxt "2"
+msgid "Brightness"
+msgstr "Brightness"
+
+msgctxt "3"
+msgid "Exit"
+msgstr "Exit"
+
+msgctxt "4"
+msgid "ABC"
+msgstr "ABC"
+--- lang1.po ---
+# String catalogue exported by mstarfw. msgctxt is the string id; do not edit it.
+msgid ""
+msgstr ""
+"Project-Id-Version: mstarfw strings\n"
+"Language: lang1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "0"
+msgid ""
+msgstr ""
+
+msgctxt "1"
+msgid "Menu %d"
+msgstr "Men %d"
+
+msgctxt "2"
+msgid "Brightness"
+msgstr "Luminosité"
+
+msgctxt "3"
+msgid "Exit"
+msgstr "Sortir"
+
+msgctxt "4"
+msgid "ABC"
+msgstr "DEF"

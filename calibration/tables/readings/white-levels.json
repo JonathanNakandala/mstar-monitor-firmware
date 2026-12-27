@@ -1,0 +1,9 @@
+{
+ "about": "White read from one Dell UP2718Q in HDR with the calibration that is stored on it, in the middle of the screen, on black, shown by a Mac, 6 seconds after the patch appeared: [brightness the signal asked for, brightness read], cd/m2. Each series has its patch size (window, % of the screen) and date; only points of one patch size compare with each other. Pleasing is with Look: Lively. Pleasing on 10 % patches was read during the live calibration, with the data that was stored afterwards. The signal of a Mac is 2.01 times what is asked of it.",
+ "series": [
+  {"mode": "pleasing", "window": 10, "date": "2026-12-26", "points": [[3.0, 3.5], [20.0, 29.6], [100.1, 148.5], [602.1, 652.3], [1003.7, 903.4], [4003.6, 1009.6]]},
+  {"mode": "pleasing", "window": 25, "date": "2026-12-27", "points": [[602.1, 626.3], [1003.7, 828.6], [1506.4, 895.4], [2007.9, 903.9], [3005.1, 903.6], [4003.6, 903.4]]},
+  {"mode": "reference", "window": 10, "date": "2026-12-27", "points": [[4003.6, 323.3]]},
+  {"mode": "zoned", "window": 25, "date": "2026-12-27", "points": [[100.1, 101.5], [298.8, 298.5], [618.9, 619.2], [821.9, 770.1], [900.1, 794.0], [1003.7, 810.6], [1506.4, 817.9], [2007.9, 772.1], [2489.7, 852.2], [3005.1, 927.0], [3499.6, 979.1], [4003.6, 1048.1]]}
+ ]
+}

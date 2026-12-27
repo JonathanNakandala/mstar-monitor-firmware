@@ -1,0 +1,37 @@
+# Replace a stock function with our C. The stock floor_log2 loops over the bits; ours searches by halves.
+name = "example-replace-a-function"
+description = "floor_log2_u32 replaced by a version that searches by halves; the same results are expected"
+sources = ["floor_log2.c"]
+
+[[replace]]
+function = "floor_log2_u32"
+with = "floor_log2_fast"
+
+# Inputs to run through both versions. The key walk adds the ones the menus use.
+[[vector]]
+function = "floor_log2_u32"
+args = [0]
+[[vector]]
+function = "floor_log2_u32"
+args = [1]
+[[vector]]
+function = "floor_log2_u32"
+args = [2]
+[[vector]]
+function = "floor_log2_u32"
+args = [3]
+[[vector]]
+function = "floor_log2_u32"
+args = [255]
+[[vector]]
+function = "floor_log2_u32"
+args = [256]
+[[vector]]
+function = "floor_log2_u32"
+args = [0x7fffffff]
+[[vector]]
+function = "floor_log2_u32"
+args = [0x80000000]
+[[vector]]
+function = "floor_log2_u32"
+args = [0xffffffff]

@@ -1,0 +1,27 @@
+[package]
+name = "emu-session"
+description = "Automation session over the emulator: JSON lines in, JSON lines out (emu.serve/2), stdio only. No transport, network, process or environment access."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-aeon-exec.workspace = true
+emu-core.workspace = true
+emu-devices.workspace = true
+emu-machine.workspace = true
+emu-source.workspace = true
+emu-keys = { path = "../emu-keys" }
+emu-osd = { path = "../emu-osd" }
+emu-osd-discover = { path = "../emu-osd-discover" } # the released-partition fingerprint (`flash`)
+emu-window = { path = "../emu-window" } # the flight-recorder report text only (`report::build`)
+mstar-image.workspace = true # the partition table (metadata) for `flash`
+serde_json.workspace = true
+
+[dev-dependencies]
+emu-testkit.workspace = true
+
+[lints]
+workspace = true

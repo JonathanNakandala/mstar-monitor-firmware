@@ -1,0 +1,703 @@
+# Dell UP2718Q: what safety-relevant registers mean. Documentation only: nothing reads
+# this file, and a row here does not make a register safe to write. Never write any of them on the monitor.
+# first/last: RIU handle (byte registers, inclusive); "102f/2e:4a" is XC sub-bank 0x2e offset 0x4a. address: CPU address of `first`.
+# written_by/read_by: function addresses as listing labels (run-time pc = label + 0x3800); "pm" = standby 8051.
+# confidence: confirmed (an emulator run shows the firmware doing exactly this), inferred (from code, names or a sighting), unknown.
+# [driver]: the role also comes from driver code for another MStar chip; what this firmware does fits it.
+# [driver only]: the role comes from that code alone; this firmware only writes a value there.
+# hurt: hardware (could stress or damage), picture (blank or wrong), data (could alter stored data), hang, none, unknown.
+first	last	address	name	meaning	bits	written_by	read_by	values	confidence	hurt
+0x407	0x407	0xa000080d	audio_pads_407	pad setting changed with audio set-up	5-6	20a01a,20b5e4	-	0x20 on, 0 off	unknown	unknown
+0x416	0x417	0xa000082c	audio_pads_416	pad settings changed with audio set-up; 417 also by receiver recovery	416:4-7 417:1,4-7	20a01a,20b5e4,21a4c9	-	416 0xf0 or 0	unknown	unknown
+0x41a	0x41a	0xa0000834	pad_mux_led_spi_a	pad multiplexer for the LED driver serial link	7 cleared	239d73	-	0	inferred	picture
+0x41b	0x41b	0xa0000835	pad_mux_spi	pad multiplexer: bit 4 LED driver link; bits 0-1 which flash chip select is routed	0-1,4	239d73,245bd6	-	0x10 after start	inferred	hardware,hang: LED link and boot flash pads
+0x41c	0x41c	0xa0000838	pad_mux_led_spi_c	pad multiplexer for the LED driver serial link	0	239d73	-	1	inferred	picture
+0x420	0x420	0xa0000840	gpio_fan_and_edid_level	output levels: bit 7 fan switch; bits 2-6 EDID bank select and EEPROM bit-bang lines	7; 2-6	241ec0,27ba49,2460e1,24117f and others	-	bit 7: 1 fan on; 0x40,0x80,0xc0 seen	inferred	hardware,data: fan; EEPROM lines
+0x422	0x422	0xa0000844	gpio_fan_and_edid_enable	output enables for 0x420, 0 = output	7; 2-6	241ec0,27ba49,2460e1,24117f and others	-	0x10,0x20,0x30 seen	inferred	hardware,data
+0x424	0x424	0xa0000848	gpio_420_input	input levels of the 0x420 pins (EEPROM data line, others)	0-7	-	241087,24117f,2414d3,278a51		inferred	none (read only)
+0x426	0x428	0xa000084c	gpio_426_pins	level (426) and enable (428) pins set low and as outputs at start and again by start-state code	0,6	241ec0,2444ce-2446e9,243639	-	0	unknown	unknown
+0x42c	0x42c	0xa0000858	gpio_led_and_misc_level	bit 0 power LED; bit 3 driven by DDC factory commands; bits 2,4,5 unexplained	0,2-5	241ec0,260b8b,24619f,2461c1,27c034,27c056	23c31e	0,1,0x21,0x25,0x35 seen	inferred (bit 0); unknown (rest)	none for bit 0; unknown rest
+0x42e	0x42e	0xa000085c	gpio_led_and_misc_enable	output enables for 0x42c	0,3	241ec0 and the writers of 42c	-	0	inferred	unknown
+0x434	0x434	0xa0000868	gpio_power_rails_level	bit 6 panel/TCON supply; bit 7 a supply rail (on at app start, off in standby); bit 3 and bit 2 set at start only (bit 3 depends on hardware variant); bits 0-1 EEPROM/EDID lines	0-3,6,7	241ec0,2460e1,2461e3,pm 0x6bc1 (bit 7)	27ba49 (bit 6)	bit 6: 1 panel powered	inferred	hardware: power sequence
+0x436	0x436	0xa000086c	gpio_power_rails_enable	output enables for 0x434, 0 = output	0-4,6,7	241ec0,2460e1,2461e3,pm	-	0x30 at DDC time (emulator)	inferred	hardware
+0x438	0x438	0xa0000870	gpio_438_input	input pins read with the DisplayPort colour format decode	-	-	213c9e		unknown	none (read only)
+0x43c	0x43c	0xa0000878	gpio_fan_request_input	bit 4 input, active low: asks for the fan; source not known (temperature switch likely)	4	-	27ba49	0 = fan wanted	inferred	none (read only)
+0x441	0x441	0xa0000881	gpio_441_pins	bits 2,3 set by the app at start; standby code rewrites bits 0-3 by a selector; not shown to be a supply	0-3	241ec0,pm 0xa0eb,pm 0x56a8	-	4 or 0xc	unknown	unknown
+0x44a	0x44a	0xa0000894	gpio_audio_enable	bit 0 set when an audio source is routed, cleared when not (amplifier or output enable); bit 7 cleared at audio set-up	0,7	20b5e4,23c1cd,2790bd	-	0,1	inferred	none for hardware seen (audio)
+0x44c	0x44c	0xa0000898	gpio_44c_pins	bit 0 set low at start, bit 7 at audio set-up; never changed again	0,7	241ec0,20b5e4	-	0	unknown	unknown
+0x44d	0x44d	0xa0000899	gpio_44d_pin	bit 1 set high at start and never changed	1	241ec0	-	2	unknown	unknown
+0x44f	0x44f	0xa000089d	gpio_audio_input	bit 1 input that gates audio routing (jack sense likely)	1	-	23c1cd,27b01f		unknown	none (read only)
+0x460	0x460	0xa00008c0	dp_rx_pads_460	one bit per DisplayPort receiver port, set with its capability set-up	0-3	215043	-	1,3	unknown	unknown (input side)
+0x46a	0x46a	0xa00008d4	audio_pads_46a	pad setting at audio set-up	6,7	20b5e4	-	0x80	unknown	unknown
+0x471	0x471	0xa00008e1	audio_pads_471	pad setting at audio set-up	6	20b5e4	-	0	unknown	unknown
+0x480	0x481	0xa0000900	edid_eeprom_pad_a	bit-bang pins of the HDMI EDID EEPROM (first pair)	0	27bc62-27bec9,241ec0	-		inferred	data: EEPROM
+0x482	0x482	0xa0000904	edid_eeprom_input_a	input of that pair	0	-	210a21,27b502		inferred	none (read only)
+0x484	0x485	0xa0000908	edid_eeprom_pad_b	bit-bang pins (second pair)	0	27bc62-27bec9,241ec0	-		inferred	data: EEPROM
+0x486	0x486	0xa000090c	edid_eeprom_input_b	input of that pair	0	-	210a21,27b502		inferred	none (read only)
+0x580	0x581	0xa0000b00	pwm_enable_0_9	PWM output enables: 580 bits 0,1,2,7 = channels 0-3; 581 bits 0-5 = channels 4-9	bits	23cfef	-	580=1 (ch0), 581=0x10 (ch8)	confirmed	hardware: clearing ch8 stops the fan drive
+0x582	0x583	0xa0000b04	pwm0_period	channel 0 period; frequency set to 4 x input frame rate after signal detection (likely the LED drivers' sync input)	0-15	23d45d	-	240 Hz at 60 Hz input	inferred	picture: flicker or beating if it is the LED sync
+0x590	0x590	0xa0000b20	pwm0_duty	channel 0 duty	0-7	23d237	-	0x7f	confirmed	unknown
+0x592	0x593	0xa0000b24	pwm8_fan_period	channel 8 (fan) period	0-15	23d45d from 23e152	-	about 23.4 kHz	inferred	hardware: fan
+0x5ae	0x5ae	0xa0000b5c	pwm8_fan_duty	channel 8 (fan) duty. Only two values in the firmware	0-7	23d237 from 23e152,27ba49	-	0xbf (75 %); 0xff with Smart HDR on and HDR active	inferred (value confirmed by run)	hardware: low value = less cooling
+0x3304	0x3305	0xa0006608	ld_statistics_status	read and written by the dimming statistics read	-	2d8c12	2d8c12		unknown	picture
+0x3340	0x3340	0xa0006680	port_phy_3340	port receiver set-up bits (not the LED drivers, whatever the bank)	3-5,7	20e1d5,210d1f,2112ac,2157c0	-		unknown	unknown
+0x3344	0x3347	0xa0006688	ld_side_regs_3344	values cleared together with the dimming test override (23a363)	3344:0-15	239f52,239f68,239d5f,239d69	-	0	unknown	unknown: dimming path
+0x338c	0x338c	0xa0006718	ld_side_338c	bit 6 set and cleared with the same override	6	239dcd	-		unknown	unknown: dimming path
+0x33ec	0x33ec	0xa00067d8	mspi_enable_33ec	bit 0 set first in LED link initialisation	0	238e4f	-	1	inferred	picture
+0x101000	0x101003	0xa0202000	ldm_dma_mode_length	LED data DMA: mode, busy (101001 bit 0), length in 16-bit entries (0x31a in the frame)	-	23919a,23dd7d	239d08		confirmed	hardware: wrong length or source garbles the LED frame
+0x101008	0x10100c	0xa0202010	ldm_dma_start_enable	LED data DMA start and enable	0	239d24	-	1	confirmed	picture: LEDs stop updating; last frame may stay [unknown]
+0x101054	0x10105d	0xa02020a8	ldm_dma_setup	three 16-bit words written with the pad set-up	-	239d73	-	0x100,0x200,1	unknown	unknown: LED path
+0x101190	0x101190	0xa0202320	mspi_write_size	LED link: bytes per transfer	-	238e4f	-	1	inferred	picture
+0x101192	0x101192	0xa0202324	mspi_control	LED link: bits 0-2 enable/reset/interrupt, bits 6,7 clock phase and polarity	0-2,6,7	238def,238e06,238e4f	-	7	inferred	picture; garbled LED data
+0x101193	0x101193	0xa0202325	mspi_clock	LED link clock divider code	0-2	238e40	-	1 (about 9 MHz)	inferred	hardware: LED data rate outside the drivers' limit
+0x101194	0x101197	0xa0202328	mspi_delays	LED link timing delays	-	238e4f	-	0	inferred	picture
+0x101198	0x10119f	0xa0202330	mspi_frame_bits	bits per byte for each buffer position	0-11	238e4f	-	7 (8 bit)	inferred	picture
+0x1011b8	0x1011b8	0xa0202370	mspi_setup_b8	written 1 at link initialisation	0	238e4f	-	1	unknown	picture
+0x1011be	0x1011be	0xa020237c	mspi_chip_select	LED drivers' chip select, low = selected	0	239d32	239d32	0,1	confirmed	picture
+102f/2e:4a	102f/2e:4a	0xa0205e94	ld_local_strength	local dimming strength; 0 = uniform backlight	see text	2da300 (config load), 23a729	-	0 SDR, 255 HDR	confirmed	picture; raises average LED power when uniform
+102f/2e:4b	102f/2e:4b	0xa0205e95	ld_global_strength	scales the LED copy by value/255	see text	2da300 (config load), 23a729	-	255	inferred	picture
+102f/2e:87	102f/2e:87	0xa0205f0d	ld_rise_k	temporal filter rise weight	see text	2da300 (config load), 23a729	-	246	confirmed	none for hardware: caps come after
+102f/2e:49	102f/2e:49	0xa0205e91	ld_fall_k	temporal filter fall weight	see text	2da300 (config load), 23a729	-	246	confirmed	none for hardware
+102f/2e:3e	102f/2e:3e	0xa0205e7c	ld_max_alpha	blend of block average and maximum	see text	2da300 (config load), 23a729	-	0 Normal, 8 Vivid	confirmed	none for hardware
+102f/2e:82	102f/2e:83	0xa0205f04	ld_zone_grid	LED grid size (82,83)	see text	2da300 (config load), 23a729	-	24,16	inferred	hardware unknown: indexes the zone map
+102f/2e:8c	102f/2e:8c	0xa0205f18	ld_compensation	bit 6 pixel compensation enable	see text	2da300 (config load), 23a729	-	0	inferred	picture
+0x111502	0x11150b	0xa0222a04	output_pll_analog_setup	fixed analog set-up of the pixel clock PLL from a 27-entry table (RAM 0x383ee0, both ranges identical); the table also writes 11152a and 11155c-11156d	per table mask	21fa2d	-	table	confirmed	picture; hardware unknown
+0x11150c	0x111511	0xa0222a18	output_pll_lock_limits	two 24-bit copies of synth word / 1000 (lock) or / 500 (seed): step limit used while locking	0-23	21fa2d,21f7df	-	0x000fed	confirmed	picture
+0x111516	0x111517	0xa0222a2c	output_frc_ratio	input:output frame ratio exponent and step, two copies	nibbles	21eb66	-	0x0b,0xcb	inferred	picture
+0x111518	0x111518	0xa0222a30	output_pll_lock_on	bit 3 lets the lock hardware adjust the pixel clock	3	21fa2d,21fbee	-		inferred	picture
+0x111519	0x11151c	0xa0222a31	output_mn_counts	frame-count nibbles read back to scale the lock	nibbles	21eb66,21fbee	21e599,21f7df		inferred	picture
+0x11151e	0x111520	0xa0222a3c	output_pixel_clock_word	fractional PLL word: 432000*24*2^19/(10*kHz/4); smaller = faster. No firmware clamp	0-23	21fa2d,21f7df	21d00c	0x3e36d7 = 533.28 MHz	confirmed	picture, and panel timing out of specification (hardware unknown)
+0x11152e	0x111531	0xa0222a5c	output_ssc_step_span	spread spectrum step (12 bit) and span (14 bit); inputs clamped to 40 (rate) and 30 (= 3.0 %)	0-11; 0-13	21d00c	-	0x0e5, 0x163	confirmed	picture
+0x111532	0x111538	0xa0222a64	output_lock_frame_counts	24-bit input and output frame counts for frame lock	0-23	21e599	-		inferred	picture
+0x111542	0x111544	0xa0222a84	output_period_measured	measured output frame period; the seed only proceeds inside 57-63 Hz	0-23	-	21f7df,21fbee		inferred	none (read only)
+0x1115e1	0x1115e1	0xa0222bc1	output_lock_enable	bit 7 loads the frame counts, bit 3 too	3,7	21e599,21fbee	-	0	inferred	picture
+0x11160c	0x11160c	0xa0222c18	output_stage_160c	low two bits cleared when the output stage is switched off	0-1	21dc17	-	0	inferred	picture
+0x111630	0x111649	0xa0222c60	output_phy_clock_setup	output PHY clock set-up chosen by panel mode	per field	21dc99	-		inferred	picture
+0x1116d1	0x1116df	0xa0222da1	output_phy_lane_setup	output PHY set-up written with the above	per field	21dc99	-		unknown	picture
+0x111700	0x111702	0xa0222e00	output_stage_power	output stage on: 1702 low bits = 2; off: 1700 bits 0-4 = 0, 1702 = 1. Part of panel on/off	0-4	21dc17	-	1,2	inferred	picture; panel sequence
+0x111718	0x111737	0xa0222e30	output_stage_channels	cleared at stage on (1718) and off (1730-1736)	0-15	21dc17	-	0	inferred	picture
+0x111c16	0x111c1c	0xa022382c	dptx2_phy_enables	transmitter PHY block enables at initialisation and panel on/off	0-7	21a9a1,2192fa	-	0xff, 0	unknown	picture
+0x111c46	0x111c4a	0xa022388c	dptx2_link_rate_synth	link clock synthesiser word, chosen by DisplayPort rate code	-	2197ef,21993a	-	HBR2 set	inferred	picture: link does not train
+0x111c52	0x111c5a	0xa02238a4	dptx2_link_ssc_divider	link clock spread and divider	-	2197ef,21993a,219adf	-		inferred	picture
+0x111c80	0x111c83	0xa0223900	dptx2_swing	drive amplitude per lane, from a fixed table: level/pre-emphasis 0..3 -> 0x0d..0x30	0-7	21a2c3 from 218355	-	0x0d in the emulator	confirmed	picture; table bounds the value
+0x111c84	0x111c87	0xa0223908	dptx2_preemphasis	pre-emphasis per lane, from a fixed table: 0..0x26	0-7	21a20a from 218355	-	0	confirmed	picture; table bounded
+0x111c88	0x111c8f	0xa0223910	dptx2_drive_extra	two more per-lane drive values from tables that are all zero	0-7	21a136,21a062	-	0	confirmed	picture
+0x111c94	0x111c94	0xa0223928	dptx2_scramble_bit	bit 2 toggled during training	2	2195ae	-	0,4	inferred	picture
+0x113000	0x113001	0xa0226000	dptx2_main_control	113000 bit 4; 113001 bits 0-1 = lanes / 2	0-1,4	219622,2195db	-	lanes 4 -> 2	confirmed	picture
+0x113008	0x113017	0xa0226010	dptx2_main_stream_timing	totals and active sizes sent to the panel: htotal 4000, vtotal 2222, 112, 60, 3840, 2160	16 bit each	2190fe region	-	0x0fa0,0x08ae,0x70,0x3c,0x0f00,0x0870	confirmed	picture; panel out of specification (hardware unknown)
+0x11301a	0x11301a	0xa0226034	dptx2_colour_depth	MSA MISC0: bits 5-7 = colour depth code (10 bit)	5-7	21cfb1 (run-time)	-	0x40 final	inferred	picture
+0x112e20	0x112e23	0xa0225c40	dptx2_training_pattern	link training pattern bytes	-	21a37c	-	0 in normal video	inferred	picture
+0x112e52	0x112e52	0xa0225ca4	dptx2_lane_count_b	bits 2-3 = lanes / 2	2-3	2195db	-		inferred	picture
+102f/10:18	102f/10:1b	0xa0205e30	output_totals	scaler output horizontal total - 1 and vertical total	16 bit each	21fbee	21e599	htotal-1 3999	inferred	picture; panel timing
+0x101e40	0x101e4d	0xa0203c80	aux_pll	auxiliary PLL word and spread spectrum	-	21d18a,21d300	21d18a		inferred	picture or hang
+0x101ef0	0x101efa	0xa0203de0	analog_trim	factory trim values read for the DisplayPort analog blocks	-	219f28	219f28,2d69f0,21406c		inferred	unknown: do not write
+0x101f05	0x101fe1	0xa0203e09	boot_clock_switches	one-bit switches (clock gates likely) all cleared once at start by 21ba60(0); the set branch has no caller	bit 0 and 4 mostly	21ba60	-	0	unknown	hang or picture
+0x9c0	0x9c9	0xa0001380	spi_cmd_write_buffer_9c0	flash command engine, chip select 0 (boot flash): opcodes, address, data	-	246c3e-249167	-		inferred	data,hang: can erase the boot flash
+0x9da	0x9da	0xa00013b4	spi_cmd_trigger_9da	write 1 sends the staged command; no run-time path writes the flash	0	246c3e-249167	-	1	inferred	data,hang: can erase the boot flash
+0xdc0	0xdc9	0xa0001b80	spi_cmd_write_buffer_dc0	flash command engine, chip select 1: opcodes, address, data	-	246c3e-249167	-		inferred	data: second chip select
+0xdda	0xdda	0xa0001bb4	spi_cmd_trigger_dda	write 1 sends the staged command; no run-time path writes the flash	0	246c3e-249167	-	1	inferred	data: second chip select
+# --- features
+# "BLOCK ROW" meaning: only the role of the sub-bank is identified; it is NOT an understanding of each register in the range. Narrower rows override.
+0x102800	0x102801	0xa0205000	ge_enable	2D engine control: bit 0 enables it; other bits set per operation (dither, blend, one-pixel mode, clip)	-	2a2ec4,2a2f74,2a4537,2a4b57,2a4e39 and others	2a4628	hex 00=1,5,7,45,47 01=80	inferred	hang: the driver busy-waits for the engine
+0x102802	0x102803	0xa0205004	ge_config	2D engine configuration; bit 1 set means already initialised (bring-up then only reloads the shadow copy)	1	2a3200,2a351e,2a38a3,2a4f7f	2a4628	hex 02=1,11 03=0	inferred	hang
+0x102804	0x102807	0xa0205008	ge_debug_threshold	engine debug and FIFO threshold registers	-	2a2d19,2a2d5b,2a4b57	2a4628		unknown	hang
+0x10280e	0x10280f	0xa020501c	ge_status	engine busy/queue status, polled by ge_wait_idle	-	-	2a4628		inferred	none (read only)
+0x102820	0x102827	0xa0205040	ge_raster_blend_alpha	raster operation, blend source coefficient (0-15), alpha source and constant alpha	-	2a2d9d,2a2dd7,2a4b57,2a4e79,2a4ec2	2a4628		inferred	picture
+0x102828	0x102837	0xa0205050	ge_colour_keys	source and destination colour key high/low thresholds	-	2a2ec4	2a4628		inferred	picture
+0x102838	0x102839	0xa0205070	ge_colour_key_mode	colour key comparison mode	-	2a2ec4	2a4628	hex 38=0 39=0	inferred	picture
+0x102840	0x102843	0xa0205080	ge_source_base	source bitmap DRAM address (32 bit)	-	2a43b1	2a4628	hex 40=0,18,48,60,68,88.. 41=15,27,39,48,4a,56.. 42=2e,2f,31,50,53,56.. 43=2,3,4,9,b	inferred	data,hang: the engine reads this address
+0x10284c	0x10284f	0xa0205098	ge_destination_base	destination bitmap DRAM address (32 bit): where menu pixels are written	-	2a425c	2a4628	hex 4c=0 4d=0,20,40,60,80,a0.. 4e=50,53,56,61,64,72.. 4f=2,3,4,5	inferred	data,hang: a wrong address overwrites memory in use
+0x102850	0x102855	0xa02050a0	ge_command_queue	in-memory command queue base and size	-	2a4d52,2a4f7f	2a4628		inferred	data,hang
+0x102854	0x102855	0xa02050a8	ge_queue_size_or_blend_op	queue size bits / per-pixel blend operation (shared register number)	-	2a4d52,2a4f7f	2a4628		inferred	hang
+0x102856	0x102859	0xa02050ac	ge_blend_constants	blend flags and constant B, G, R	-	2a4d9b	2a4628		inferred	picture
+0x10285a	0x10285f	0xa02050b4	ge_palette	palette port: data low, data high, index/control (256 entries for I8 bitmaps)	-	2a2fb6,2a4c67	2a4628		inferred	picture
+0x102860	0x102861	0xa02050c0	ge_source_pitch	source bytes per line	-	2a43b1	2a4628	hex 60=0,8,14,28,30,3c.. 61=0,1e	inferred	picture
+0x102864	0x102865	0xa02050c8	ge_tag	sequence tag the driver writes and waits for	-	2a4ae8	2a4628	hex 64=1 65=0	inferred	hang
+0x102866	0x102867	0xa02050cc	ge_destination_pitch	destination bytes per line	-	2a425c	2a4628	hex 66=0 67=4,1e	inferred	data,hang: with the size it bounds what is overwritten
+0x102868	0x102869	0xa02050d0	ge_pixel_formats	source (low byte) and destination (high byte) pixel format codes	-	2a3200,2a425c,2a43b1,2a4f7f	2a4628	hex 68=0,1,4,9,c 69=4,c	inferred	picture
+0x1028aa	0x1028b1	0xa0205154	ge_clip_window	clip rectangle left, right, top, bottom: limits what a draw can touch	-	2a2df1	2a4628		inferred	data: the only bound on a wrong rectangle
+0x1028b2	0x1028b3	0xa0205164	ge_rotate	bits 0-1 rotation (0/90/180/270) and blit colour key mode	0-1	2a4b57,2a4f46	2a4628	hex b2=40 b3=0	inferred	picture
+0x1028b8	0x1028bb	0xa0205170	ge_blit_colour_key_constant	constant used by the blit colour key	-	-	2a4628		inferred	picture
+0x1028bc	0x1028bf	0xa0205178	ge_blit_destination_offset	destination x, y offset (s.12)	-	2a50ac	2a4628	hex bc=0 bd=0,6,7,8,10 be=0,5e,cd bf=0,8,10,1c	inferred	picture
+0x1028c0	0x1028c1	0xa0205180	ge_command	writing it starts the operation (line, rectangle, blit) with its option bits	-	2a3200,2a351e,2a38a3	2a4628	hex c0=30,40 c1=0,80	inferred	data,hang: starts a memory write
+0x1028c2	0x1028c7	0xa0205184	ge_line_parameters	line delta, style and length	-	2a351e,2a4b57	2a4628		inferred	picture
+0x1028c8	0x1028cb	0xa0205190	ge_blit_scale_step	source step per destination pixel x, y (5.12 fixed point): stretch blits	-	2a50ac	2a4628	hex c8=0,40,c0,ff c9=0,2,10,1e,1f,3c.. ca=0,66,81,99,ba,ff cb=0,6,8,9,10,1f..	inferred	picture
+0x1028cc	0x1028cf	0xa0205198	ge_italic	italic offset and delta	-	-	2a4628		inferred	picture
+0x1028d0	0x1028db	0xa02051a0	ge_vertices	rectangle/line/blit corner coordinates x0,y0,x1,y1,x2,y2	-	2a3200,2a351e,2a38a3	2a4628		inferred	data: coordinates outside the buffer are bounded only by the clip window
+0x1028dc	0x1028df	0xa02051b8	ge_blit_source_size	blit source width and height	-	2a3200,2a38a3	2a4628	hex dc=0,4,5,7,8,a.. dd=0,1,2,3,4,5.. de=1,7,e,f,18,20.. df=0,1,2,4,5,7..	inferred	picture
+0x1028e0	0x1028e3	0xa02051c0	ge_primitive_colour	fill/line start colour B,G,R,A	-	2a3200,2a351e	2a4628	hex e0=0,33,88,d5,d9,ff e1=0,8,33,88,9b,d9.. e2=0,8,33,5b,88,d9 e3=0,ff	inferred	picture
+0x1028e4	0x1028ff	0xa02051c8	ge_colour_gradients	per-pixel colour steps in x and y for gradient fills	-	2a3200,2a351e	2a4628		inferred	picture
+102f/2e:02	102f/2e:02	0xa0205e04	ld_enable	local dimming block enable (bit 0)	-	2387e7	-		inferred	picture
+102f/2e:03	102f/2e:03	0xa0205e05	ld_soft_reset	soft reset (bit 7)	-	-	2383f3		inferred	picture
+102f/2e:06	102f/2e:07	0xa0205e0c	ld_backlight_size	zone grid of the frame-statistics side: width-1 (bits 0-6), height-1 (bits 8-13)	-	23892e,238a2e	2383d6,238962		inferred	picture
+102f/2e:08	102f/2e:0b	0xa0205e10	ld_ldf_buffer_l0	DRAM address of the per-zone statistics buffer, left, frame 0 (in memory words)	-	238db7	238c13		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:0c	102f/2e:0f	0xa0205e18	ld_ldf_buffer_l1	statistics buffer, left, frame 1	-	238d9d	238bee		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:10	102f/2e:13	0xa0205e20	ld_ldf_buffer_r0	statistics buffer, right, frame 0	-	238d83	238bc9		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:14	102f/2e:17	0xa0205e28	ld_ldf_buffer_r1	statistics buffer, right, frame 1	-	238d69	238ba4		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:32	102f/2e:35	0xa0205e64	ld_input_h_ratio	input picture to zone statistics: horizontal down-scaling ratio	-	238ddf	-		inferred	picture
+102f/2e:36	102f/2e:39	0xa0205e6c	ld_input_v_ratio	vertical down-scaling ratio	-	238dd1	-		inferred	picture
+102f/2e:3a	102f/2e:3a	0xa0205e74	ld_hlpf_threshold	horizontal low-pass threshold before the statistics	-	2385ac	-		inferred	picture
+102f/2e:3b	102f/2e:3b	0xa0205e75	ld_hlpf_enable	bit 4 low-pass enable, bit 5 step	-	2387c5,2387d6	-		inferred	picture
+102f/2e:3f	102f/2e:3f	0xa0205e7d	ld_write_dcmax	bits 0-1: write block maxima to memory	-	238794,2387a4	238385,2383a0		inferred	picture
+102f/2e:44	102f/2e:44	0xa0205e88	ld_sw_pulse_id	test pulse: LED index	-	238a1c,239e7c	238943		inferred	picture
+102f/2e:45	102f/2e:45	0xa0205e89	ld_sw_pulse_mode	test pulse mode (bits 4-7) and high bits of the index	-	23890d,238a1c,239e7c	238367,238943		inferred	hardware unknown: sizes and LED data feed the backlight path
+102f/2e:46	102f/2e:46	0xa0205e8c	ld_sw_pulse_led	test pulse LED level	-	23859e,239e7c	23834f		inferred	hardware unknown: sizes and LED data feed the backlight path
+102f/2e:47	102f/2e:47	0xa0205e8d	ld_sw_pulse_ldb	test pulse compensation level	-	238590,239e7c	238337		inferred	picture
+102f/2e:48	102f/2e:48	0xa0205e90	ld_spatial_filter_1	spatial filter strength 1 (software engine)	-	238582	23831f		inferred	picture
+102f/2e:52	102f/2e:52	0xa0205ea4	ld_temporal_max_speed	largest change of a zone per frame	-	23854a	2382bf		inferred	picture
+102f/2e:60	102f/2e:63	0xa0205ec0	ld_output_h_up_ratio	zone grid to output: horizontal up-scaling ratio	-	238d5b	-		inferred	picture
+102f/2e:64	102f/2e:67	0xa0205ec8	ld_output_v_up_ratio	vertical up-scaling ratio	-	238d4d	-		inferred	picture
+102f/2e:68	102f/2e:69	0xa0205ed0	ld_lsf_cb_h_ratio	light spread function table step, horizontal	-	238a75	-		inferred	picture
+102f/2e:6a	102f/2e:6b	0xa0205ed4	ld_lsf_cb_v_ratio	light spread function table step, vertical	-	238a67	-		inferred	picture
+102f/2e:6e	102f/2e:6e	0xa0205edc	ld_edge2d_flags	bits 0-2 edge-lit 2D modes, 4-5 16-bit packing of compensation and SPI data	-	238753,238764,238774,238784,23a10b	23828c		inferred	picture
+102f/2e:6f	102f/2e:6f	0xa0205edd	ld_edge2d_local_type	edge-lit local type	-	238743	238271		inferred	picture
+102f/2e:70	102f/2e:73	0xa0205ee0	ld_lsf_h_phase_left	light spread lookup start phase, horizontal left	-	238d3f	-		inferred	picture
+102f/2e:74	102f/2e:77	0xa0205ee8	ld_lsf_v_phase	start phase, vertical	-	238d23	-		inferred	picture
+102f/2e:78	102f/2e:78	0xa0205ef0	ld_compensation_blend_low	light spread boundary handling, edge level shift, low bits of the compensation blend	-	238712,238733,2388f9,238a09	-		inferred	picture
+102f/2e:79	102f/2e:79	0xa0205ef1	ld_compensation_dither	bit 2 blend dither, bit 5 compensation dither, bit 7 right boundary; also set by PQ tables	-	2386f1,238702,238722,238a09; PQ tables	-	hex 1	inferred	picture
+102f/2e:7a	102f/2e:7b	0xa0205ef4	ld_compensation_7a	written at set-up; not named	-	2389f7	-		unknown	picture
+102f/2e:7e	102f/2e:7e	0xa0205efc	ld_compensation_lut_address	address of the pixel compensation table	-	23853c	-		inferred	picture
+102f/2e:7f	102f/2e:7f	0xa0205efd	ld_compensation_lut_control	bit 2 table write, bit 3 read, bit 4 mode	-	2386d0,2386e1	-		inferred	picture
+102f/2e:80	102f/2e:80	0xa0205f00	ld_80	read only here; not named	-	-	238256		unknown	picture
+102f/2e:84	102f/2e:84	0xa0205f08	ld_spatial_filter_4	spatial filter strength 4	-	23850a	238204		inferred	picture
+102f/2e:85	102f/2e:85	0xa0205f09	ld_spatial_filter_5	spatial filter strength 5	-	2384fc	2381ec		inferred	picture
+102f/2e:86	102f/2e:86	0xa0205f0c	ld_min_clamp	smallest level a zone may have	-	2384ee	2381d4		inferred	picture
+102f/2e:88	102f/2e:88	0xa0205f10	ld_software_engine	bits 0-3 enable the four steps (algorithm, read statistics, write LED data, write compensation); bits 4-5 LED type	-	23866e,23867f,238690,2386a0,2386b0 and others	2380fc,238117,238132,238150		inferred	hardware unknown: sizes and LED data feed the backlight path
+102f/2e:8d	102f/2e:8d	0xa0205f19	ld_8d	written at set-up; not named	-	2387f7	-		unknown	picture
+102f/2e:8e	102f/2e:8e	0xa0205f1c	ld_lsf_slave_first	first block of the second unit	-	2384d2	-		inferred	picture
+102f/2e:8f	102f/2e:8f	0xa0205f1d	ld_lsf_master_last	last block of the first unit	-	2384c4	-		inferred	picture
+102f/2e:94	102f/2e:96	0xa0205f28	ld_94_96	written at set-up; 96 is the backlight global gain	-	23849a,2384a8,2384b6	-		inferred	picture
+102f/2e:97	102f/2e:97	0xa0205f2d	ld_data_align	global gain mode (bit 0) and LED data alignment (bits 1-2)	-	23864d,2388d0	-		inferred	hardware unknown: sizes and LED data feed the backlight path
+102f/2e:98	102f/2e:98	0xa0205f30	ld_lsf_width	light spread grid width-1	-	2388bb	2380df		inferred	picture
+102f/2e:99	102f/2e:99	0xa0205f31	ld_lsf_height	light spread grid height-1	-	2388a6	2380c2		inferred	picture
+102f/2e:9a	102f/2e:9d	0xa0205f34	ld_ldb_buffer_l0	DRAM address of the compensation buffer, left, frame 0	-	238d09	238a83,238b7f,238c38		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:9e	102f/2e:a1	0xa0205f3c	ld_ldb_buffer_l1	compensation buffer, left, frame 1	-	238cef	238b5a		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:a2	102f/2e:a5	0xa0205f44	ld_ldb_buffer_r0	compensation buffer, right, frame 0	-	238cd5	238b35		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:a6	102f/2e:a9	0xa0205f4c	ld_ldb_buffer_r1	compensation buffer, right, frame 1	-	238cbb	238b10		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:aa	102f/2e:ad	0xa0205f54	ld_lsf_h_phase_right	start phase, horizontal right	-	238d31	-		inferred	picture
+102f/2e:ae	102f/2e:b1	0xa0205f5c	ld_ae_b1	read and written at set-up; not named	-	238462,238470,23847e,23848c	238062,23807a,238092,2380aa		unknown	picture
+102f/2e:be	102f/2e:bf	0xa0205f7c	ld_be	written with the test override (239e7c); not named	-	239e7c,239f7b	-		unknown	picture
+102f/2e:c0	102f/2e:c1	0xa0205f80	ld_dma_grid	LED DMA grid width-1, height-1	-	23887c,238891	238045		inferred	picture
+102f/2e:c2	102f/2e:c3	0xa0205f84	ld_c2	written at set-up; not named	-	2389ae	-		unknown	picture
+102f/2e:c6	102f/2e:c7	0xa0205f8c	ld_ldb_grid	compensation grid width-1, height-1	-	238867,2389da	238028		inferred	picture
+102f/2e:e0	102f/2e:e1	0xa0205fc0	ld_frame_width	picture width-1	-	2389c4	-		inferred	picture
+102f/2e:e2	102f/2e:e3	0xa0205fc4	ld_frame_height	picture height-1	-	238998	-		inferred	picture
+102f/2e:e4	102f/2e:e4	0xa0205fc8	ld_output_modes	bit 0 debug, bits 1-3 light spread output mode, 4-5 compensation output mode	-	23863d,23883e,238853	-		inferred	picture
+102f/2e:ec	102f/2e:ec	0xa0205fd8	ld_filter_styles	bit 2 spatial, bit 3 temporal filter style	-	2385ca	237f95,237fb3,237fd1		inferred	picture
+102f/2e:ed	102f/2e:ed	0xa0205fd9	ld_backlight_gamma	bits 0-3 input gamma, 4-7 output gamma of the backlight path	-	238819,23882e	237fef,23800d		inferred	picture
+102f/2e:ee	102f/2e:f1	0xa0205fdc	ld_spi_buffer	DRAM address of the LED data buffer	-	-	238a83,238c38		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:f2	102f/2e:f5	0xa0205fe4	ld_edge2d_buffer	edge-lit buffer address	-	238ca1	238aeb		inferred	data,hang: a wrong address makes the block write over memory
+102f/2e:f7	102f/2e:f7	0xa0205fed	ld_spi_vsync_select	bit 7 sync source of the LED output	-	23862c	-		inferred	picture
+102f/2e:f8	102f/2e:f9	0xa0205ff0	ld_f8	written with the test override; not named	-	239e7c,239f7b	-		unknown	picture
+102f/2e:fc	102f/2e:ff	0xa0205ff8	ld_fc_ff	read and written together; not named	-	238c38	238a83		unknown	picture
+102f/10:03	102f/10:09	0xa0205e05	vop_output_sync	output sync widths and vertical sync start/end [driver]	-	21ed74	-		inferred	picture
+102f/10:10	102f/10:17	0xa0205e20	vop_display_window	output display window: horizontal start, end, vertical start, end	-	21ed74	-		inferred	picture
+102f/10:21	102f/10:21	0xa0205e41	vop_vsync_mode	manual output vsync control; rewritten often by frame sync	-	21e7f7,21fbee; PQ tables	-	hex 4c,4e,cc,ce	inferred	picture
+102f/10:33	102f/10:35	0xa0205e65	vop_frame_colour	colour of the frame/background outside the picture (R, G, B)	-	23f959	2cb931		inferred	picture
+102f/10:39	102f/10:3d	0xa0205e71	vop_panel_timing_mode	panel timing mode (frame-buffer-less request and related), set by frame sync	-	21fbee	-	hex 39=1 3a=0 3d=0,80	inferred	picture
+102f/10:46	102f/10:47	0xa0205e8c	vop_osd_path_select	whether the menu layer passes this output path	-	223af9,2a8766; PQ tables	-		inferred	picture
+102f/10:48	102f/10:48	0xa0205e90	test_pattern_border_enable	cleared while the stock full-screen or window test pattern is up and restored after [driver]	-	207c71,207d73	-		inferred	picture
+102f/0f:0e	102f/0f:15	0xa0205e1c	test_pattern_rectangle	rectangle of the stock white test pattern: horizontal start, end, vertical start, end (207c71, 207d73)	-	207c71,207d73,21ed74	-		confirmed	picture
+102f/0f:2f	102f/0f:2f	0xa0205e5d	test_pattern_colour	colour and mode of that rectangle (2058ae takes the colour index 0..7)	-	2058ae	-		inferred	picture
+102f/20:20	102f/20:2b	0xa0205e40	window_enable_bits	bits 1-2 of 20 and 2b are set while a test pattern is up and cleared after	1-2	207c71,207d73,21ed74,2257e1,22b46f and others; PQ tables	-		inferred	picture
+102f/10:4c	102f/10:5d	0xa0205e98	vop_colour_matrix	3x3 output colour matrix (13 bit each); values change with HDR	-	2ccfd2; PQ tables	-		inferred	picture
+102f/10:5e	102f/10:5f	0xa0205ebc	vop_colour_matrix_control	matrix enable and range bits; also bits changed by test paths	-	26ef6f,2b02e1,2b5de1,2ccfd2; PQ tables	-	hex 5e=0,30,35	inferred	picture
+102f/10:8c	102f/10:8d	0xa0205f18	vop_8c	output set-up written by the VOP initialisation	-	21ed74	-	hex 8c=0 8d=40	inferred	picture
+102f/10:a0	102f/10:a1	0xa0205f40	vop_osd_blend_select	menu layer selection bits, changed by the colour driver	-	20781f,207b8a,2ccfd2; PQ tables	20781f,207b8a	hex a0=0,1,10,11	inferred	picture
+102f/1a:08	102f/1a:09	0xa0205e10	dlc_histogram_request	luma histogram enable and per-frame request/ready handshake; written about once per frame	-	2c353e,2d76bc,2d7b28; PQ tables	-	hex 08=2,82 09=2,42	inferred	picture
+102f/1a:10	102f/1a:11	0xa0205e20	dlc_black_white_level	black/white level extension	-	2d76bc,2d7b28; PQ tables	-	hex 11=0	inferred	picture
+102f/1a:28	102f/1a:29	0xa0205e50	dlc_chroma_gain	chroma gain compensation	-	2c353e; PQ tables	-		inferred	picture
+102f/1c:f2	102f/1c:f5	0xa0205fe4	ace_chroma_sram_port	port that loads the ICC saturation table: address, data, control/busy	-	-	-	hex f2=0,1,2,3,4,5.. f3=0,1 f4=e0,e1,e2,e3,e4,e5.. f5=1,81	inferred	picture
+102f/1c:fa	102f/1c:fd	0xa0205ff4	ace_hue_sram_port	port that loads the IHC hue table: address, data, control/busy	-	-	-	hex fa=0,1,2,3,4,5.. fb=0,1 fc=e1,e2,e3,e4,e5,e6.. fd=3,83	inferred	picture
+102f/23:82	102f/23:8b	0xa0205f04	scaler_filter_sram_port	port that loads the scaling filter coefficients: control (82,83), address (84,85), data (86-8b)	-	-	-		inferred	picture
+102f/0a:42	102f/0a:42	0xa0205e84	film_mode_status	written about once per frame with 6 [driver]	-	-	-	hex 6	inferred	picture
+102f/79:10	102f/79:13	0xa0205e20	software_double_buffer	software double buffer control, written about once per frame	-	2b3f8a,2cba47	-	hex 10=0,80 11=0,2,5,7,f 12=0,38,70,d0,e0 13=0,1,2,4,8	inferred	picture: queued register writes stop taking effect
+102f/25:02	102f/25:03	0xa0205e04	rgb_gain_offset_enable	enables of the post RGB gain/offset stage	-	2afd24,2afe56; PQ tables	-	hex 02=0,2,4,5,6,7 03=0	inferred	picture
+102f/25:22	102f/25:23	0xa0205e44	rgb_offset_enable	enables of the second gain/offset stage	-	2afd24,2afe56; PQ tables	-	hex 22=80 23=0,1	inferred	picture
+102f/25:24	102f/25:35	0xa0205e48	xvycc_matrix	3x3 gamut matrix (13 bit each)	-	2b999b; PQ tables	-		inferred	picture
+102f/25:48	102f/25:59	0xa0205e90	post_rgb_gain_offset	per-channel gain and offset after the matrix (menu colour gain/offset)	-	2afee6; PQ tables	-		inferred	picture
+102f/25:60	102f/25:69	0xa0205ec0	output_test_pattern	solid colour in place of the picture: enable and R,G,B words; used by stock test screens	-	2050ad	-		inferred	picture
+102f/25:78	102f/25:7f	0xa0205ef0	gamma_path_control	set with the linear-RGB gamma tables (2c688c)	-	2c688c; PQ tables	-		inferred	picture
+102f/25:f0	102f/25:f5	0xa0205fe0	xvycc_gamma_sram_port	port that loads the gamma tables: enable (f0,f1), address, data	-	206be4,206d0d	206be4,206d0d		inferred	picture
+102f/2d:c0	102f/2d:c7	0xa0205f80	gamma_sram_port_2d_c	SRAM port bytes used with sub-bank 2D table loads	-	2064d2,206e33,2c7d81	-		unknown	picture
+102f/2d:c0	102f/2d:e3	0xa0205f80	pq_sram_port_2d	table SRAM port: poll/start, address, data words; which tables it loads is only partly known [driver]	-	2064d2,206e33,2c7d81	2c7d81		inferred	picture
+102f/77:5e	102f/77:5e	0xa0205ebc	demura_enable	panel uniformity compensation: 7 on, 0 off (DDC uniformity and HDR runs)	0-2	2319eb; PQ tables	231a0a	hex 0,7	confirmed	picture
+102f/77:20	102f/77:a9	0xa0205e40	demura_setup	uniformity (demura) block: coefficients and geometry	-	231307,231336,2319eb,231a2b; PQ tables	231a0a		inferred	picture
+102f/7a:e0	102f/7a:f9	0xa0205fc0	hdr_3dlut_download	3D LUT auto-download set-up (records in DRAM); several values differ with HDR	-	2b4deb,2b5099,2bd712,2beeb4,2c10be and others	-		inferred	data,hang: DRAM read by hardware
+102f/7b:10	102f/7b:2d	0xa0205e20	hdr_colour_coefficients	colour conversion coefficients of the HDR path; they differ between SDR and HDR runs	-	2b5b0c,2bc9bc	-		confirmed	picture
+102f/7b:40	102f/7b:51	0xa0205e80	hdr_colour_matrix	3x3 colour matrix of the HDR path (written by 2b787d)	-	2bb7c0	-		inferred	picture
+0x130204	0x130205	0xa0260408	capture_source_select	input source select and enable of this capture block; this and the rows to 0x1390 are one instance, the other bank 0x13 blocks (21b4a4) share the layout	-	2050ad,21d589,21dfe2,21e7f7	21cd15	hex 04=27,a7 05=80	inferred	picture: no input
+0x130206	0x130207	0xa026040c	capture_sync_config	sync/lock configuration and status (bit 6 of 06 read as status, bit 7 of 07 written)	-	21b8c9,21dfe2,21fbee	21cc7d	hex 07=8,88	inferred	picture
+0x130208	0x13020b	0xa0260410	capture_window_start	capture window vertical and horizontal start	-	21d82f,22426e	21ce9c	hex 08=0 09=0	inferred	picture
+0x13020c	0x13020d	0xa0260418	capture_window_height	capture window height (13 bit)	-	22426e	21ce79		inferred	picture
+0x13020e	0x130212	0xa026041c	capture_window_width_flags	capture window width; 0f and 11 bit 7 select a vertical factor	-	21b71b,21fbee,22426e,22eb03	-		inferred	picture
+0x130220	0x130220	0xa0260440	capture_20	read only; not named	-	-	21ea5d		unknown	none (read only)
+0x130224	0x13022b	0xa0260448	capture_de_window_measured	measured active window of the input: v start, h start, v end, h end	-	-	21cebf,21cedc,21cf27,21cf75		inferred	none (read only)
+0x130238	0x13023b	0xa0260470	capture_format_38	input format control written with the colour format	-	21dfe2,21fbee,22eb03	22eb03	hex 38=20 39=0 3b=20	unknown	picture
+0x13023c	0x13023d	0xa0260478	capture_sync_flags	sync detect and polarity flags, polled to wait for a frame edge	-	-	21cc9f,242353,2423dd,242452		inferred	none (read only)
+0x13023e	0x13023f	0xa026047c	capture_vertical_total	measured input lines per frame (13 bit): used for Signal refresh and mode detection	-	-	21e55e		inferred	none (read only)
+0x130240	0x130241	0xa0260480	capture_horizontal_period	measured input line period (14 bit); bit 7 of 41 = fine-period flag	-	-	21ccbc,21e3f3		inferred	none (read only)
+0x130242	0x130247	0xa0260484	capture_format_control	capture control set from the pixel format	-	21dfe2,22eb03	21cc3d,21cc5a,22eb03	hex 42=3c 43=c0 47=0	inferred	picture
+0x130290	0x130290	0xa0260520	capture_frame_control	bits 0-6 per-input switches, one of them rewritten continuously while locked	-	21b868,21d3a2,21d3ff,21d45c,21d4d0 and others	-	hex 40	inferred	picture
+0x101f85	0x101f86	0xa0203f09	window_input_clock_select	per-window input routing (221419)	-	21ba60	-	hex 85=4,10,14 86=0	inferred	picture
+0x101f8d	0x101f90	0xa0203f19	pipe_source_select	5-bit source code (bits 2-6) of capture pipes 0..3: 8d pipe 1, 8e pipe 0, 8f pipe 3, 90 pipe 2	2-6	21b8f9,21ba60,221419	21cd31	hex 8d=0,4,10,14,24,7c 8e=4,28,7c 8f=0,7c	confirmed	picture: wrong or no input
+0x101f23	0x101f23	0xa0203e45	clock_select_101f23	3-bit field in bits 2-4 (240913)	-	21ba60,240913	-		unknown	unknown
+0x1202fe	0x1202ff	0xa02405fc	gop_bank_select	selects which GOP sub-bank the 0x1202/0x1203 window shows	-	2a8a02,2a9ef3,2a9fb8	2abd9b	hex fe=0 ff=0,1,2,4	inferred	picture: later writes land in the wrong layer
+0x120200	0x120201	0xa0240400	gop_control	GOP block control (mode, enable)	-	2ab6c7,2abf87	2a9fb8	hex 00=8 01=4c	inferred	picture
+0x120202	0x120203	0xa0240404	gop_status	read only here	-	2aa7dd,2ab6c7,2ac293	2ac7ee		unknown	none (read only)
+0x120248	0x12024b	0xa0240490	gop_48	written often with 0, 8, 8, 0	-	-	-	hex 48=0 49=8 4a=8 4b=0	unknown	picture
+0x120264	0x120269	0xa02404c8	gop_stretch_window	stretch window size fields	-	2a884e,2a8e38	2a8b65,2a993c	hex 64=0 65=0 68=0 69=0	unknown	picture
+0x120300	0x120301	0xa0240600	gop_gwin_control	graphics window enable and pixel format (bits 4-7 of 00)	-	2abfbb	-	hex 00=60,61 01=40	inferred	picture
+0x120302	0x120305	0xa0240604	gop_gwin_buffer_address	window frame buffer address	-	-	-	hex 02=0 03=0,40,60,80 04=0,50,53,56 05=0,2,3,4	inferred	data: a wrong address shows other memory
+0x12030a	0x12030b	0xa0240614	gop_gwin_h_position	window horizontal start and end	-	-	-	hex 0a=0 0b=0,f	inferred	picture
+0x120310	0x120315	0xa0240620	gop_gwin_v_position_pitch	window vertical start and end, and line pitch	-	-	-		inferred	picture
+0x120318	0x12031b	0xa0240630	gop_gwin_18	read only here	-	-	-		unknown	none (read only)
+0x12031c	0x120323	0xa0240638	gop_gwin_1c	window attributes (position offset, alpha) as the geometry writer sets them	-	-	-		unknown	picture
+0x120564	0x120569	0xa0240ac8	gop_window_geometry	window geometry read and written by the geometry pair (2a8e38, 2a993c) [driver]	-	2a8e38	2a993c		inferred	picture
+0x120576	0x120577	0xa0240aec	gop_palette_control	palette write control used by gop1_palette_write_range	-	2ab055	2ab055		inferred	picture
+0x12050a	0x12050b	0xa0240a14	gop_palette_0a	set with palette writes	-	2ab055	-		unknown	picture
+0x120502	0x120503	0xa0240a04	gop_destination	which output the GOP layer is mixed into (field written by gop_set_destination)	-	2ac293	-		inferred	picture
+0x120532	0x120533	0xa0240a64	gop_32	boot set-up	-	21c20e	-		unknown	picture
+0x3e00	0x3e01	0xa0007c00	ddc_port6_data	DDC/CI slave engine 6: receive byte (low), transmit byte (high)	-	20c183,20d50a	20c294		inferred	none for hardware: DDC/CI replies only
+0x3e04	0x3e05	0xa0007c08	ddc_port0_data	DDC/CI slave engine 0: receive byte (low), transmit byte (high)	-	20c183,20d50a	20c294		inferred	none for hardware: DDC/CI replies only
+0x3e06	0x3e07	0xa0007c0c	ddc_port1_data	DDC/CI slave engine 1: receive byte (low), transmit byte (high)	-	20c183,20d50a	20c294		inferred	none for hardware: DDC/CI replies only
+0x3ea0	0x3ea1	0xa0007d40	ddc_port3_data	DDC/CI slave engine 3: receive byte (low), transmit byte (high)	-	20c183,20d50a	20c294		inferred	none for hardware: DDC/CI replies only
+0x3ee4	0x3ee7	0xa0007dc8	ddc_port6_control	engine 6: 16-bit port register and control byte (bit 2 engine on, bits 3-5 write-1 strobes, bits 6-7 abort/stop flags)	-	20bf1b,20bf8a,20c1ca,20d50a	20be9f,20bf1b,20bf8a,20bff9		inferred	hang: DDC/CI stops answering until restart
+0x3ec6	0x3ec9	0xa0007d8c	ddc_port0_control	engine 0: 16-bit port register and control byte (bit 2 engine on, bits 3-5 write-1 strobes, bits 6-7 abort/stop flags)	-	20bf1b,20bf8a,20c1ca,20d50a	20be9f,20bf1b,20bf8a,20bff9		inferred	hang: DDC/CI stops answering until restart
+0x3ecc	0x3ecf	0xa0007d98	ddc_port1_control	engine 1: 16-bit port register and control byte (bit 2 engine on, bits 3-5 write-1 strobes, bits 6-7 abort/stop flags)	-	20bf1b,20bf8a,20c1ca,20d50a	20be9f,20bf1b,20bf8a,20bff9		inferred	hang: DDC/CI stops answering until restart
+0x3eba	0x3ebd	0xa0007d74	ddc_port3_control	engine 3: 16-bit port register and control byte (bit 2 engine on, bits 3-5 write-1 strobes, bits 6-7 abort/stop flags)	-	20bf1b,20bf8a,20c1ca,20d50a	20be9f,20bf1b,20bf8a,20bff9		inferred	hang: DDC/CI stops answering until restart
+0x3e10	0x3e13	0xa0007c20	ddc_status_ports_6_0_1	status byte per engine (port 6 at 10, 0 at 12, 1 at 13; the service routine tests mask 0x18)	-	-	20c239,20cb95		inferred	none (read only)
+0x3e1c	0x3e1f	0xa0007c38	ddc_flags_ports_6_0_1	per-engine flag bytes, ORed by ddc_port_flags_set	-	20c114,20cb95,20d50a	20c114		unknown	unknown
+0x3e43	0x3e43	0xa0007c85	edid_sram_write_pulse	bit 5 starts one byte write into the EDID SRAM	5	2129dd,213125	-	hex 20	confirmed	data: changes the EDID the computer reads until restart
+0x3e45	0x3e45	0xa0007c89	edid_port0_enable	EDID/DDC enable (bit 7) and bit 5 of EDID port 0; ports 1, 7, 2, 3 are 3e4d, 3e49, 3e58, 3ea8	5,7	2114af,21152b	-		inferred	data: the computer sees no EDID
+0x3e49	0x3e49	0xa0007c91	edid_port7_enable	as 3e45, EDID port 7	5,7	2114af,21152b	-		inferred	data
+0x3e4d	0x3e4d	0xa0007c99	edid_port1_enable	as 3e45, EDID port 1	5,7	2114af,21152b	-		inferred	data
+0x3e58	0x3e58	0xa0007cb0	edid_port2_enable	as 3e45, EDID port 2	5,7	2114af,21152b	-		inferred	data
+0x3ea8	0x3ea8	0xa0007d50	edid_port3_enable	as 3e45, EDID port 3	5,7	2114af,21152b	-		inferred	data
+0x3e4b	0x3e4c	0xa0007c95	edid_sram_address_data	EDID SRAM address (4b) and data (4c)	-	2129dd,213125	-	hex 4b=0,1,2,3,4,5.. 4c=0,1,4,10,19,1a..	confirmed	data
+0x3e7b	0x3e7b	0xa0007cf5	edid_sram_busy	bit 5: byte write still in progress	5	-	2129dd,213125		confirmed	none (read only)
+0x11200c	0x11200d	0xa0224018	aux_status_0c	AUX transmitter status bits, polled	-	-	219eec,219f0a		unknown	none (read only)
+0x112010	0x112012	0xa0224020	aux_reply	reply read FIFO (10) and reply status in the low 4 bits of 12 (0 = success)	-	21a70e,21a71f	219eb3,219ece	hex 11=0,1	confirmed	none (read only)
+0x112011	0x112011	0xa0224021	aux_command_11	written with a fixed byte per transaction	-	21a70e,21a71f	-	hex 0,1	unknown	picture
+0x112016	0x11201a	0xa022402c	aux_request	request address, command and write FIFO data: the monitor reads and writes the panel over this link all the time it runs	-	21a57f,21a5c5,21a648,21a741	-	hex 16=0 18=8 1a=0,1,10,14,21,84	confirmed	picture; panel-side settings
+0x112020	0x112020	0xa0224040	aux_status_clear	write 0x7f clears the status bits	-	21a648,21a7ee	219e74,219e95	hex 7f	inferred	picture
+0x112022	0x112029	0xa0224044	aux_request_length_fifo	request length, command and FIFO control (29: 1 clears)	-	21a57f,21a5d9,21a648,21a730,21a741	-		confirmed	picture
+0x110602	0x110667	0xa0220c04	dptx_bank1106_timing	BLOCK ROW: fixed panel-link constants at initialisation: 0x1e00 (7680), 0xf00 (3840) and others	-	21a908,21adfe	-		inferred	picture
+0x122128	0x12212b	0xa0244250	pll_1221_spread_spectrum	one of three PLL instances: spread spectrum step (28, 10 bit), span (2a, 14 bit) and bits 6-7 of 29; set once at start, not per video mode; which clock it drives is unknown	29:6-7	21b9e9,21f62b	-		inferred	hang or picture: clock of unknown consumers
+0x122628	0x12262b	0xa0244c50	pll_1226_spread_spectrum	one of three PLL instances: spread spectrum step (28, 10 bit), span (2a, 14 bit) and bits 6-7 of 29; set once at start, not per video mode; which clock it drives is unknown	29:6-7	21b9e9,21f62b	-		inferred	hang or picture: clock of unknown consumers
+0x122b28	0x122b2b	0xa0245650	pll_122b_spread_spectrum	one of three PLL instances: spread spectrum step (28, 10 bit), span (2a, 14 bit) and bits 6-7 of 29; set once at start, not per video mode; which clock it drives is unknown	29:6-7	21b9e9,21f62b	-		inferred	hang or picture: clock of unknown consumers
+0x122130	0x122132	0xa0244260	pll_1221_frequency_word	24-bit frequency word, only read, to compute the spread for all three	-	-	21f62b		inferred	none (read only)
+0x102b00	0x102b00	0xa0205600	xc_window2_sub_bank_select	sub-bank select of the second XC aperture (second picture-in-picture/side-by-side window)	-	205221,2075a5,20781f,207b8a	-		confirmed	picture
+102b/00:02	102b/ff:ff	0xa0205604	xc_window2_registers	the second window's copy of the XC scaler registers: offset and sub-bank mean what they mean at 102f/xx (in the runs 1017 of 1018 pairs written here are also used at 102f; writers that serve both add a per-window base)	-	22b46f,22481f and others	-		confirmed	picture
+0x3e93	0x3e95	0xa0007d25	ddc_engine_config	per-engine configuration nibbles written once by ddc_slave_init	-	20d50a	-		unknown	hang: DDC/CI
+0x3e96	0x3e9f	0xa0007d2c	ddc_fifo_base_b	second FIFO base per engine (0x740), probably transmit	-	20d50a	-		inferred	hang: DDC/CI
+0x3ebe	0x3ebf	0xa0007d7c	ddc_fifo_base_a_be	first FIFO base per engine (0x700), probably receive	-	20d50a	-		inferred	hang: DDC/CI
+0x3eca	0x3ecb	0xa0007d94	ddc_fifo_base_a_ca	first FIFO base per engine (0x700), probably receive	-	20d50a	-		inferred	hang: DDC/CI
+0x3ed0	0x3ed1	0xa0007da0	ddc_fifo_base_a_d0	first FIFO base per engine (0x700), probably receive	-	20d50a	-		inferred	hang: DDC/CI
+0x3ee8	0x3ee9	0xa0007dd0	ddc_fifo_base_a_e8	first FIFO base per engine (0x700), probably receive	-	20d50a	-		inferred	hang: DDC/CI
+0x3eb6	0x3eb6	0xa0007d6c	ddc_port3_event	bit 5 event status of engine 3	5	-	20c0b3		inferred	none
+0x3ec2	0x3ec2	0xa0007d84	ddc_ports_6_0_event	bit 0 engine 6, bit 1 engine 0 event status	0-1	-	20c0b3		inferred	none
+0x3ef0	0x3ef0	0xa0007de0	ddc_port1_event	bit 0 event status of engine 1	0	-	20c0b3		inferred	none
+0x3e00	0x3efa	0xa0007c00	ddc_block_other	BLOCK ROW: rest of the DDC/CI slave and EDID block (ddc_slave_init and the port services)	-	20bf1b,20bf8a,20c114,20c183,20c1ca and others	20be9f,20bf1b,20bf8a,20bff9		inferred	data: EDID and DDC
+0x102800	0x1028ff	0xa0205000	ge_block_other	BLOCK ROW: remaining 2D engine registers; touched by the shadow load and save/restore, not set for drawing	-	2a2d19,2a2d5b,2a2d9d,2a2dd7,2a2df1 and others	2a4628		inferred	hang
+0x130202	0x1302c8	0xa0260404	capture_block_other	BLOCK ROW: rest of the capture block	-	2050ad,21b5ac,21b71b,21b868,21b8c9 and others	21cc3d,21cc5a,21cc7d,21cc9f		inferred	picture
+0x112006	0x1120a4	0xa022400c	aux_block_other	BLOCK ROW: rest of the DisplayPort AUX transmitter block	-	219320,21a57f,21a5c5,21a5d9,21a648 and others	219e74,219e95,219eb3,219ece		inferred	picture
+102f/00:02	102f/00:82	0xa0205e04	xc_00_global	BLOCK ROW: chip-wide XC control, interrupts and double-buffer bits. 17 bytes used by this firmware (11 written by code, 4 from PQ tables); what single bits do is unknown unless another row says	-	21fbee,2239d4,22acb7,23c31e,2401b1 and others; PQ tables	-		inferred	picture
+102f/01:04	102f/01:05	0xa0205e08	xc_01_input_ip1	BLOCK ROW: input block shared by the capture paths. 2 bytes used by this firmware (0 written by code, 0 from PQ tables); what single bits do is unknown unless another row says [driver]	-	-	-		unknown	picture
+102f/02:02	102f/02:f7	0xa0205e04	xc_02_input_processing_main	BLOCK ROW: input processing of the main window: down-scaling filter, input colour conversion. 114 bytes used by this firmware (45 written by code, 77 from PQ tables); what single bits do is unknown unless another row says [driver]	-	21b7b7,21b823,22193c,2219a6,2257e1 and others; PQ tables	-		inferred	picture
+102f/04:02	102f/04:e7	0xa0205e04	xc_04_input_processing_sub	BLOCK ROW: the same block for the second window. 96 bytes used by this firmware (22 written by code, 77 from PQ tables); what single bits do is unknown unless another row says	-	21b7b7,21b823,22193c,2219a6,2257e1 and others; PQ tables	-		inferred	picture
+102f/05:1e	102f/05:f1	0xa0205e3c	xc_05_pq_05	BLOCK ROW: picture-quality block, role not established. 3 bytes used by this firmware (0 written by code, 3 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/06:2b	102f/06:ba	0xa0205e55	xc_06_noise_reduction_06	BLOCK ROW: noise reduction tables (colour index and gain SRAM set-up). 39 bytes used by this firmware (0 written by code, 39 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/07:2b	102f/07:ba	0xa0205e55	xc_07_noise_reduction_07	BLOCK ROW: noise reduction continued. 40 bytes used by this firmware (0 written by code, 40 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/08:02	102f/08:91	0xa0205e04	xc_08_line_count_08	BLOCK ROW: line buffer/line count control. 5 bytes used by this firmware (0 written by code, 5 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/0a:04	102f/0a:cf	0xa0205e08	xc_0a_deinterlace_film	BLOCK ROW: de-interlacing and film mode. 115 bytes used by this firmware (16 written by code, 82 from PQ tables); what single bits do is unknown unless another row says	-	22ed9f; PQ tables	-		inferred	picture
+102f/0b:02	102f/0b:0f	0xa0205e04	xc_0b_deinterlace_0b	BLOCK ROW: letterbox and noise detection used by de-interlacing. 12 bytes used by this firmware (0 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	-	-		inferred	picture
+102f/0c:04	102f/0c:f7	0xa0205e08	xc_0c_deblock_detect	BLOCK ROW: blocking/noise detection and deblocking. 98 bytes used by this firmware (0 written by code, 95 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/0d:80	102f/0d:d7	0xa0205f00	xc_0d_memory_write_limit	BLOCK ROW: limits of the frame memory the scaler may write. 40 bytes used by this firmware (40 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21b2bc,229566	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/0f:0e	102f/0f:e0	0xa0205e1c	xc_0f_scaler_output_path	BLOCK ROW: scaled-picture path before output: replicate window, pixel read-back. 111 bytes used by this firmware (78 written by code, 95 from PQ tables); what single bits do is unknown unless another row says [driver]	-	2058ae,205c9a,20781f,207b8a,207c71 and others; PQ tables	-		inferred	picture
+102f/10:03	102f/10:e5	0xa0205e05	xc_10_vop_output	BLOCK ROW: video output: timing totals, display window, colour matrix, background colour. 70 bytes used by this firmware (54 written by code, 25 from PQ tables); what single bits do is unknown unless another row says	-	20781f,207b8a,207c71,207d73,21e7f7 and others; PQ tables	-		inferred	picture; panel timing
+102f/11:0a	102f/11:8e	0xa0205e14	xc_11_frame_buffer_multi	BLOCK ROW: extra frame-buffer (3D/dual) set-up, unused here. 11 bytes used by this firmware (9 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	21c20e,22481f; PQ tables	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/12:02	102f/12:e4	0xa0205e04	xc_12_frame_buffer	BLOCK ROW: frame buffer of the scaler: DRAM addresses, pitch, fetch and write sizes. 114 bytes used by this firmware (80 written by code, 51 from PQ tables); what single bits do is unknown unless another row says	-	21c20e,21fbee,221a0d,223af9,22481f; PQ tables	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/14:03	102f/14:c8	0xa0205e05	xc_14_pq_14	BLOCK ROW: single-register block, role unknown. 3 bytes used by this firmware (1 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	2050ad; PQ tables	-		unknown	picture
+102f/16:02	102f/16:f8	0xa0205e04	xc_16_panel_overdrive	BLOCK ROW: panel overdrive: enable and tables. 47 bytes used by this firmware (47 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	21b039,21b09f,21b0f0,21b2bc,21c20e and others; PQ tables	-		inferred	picture: smearing or overshoot
+102f/18:0c	102f/18:ff	0xa0205e18	xc_18_colour_engine_ace	BLOCK ROW: contrast, saturation and related colour engine. 88 bytes used by this firmware (2 written by code, 87 from PQ tables); what single bits do is unknown unless another row says	-	2c353e,2caa8d; PQ tables	-		inferred	picture
+102f/19:06	102f/19:ff	0xa0205e0c	xc_19_peaking_sharpness	BLOCK ROW: sharpness (peaking) filter coefficients. 186 bytes used by this firmware (0 written by code, 186 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/1a:02	102f/1a:dd	0xa0205e04	xc_1a_dynamic_contrast_dlc	BLOCK ROW: dynamic contrast: luma histogram and tone curve. 69 bytes used by this firmware (19 written by code, 48 from PQ tables); what single bits do is unknown unless another row says	-	2c353e,2d76bc,2d7b28; PQ tables	-		inferred	picture
+102f/1b:02	102f/1b:ff	0xa0205e04	xc_1b_colour_limits_1b	BLOCK ROW: colour processing next to DLC; 70-77 are opened fully by the colour driver. 80 bytes used by this firmware (14 written by code, 76 from PQ tables); what single bits do is unknown unless another row says	-	2c353e,2c3994; PQ tables	-		unknown	picture
+102f/1c:20	102f/1c:fd	0xa0205e40	xc_1c_hue_saturation	BLOCK ROW: independent hue, saturation and brightness per colour (IHC, IBC, ICC). 184 bytes used by this firmware (1 written by code, 171 from PQ tables); what single bits do is unknown unless another row says	-	205be3; PQ tables	-		inferred	picture
+102f/1e:10	102f/1e:fd	0xa0205e20	xc_1e_pq_1e	BLOCK ROW: picture-quality coefficients, role not established. 78 bytes used by this firmware (0 written by code, 78 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/1f:02	102f/1f:e1	0xa0205e04	xc_1f_dynamic_scaling	BLOCK ROW: dynamic scaling control and buffer. 16 bytes used by this firmware (0 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	-	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/20:02	102f/20:47	0xa0205e04	xc_20_memory_20	BLOCK ROW: memory/line buffer arrangement for the windows. 22 bytes used by this firmware (19 written by code, 6 from PQ tables); what single bits do is unknown unless another row says	-	207c71,207d73,21e7f7,21ed74,21fbee and others; PQ tables	-		unknown	picture
+102f/21:04	102f/21:f2	0xa0205e08	xc_21_upsample_21	BLOCK ROW: chroma up-sampling and edge interpolation coefficients. 26 bytes used by this firmware (0 written by code, 26 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/22:02	102f/22:ff	0xa0205e04	xc_22_motion_deinterlace	BLOCK ROW: motion compensated de-interlacing. 46 bytes used by this firmware (0 written by code, 40 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/23:02	102f/23:ed	0xa0205e04	xc_23_scaler	BLOCK ROW: scaling ratios, phases and filters (horizontal and vertical). 125 bytes used by this firmware (30 written by code, 88 from PQ tables); what single bits do is unknown unless another row says	-	221bdb,2257e1,22b46f; PQ tables	-		inferred	picture
+102f/24:60	102f/24:95	0xa0205ec0	xc_24_panel_gamma	BLOCK ROW: panel gamma control. 25 bytes used by this firmware (2 written by code, 23 from PQ tables); what single bits do is unknown unless another row says	-	206a02,2075a5; PQ tables	-		inferred	picture
+102f/25:02	102f/25:f5	0xa0205e04	xc_25_output_colour	BLOCK ROW: gamut matrix, RGB gain and offset, gamma tables, solid-colour test output. 146 bytes used by this firmware (56 written by code, 132 from PQ tables); what single bits do is unknown unless another row says	-	2050ad,206be4,206d0d,2afd24,2afe56 and others; PQ tables	-		inferred	picture
+102f/26:20	102f/26:a0	0xa0205e40	xc_26_noise_reduction_dms	BLOCK ROW: mosquito/spike noise reduction. 51 bytes used by this firmware (0 written by code, 50 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/27:08	102f/27:f9	0xa0205e10	xc_27_pq_27	BLOCK ROW: large block of picture-quality coefficients, PQ tables only; role not established. 216 bytes used by this firmware (1 written by code, 216 from PQ tables); what single bits do is unknown unless another row says	-	2b5447; PQ tables	-		unknown	picture
+102f/2a:04	102f/2a:05	0xa0205e08	xc_2a_motion_nr_2a	BLOCK ROW: motion compensated noise reduction. 2 bytes used by this firmware (0 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	-	-		unknown	picture
+102f/2b:10	102f/2b:f9	0xa0205e20	xc_2b_colour_icc_2b	BLOCK ROW: colour saturation control. 123 bytes used by this firmware (0 written by code, 123 from PQ tables); what single bits do is unknown unless another row says [driver]	-	PQ tables	-		inferred	picture
+102f/2d:c0	102f/2d:e3	0xa0205f80	xc_2d_sharpness_tables_2d	BLOCK ROW: table SRAM ports. 36 bytes used by this firmware (32 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2064d2,206e33,2c7d81	-		inferred	picture
+102f/2f:02	102f/2f:d7	0xa0205e04	xc_2f_window_block_2f	BLOCK ROW: written by the capture/scaler programming. 144 bytes used by this firmware (144 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21c20e,22b46f	-		unknown	picture
+102f/30:02	102f/30:1f	0xa0205e04	xc_30_software_scratch	BLOCK ROW: spare registers used as software flags; also patch switches. 29 bytes used by this firmware (28 written by code, 1 from PQ tables); what single bits do is unknown unless another row says [driver]	-	2b68d7,2cab6e,2caea6,2d226d; PQ tables	-		inferred	picture
+102f/31:0a	102f/31:8e	0xa0205e14	xc_31_frame_memory_31	BLOCK ROW: frame memory control. 8 bytes used by this firmware (8 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	22b46f	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/32:02	102f/32:e0	0xa0205e04	xc_32_frame_memory_32	BLOCK ROW: frame memory controller of the windows: addresses and format. 78 bytes used by this firmware (75 written by code, 12 from PQ tables); what single bits do is unknown unless another row says [driver]	-	21c20e,21fbee,223af9,229566,22b46f; PQ tables	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/33:02	102f/33:40	0xa0205e04	xc_33_frame_memory_33	BLOCK ROW: frame memory control. 3 bytes used by this firmware (0 written by code, 3 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/38:20	102f/38:2f	0xa0205e40	xc_38_pq_38	BLOCK ROW: picture-quality coefficients. 8 bytes used by this firmware (0 written by code, 8 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/3d:40	102f/3d:ff	0xa0205e80	xc_3d_pq_3d	BLOCK ROW: picture-quality coefficients. 43 bytes used by this firmware (0 written by code, 43 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/40:40	102f/40:42	0xa0205e80	xc_40_two_pipe_split	BLOCK ROW: two-pipe split control. 2 bytes used by this firmware (2 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	23d9ec	-		inferred	picture
+102f/42:0e	102f/42:c7	0xa0205e1c	xc_42_hdr_control	BLOCK ROW: HDR path control. 14 bytes used by this firmware (14 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21c20e,2cc0ae,2cc4dc	-		inferred	picture
+102f/47:10	102f/47:f1	0xa0205e20	xc_47_block_noise_stats	BLOCK ROW: blocking statistics for deblocking. 12 bytes used by this firmware (0 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/4c:02	102f/4c:1f	0xa0205e04	xc_4c_window_capture_4c	BLOCK ROW: capture rectangle and frame capture. 17 bytes used by this firmware (9 written by code, 8 from PQ tables); what single bits do is unknown unless another row says	-	21b69a,21b6d0,21d693,21d6c5,21d6f7 and others; PQ tables	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/4e:04	102f/4e:7f	0xa0205e08	xc_4e_capture_scaling_4e	BLOCK ROW: scaling of the capture path. 29 bytes used by this firmware (28 written by code, 0 from PQ tables); what single bits do is unknown unless another row says [driver]	-	23840e,23841c,23842a,238438,238446 and others	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/4f:18	102f/4f:18	0xa0205e30	xc_4f_pq_4f	BLOCK ROW: single register, role unknown. 1 bytes used by this firmware (0 written by code, 1 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/51:0a	102f/51:0a	0xa0205e14	xc_51_memory_select_51	BLOCK ROW: memory unit selection. 1 bytes used by this firmware (1 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	22b46f	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/52:0a	102f/52:2f	0xa0205e14	xc_52_memory_addresses_52	BLOCK ROW: second set of frame buffer addresses. 9 bytes used by this firmware (9 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	22b46f	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/54:18	102f/54:58	0xa0205e30	xc_54_pq_54	BLOCK ROW: role unknown. 2 bytes used by this firmware (0 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/55:20	102f/55:df	0xa0205e40	xc_55_pq_55	BLOCK ROW: block of 148 bytes never written by code found; role unknown. 148 bytes used by this firmware (0 written by code, 12 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/57:02	102f/57:46	0xa0205e04	xc_57_memory_load_57	BLOCK ROW: frame buffer / register load set-up. 10 bytes used by this firmware (9 written by code, 1 from PQ tables); what single bits do is unknown unless another row says	-	21ed74,221a0d,22481f; PQ tables	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/58:02	102f/58:37	0xa0205e04	xc_58_memory_load_58	BLOCK ROW: frame buffer / register load set-up. 8 bytes used by this firmware (8 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21ed74,221a0d,22481f	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/59:04	102f/59:43	0xa0205e08	xc_59_pq_59	BLOCK ROW: picture-quality coefficients. 23 bytes used by this firmware (0 written by code, 23 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/5a:02	102f/5a:ff	0xa0205e04	xc_5a_pq_5a	BLOCK ROW: picture-quality coefficients. 36 bytes used by this firmware (0 written by code, 36 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/5b:03	102f/5b:b5	0xa0205e05	xc_5b_pq_5b	BLOCK ROW: picture-quality coefficients. 53 bytes used by this firmware (1 written by code, 52 from PQ tables); what single bits do is unknown unless another row says	-	21e7f7; PQ tables	-		unknown	picture
+102f/5c:02	102f/5c:03	0xa0205e04	xc_5c_sw_double_buffer_5c	BLOCK ROW: used by the software double buffer. 2 bytes used by this firmware (2 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2bb71d	-		unknown	picture
+102f/5e:d8	102f/5e:d9	0xa0205fb0	xc_5e_pq_5e	BLOCK ROW: picture-quality coefficients. 2 bytes used by this firmware (0 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	-	-		unknown	picture
+102f/5f:42	102f/5f:75	0xa0205e84	xc_5f_pq_5f	BLOCK ROW: picture-quality coefficients. 52 bytes used by this firmware (0 written by code, 52 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/60:1a	102f/60:fb	0xa0205e34	xc_60_deblock_60	BLOCK ROW: deblocking/blocking-width detection. 44 bytes used by this firmware (0 written by code, 40 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/65:02	102f/65:1f	0xa0205e04	xc_65_window_capture_65	BLOCK ROW: window capture rectangle. 17 bytes used by this firmware (9 written by code, 8 from PQ tables); what single bits do is unknown unless another row says	-	21b69a,21b6d0,21d693,21d6c5,21d6f7 and others; PQ tables	-		inferred	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/67:02	102f/67:e1	0xa0205e04	xc_67_auto_download	BLOCK ROW: engine that copies tables from DRAM into the video blocks (LUTs, gamma). 100 bytes used by this firmware (100 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21c20e,21d85a,2b6064,2cc126,2cc2c3	-		inferred	data,hang: hardware reads DRAM
+102f/6a:46	102f/6a:c8	0xa0205e8c	xc_6a_boot_6a	BLOCK ROW: boot initialisation only. 6 bytes used by this firmware (6 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21c20e	-		unknown	unknown
+102f/6b:04	102f/6b:94	0xa0205e08	xc_6b_boot_6b	BLOCK ROW: boot initialisation only. 8 bytes used by this firmware (8 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21c20e	-		unknown	unknown
+102f/70:20	102f/70:d3	0xa0205e40	xc_70_pq_70	BLOCK ROW: picture-quality coefficients. 31 bytes used by this firmware (0 written by code, 31 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/76:60	102f/76:df	0xa0205ec0	xc_76_pq_76	BLOCK ROW: picture-quality coefficients. 53 bytes used by this firmware (0 written by code, 53 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/79:04	102f/79:fd	0xa0205e08	xc_79_hdr_path_79	BLOCK ROW: HDR front end and software double buffer. 28 bytes used by this firmware (28 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2b3f8a,2b4f44,2b5de1,2b67b5,2c774a and others	-		inferred	picture
+102f/7a:02	102f/7a:fb	0xa0205e04	xc_7a_hdr_path_7a	BLOCK ROW: HDR: 3D LUT and tone tables. 112 bytes used by this firmware (112 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2b3f21,2b4678,2b4deb,2b4f44,2b5099 and others	-		inferred	picture
+102f/7b:0e	102f/7b:c1	0xa0205e1c	xc_7b_hdr_path_7b	BLOCK ROW: HDR: colour matrices and curves. 117 bytes used by this firmware (116 written by code, 1 from PQ tables); what single bits do is unknown unless another row says	-	2b4032,2b4190,2b5803,2b5b0c,2b98b9 and others; PQ tables	-		inferred	picture
+102f/7c:04	102f/7c:df	0xa0205e08	xc_7c_hdr_path_7c	BLOCK ROW: HDR: tone curve node positions and segments (lookup table block). 186 bytes used by this firmware (186 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2b4306,2b4756,2bd712,2beeb4	-		inferred	picture
+102f/7f:22	102f/7f:23	0xa0205e44	xc_7f_memory_select_7f	BLOCK ROW: memory unit selection. 2 bytes used by this firmware (0 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	data,hang: holds DRAM addresses or limits the video hardware writes through
+102f/82:56	102f/82:6b	0xa0205eac	xc_82_input_processing_main_w2	BLOCK ROW: second-window copy of sub-bank 02 (input processing of the main window: down-scaling filter, input colour conversion). 20 bytes used by this firmware (20 written by code, 0 from PQ tables); what single bits do is unknown unless another row says [driver]	-	2c7245	-		inferred	picture
+102f/8c:68	102f/8c:f7	0xa0205ed0	xc_8c_deblock_detect_w2	BLOCK ROW: second-window copy of sub-bank 0c. 27 bytes used by this firmware (0 written by code, 27 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/98:20	102f/98:fd	0xa0205e40	xc_98_colour_engine_ace_w2	BLOCK ROW: second-window copy of sub-bank 18 (contrast, saturation and related colour engine). 72 bytes used by this firmware (0 written by code, 60 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		inferred	picture
+102f/c2:42	102f/c2:48	0xa0205e84	xc_c2_hdr_control_w2	BLOCK ROW: second-window copy of sub-bank 42 (HDR path control). 6 bytes used by this firmware (6 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	21c20e	-		inferred	picture
+102f/c7:1a	102f/c7:49	0xa0205e34	xc_c7_pq_c7	BLOCK ROW: PQ tables only; role unknown. 10 bytes used by this firmware (0 written by code, 10 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/d4:18	102f/d4:58	0xa0205e30	xc_d4_pq_54_w2	BLOCK ROW: second-window copy of sub-bank 54 (role unknown). 2 bytes used by this firmware (0 written by code, 2 from PQ tables); what single bits do is unknown unless another row says	-	PQ tables	-		unknown	picture
+102f/f9:06	102f/f9:13	0xa0205e0c	xc_f9_hdr_path_79_w2	BLOCK ROW: second-window copy of sub-bank 79 (HDR front end and software double buffer). 12 bytes used by this firmware (12 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2b67b5,2c774a,2cba47	-		inferred	picture
+102f/fa:02	102f/fa:e1	0xa0205e04	xc_fa_hdr_path_7a_w2	BLOCK ROW: second-window copy of sub-bank 7a (HDR: 3D LUT and tone tables). 72 bytes used by this firmware (72 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2b67b5,2ba7dd,2ba997,2baa6d,2bab7c and others	-		inferred	picture
+102f/fb:0e	102f/fb:c1	0xa0205e1c	xc_fb_hdr_path_7b_w2	BLOCK ROW: second-window copy of sub-bank 7b (HDR: colour matrices and curves). 115 bytes used by this firmware (114 written by code, 1 from PQ tables); what single bits do is unknown unless another row says	-	2b98b9,2bb7c0,2bbea5,2bc9bc; PQ tables	-		inferred	picture
+102f/fc:04	102f/fc:df	0xa0205e08	xc_fc_hdr_path_7c_w2	BLOCK ROW: second-window copy of sub-bank 7c (HDR: tone curve node positions and segments (lookup table block)). 186 bytes used by this firmware (186 written by code, 0 from PQ tables); what single bits do is unknown unless another row says	-	2bd712,2beeb4	-		inferred	picture
+0x160440	0x160441	0xa02c0880	dp_rx0_link_rate_lanes	DisplayPort receiver: link rate code (x 0.27 Gbit/s) and lane count, as the Custom Signal screen reads them (DPCD mirror)	-	-	Custom signal screen		inferred	none (read only)
+0x160d40	0x160d41	0xa02c1a80	dp_rx1_link_rate_lanes	DisplayPort receiver: link rate code (x 0.27 Gbit/s) and lane count, as the Custom Signal screen reads them (DPCD mirror)	-	-	Custom signal screen		inferred	none (read only)
+0x17302b	0x17302b	0xa02e6055	hdmi_rx0_gcp_colour_depth	HDMI receiver: colour depth code of the General Control Packet	0-3	-	Custom signal screen and stock		inferred	none (read only)
+0x17322b	0x17322b	0xa02e6455	hdmi_rx1_gcp_colour_depth	HDMI receiver: colour depth code of the General Control Packet	0-3	-	Custom signal screen and stock		inferred	none (read only)
+# --- the rest: HDMI and DisplayPort receivers, audio, small banks, and narrower rows for scaler registers behind planned features.
+# "confirmed" here still means only that an emulator run shows the firmware doing this. Banks 0x1712, 0x1715, 0x171a, 0x171d, 0x1738, 0x173a (HDCP, key and secure areas, by position or by their name in driver code for another MStar chip) are left out on purpose.
+# The live-read policy refuses banks 0x1702 and 0x1730 whole (HDCP extents not mapped). Their twins 0x1704-0x1709 and 0x1732-0x1737 are described below from static reading only; treat every byte marked unknown there as protected, and read none of them on the monitor.
+0x17041c	0x17041e	0xa02e0838	hdmi_rx1_phy_status_clear	receiver 1 (HDMI 2, inferred): status clear and clear-mask pulses of the PHY (twin of 0x17021c)	-	2138cf	-	0x50 then 0	inferred	none for hardware (input side)
+0x17044a	0x17044a	0xa02e0894	hdmi_rx1_phy_mode	PHY mode: bit 2 cleared for the normal HDMI mode; other bits loaded as mode constants	2	215171,2179cd	-	0xcc	inferred	picture (this input only)
+0x170464	0x170465	0xa02e08c8	hdmi_rx1_clock_event_latch	latched clock events per lane: mask 0x8888 clock stable, 0x4444 clock changed a lot; acknowledged by writing the bit back	16 bit	2147fa,21487c	21487c	0xcccc written	inferred	none for hardware (input side)
+0x170478	0x170479	0xa02e08f0	hdmi_rx1_tmds_clock_count	TMDS clock counter: count * 1200 / 128 gives the clock (doubled or x4 by the ratio bits)	16 bit	-	2148d8	read only	inferred	none (read only)
+0x1704b4	0x1704b4	0xa02e0968	hdmi_rx1_phy_rate_class_b4	rate class field set by the clock range of the source	-	214a99,2145dd,2179cd	-	0	inferred	picture (this input only)
+0x1704b7	0x1704b7	0xa02e096d	hdmi_rx1_phy_port_gate	bit 4 switched together with bit 0 of 0x1722 when the port is turned on or off	4	2179cd,21108f,2113e2	-	0, 0x10	confirmed	picture (this input only)
+0x1704b9	0x1704b9	0xa02e0971	hdmi_rx1_phy_b9_bit2	bit 2 set or cleared per port by 211046; purpose unknown	2	211046,2179cd	-		unknown	unknown (input side)
+0x1704c0	0x1704c5	0xa02e0980	hdmi_rx1_phy_rate_bits	three 16-bit words of rate-dependent bits, one per data lane (same value in each)	-	2152ef,215932	-	0x0812, 0x0412, 0x0412 or 0	inferred	picture (this input only)
+0x1704d6	0x1704d7	0xa02e09ac	hdmi_rx1_phy_rate_class_d6	rate class word, changed with the clock range	-	214a99,2145dd,2152ef,217962,2179cd	-	0x0f02	inferred	picture (this input only)
+0x1704dc	0x1704dc	0xa02e09b8	hdmi_rx1_phy_mode_dc	bits 4-7 set with the PHY mode	4-7	215171,2179cd	-	0	inferred	picture (this input only)
+0x1704de	0x1704df	0xa02e09bc	hdmi_rx1_phy_rate_bits_de	rate-dependent bits (bit 11 with the high rate)	-	2152ef	-	0, 0x0800	inferred	picture (this input only)
+0x1704e6	0x1704e9	0xa02e09cc	hdmi_rx1_phy_lane_codes	four 5-bit codes, one per lane (equaliser strength, inferred); all four get the same value	0-4 of each byte	215121,2179cd	-	0x0e, 0x19	inferred	picture (this input only)
+0x170508	0x170509	0xa02e0a10	hdmi_rx1_phy_rate_bits_508	rate-dependent bits, second PHY bank	-	2152ef	-	0	inferred	picture (this input only)
+0x170560	0x170560	0xa02e0ac0	hdmi_rx1_clock_ratio_40	bit 3: the source uses the 1/40 clock ratio (HDMI 2.0 above 340 MHz); the firmware then multiplies the measured clock by 4	3	2179cd	21222e	read	inferred	none (read) 
+0x170580	0x170583	0xa02e0b00	hdmi_rx1_phy_events	event latches (0x80): bit 1, bit 2, bit 3 no input clock, bit 6 clock changed a lot, bit 7; cleared by a pulse on 0x83	1-3,6,7	211a09,2124e5,21254a,212592,2126f1,2147fa	21230a,2124e5,21254a,212592,2126f1		inferred	none for hardware (input side)
+0x17042b	0x170467	0xa02e0855	hdmi_rx1_phy_eq_set_a	BLOCK ROW: one of two fixed analog parameter sets (equaliser, clock recovery) loaded by 21546c: bytes 2b, 4c, 4d, 51-53, 66, 67. Single fields not decoded	-	21546c	-	fixed constants	inferred	picture (this input only)
+0x170522	0x170599	0xa02e0a44	hdmi_rx1_phy_eq_set_b	BLOCK ROW: second-bank part of the same fixed parameter sets: bytes 22, 24, 25, 84, 85, 88, 8a, 8b, 92, 94-99. Single fields not decoded	-	21546c,2152ef,215932	-	fixed constants	inferred	picture (this input only)
+0x170400	0x1705a7	0xa02e0800	hdmi_rx1_phy_init_rest	BLOCK ROW: the other 60 or so PHY bytes are written only by the per-port init 2179cd (about 150 masked writes for the whole port) and never again. Not decoded	-	2179cd,217962	-		unknown	picture (this input only)
+0x170600	0x1707ff	0xa02e0c00	hdmi_rx2_phy_unfitted	BLOCK ROW: PHY of receiver 2: the same code as receivers 0 and 1 can address it (115 bytes in the static census), but this board gives receivers 2 and 3 default records and no run touches the bank. No connector (inferred)	-	2179cd and the per-port helpers	-	never in a run	inferred	none expected
+0x170800	0x1709ff	0xa02e1000	hdmi_rx3_phy_unfitted	BLOCK ROW: PHY of receiver 3: as receiver 2 (116 bytes in the static census, none in a run)	-	2179cd and the per-port helpers	-	never in a run	inferred	none expected
+0x170d02	0x170d03	0xa02e1a04	hdmi_rx_170d02	16-bit word cleared by 213800 together with a byte of the protected bank 0x173a; not examined further	-	213800	-	0	unknown	unknown
+0x171301	0x171301	0xa02e2601	hdmi_rx1_decoder_enable	bit 0: receiver on; cleared and set again by the re-enable routine	0	216e5d	-		inferred	picture (this input only)
+0x17130e	0x171312	0xa02e261c	hdmi_rx1_lane_activity	low nibbles of 0e, 10, 12: non-zero when a lane carries a signal	0-3 each	-	215227	read	inferred	none (read only)
+0x171316	0x171316	0xa02e262c	hdmi_rx1_phy_reset_16	bit 3: reset pulse during PHY recovery	3	2111d5,2179cd	-		inferred	none for hardware (input side)
+0x17132b	0x17132b	0xa02e2655	hdmi_rx1_phy_reset_2b	bit 2 set before the reset pulses	2	2111d5	-		inferred	none for hardware (input side)
+0x171330	0x171331	0xa02e2660	hdmi_rx1_decoder_status	status word: bit 11 and bits 0x88 tested by PHY recovery and by the lock test	16 bit	-	216bd3,21369a	read	inferred	none (read only)
+0x171332	0x171332	0xa02e2664	hdmi_rx1_decoder_bit3	bit 3 assigned per port by 210e3b; purpose unknown	3	2179cd,210e3b	-		unknown	unknown (input side)
+0x17134e	0x17134e	0xa02e269c	hdmi_rx1_clock_measure_flag	read with the TMDS clock measurement (doubles the result when set)	-	-	2148d8	read	inferred	none (read only)
+0x171362	0x171363	0xa02e26c4	hdmi_rx1_de_status	bit 6: data-enable timing stable (read 5 to 20 times in a row before it is trusted); bit 1: clear pulse	1,6	210fbf,210ff0	21265e,213570,2135af		inferred	none for hardware (input side)
+0x171364	0x171364	0xa02e26c8	hdmi_rx1_freesync_field	bits 4-7 written as 3 when the source's SPD InfoFrame carries the AMD identifier (FreeSync over HDMI); 1 otherwise	4-7	217856	-	0x10, 0x30	confirmed	picture (this input only)
+0x171366	0x171367	0xa02e26cc	hdmi_rx1_pair_status	read by the check that two paired receivers see the same signal	-	-	2135af	read	inferred	none (read only)
+0x17137c	0x17137d	0xa02e26f8	hdmi_rx1_decoder_status_clear	status clear pulses	-	2138cf	-	0, 4, 8	inferred	none for hardware (input side)
+0x17137e	0x17137e	0xa02e26fc	hdmi_rx1_decoder_enable_7e	bits 4-5 cleared when the receiver is switched off	4-5	214a99,216e5d	-		inferred	picture (this input only)
+0x171381	0x171381	0xa02e2701	hdmi_rx1_phy_reset_81	reset pulse during PHY recovery	-	2111d5	-		inferred	none for hardware (input side)
+0x1713b0	0x1713b3	0xa02e2760	hdmi_rx1_signal_check	written (b0-b1) and read back (b2-b3) by the signal check 215227	-	215227	215227		unknown	none for hardware (input side)
+0x1713c6	0x1713c6	0xa02e278c	hdmi_rx1_recovery_restart	bit 0: pulsed to restart PHY recovery	0	2111d5,216bd3	-	0, 1	inferred	none for hardware (input side)
+0x171308	0x171397	0xa02e2610	hdmi_rx1_decoder_init_rest	BLOCK ROW: other decoder bytes (08, 24-27, 3c-3f, 42, 77, 97) written only by the port init or read once; not decoded	-	2179cd,215fdd	216e5d		unknown	picture (this input only)
+0x171800	0x1718ff	0xa02e3000	hdmi_rx2_decoder_unfitted	BLOCK ROW: decoder bank of receiver 2 by this firmware's port stride (35 bytes, static only, never in a run). Driver code for another MStar chip has a content-protection bank at this number, so it was not examined further	-	per-port helpers	-	never in a run	inferred	none expected
+0x171b00	0x171bff	0xa02e3600	hdmi_rx3_decoder_unfitted	BLOCK ROW: decoder bank of receiver 3: as 0x1718	-	per-port helpers	-	never in a run	inferred	none expected
+0x173202	0x173203	0xa02e6404	hdmi_rx1_packet_flags	one flag per received packet type (bit 3 AVI InfoFrame); read and cleared by writing ones	16 bit	213826	21367e,213826	0xffff written	inferred	none for hardware (input side)
+0x173204	0x173205	0xa02e6408	hdmi_rx1_packet_flags2	more flags: bit 5 a status event, bit 14 HDR (DRM) InfoFrame received, bit 15; cleared by writing ones	5,14,15	215cd6,215d77,2121d5,213826	215d77,2121d5,213826	0, 0x40, 0xc0	inferred	none for hardware (input side)
+0x173208	0x173209	0xa02e6410	hdmi_rx1_error_flags	error and status byte, read and cleared by writing 0xff (08); 09 is set to 4 with the event block	-	21269d,215cd6,215d77,216f3b	21269d,215d77	0x30, 0xff; 4	inferred	none for hardware (input side)
+0x17320f	0x173219	0xa02e641d	hdmi_rx1_event_masks	per-port event block: all-ones written at set-up (0f, 13-19), read back by the packet reader	-	215bd6,2173c8	2173c8	0x0f, 0xff, 0x80, 0xc0	unknown	none for hardware (input side)
+0x173224	0x173228	0xa02e6448	hdmi_rx1_audio_n_cts	audio clock regeneration values N and CTS (used with the TMDS clock to compute the sample rate)	-	214946,215bd6	214946,215bd6	0xff written	inferred	none (audio)
+0x17322a	0x17322b	0xa02e6454	hdmi_rx1_general_control	General Control packet: 2a bit 0 AVMUTE (read by 21220f, inferred); 2b bits 0-3 colour depth (0 or 4 = 8 bit, 5 = 10, 6 = 12, 7 = 16)	2b:0-3	-	21220f,2122af	read	inferred	none (read only)
+0x173280	0x17328c	0xa02e6500	hdmi_rx1_avi_infoframe	AVI InfoFrame bytes: 80 Y (colour format), 81 colorimetry, 82 bit 7 IT content plus range and extended colorimetry, 83 video code, 84 bits 0-3 pixel repetition	-	-	212351,212398,212370,211fe7,212250	read	inferred	none (read only)
+0x17328e	0x173293	0xa02e651c	hdmi_rx1_spd_infoframe	start of the SPD InfoFrame (vendor name); FreeSync over HDMI is recognised from it	-	-	2173c8	read	inferred	none (read only)
+0x1732a8	0x1732a8	0xa02e6550	hdmi_rx1_audio_infoframe	first byte of the audio InfoFrame	-	-	2126d5	read	inferred	none (read only)
+0x1732b4	0x1732b4	0xa02e6568	hdmi_rx1_b4_bit6	bit 6 read inverted by 21232c; meaning unknown	6	-	21232c	read	unknown	none (read only)
+0x1732bd	0x1732bd	0xa02e6579	hdmi_rx1_bd	written by the port init and by port routing; meaning unknown	-	214a99,2179cd	-		unknown	unknown (input side)
+0x1732bf	0x1732bf	0xa02e657d	hdmi_rx1_packet_reset	bit 7 pulse resets stored packet content; a mask written and cleared resets packet status bits	0-7	210f61,215cd6,215d77	-	0, 1	inferred	none for hardware (input side)
+0x1732c0	0x1732c8	0xa02e6580	hdmi_rx1_packet_irq_clear_mask	interrupt clear and mask words of the packet block (c4 set to 1 by the event code)	-	2179cd,215d77	-	c4: 1	inferred	none for hardware (input side)
+0x1732ca	0x1732cb	0xa02e6594	hdmi_rx1_active_width	measured active width (14 bit)	14 bit	-	2134a6	read	inferred	none (read only)
+0x1732cf	0x1732cf	0xa02e659d	hdmi_rx1_cf	written once by the port init; meaning unknown	-	2179cd	-		unknown	unknown (input side)
+0x173340	0x173340	0xa02e6680	hdmi_rx1_packet2_40	written once by the port init; meaning unknown	-	2179cd	-		unknown	unknown (input side)
+0x17334c	0x17334f	0xa02e6698	hdmi_rx1_packet2_irq	second packet bank: interrupt status (4c, 4d read by the event code), mask and a clear pulse on 4f (8 then 0)	-	211a36,2179cd	213826		inferred	none for hardware (input side)
+0x173360	0x173365	0xa02e66c0	hdmi_rx1_timing_measured	measured vertical total (60), vertical active (62), horizontal total (64), 14 bit each	14 bit each	-	2134a6	read	inferred	none (read only)
+0x1733a0	0x1733a2	0xa02e6740	hdmi_rx1_packet2_a0	a0 written by the port init; a2 bits 0-6 pulsed by 210dd3; meaning unknown	-	2179cd,210dd3	-		unknown	unknown (input side)
+0x1733a8	0x1733a9	0xa02e6750	hdmi_rx1_rate_class_bits	rate class bits set with the clock range (3 for the high class)	0-1	214a99,2145dd,2179cd	-	0, 3	inferred	picture (this input only)
+0x1733c0	0x1733dd	0xa02e6780	hdmi_rx1_hdr_infoframe	HDR (DRM) InfoFrame bytes: EOTF, primaries, white point, mastering luminance, content light levels	-	-	2173c8	read	inferred	none (read only)
+0x17320d	0x17320e	0xa02e6419	hdmi_rx1_packet_0d	written by the port init (and by the standby processor at wake); meaning unknown	-	2179cd,pm	-		unknown	unknown (input side)
+0x173400	0x1735ff	0xa02e6800	hdmi_rx2_packets_unfitted	BLOCK ROW: packet banks of receiver 2, same layout as 0x1730-0x1733 (57 bytes, static only, never in a run). 0x173466 is written by a DisplayPort transmit helper through an over-wide port index and is probably not a real access	-	per-port helpers	per-port helpers	never in a run	inferred	none expected
+0x173600	0x1737ff	0xa02e6c00	hdmi_rx3_packets_unfitted	BLOCK ROW: packet banks of receiver 3: as receiver 2 (54 bytes, never in a run)	-	per-port helpers	per-port helpers	never in a run	inferred	none expected
+0x173b5f	0x173b5f	0xa02e76bd	hdmi_rx_3b5f_pulse	bits 5 and 7 pulsed by 211a36 with the packet interrupt clear; same offset in banks 0x173d, 0x173f, 0x1741 by port index. Bank not otherwise used	5,7	211a36	-		unknown	unknown (input side)
+0x173906	0x173909	0xa02e720c	rx_top_event_enable	event enable masks: 0xffff and 0x3fff when the receiver events are switched on	-	2179cd,218148	-		inferred	none for hardware (input side)
+0x173910	0x173910	0xa02e7220	rx_top_receiver_select	bits 0-1: which HDMI receiver feeds the decoder	0-1	213dba,2179cd	-	4, 5	inferred	picture (wrong input shown)
+0x173911	0x173911	0xa02e7221	rx_top_port_mux	bits 4-6: DisplayPort receiver code (0, 1, 2); bit 7 cleared for HDMI; high nibble set to port<<4 | 8 at start	4-7	213dba,213708	-	0, 0x10, 0x80, 0x90	inferred	picture (wrong input shown)
+0x173920	0x173921	0xa02e7240	rx_top_20	written 0x2014 or 0 in six runs; no static writer found	-	-	-	0x2014, 0	unknown	unknown (input side)
+0x173930	0x173931	0xa02e7260	rx_top_30	as 0x173920, in three runs	-	-	-	0x2014, 0	unknown	unknown (input side)
+0x173966	0x173966	0xa02e72cc	rx_top_port_enable	one enable bit per receiver: bit 3 receiver 0, bit 4 receiver 1, bit 5 receiver 2, bit 6 receiver 3	3-6	214f82	-		inferred	picture (an input stops)
+0x173968	0x173969	0xa02e72d0	rx_top_status_clear	status clear pulse	-	2138cf	-		inferred	none for hardware (input side)
+0x173992	0x173993	0xa02e7324	rx_top_event_ack	event acknowledge: 92 written with the collected events; 93 bit 4 pulsed	-	210e0e,215cd6,215d77	215d77	0x10; 3	inferred	none for hardware (input side)
+0x173994	0x173995	0xa02e7328	rx_top_event_enable_bytes	event enable bytes, one per receiver pair; 0x57 or 0xaf	-	211a8a,211a9a	215d77	0x57, 0xaf	confirmed	none for hardware (input side)
+0x173996	0x173996	0xa02e732c	rx_top_receiver_select2	bits 0-1: receiver select, written with 0x173910; bit 2 set or cleared by 211070 and 21133e	0-2	211070,21133e,213dba	-	4, 5	inferred	picture (wrong input shown)
+0x173997	0x173997	0xa02e732d	rx_top_97	0xc0 written once at start	-	213708	-	0xc0	unknown	unknown (input side)
+0x17399c	0x17399e	0xa02e7338	rx_top_audio_clock	audio clock setting chosen by the sample rate class: 44.1/48, 88.2/96, 176.4/192 kHz	-	210e65,213bc8	-	0x36, 0x14, 0	inferred	none (audio)
+0x17398b	0x1739f3	0xa02e7315	rx_top_event_sources	event source status bytes read when events are collected: 8b, e3, eb, f3	-	-	215d77	read	inferred	none (read only)
+0x173902	0x1739f0	0xa02e7204	rx_top_init_rest	BLOCK ROW: common receiver set-up written once at start by 213bc8 and 2179cd: 02, 0e, 0f, 22-25, 32-39, 42, 43, 52, 53, 70, 71, 88, a2-a6, e0, e8, f0. Not decoded	-	213bc8,2179cd,215fdd	215fdd		unknown	picture (inputs)
+0x173f0a	0x173fa7	0xa02e7e14	rx_173f_init	BLOCK ROW: eight bytes written once at start with fixed values by the same routine that sets up the protected bank 0x173a. Left unexamined for that reason	-	213708	-	0x0822, 1, 0xaaaa, 8, 0x2000	unknown	unknown
+0x161e08	0x161e0a	0xa02c3c10	dp_rx1_audio_m	audio clock value M (24 bit) of the stream, used with N and the link rate for the sample rate	24 bit	-	212e47	read	inferred	none (read only)
+0x161e0c	0x161e0e	0xa02c3c18	dp_rx1_audio_n	audio clock value N (24 bit)	24 bit	-	212e47	read	inferred	none (read only)
+0x161e19	0x161e19	0xa02c3c31	dp_rx1_timing_changed	bit 4: the stream timing changed since the last acknowledge	4	-	211f4a	read	inferred	none (read only)
+0x161e1f	0x161e1f	0xa02c3c3d	dp_rx1_timing_changed_ack	bit 4 pulsed (0x10 then 0) to acknowledge	4	210b07	-	0, 0x10	confirmed	none for hardware (input side)
+0x161e2e	0x161e2f	0xa02c3c5c	dp_rx1_lane_status	lane training status read by the 'all lanes trained' test (inferred; the test mainly reads 0x160d41 and 0x16032e)	-	-	2130aa	read	inferred	none (read only)
+0x161e5a	0x161e5a	0xa02c3cb4	dp_rx1_msa_flags	bit 1 and bit 2 read by two one-bit getters (211f08 reads bit 1); what each flags is not traced	1-2	-	211f08,211f29	read	unknown	none (read only)
+0x161e5c	0x161e5d	0xa02c3cb8	dp_rx1_msa_misc	stream attribute bytes MISC0 (5c) and MISC1 (5d): colour format, depth, colorimetry	-	-	run only	read	inferred	none (read only)
+0x161e60	0x161e62	0xa02c3cc0	dp_rx1_mvid	stream clock value M (24 bit); pixel clock = link rate * M / N	24 bit	-	213000	read	inferred	none (read only)
+0x161e64	0x161e66	0xa02c3cc8	dp_rx1_nvid	stream clock value N (24 bit)	24 bit	-	213000	read	inferred	none (read only)
+0x161e68	0x161e6f	0xa02c3cd0	dp_rx1_msa_timing_a	four 16-bit stream timing words chosen by a field number (2: 68, 3: 6a, 0: 6c, 1: 6e); which is total and which active was not traced	16 bit each	-	212dd3	read	inferred	none (read only)
+0x161e70	0x161e75	0xa02c3ce0	dp_rx1_msa_timing_b	three more 16-bit stream timing words, read in the same pass (no static reader resolved)	16 bit each	-	run only	read	unknown	none (read only)
+0x161eb2	0x161eb2	0xa02c3d64	dp_rx1_b2_field	bits 5-6: a two-bit code returned as 0, 1 or 2	5-6	-	211cef	read	unknown	none (read only)
+0x162802	0x162803	0xa02c5004	dp_rx1_packet_02	read in every run with a source on this receiver; no static reader resolved	-	-	run only	read	unknown	none (read only)
+0x162810	0x162810	0xa02c5020	dp_rx1_packet_select	bits 0-3 choose which received packet the block shows: 1 audio InfoFrame, 6 HDR metadata, 9 SPD; the old value is put back afterwards	0-3	211c70,211de3,211e4b	211c70,211de3,211e4b	0, 1, 5, 6	inferred	none for hardware (input side)
+0x16281c	0x16281c	0xa02c5038	dp_rx1_packet_status	flag byte of the selected packet; 0 = present, the reader then copies the payload	-	-	211e4b	read	inferred	none (read only)
+0x16281f	0x16281f	0xa02c503d	dp_rx1_audio_channels	audio channel count field: above 1 means 8 channels, else 2	-	-	211de3	read	inferred	none (read only)
+0x162820	0x16283b	0xa02c5040	dp_rx1_packet_payload	payload bytes of the selected packet (HDR metadata, SPD); 22 is the first HDR payload byte	-	-	211e4b,211c70	read	inferred	none (read only)
+0x162860	0x162860	0xa02c50c0	dp_rx1_packet_60_bit1	bit 1 read inverted by 211ee4; meaning unknown	1	-	211ee4	read	unknown	none (read only)
+0x161f08	0x1620b2	0xa02c3e10	dp_rx2_rx3_msa_unfitted	BLOCK ROW: the same stream attribute layout for receiver indexes 2 and 3 (49 bytes, static only). Reached only if the code is called with those indexes; no run does	-	210b07	as receiver 1	never in a run	inferred	none expected
+0x162910	0x162a60	0xa02c5220	dp_rx2_rx3_packets_unfitted	BLOCK ROW: the same packet block for receiver indexes 2 and 3 (8 bytes, static only)	-	as receiver 1	as receiver 1	never in a run	inferred	none expected
+0x16032e	0x16032f	0xa02c065c	dp_rx_lane_train_status	lane training result read by the 'all lanes trained' test in every run	-	-	2130aa	read	inferred	none (read only)
+0x160863	0x161cf1	0xa02c10c5	dp_rx_63_f1_bits	bytes 63 and f1 of several receiver banks (0x1608, 0x160d, 0x160e, 0x1610, 0x1612, 0x1613, 0x1615, 0x1617, 0x161c) written by 237825; not read, static only	-	237825	237825		unknown	unknown (input side)
+0x161518	0x161518	0xa02c2a30	dp_rx_161518	read by the menu's resolution text and by a window source test; static only	-	-	25c9ec,28d85e		unknown	none (read only)
+0x163080	0x163084	0xa02c6100	rx_1630_80	written by 216f5e; static only; meaning unknown	-	216f5e	-		unknown	unknown (input side)
+0x1630ee	0x1630ef	0xa02c61dc	rx_1630_event_enable	written with the receiver event enables of 0x173906	-	218148	-		inferred	none for hardware (input side)
+0x1103	0x1103	0xa0002205	dp_rx0_aux_03_bit6	bit 6 set or cleared per receiver by 210b39; meaning unknown	6	210b39	-		unknown	unknown (input side)
+0x1172	0x1172	0xa00022e4	dp_rx0_aux_72	bits 0-1 set to 2 (or the argument), with bit 4 of cf cleared before and set after	0-1	210cb3	-		unknown	unknown (input side)
+0x11ad	0x11ad	0xa0002359	dp_rx0_aux_ad_bit4	bit 4 set or cleared per receiver	4	213d5e	-	0, 0x10	unknown	unknown (input side)
+0x11c2	0x11c2	0xa0002384	dp_rx0_aux_c2	status byte read per receiver by 211fa5	-	-	211fa5	read	unknown	none (read only)
+0x11c4	0x11c4	0xa0002388	dp_rx0_aux_enable	bit 0 receiver enabled; bit 4 set for the one receiver routed to the decoder; bit 6 set from a port mask; bit 2 seen in runs	0,2,4,6	213dba,210b5d,210be0	-	0x01-0x51	inferred	picture (an input stops)
+0x11cf	0x11cf	0xa000239d	dp_rx0_aux_cf_bit4	bit 4 cleared then set around the write of 72	4	210cb3	-		unknown	unknown (input side)
+0x1203	0x1203	0xa0002405	dp_rx1_aux_03_bit6	bit 6 set or cleared per receiver by 210b39; meaning unknown	6	210b39	-		unknown	unknown (input side)
+0x1272	0x1272	0xa00024e4	dp_rx1_aux_72	bits 0-1 set to 2 (or the argument), with bit 4 of cf cleared before and set after	0-1	210cb3	-		unknown	unknown (input side)
+0x12ad	0x12ad	0xa0002559	dp_rx1_aux_ad_bit4	bit 4 set or cleared per receiver	4	213d5e	-	0, 0x10	unknown	unknown (input side)
+0x12c2	0x12c2	0xa0002584	dp_rx1_aux_c2	status byte read per receiver by 211fa5	-	-	211fa5	read	unknown	none (read only)
+0x12c4	0x12c4	0xa0002588	dp_rx1_aux_enable	bit 0 receiver enabled; bit 4 set for the one receiver routed to the decoder; bit 6 set from a port mask; bit 2 seen in runs	0,2,4,6	213dba,210b5d,210be0	-	0x01-0x55	inferred	picture (an input stops)
+0x12cf	0x12cf	0xa000259d	dp_rx1_aux_cf_bit4	bit 4 cleared then set around the write of 72	4	210cb3	-		unknown	unknown (input side)
+0x1303	0x1303	0xa0002605	dp_rx2_aux_03_bit6	bit 6 set or cleared per receiver by 210b39; meaning unknown	6	210b39	-		unknown	unknown (input side)
+0x1372	0x1372	0xa00026e4	dp_rx2_aux_72	bits 0-1 set to 2 (or the argument), with bit 4 of cf cleared before and set after	0-1	210cb3	-		unknown	unknown (input side)
+0x13ad	0x13ad	0xa0002759	dp_rx2_aux_ad_bit4	bit 4 set or cleared per receiver	4	213d5e	-	0, 0x10	unknown	unknown (input side)
+0x13c2	0x13c2	0xa0002784	dp_rx2_aux_c2	status byte read per receiver by 211fa5	-	-	211fa5	read	unknown	none (read only)
+0x13c4	0x13c4	0xa0002788	dp_rx2_aux_enable	bit 0 receiver enabled; bit 4 set for the one receiver routed to the decoder; bit 6 set from a port mask; bit 2 seen in runs	0,2,4,6	213dba,210b5d,210be0	-	0	inferred	picture (an input stops)
+0x13cf	0x13cf	0xa000279d	dp_rx2_aux_cf_bit4	bit 4 cleared then set around the write of 72	4	210cb3	-		unknown	unknown (input side)
+0x1403	0x14cf	0xa0002805	dp_rx3_aux_unfitted	BLOCK ROW: the same offsets (03, 72, c2, cf) for a fourth receiver index; static only	-	210b39,210cb3	211fa5	never in a run	inferred	none expected
+0x11a0	0x11a0	0xa0002340	dp_rx0_aux_a0	written by 216f5e; meaning unknown	-	216f5e	-		unknown	unknown (input side)
+0x11c5	0x11c5	0xa0002389	dp_rx0_aux_c5_bit7	bit 7 set or cleared by 210af3 (the standby processor also uses this byte)	7	210af3,pm	pm		unknown	unknown (input side)
+0x13c5	0x13c5	0xa0002789	dp_rx_trim_13c5	written by the receiver analog trim at start	-	21406c	-		inferred	unknown (input side)
+0x1c01	0x1c81	0xa0003801	dp_rx_analog_trim	receiver analog trim at start: bytes 01, 41, 81 (three instances 0x40 apart), values taken from the chip's trim words read through 0x103a84	-	21406c,pm	-		inferred	picture (DisplayPort inputs)
+0x2860	0x2860	0xa00050c0	dp_rx0_dpcd_timing_ignore	bit 7: the source set 'ignore stream timing' (DPCD 0x107 bit 7, inferred), i.e. it may vary the refresh rate; twins at 0x2a60 and 0x2b60	7	-	211f68	read	inferred	none (read only)
+0x28be	0x28be	0xa000517c	dp_rx0_phy_init_be	written by the receiver per-port init	-	213f47	-		unknown	unknown (input side)
+0x2b08	0x2b19	0xa0005610	pm_2b_powerdown_words	two 16-bit words (08, 18) written on the final power-down path	-	20db72	-		unknown	unknown
+0x2b28	0x2b29	0xa0005650	pm_2b_28	written by the DDC slave set-up and on power-down; bit 5 of 29 set or cleared by 210c7a	29:5	20d50a,20db72,210c7a	-		unknown	unknown
+0x2b39	0x2b39	0xa0005671	pm_2b_39	read by 211f8b; meaning unknown	-	-	211f8b		unknown	none (read only)
+0x1720	0x1720	0xa0002e40	hdmi_port0_gate	bit 0: port off (set when the port is not used), switched with bit 4 of the PHY byte b7; bits 1-3: a code chosen with it	0-3	2179cd,21108f,211394,2113e2	-	0, 1	confirmed	picture (this input only)
+0x1722	0x1722	0xa0002e44	hdmi_port1_gate	bit 0: port off (set when the port is not used), switched with bit 4 of the PHY byte b7; bits 1-3: a code chosen with it	0-3	2179cd,21108f,211394,2113e2	-	0, 1	confirmed	picture (this input only)
+0x1724	0x1724	0xa0002e48	hdmi_port2_gate	bit 0: port off (set when the port is not used), switched with bit 4 of the PHY byte b7; bits 1-3: a code chosen with it (receiver index with no connector; static only)	0-3	2179cd,21108f,211394,2113e2	-		inferred	picture (this input only)
+0x1726	0x1726	0xa0002e4c	hdmi_port3_gate	bit 0: port off (set when the port is not used), switched with bit 4 of the PHY byte b7; bits 1-3: a code chosen with it (receiver index with no connector; static only)	0-3	2179cd,21108f,211394,2113e2	-		inferred	picture (this input only)
+0x1804	0x1807	0xa0003008	hdmi_port0_scdc_access	indirect access to the port's SCDC (HDMI 2.0 status and control) register file: 10-bit address word 04-05, data 06, start bit 0 of 07, access bit 5 and bit 2 of 05	-	2156c6,216bd3	2156c6	address 0x02-0xc0	inferred	none for hardware (what the source is told)
+0x1808	0x1808	0xa0003010	hdmi_port0_scdc_read	data read back from that register file	-	-	216bd3	read	inferred	none (read only)
+0x180a	0x180a	0xa0003014	hdmi_port0_0a	bits 4-7 cleared, or bits 4-5 written, by 210d83	4-7	210d83,216bd3	-	0	unknown	unknown (input side)
+0x180e	0x180f	0xa000301c	hdmi_port0_scdc_events	0e: event flags, tested against a mask and acknowledged; 0f: bits pulsed to clear	-	211278	212192		inferred	none for hardware (input side)
+0x1904	0x1907	0xa0003208	hdmi_port1_scdc_access	indirect access to the port's SCDC (HDMI 2.0 status and control) register file: 10-bit address word 04-05, data 06, start bit 0 of 07, access bit 5 and bit 2 of 05	-	2156c6,216bd3	2156c6	address 0x02-0xc0	inferred	none for hardware (what the source is told)
+0x1908	0x1908	0xa0003210	hdmi_port1_scdc_read	data read back from that register file	-	-	216bd3	read	inferred	none (read only)
+0x190a	0x190a	0xa0003214	hdmi_port1_0a	bits 4-7 cleared, or bits 4-5 written, by 210d83	4-7	210d83,216bd3	-	0	unknown	unknown (input side)
+0x190e	0x190f	0xa000321c	hdmi_port1_scdc_events	0e: event flags, tested against a mask and acknowledged; 0f: bits pulsed to clear	-	211278	212192		inferred	none for hardware (input side)
+0x1a04	0x1a07	0xa0003408	hdmi_port2_scdc_access	indirect access to the port's SCDC (HDMI 2.0 status and control) register file: 10-bit address word 04-05, data 06, start bit 0 of 07, access bit 5 and bit 2 of 05 (no connector; static only)	-	2156c6,216bd3	2156c6		inferred	none for hardware (what the source is told)
+0x1a08	0x1a08	0xa0003410	hdmi_port2_scdc_read	data read back from that register file (no connector; static only)	-	-	216bd3	read	inferred	none (read only)
+0x1a0a	0x1a0a	0xa0003414	hdmi_port2_0a	bits 4-7 cleared, or bits 4-5 written, by 210d83 (no connector; static only)	4-7	210d83,216bd3	-		unknown	unknown (input side)
+0x1a0e	0x1a0f	0xa000341c	hdmi_port2_scdc_events	0e: event flags, tested against a mask and acknowledged; 0f: bits pulsed to clear (no connector; static only)	-	211278	212192		inferred	none for hardware (input side)
+0x1b04	0x1b07	0xa0003608	hdmi_port3_scdc_access	indirect access to the port's SCDC (HDMI 2.0 status and control) register file: 10-bit address word 04-05, data 06, start bit 0 of 07, access bit 5 and bit 2 of 05 (no connector; static only)	-	2156c6,216bd3	2156c6		inferred	none for hardware (what the source is told)
+0x1b08	0x1b08	0xa0003610	hdmi_port3_scdc_read	data read back from that register file (no connector; static only)	-	-	216bd3	read	inferred	none (read only)
+0x1b0a	0x1b0a	0xa0003614	hdmi_port3_0a	bits 4-7 cleared, or bits 4-5 written, by 210d83 (no connector; static only)	4-7	210d83,216bd3	-		unknown	unknown (input side)
+0x1b0e	0x1b0f	0xa000361c	hdmi_port3_scdc_events	0e: event flags, tested against a mask and acknowledged; 0f: bits pulsed to clear (no connector; static only)	-	211278	212192		inferred	none for hardware (input side)
+0x2f40	0x2f40	0xa0005e80	port0_ddc_hotplug_control	bits 3, 4, 5: enable set of the port's DDC and hot-plug side; bit 7 a per-port switch	3-5,7	2157c0,20e1d5,210d1f,2112ac	-	0xa0, 0xa8, 0xb0, 0xb8	inferred	picture (this input only)
+0x2f43	0x2f43	0xa0005e85	port0_43	written once per port by the capability set-up 215043	-	215043,pm	-		unknown	unknown (input side)
+0x3140	0x3140	0xa0006280	port1_ddc_hotplug_control	bits 3, 4, 5: enable set of the port's DDC and hot-plug side; bit 7 a per-port switch	3-5,7	2157c0,20e1d5,210d1f,2112ac	-	0xa0, 0xa8, 0xb0, 0xb8	inferred	picture (this input only)
+0x3143	0x3143	0xa0006285	port1_43	written once per port by the capability set-up 215043	-	215043,pm	-		unknown	unknown (input side)
+0x3340	0x3340	0xa0006680	port2_ddc_hotplug_control	bits 3, 4, 5: enable set of the port's DDC and hot-plug side; bit 7 a per-port switch (static only)	3-5,7	2157c0,20e1d5,210d1f,2112ac	-		inferred	picture (this input only)
+0x3343	0x3343	0xa0006685	port2_43	written once per port by the capability set-up 215043	-	215043,pm	-		unknown	unknown (input side)
+0x3540	0x3540	0xa0006a80	port3_ddc_hotplug_control	bits 3, 4, 5: enable set of the port's DDC and hot-plug side; bit 7 a per-port switch (static only)	3-5,7	2157c0,20e1d5,210d1f,2112ac	-		inferred	picture (this input only)
+0x3543	0x3543	0xa0006a85	port3_43	written once per port by the capability set-up 215043	-	215043,pm	-		unknown	unknown (input side)
+0x383	0x384	0xa0000705	pm3_start_83	written at application start by the hand-over init	-	241ec0	-		unknown	unknown
+0x38a	0x38a	0xa0000714	pm3_8a_bit6	bit 6 set at the end of the sequence 20da03 (0x10f4 = 1, 0x39d bit 6 low, 0x398 = 0x829f, 0x39d bit 6 high)	6	20da03	-		unknown	unknown
+0x38c	0x38d	0xa0000718	pm3_trim_step	trim search at start: 8d is stepped while the result is read at 0x103a8x	-	23e31e	-		inferred	unknown
+0x38e	0x38e	0xa000071c	pm3_port_fields_8e	bits 0-4 cleared by 21115c, which then clears one nibble of 0x394/0x395 per input and sets its bit in 0x39f	0-4	21115c	-		unknown	unknown (input side)
+0x391	0x391	0xa0000721	pm3_91	written by the boot chip init	-	220933	-		unknown	unknown
+0x394	0x395	0xa0000728	pm3_port_nibbles	four nibbles, one per input, cleared one at a time	-	21115c	-	0	unknown	unknown (input side)
+0x398	0x399	0xa0000730	pm3_98_word	0x829f written between two edges of 0x39d bit 6	-	20da03	-	0x829f	unknown	unknown
+0x39d	0x39d	0xa0000739	pm3_9d_bit6	bit 6 used as a strobe for 0x398	6	20da03	-		unknown	unknown
+0x39f	0x39f	0xa000073d	pm3_port_bits_9f	bits 0-3, one per input, set after its nibble in 0x394/0x395 is cleared	0-3	21115c	-		unknown	unknown (input side)
+0x3a1	0x3a2	0xa0000741	pm3_port_status	one status bit per input: 0x3a2 bit 6 for index 0, 0x3a1 bits 0-2 for indexes 1-3; the HDMI status poll reads them (the standby rows call 0x3a2 a wake detector input)	3a1:0-2 3a2:6	-	2125f9		inferred	none (read only)
+0x3a6	0x3a6	0xa000074c	pm3_a6	written by the trim search at start	-	23e31e	-		unknown	unknown
+0x3af	0x3af	0xa000075d	pm3_af	written by 216f5e	-	216f5e	-		unknown	unknown
+0x3bc	0x3bc	0xa0000778	pm3_bc	written by the trim search at start	-	23e31e	-		unknown	unknown
+0x9de	0x9de	0xa00013bc	spi_ready_done_9de	flash engine, chip select 0: 'done' bit set after the ready poll (twin 0xdde for the second chip select)	-	2433b4,244bb8	-		inferred	data,hang: part of the flash engine
+0xdde	0xdde	0xa0001bbc	spi_ready_done_dde	as 0x9de for the second flash engine instance	-	2433b4,244bb8	-		inferred	data,hang: part of the flash engine
+0x9f0	0x9f3	0xa00013e0	spi_chip_setup_9f0	per-chip set-up of flash engine instance 0, chosen by the selected chip (twin 0xdf0)	-	245b12	-		inferred	data,hang: part of the flash engine
+0xdf0	0xdf3	0xa0001be0	spi_chip_setup_df0	as 0x9f0 for instance 1	-	245b12	-		inferred	data,hang: part of the flash engine
+0xef4	0xef4	0xa0001de8	spi_chip_select	bits 0-1: which flash chip the engine talks to; changed only when a different chip is asked for	0-1	245bd6	-		inferred	data,hang: selects the flash chip
+0x10f4	0x10f4	0xa00021e8	pm10_f4	1 written at the start of the sequence 20da03	-	20da03	-	1	unknown	unknown
+0x10fc	0x10fe	0xa00021f8	pm10_fc_wait	polled up to 10 times until non-zero (a reply or ready flag from the standby side, inferred)	-	-	20db38		inferred	none (read only)
+0x3f17	0x3f55	0xa0007e2d	ddc_3f_setup	two bytes (17, 55) written by the DDC slave set-up	-	20d50a	-		unknown	none for hardware: DDC/CI replies only
+0x112b00	0x112b01	0xa0225600	audio_coef_reset	bit 12 pulsed before the coefficient table is loaded; also written at init	12	20b5e4,20bd62	-		inferred	none for hardware seen (audio)
+0x112b06	0x112b0a	0xa022560c	audio_coef_port	write port for 32 coefficient words of 24 bits (index and data)	-	20bd62	-		inferred	none for hardware seen (audio)
+0x112b10	0x112b11	0xa0225620	audio_route_10	written when the audio output mode is applied	-	20b1bf,20aaa8	-	0, 0x0300	inferred	none for hardware seen (audio)
+0x112b20	0x112b21	0xa0225640	audio_2b20	written once at init	-	20b5e4	-		unknown	none for hardware seen (audio)
+0x112b40	0x112b41	0xa0225680	audio_2b40_on_off	0x2930 (on) or 0 under mask 0x3d30	-	20adfd,209ff5,20ad18	-		inferred	none for hardware seen (audio)
+0x112c00	0x112c01	0xa0225800	audio_soft_reset	reset word, written at init only [driver]	-	20b5e4	-		inferred	none for hardware seen (audio)
+0x112c04	0x112c05	0xa0225808	audio_input_select	bits 12-14: audio input number; rewritten about 600 times per run	12-14	20a0a5,20a816,20abf2,20b09d,20b5e4	20bcd2	0	inferred	none for hardware seen (audio)
+0x112c06	0x112c11	0xa022580c	audio_input_config	BLOCK ROW: input configuration words written once at init (06, 08, 0c, 10)	-	20b5e4	-		unknown	none for hardware seen (audio)
+0x112c14	0x112c17	0xa0225828	audio_path_setup	path set-up for the chosen input: two words	-	20b09d,20b5e4	-	0x0010, 0x1100	inferred	none for hardware seen (audio)
+0x112c1c	0x112c7b	0xa0225838	audio_init_block_c	BLOCK ROW: words written once at init: 1c, 4c, 50, 5c, 78, 7a. Not decoded	-	20b5e4	-		unknown	none for hardware seen (audio)
+0x112c80	0x112c83	0xa0225900	audio_spdif_channel_status	digital output channel status: bits 13-15 of 80 and bits 0-2 of 82 from three arguments [driver]	80:13-15 82:0-2	20b5e4,20a062	-	0x2000, 0x0009	inferred	none for hardware seen (audio)
+0x112c86	0x112c87	0xa022590c	audio_spdif_channel_status3	channel status word 3	-	20aaf2	-	0x000f	inferred	none for hardware seen (audio)
+0x112c88	0x112c8a	0xa0225910	audio_spdif_config	digital output configuration, init only	-	20b5e4	-		inferred	none for hardware seen (audio)
+0x112c92	0x112c92	0xa0225924	audio_status_92	read to compute the audio routing code for input 0	-	-	20bbd6		unknown	none (read only)
+0x112c98	0x112c9c	0xa0225930	audio_mute_control	mute control words [driver]	-	20a0a5,20b5e4	-	0	inferred	none for hardware seen (audio)
+0x112ca2	0x112ca3	0xa0225944	audio_pll_reference	audio PLL reference setting; bit 15 set [driver only]	-	20aacd	-	0x8000	inferred	none for hardware seen (audio)
+0x112cb8	0x112ce3	0xa0225970	audio_init_block_d	BLOCK ROW: words written once at init: b8 (a synthesiser frequency), e2 (codec setting) [driver only]	-	20b5e4	-		unknown	none for hardware seen (audio)
+0x112cfc	0x112cfd	0xa02259f8	audio_cfc	bit 5 set when the first argument of 20ac17 is 0	5	20ad18,20ac17,20b5e4	-		unknown	none for hardware seen (audio)
+0x112d00	0x112d01	0xa0225a00	audio_block_enable	bit 15: audio block enabled; mirrored in RAM 0x46a6ed and tested before mute changes	15	20aba8,20ad18,20adfd	209f54		inferred	none for hardware seen (audio)
+0x112d02	0x112d17	0xa0225a04	audio_on_off_sequence	BLOCK ROW: on/off and init sequences: 02, 04-07, 12-17. Not decoded	-	20adfd,20ad18	-		unknown	none for hardware seen (audio)
+0x112d20	0x112d2f	0xa0225a40	audio_volume_fields	eight 16-bit volume (attenuation) words; mute writes 0x3ff into each and restore puts the saved values back. Rewritten continuously in runs	0-9 and a strobe bit	20a337,20a4f4,20ab11,20b5e4	-	low byte 0 or 0xff; high 0x60-0xe3	inferred	none for hardware seen (audio)
+0x112d30	0x112d35	0xa0225a60	audio_output_trim	output stage trim: masked writes from the 12-entry table at 0x2e8c44	-	20a884,20b5e4	-		inferred	unknown: analog audio output
+0x112d36	0x112d37	0xa0225a6c	audio_volume_field_36	ninth volume word, also in the trim table	-	20a884,20a337,20a4f4,20b5e4	-	low 0 or 0xff; high 0x03-0xc3	inferred	none for hardware seen (audio)
+0x112d38	0x112d3a	0xa0225a70	audio_d38	three small fields set by 20ac17	-	20ac17	-		unknown	none for hardware seen (audio)
+0x112d58	0x112d63	0xa0225ab0	audio_init_block_e	BLOCK ROW: six words written once at init. Not decoded	-	20b5e4	-		unknown	none for hardware seen (audio)
+0x112d68	0x112d71	0xa0225ad0	audio_power_up	power-up sequence of the analog part: 0x1c20 into 6a, then bit 14 raised, in steps	-	20ac9b	-		inferred	unknown: analog audio output
+0x112dea	0x112deb	0xa0225bd4	audio_power_up_ea	last step of the same power-up sequence	-	20ac9b	-		inferred	unknown: analog audio output
+0x140340	0x140341	0xa0280680	audio_mute_reason_bits	mute-reason bits set and cleared by the mute bookkeeping 20a179	-	20a179	-		inferred	none for hardware seen (audio)
+0x100f90	0x100fb3	0xa0201f20	bank_100f_start	BLOCK ROW: 22 bytes written once by the function at 0x1fc900, which lies before the application's first function; static only, role unknown	-	1fc900	-		unknown	unknown
+0x122266	0x122266	0xa02444cc	output_clock_status_bit3	bit 3 read by the output clock code; which condition it reports is not traced	3	-	21c1f2	read	unknown	none (read only)
+0x122306	0x122307	0xa024460c	pll_1223_06	bits 12-15 set at start from the boot table at 0x384210; the bank is two above PLL instance 0x1221	12-15	21b665 (table)	-	0xf000	inferred	picture: output clock PLL
+0x122806	0x122807	0xa024500c	pll_1228_06	bits 12-15 set at start from the boot table at 0x384210; the bank is two above PLL instance 0x1226	12-15	21b665 (table)	-	0xf000	inferred	picture: output clock PLL
+0x122d06	0x122d07	0xa0245a0c	pll_122d_06	bits 12-15 set at start from the boot table at 0x384210; the bank is two above PLL instance 0x122b	12-15	21b665 (table)	-	0xf000	inferred	picture: output clock PLL
+0x1225f0	0x1225f1	0xa0244be0	pll_1225_f0_bit14	bit 14 set at start from the same table	14	21b665 (table)	-	0x4000	inferred	picture: output clock PLL
+0x102150	0x102150	0xa02042a0	bank_1021_50_pulse	bit 4 pulsed per receiver by 21130a (twins 0x102250, 0x102350); 0x102110 written by the HDMI port init	4	21130a	-	0, 0x10	unknown	unknown (input side)
+0x10250e	0x10250f	0xa0204a1c	pipe_soft_reset_word	written by the pipe reset routine	-	2239d4	-		inferred	picture
+0x1025cf	0x1025cf	0xa0204b9d	input_frontend_cf	written when an input's front end is configured	-	21dfe2	-		unknown	picture
+0x102902	0x102902	0xa0205204	overlay_format	bits 0-2: a count minus 1; bits 4-5: colour depth code (8 gives 1, 15 gives 2)	0-2,4-5	2408e4,2408f6,240993	-		inferred	none for hardware (menu picture)
+0x10293e	0x10293f	0xa020527c	overlay_13bit_3e	13-bit value set by 240983 (a size or position of the overlay engine)	0-12	240983	-		unknown	none for hardware (menu picture)
+0x10295e	0x10295f	0xa02052bc	overlay_13bit_5e	13-bit value set by 240973	0-12	240973	-		unknown	none for hardware (menu picture)
+0x10297e	0x10297f	0xa02052fc	overlay_13bit_7e	13-bit value set by 240963	0-12	240963	-		unknown	none for hardware (menu picture)
+0x102904	0x1029fe	0xa0205208	overlay_engine_init	BLOCK ROW: boot set-up of the overlay engine (with bank 0x101c): 04-07, 20-23, 60-63, de, df, fe. Not decoded	-	240993,21c20e	-		unknown	none for hardware (menu picture)
+0x103cc8	0x103ccd	0xa0207990	pwm10_registers	PWM channel 10: period word (+0, +1) from the wanted frequency and a 12 MHz clock, duty word (+2, +3), control byte +5 (bit 0 from a flag, mode, polarity and video-sync reset bits)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d		inferred	unknown: depends on what the pin drives (channel 14 is enabled at start, purpose unknown)
+0x103cce	0x103cd3	0xa020799c	pwm11_registers	PWM channel 11: period word (+0, +1) from the wanted frequency and a 12 MHz clock, duty word (+2, +3), control byte +5 (bit 0 from a flag, mode, polarity and video-sync reset bits)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d		inferred	unknown: depends on what the pin drives (channel 14 is enabled at start, purpose unknown)
+0x103cd4	0x103cd9	0xa02079a8	pwm12_registers	PWM channel 12: period word (+0, +1) from the wanted frequency and a 12 MHz clock, duty word (+2, +3), control byte +5 (bit 0 from a flag, mode, polarity and video-sync reset bits)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d		inferred	unknown: depends on what the pin drives (channel 14 is enabled at start, purpose unknown)
+0x103cda	0x103cdf	0xa02079b4	pwm13_registers	PWM channel 13: period word (+0, +1) from the wanted frequency and a 12 MHz clock, duty word (+2, +3), control byte +5 (bit 0 from a flag, mode, polarity and video-sync reset bits)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d		inferred	unknown: depends on what the pin drives (channel 14 is enabled at start, purpose unknown)
+0x103ce0	0x103ce5	0xa02079c0	pwm14_registers	PWM channel 14: period word (+0, +1) from the wanted frequency and a 12 MHz clock, duty word (+2, +3), control byte +5 (bit 0 from a flag, mode, polarity and video-sync reset bits)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d		inferred	unknown: depends on what the pin drives (channel 14 is enabled at start, purpose unknown)
+0x103ce6	0x103ceb	0xa02079cc	pwm15_registers	PWM channel 15: period word (+0, +1) from the wanted frequency and a 12 MHz clock, duty word (+2, +3), control byte +5 (bit 0 from a flag, mode, polarity and video-sync reset bits)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d		inferred	unknown: depends on what the pin drives (channel 14 is enabled at start, purpose unknown)
+0x103cec	0x103cff	0xa02079d8	pwm16_18_registers	BLOCK ROW: the same 6-byte pattern continues to 0x103cff in the static census (channel indexes past 15); probably never used	-	as PWM 10-15	-		inferred	unknown
+0x1012f4	0x1012f7	0xa02025e8	gop_status_word	status bits 8-10 read by index by the layer code (the resolver puts the layer register 0x12f4 here; driver code for another MStar chip has the memory controller in this bank, so the address is doubtful)	8-10	-	2a8bf3		unknown	none (read only)
+0x112200	0x1122a4	0xa0224400	dp_aux_tx_port4_twin	BLOCK ROW: DisplayPort AUX transmit block for port index 4: same layout as 0x1120 (the panel's, port 2) in the rows. 25 bytes, static only; reached only with a port number no run uses	-	21a800,21a648,21ab6b and the AUX helpers	219eb3,219ece,219e74	never in a run	inferred	none expected
+0x112a02	0x112a48	0xa0225404	panel_phy_block_112a	BLOCK ROW: one-time set-up of a panel output block: 02-05, 10-17 (all ones), 18, 19, 21, 48. Purpose of the block not identified	-	219c56,219282,21adfe	-		unknown	picture: panel link
+0x114030	0x1142c1	0xa0228060	dp_tx_port4_twin	BLOCK ROW: hot-plug and interrupt block for panel port index 4: same layout as 0x1134a0 + 0x300 per port. 18 bytes, static only	-	21a4c9,2191ae,2190cf	219e3c,219fdc	never in a run	inferred	none expected
+0x143466	0x143467	0xa02868cc	resolver_artifact_143466	produced by a port index times 0x30000 in 2191ae; with 0x1d3466 almost certainly not a real register on any path	-	2191ae	-		unknown	none expected
+0x120900	0x12091b	0xa0241200	gop_1209_window	graphics window bank of layer 2. Layout as 0x1203 in the rows: 00 bit 0 window on, bit 14 alpha mode; 02-05 and 18-1b read back as window info; 08-0d and 10-11 window geometry; 12-13 format; 14-15 alpha. 00-01 read in every run	-	2a8e38,2a928d,2ac135	2a88e1,2aa900,2a993c		inferred	none for hardware (menu picture); a wrong address or size shows garbage
+0x120c00	0x120c1b	0xa0241800	gop_120c_window	graphics window bank of layer 3. Layout as 0x1203 in the rows: 00 bit 0 window on, bit 14 alpha mode; 02-05 and 18-1b read back as window info; 08-0d and 10-11 window geometry; 12-13 format; 14-15 alpha. 00-01 read in every run	-	2a8e38,2a928d,2ac135	2a88e1,2aa900,2a993c		inferred	none for hardware (menu picture); a wrong address or size shows garbage
+0x120400	0x12041b	0xa0240800	gop_1204_window	the same accesses resolved to bank 0x1204; probably an artefact of how layer indexes were joined. Layout as 0x1203 in the rows: 00 bit 0 window on, bit 14 alpha mode; 02-05 and 18-1b read back as window info; 08-0d and 10-11 window geometry; 12-13 format; 14-15 alpha. static only	-	2a8e38,2a928d,2ac135	2a88e1,2aa900,2a993c		unknown	none for hardware (menu picture); a wrong address or size shows garbage
+0x121100	0x12111b	0xa0242200	gop_1211_window	the same accesses resolved to bank 0x1211; probably an artefact. Layout as 0x1203 in the rows: 00 bit 0 window on, bit 14 alpha mode; 02-05 and 18-1b read back as window info; 08-0d and 10-11 window geometry; 12-13 format; 14-15 alpha. static only	-	2a8e38,2a928d,2ac135	2a88e1,2aa900,2a993c		unknown	none for hardware (menu picture); a wrong address or size shows garbage
+0x12093c	0x12093f	0xa0241278	gop_1209_dram_address	framebuffer DRAM address of the window (word units); twin at 0x120c3c	-	2ac98a	-		inferred	none for hardware; a wrong address shows other memory
+0x120c3c	0x120c3f	0xa0241878	gop_120c_dram_address	as 0x12093c	-	2ac98a	-		inferred	none for hardware; a wrong address shows other memory
+0x120452	0x120461	0xa02408a4	gop_1204_stretch	layer vertical stretch: source height (52), destination (56), ratio (60); static only	-	2aa187,2ab6c7	-		inferred	none for hardware (menu picture)
+0x120752	0x120761	0xa0240ea4	gop_1207_stretch	layer vertical stretch: source height (52), destination (56), ratio (60); static only	-	2aa187,2ab6c7	-		inferred	none for hardware (menu picture)
+0x120a52	0x120a61	0xa02414a4	gop_120a_stretch	layer vertical stretch: source height (52), destination (56), ratio (60); static only	-	2aa187,2ab6c7	-		inferred	none for hardware (menu picture)
+0x120d52	0x120d61	0xa0241aa4	gop_120d_stretch	layer vertical stretch: source height (52), destination (56), ratio (60); static only	-	2aa187,2ab6c7	-		inferred	none for hardware (menu picture)
+0x120802	0x120869	0xa0241004	gop_1208_control	layer control: 02-03 destination code, 32-33 written by the boot init, 64-65 and 68-69 with the window geometry; static only	-	2ac293,21c20e,2a8e38	2a993c		inferred	none for hardware (menu picture)
+0x120b02	0x120b69	0xa0241604	gop_120b_control	layer control: 02-03 destination code, 32-33 written by the boot init, 64-65 and 68-69 with the window geometry; static only	-	2ac293,21c20e,2a8e38	2a993c		inferred	none for hardware (menu picture)
+0x120f22	0x120f27	0xa0241e44	gop_destination_mux	2-bit destination fields for layers 0-3	-	2ac580	2ac580		inferred	none for hardware (menu picture)
+0x130304	0x130304	0xa0260608	capture_1303_port_type	a byte derived from the port type of the input that feeds this capture unit	-	21b527	-	0, 1	inferred	picture (this window)
+0x130380	0x130383	0xa0260700	capture_1303_80	read and written in runs (0x86, 0x84 or 0); no static site resolved	-	run only	run only	0, 0x84, 0x86	unknown	unknown
+0x130504	0x130504	0xa0260a08	capture_1305_port_type	a byte derived from the port type of the input that feeds this capture unit	-	21b527	-	0, 1	inferred	picture (this window)
+0x130580	0x130583	0xa0260b00	capture_1305_80	read and written in runs (0x86, 0x84 or 0); no static site resolved	-	run only	run only	0, 0x84, 0x86	unknown	unknown
+0x130b04	0x130b04	0xa0261608	capture_130b_port_type	a byte derived from the port type of the input that feeds this capture unit	-	21b527	-	0, 1	inferred	picture (this window)
+0x130b80	0x130b83	0xa0261700	capture_130b_80	read and written in runs (0x86, 0x84 or 0); no static site resolved	-	run only	run only	0, 0x84, 0x86	unknown	unknown
+0x130d04	0x130d04	0xa0261a08	capture_130d_port_type	a byte derived from the port type of the input that feeds this capture unit	-	21b527	-	0, 1	inferred	picture (this window)
+0x130d80	0x130d83	0xa0261b00	capture_130d_80	read and written in runs (0x86, 0x84 or 0); no static site resolved	-	run only	run only	0, 0x84, 0x86	unknown	unknown
+0x131a60	0x131a6f	0xa02634c0	tone_curve_points_1_16	direct window to scaler sub-bank 0x1a: high 8 bits of points 1-16 of the 18-point tone (contrast) curve	-	2c9de5,2c9eec	-		inferred	picture
+0x131aec	0x131aef	0xa02635d8	tone_curve_points_0_17	points 0 (ec, ed) and 17 (ee, ef) of the same curve, 10 bit	-	2c9de5,2c9eec	-		inferred	picture
+0x131af0	0x131af4	0xa02635e0	tone_curve_low_bits	low 2 bits of the 18 points, packed	-	2c9bc3	2c9bc3		inferred	picture
+0x131a06	0x131a07	0xa026340c	tone_curve_enable_06	06 set to 1 at start from the boot table 0x384240; 07 by the panel block init	-	220933 (table),21adfe	-	1	inferred	picture
+0x1318fc	0x1318fc	0xa02631f8	direct_18_fc	set to 1 at start from the boot table 0x384240 (direct window to scaler sub-bank 0x18)	-	220933 (table)	-	1	unknown	picture
+0x137a94	0x137a95	0xa026f528	direct_7a_94	direct window to scaler sub-bank 0x7a register 0x4a, written by the colour format control	-	2ccfd2	-		unknown	picture
+102f/0f:a8	102f/0f:a9	0xa0205f50	frame_lock_line	line number at which the output frame waits for the input. 0x8b1 (2225) is a constant of frame-sync mode 8, the FreeSync mode, where it acts as the freeze line; 0x895 and 0x89f seen in other modes	12 bit	21fbee (frame sync; mode 8 branch at run-time pc 0x223f78)	-	0x895, 0x89f, 0x8b1	confirmed	picture; panel timing
+102f/10:1a	102f/10:1b	0xa0205e34	output_vertical_total_mode8	output vertical total register (also in the row 10:18-1b). Normal value 0x8ad (2222 lines). In frame-sync mode 8, entered when the source signals FreeSync, the firmware writes the constant 0x8ba (2235 lines) at run-time pc 0x22401c and again through the common path	12 bit	21fbee (mode 8 branch)	21e599	0x8ad; 0x8ba in three HDMI FreeSync runs	confirmed	picture; panel timing
+102f/10:21	102f/10:21	0xa0205e41	output_mode8_vsync_bit1	bit 1 set when mode 8 is entered (the row calls this byte manual output vsync control); the same branch sets bit 1 of 1f and bit 4 of 23 in the second-window aperture 0x102b and clears 0x111519 and 0x11151c	1	21fbee (mode 8 branch)	-		inferred	picture; panel timing
+102f/10:1f	102f/10:1f	0xa0205e3d	output_mode8_bit2	bit 2 set when mode 8 is entered	2	21fbee (mode 8 branch)	-		inferred	picture; panel timing
+102f/10:3d	102f/10:3d	0xa0205e79	output_mode8_bit7	bit 7 set when mode 8 is entered (inside the row 10:39-3d)	7	21fbee (mode 8 branch)	-		inferred	picture; panel timing
+102f/20:34	102f/20:37	0xa0205e68	frame_buffer_read_lines	two values: constants 0x2b and 0x30 in frame-sync mode 8, 7 and 0x0c otherwise; what they count is not traced (frame buffer read timing, inferred from the sub-bank)	-	21fbee (frame sync; mode 8 branch at run-time pc 0x223f78)	-	7, 0x2b; 0x0c, 0x30	confirmed	picture
+102f/79:0e	102f/79:0e	0xa0205e1c	hdr_path_select	bit 4: colour-format path select (cleared when the argument is 1, when bits 12-15 of 7a:02 are set to 8 instead); bits 6-7 set or cleared as a pair; bits 4-5 also by a per-window helper	4-7	2cb996,2cbb4d,2b67b5	-	0, 2, 0x32	inferred	picture
+102f/79:10	102f/79:13	0xa0205e20	hdr_block_frame_size	picture size given to the HDR block: width rounded up to 4 (13 bit, 10-11), height (12 bit, 12-13); rewritten about once per frame. The row calls this range software_double_buffer: that name is wrong	13 and 12 bit	2b3f8a,2cba47	-	3840x2160, 1920x1080, 1280x720, 640x480	confirmed	picture
+102f/79:06	102f/79:0d	0xa0205e0c	hdr_block_window_control	per-window enable and control fields of the HDR front end, written on enable and disable (bit 7 of 06 and 0d)	-	2c774a,2cbbb3,2b4f44,2cc6a8	2c774a	0, 0x80; 09: 5	inferred	picture
+102f/7a:02	102f/7a:03	0xa0205e04	hdr_7a_control_01	bit 0: stage enable, inverted (set = off); bits 12-15: path code (8 or 0), see 79:0e	0,12-15	2bb64b,2cb996,2b3f21,2cbbb3	-	0, 1	inferred	picture
+102f/7a:04	102f/7a:05	0xa0205e08	hdr_7a_stage_enables	enables of the stage's blocks: bit 0 curve half select, bit 1 block C, bit 2 block B, bit 3 block A, bit 5 an enable (inverted), bit 6 block D	0-3,5,6	2ba997,2bab7c,2bae89,2c3253,2ba7dd,2bb0ce	-	0	inferred	picture
+102f/7a:06	102f/7a:0b	0xa0205e0c	hdr_7a_block_c	values of block C (three 16-bit registers), per window	-	2bae89	-		unknown	picture
+102f/7a:40	102f/7a:63	0xa0205e80	hdr_7a_curve32	a 32-entry curve of 6-bit values (40-5f, two entries per byte pair) and two scalars (60-63)	6 bit each	2bb0ce	-		inferred	picture
+102f/7a:70	102f/7a:75	0xa0205ee0	hdr_7a_block_b	values of block B: a 2-bit field, two 6-bit values, a 5-bit value. The tone map override 2caa8d clears bits 0-4 of 74 and restores them	-	2bab7c,2caa8d	2caa8d		inferred	picture
+102f/7a:76	102f/7a:7b	0xa0205eec	hdr_7a_block_a	values of block A and its flag (bit 7 or 15 of 7a)	-	2c3253	-		unknown	picture
+102f/7a:80	102f/7a:99	0xa0205f00	hdr_7a_range_parameters	set per window by 2b4678: 0, 0x7ff, one 16-bit and one 32-bit parameter and fixed values (input range and scaling of the LUT stage, inferred)	-	2b4678	-		inferred	picture
+102f/7a:a0	102f/7a:b3	0xa0205f40	hdr_7a_lut_stage_reset	fixed reset values of the LUT stage (0x3fff, 0, 0, 0, 0x7fff ...); b0 bit 4 is a separate switch (2baa6d)	-	2b5701,2baa6d,2c2d80	-		inferred	picture
+102f/7a:b6	102f/7a:b7	0xa0205f6c	hdr_7a_block_d	block D: a flag (bit 4) and a 3-bit value	-	2ba7dd	-		unknown	picture
+102f/7a:c2	102f/7a:c5	0xa0205f84	hdr_7a_lut1d_port	download port of the 512-entry 12-bit curve: index (c2-c3), data (c4-c5), with an enable and a handshake bit	-	2c10be	-		inferred	picture
+102f/7a:e8	102f/7a:fb	0xa0205fd0	hdr_ycc_to_rgb	four 9-bit YCbCr-to-RGB coefficients (e8-ee) and three offset words (f0, f4, f8) of the HDR path, per window (narrows the row 7a:e0-f9, whose 3D LUT part is e0-e5)	9 bit each	2b4deb,2c8799	-		inferred	picture
+102f/7b:6e	102f/7b:6f	0xa0205edc	hdr_7b_6e	16-bit value written per window by 2b4032	-	2b4032	-	6e: 0, 1; 6f: 0, 0x80	unknown	picture
+102f/7b:70	102f/7b:75	0xa0205ee0	hdr_7b_rgb_to_ycc_limits	three words of 0x7fff in runs, written with the RGB-to-YCbCr matrix load (clamp limits, inferred)	-	2b5803,2bbea5	-	0x7fff each	inferred	picture
+102f/7b:7e	102f/7b:7f	0xa0205efc	hdr_7b_3f	one 16-bit value when enabled, 0 when not	-	2b98b9	-		unknown	picture
+102f/7b:80	102f/7b:8f	0xa0205f00	hdr_matrix_clip_limits	clip limits of the 3x3 matrix at 7b:40-51 (eight 16-bit registers); in runs 80-8b are 0 and 8c-8f are 0xff	-	2bb7c0,2b4190	-	0 x12, 0xff x4	confirmed	picture
+102f/7c:a0	102f/7c:af	0xa0205f40	tone_lut_segment_codes	eight segment codes of the tone LUT block: 0x0008, 0x201, 0x303, 0x403, 0x404, 0x404, 0x504, 0x605	-	2b4306,2bd712	-		inferred	picture
+102f/7c:b0	102f/7c:df	0xa0205f60	tone_lut_node_positions	node positions of the tone LUT block (0, 2, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x60 ...), following the segment codes; the exact end of the list was not checked	-	2b4306,2bd712	-		inferred	picture
+102f/7c:04	102f/7c:7f	0xa0205e08	tone_lut_first_table	16 segment codes and 32 node positions of a first table in the same block, written or reset by the LUT upload (2b4756)	-	2b4756,2beeb4	-		inferred	picture
+0x101948	0x10194f	0xa0203290	irq_fiq_mask	fast-interrupt mask, 32 bits plus 32 expansion bits (1 = masked); written through the generic 32-bit helper [driver]	-	2db3bc	2db37e		inferred	hang: masks interrupt sources
+0x101958	0x10195f	0xa02032b0	irq_fiq_status_clear	fast-interrupt status, cleared by writing the value back then 0 [driver]	-	2db3bc	2db37e		inferred	hang
+0x101968	0x10196f	0xa02032d0	irq_irq_mask	interrupt mask, 32 bits plus 32 expansion bits [driver]	-	2db3bc	2db37e		inferred	hang: masks interrupt sources
+0x101950	0x101971	0xa02032a0	irq_words_50_60_70	BLOCK ROW: the word after each group (50, 60, 70) is also written by the 32-bit helper; probably the upper half of a write that spans two registers	-	2db3bc	-		unknown	hang
+0x584	0x5b7	0xa0000b08	pwm1_9_registers	BLOCK ROW: PWM channels 1-9 through the same four routines as channel 0 and the fan channel 8 (rows): period bytes, mode bit 5 of the odd bytes, 8-bit duties at 0x590-0x593 and 0x5a6 on. 46 bytes, static only apart from the fan's	-	23d45d,23d237,23d1a3,23d5b3	-		inferred	unknown: depends on what each pin drives
+0x103d00	0x103d6a	0xa0207a00	pwm10_15_more	BLOCK ROW: continuation of the PWM 10-15 registers and their sync and shift settings in the next bank (78 bytes in the static census, none in a run; the resolver joins all channel numbers, so many may not exist on a real path)	-	23d45d,23d237,23d1a3,23cfad,23d5b3	23d45d	never in a run	inferred	unknown
+0x111546	0x111552	0xa0222a8c	output_lock_readbacks	two 24-bit read-only values of the output frame-sync block (46-48, 50-52), read by the lock code and the window check	-	-	23f8cf,22acb7		unknown	none (read only)
+0x111554	0x111554	0xa0222aa8	output_lock_status_bit2	bit 2 read in every run by 24e28f and the window check; which state it reports is not established	2	-	22acb7,24e28f	read	unknown	none (read only)
+0x11155c	0x11156d	0xa0222ab8	output_pll_55c_block	BLOCK ROW: bytes 5c, 5d, 60-67, 6a-6d written in three runs with no static writer resolved (0x50, 0x90, 0x20, 0)	-	run only	run only		unknown	picture: output clock
+0x1115fd	0x1115fd	0xa0222bf9	output_lock_fd	cleared by the frame-sync mode routine	-	21fbee	-	0	unknown	picture: output clock
+0x111722	0x111722	0xa0222e44	output_analog_trim	output stage analog trim: value from byte 0x132 of the on-chip non-volatile store when its valid bit is set (0x67 in the emulator)	-	2208c3	-	0x67	inferred	picture: panel link levels
+0x111760	0x11177f	0xa0222ec0	output_stage_lane_bytes	32 bytes all written 0x19 in every run; no static writer resolved (one per output lane pair, inferred)	-	run only	run only	0x19	unknown	picture: panel link levels
+0x111a00	0x111bff	0xa0223400	dp_tx_port0_1_phy_twin	BLOCK ROW: transmitter PHY and rate banks for port indexes 0 and 1: same layout as the panel's 0x111c (port 2, rows). 128 bytes in the static census, none in a run	-	per-port helpers	-	never in a run	inferred	none expected: no such port in use
+0x111e00	0x111fff	0xa0223c00	dp_aux_tx_port0_1_twin	BLOCK ROW: AUX transmit blocks for port indexes 0 and 1: same layout as 0x1120 (rows). 103 bytes static, none in a run	-	AUX helpers	AUX helpers	never in a run	inferred	none expected
+0x113400	0x113aff	0xa0226800	dp_tx_hotplug_per_port_variant	BLOCK ROW: per-port hot-plug and interrupt blocks (0x1134a0 + 0x300 * port) of the code's second chip variant; runs use the single-block variant at 0x112e0a. About 50 bytes static	-	21a4c9,21ac0e,21ac8b,21ad81	219f90,219fdc	never in a run	inferred	none expected
+0x130600	0x1306ff	0xa0260c00	capture_unit_1306_unused	BLOCK ROW: capture unit with the layout of 0x1302 and 0x1304 (rows); static only, no run uses this unit	-	capture helpers	capture helpers	never in a run	inferred	none expected
+0x130e00	0x130eff	0xa0261c00	capture_unit_130e_unused	BLOCK ROW: capture unit with the layout of 0x1302 and 0x1304 (rows); static only, no run uses this unit	-	capture helpers	capture helpers	never in a run	inferred	none expected
+0x131000	0x1310ff	0xa0262000	capture_unit_1310_unused	BLOCK ROW: capture unit with the layout of 0x1302 and 0x1304 (rows); static only, no run uses this unit	-	capture helpers	capture helpers	never in a run	inferred	none expected
+0x131200	0x1312ff	0xa0262400	capture_unit_1312_unused	BLOCK ROW: capture unit with the layout of 0x1302 and 0x1304 (rows); static only, no run uses this unit	-	capture helpers	capture helpers	never in a run	inferred	none expected
+0x120200	0x1202ff	0xa0240400	gop_1202_rest	BLOCK ROW: layer 0 control bank: bytes not named in the rows (34, static only): same per-layer control layout (destination, stretch, enable)	-	layer helpers	layer helpers		unknown	none for hardware (menu picture)

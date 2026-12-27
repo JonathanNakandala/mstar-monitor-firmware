@@ -1,0 +1,31 @@
+[package]
+name = "boot-logo"
+description = "Decode, encode and replace the Dell UP2718Q boot-logo animation (partition 0880), and show it in the emulator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "bootlogo"
+path = "src/main.rs"
+
+[dependencies]
+emu-core.workspace = true
+emu-devices.workspace = true
+emu-machine.workspace = true
+emu-deflate = { path = "../emu-deflate" }
+emu-osd = { path = "../emu-osd" } # PNG output
+mstar-gzip133 = { path = "../mstar-gzip133" } # the stock compressor
+mstar-checksums.workspace = true
+mstar-image.workspace = true
+png = "0.17" # reads the user's picture
+thiserror.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

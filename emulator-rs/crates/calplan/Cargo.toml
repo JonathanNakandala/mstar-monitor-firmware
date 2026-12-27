@@ -1,0 +1,18 @@
+[package]
+name = "calplan"
+description = "Offline planner for Dell UP2718Q calibration EEPROM writes: validation, interrupt-safe order, wear. No device access"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

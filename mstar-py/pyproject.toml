@@ -1,0 +1,16 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "mstar-native"
+version = "0.0.1"
+description = "Native (Rust, PyO3) core for the MStar firmware tools; optional"
+requires-python = ">=3.15"
+license = "MIT OR Apache-2.0"
+
+[tool.maturin]
+manifest-path = "Cargo.toml"
+module-name = "mstar_native._core"
+python-source = "python"
+locked = true

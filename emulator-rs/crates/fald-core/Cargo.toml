@@ -1,0 +1,13 @@
+[package]
+name = "fald-core"
+description = "Local-dimming (FALD) simulator core: integer stages, scene generators, block statistics, metrics. std only, no I/O"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

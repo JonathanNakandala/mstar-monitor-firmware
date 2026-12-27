@@ -1,0 +1,81 @@
+{
+ "schema": "emu.board/1",
+ "id": "bare-aeon",
+ "name": "Bare AEON R2 harness (synthetic board, not a monitor)",
+ "family": "bare-aeon",
+ "soc": "MST9U4",
+ "monitor": "none",
+ "identify": {
+  "status": "proposed",
+  "descriptor_offset": "0x0",
+  "partition_table_offset": "0x0",
+  "checks": [
+   {
+    "at": "0x100",
+    "hex":"41454f4e2d424152452d4841524e455353"
+   }
+  ]
+ },
+ "flash": {
+  "status": "proposed",
+  "size": 16777216,
+  "present": 4096,
+  "fill": "0xff",
+  "notes": "No firmware. The chip is blank (0xff); the machine switches the low 256 MiB from flash to DRAM before the program is loaded, so the flash is never read."
+ },
+ "registers": {
+  "status": "proposed",
+  "table": "registers/bare-aeon.registers.json",
+  "provenance": "empty table: any register-space access that is not one of the two harness ports is an unknown-register stop"
+ },
+ "boot": {
+  "status": "proposed",
+  "reset": "0x534000",
+  "stage2": null,
+  "prefix": null,
+  "app_entry": null,
+  "evidence": "reset is the default entry of a bare program: the load address of harness.load (the Dell feature-module load region, compiler/targets). Not the AEON hardware reset address."
+ },
+ "interrupt": {
+  "status": "proposed",
+  "handler": null,
+  "tick_word": null,
+  "sr_mask": "0x2",
+  "instructions_per_tick": 2000,
+  "return_address": "0xffffff0",
+  "budget": 100000,
+  "notes": "No interrupt is delivered (no handler)."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": null,
+  "delay_ms": null,
+  "assert": null,
+  "flash_read": null,
+  "main_loop": null,
+  "standby": null,
+  "pm_read": null,
+  "pm_key_xdata": null,
+  "module_load": null
+ },
+ "dma": {
+  "status": "proposed",
+  "noop_modes": [],
+  "withheld": [],
+  "boot_blob_partition": "none"
+ },
+ "fixed_reads": {
+  "status": "proposed",
+  "entries": []
+ },
+ "devices": [],
+ "harness": {
+  "status": "proposed",
+  "load": "0x534000",
+  "sp": "0x800000",
+  "park": "0xfffffe0",
+  "console_port": "0xa0ff0000",
+  "exit_port": "0xa0ff0004",
+  "notes": "HARNESS DEVICES, NOT REAL HARDWARE: nothing like them exists on any monitor board. load 0x534000 is the Dell feature-module load address (compiler/targets, boards/dell-up2718q.json region feature [C]); the whole low 256 MiB is RAM once the flash view is switched off, so a program may be larger than a Dell module. sp is the initial r1, 8 MiB: the region 0x7f4000..0x800000 below it is the stack. park is the value of r9 at entry: a run that returns to it ends cleanly (nothing executes there). console_port: a store appends the low byte of the value to the captured console. exit_port: a store ends the run, the stored word is the exit code. Reads of either return 0. A counting read window of 0x100 bytes starts 0x100 above console_port (emu-machine bare.rs): each load returns a value of the number of earlier window loads, the offset and the width."
+ }
+}

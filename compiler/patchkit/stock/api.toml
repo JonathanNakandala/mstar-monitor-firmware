@@ -1,0 +1,375 @@
+# Hand-kept entries of the stock header: what a menu/indicator patch and loader modules call and read.
+# Names and wording are ours, not the vendor's. gen_stock.py merges these over the other sources.
+#
+# A [[function]] gets a typed C prototype, so it belongs here only when every argument and the result are established.
+# `confidence`: exercised = run by verify_api.py in the emulator and the results agreed; read-high / read-medium = read
+# from the code only. `evidence` says what was read or run. Addresses are run-time addresses of [image] and of no other
+# build.
+
+[image]
+name = "Dell UP2718Q application M2T102 (decompressed)"
+size = 2518752
+sha256 = "1a9f57c7d185155d38977fe0568c1621f378e696e208972146a36a69d36bb7be"
+base = 0x203800
+
+# ---- types -------------------------------------------------------------------------------------------------------
+
+[[type]]
+name = "osd_rect"
+c = """
+struct stock_osd_rect { int16_t x, y, w, h; };"""
+
+[[type]]
+name = "osd_text_record"
+c = """
+/* what the draw primitive takes for text (kind 6); text_record_load fills every field but `text` */
+struct stock_osd_text_record { uint8_t font, _pad0[3]; const uint16_t *text; uint32_t argb; uint8_t attr[4]; };
+_Static_assert(sizeof(struct stock_osd_text_record) == 16, "layout");"""
+
+[[type]]
+name = "osd_draw_context"
+c = """
+struct stock_osd_draw_context { uint8_t buffer, _pad0, flags, _pad1; const struct stock_osd_rect *clip; uint8_t _pad2[4];
+                                uint8_t focused, disabled; };"""
+
+[[type]]
+name = "zui_message"
+c = """
+struct stock_zui_message { uint32_t f_0x00; uint32_t code; void *data; };  /* code 0x1e: paint, data: draw context */"""
+
+[[type]]
+name = "zui_tables"
+c = """
+struct stock_zui_window { uint8_t cls, _pad0[3]; const void *data; uint8_t init_state, _pad1[3]; uint16_t *navigation; const void *key_map; };
+struct stock_zui_position { uint16_t parent, last_successor; int16_t x, y, w, h; };
+struct stock_zui_style { const uint16_t *normal, *focus, *disabled; };
+struct stock_zui_page {
+    uint16_t window_count, _pad0;
+    const struct stock_zui_window *windows;
+    const void *alpha_list, *key_map;
+    uint8_t _pad1[4];
+    uint32_t x, y, width, height;
+    uint8_t blend_enable, alpha;
+    uint8_t _pad2[0x30 - 0x26];
+};
+_Static_assert(sizeof(struct stock_zui_window) == 20, "stride");
+_Static_assert(sizeof(struct stock_zui_position) == 12, "stride");
+_Static_assert(sizeof(struct stock_zui_style) == 12, "stride");
+_Static_assert(sizeof(struct stock_zui_page) == 0x30, "stride");"""
+
+# ---- menu windows ------------------------------------------------------------------------------------------------
+
+[[function]]
+name = "main_menu_open"
+address = 0x290f46
+ret = "void"
+params = []
+confidence = "read-medium"
+evidence = "sets r3 itself before any read of r3..r8; the epilogue sets no result; loads the page 1 table pointers into the page globals"
+
+[[function]]
+name = "window_show"
+address = 0x298a93
+ret = "uint32_t"
+params = ["uint16_t id", "uint8_t on"]
+confidence = "exercised"
+evidence = "id compared with 0xffff as a whole register, on with 0/1; returns 0 for id 0xffff, else 1; run: shown bit of id and its subtree follows on"
+
+[[function]]
+name = "window_move"
+address = 0x298612
+ret = "uint32_t"
+params = ["uint16_t id", "int16_t x", "int16_t y"]
+confidence = "exercised"
+evidence = "ids above 0x7cf return 0; x and y used as 16-bit offsets from the window's position; run: rectangle of the window becomes (x, y)"
+
+[[function]]
+name = "window_focus_set"
+address = 0x29878a
+ret = "uint32_t"
+params = ["uint16_t id"]
+confidence = "exercised"
+evidence = "returns 1 when the focus was set, 0 when refused (not focusable, hidden or disabled); run: the focus word becomes id"
+
+[[function]]
+name = "window_focus_get"
+address = 0x297e9c
+ret = "uint16_t"
+params = []
+confidence = "exercised"
+evidence = "three instructions: lhz of the focus word into r3; run: returns the word"
+
+[[function]]
+name = "window_rect_get"
+address = 0x2981fb
+ret = "void"
+params = ["uint16_t id", "struct stock_osd_rect *out"]
+confidence = "exercised"
+evidence = "copies 8 bytes of the run-time rectangle of id to out (nothing for id above 0x7cf); run: out equals the rectangle array entry"
+
+[[function]]
+name = "page_state_build"
+address = 0x297ec2
+ret = "uint32_t"
+params = []
+confidence = "exercised"
+evidence = "reads only the page globals (count, window list, position table); builds the shown and disabled bitmaps and the rectangle array; returns 1, or 0 above 1983 windows; run: rectangles equal the position table"
+
+# ---- drawing -----------------------------------------------------------------------------------------------------
+
+[[function]]
+name = "text_record_load"
+address = 0x295c80
+ret = "void"
+params = ["uint16_t index", "struct stock_osd_text_record *out"]
+confidence = "exercised"
+evidence = "leaf: 12-byte table entry `index`, writes bytes 0 and 8..15 of out; run: bytes equal the table entry"
+
+[[function]]
+name = "text_colour_for_state"
+address = 0x284d26
+ret = "uint32_t"
+params = ["uint16_t id", "uint32_t state", "uint32_t argb"]
+confidence = "exercised"
+evidence = "dispatches on the page variable (1, 2), else returns the third argument; state 0 normal, 1 focused, 2 disabled; run: with page 0 returns argb"
+
+[[function]]
+name = "osd_draw_primitive"
+address = 0x295da8
+ret = "void"
+params = ["uint32_t kind", "const void *record", "struct stock_osd_draw_context *context", "const struct stock_osd_rect *rect"]
+confidence = "read-high"
+evidence = "r3..r6 moved to saved registers on entry; kind switch up to 9 (6: UTF-16 text record); no result set; called this way by the text window proc and by the menu patches in the emulator"
+
+[[function]]
+name = "osd_fill_surface_rect"
+address = 0x296d7e
+ret = "void"
+params = ["const uint8_t *buffer", "uint32_t argb", "const struct stock_osd_rect *rect"]
+confidence = "exercised"
+evidence = "reads the buffer id byte at r3, colour r4, four halfwords at r5; no result; run: colour and rectangle reach the fill record"
+
+[[function]]
+name = "zui_state_text_win_proc"
+address = 0x299875
+ret = "uint32_t"
+params = ["uint16_t id", "const struct stock_zui_message *message"]
+confidence = "read-high"
+evidence = "window procedure: reads message words 1 and 2; returns 0 after painting, else the default procedure's result; wrapped by the toggle-row patch in the emulator"
+
+[[function]]
+name = "osd_main_menu_action_dispatcher"
+address = 0x28df9b
+ret = "uint32_t"
+params = ["uint32_t action"]
+confidence = "read-high"
+evidence = "switch on the whole of r3, result r11 (0 or 1) on the exits read; wrapped by the toggle-row patch in the emulator"
+
+# ---- memory and time ---------------------------------------------------------------------------------------------
+
+[[function]]
+name = "heap_alloc"
+address = 0x2e36a0
+ret = "void *"
+params = ["uint32_t bytes"]
+confidence = "exercised"
+evidence = "allocator of the application heap, byte count in r3, block or 0 in r3; run: two blocks, distinct, writable, above the image"
+
+[[function]]
+name = "task_delay_ms"
+address = 0x2b056b
+ret = "void"
+params = ["uint32_t milliseconds"]
+confidence = "read-high"
+evidence = "waits until the tick word advanced by r3 (by r3+1 below 10); the emulator replaces this routine by a hook, so the run only shows that the argument arrives; registers from the prologue"
+
+# ---- HDR curve arithmetic ----------------------------------------------------------------------------------------
+
+[[function]]
+name = "pq_eotf_code16"
+address = 0x2b66f5
+ret = "uint32_t"
+params = ["uint32_t code"]
+confidence = "read-high"
+evidence = "leaf: reads r3 only, clamps to 0xffff, ST 2084 decode by table interpolation (full scale 0xff00), result in r3"
+
+[[function]]
+name = "pq_code10_from_nits"
+address = 0x2b6c1b
+ret = "uint32_t"
+params = ["uint32_t nits", "uint32_t unit"]
+confidence = "read-high"
+evidence = "leaf: reads r3 and r4; unit 0 is 1 cd/m2, unit 1 is 0.0001 cd/m2; returns a 10-bit code, table in RAM"
+
+# ---- data --------------------------------------------------------------------------------------------------------
+
+[[data]]
+name = "ui_state"
+address = 0x46e088
+type = "volatile uint8_t"
+size = 1
+confidence = "read-high"
+evidence = "read with lbz by the menu code; 0x10 idle over a picture, 0x18 main menu (emulator runs)"
+
+[[data]]
+name = "ui_page"
+address = 0x46e134
+type = "volatile uint32_t"
+size = 4
+confidence = "exercised"
+evidence = "page number of the open menu page; read with lwz by the colour dispatcher"
+
+[[data]]
+name = "focus_window"
+address = 0x3fe22c
+type = "volatile uint16_t"
+size = 2
+confidence = "exercised"
+evidence = "the word window_focus_get returns; 0xffff none"
+
+[[data]]
+name = "page_window_list"
+address = 0x46a4cc
+type = "const struct stock_zui_window *volatile"
+size = 4
+confidence = "exercised"
+evidence = "window list of the open page, 0 when no page is open"
+
+[[data]]
+name = "page_positions"
+address = 0x46a4dc
+type = "const struct stock_zui_position *volatile"
+size = 4
+confidence = "exercised"
+evidence = "position table of the open page, stored by every page opener"
+
+[[data]]
+name = "page_window_count"
+address = 0x46a4e0
+type = "volatile uint16_t"
+size = 2
+confidence = "exercised"
+evidence = "window count of the open page, stored with sh by every page opener"
+
+[[data]]
+name = "shown_window_bits"
+address = 0x46e1c0
+type = "uint32_t *volatile"
+size = 4
+confidence = "exercised"
+evidence = "pointer to one bit per window id of the open page, set while the window is shown"
+
+[[data]]
+name = "window_rects"
+address = 0x46e644
+type = "struct stock_osd_rect"
+dim = "[2000]"
+size = 16000
+confidence = "exercised"
+evidence = "run-time rectangle per window id; window_move and window_rect_get work on it"
+
+[[data]]
+name = "osd_tables"
+address = 0x3effbc
+type = "struct stock_zui_page"
+dim = "[7]"
+size = 336
+confidence = "read-high"
+evidence = "7 entries of 0x30 bytes, index 0 unused; count, list pointers, geometry, blend enable and alpha"
+
+[[data]]
+name = "page_position_tables"
+address = 0x3f67a4
+type = "const struct stock_zui_position *"
+dim = "[7]"
+size = 28
+confidence = "read-high"
+evidence = "position table pointer per page id, read in place at every open"
+
+[[data]]
+name = "page_style_tables"
+address = 0x3fb68c
+type = "const struct stock_zui_style *"
+dim = "[7]"
+size = 28
+confidence = "read-high"
+evidence = "style table pointer per page id, read in place at every open"
+
+[[data]]
+name = "ddc_last_code"
+address = 0x46a470
+type = "volatile uint8_t"
+size = 1
+confidence = "read-high"
+evidence = "code byte of the last DDC/CI Set; read by the loader stage modules"
+
+[[data]]
+name = "ddc_last_value"
+address = 0x46a484
+type = "volatile uint8_t"
+dim = "[2]"
+size = 2
+confidence = "read-high"
+evidence = "low and high byte of the last DDC/CI Set value; read by the loader stage modules"
+
+[[data]]
+name = "ddc_reply_9b"
+address = 0x4878a3
+type = "uint8_t"
+dim = "[6]"
+size = 6
+confidence = "read-high"
+evidence = "the six bytes of the stock F1 9B reply; written by the loader stage modules"
+
+[[data]]
+name = "page_styles"
+address = 0x46a4ec
+type = "const struct stock_zui_style *volatile"
+size = 4
+confidence = "exercised"
+evidence = "style table of the open page, stored by every page opener"
+
+[[data]]
+name = "page_alpha_list"
+address = 0x46a4d4
+type = "const void *volatile"
+size = 4
+confidence = "exercised"
+evidence = "per-window alpha list of the open page (8-byte entries, 0xffff ends it); the text window procedure walks it"
+
+# ---- page 1 (main menu) tables as the image holds them; a patch that relocates a page copies these ----------------
+
+[[data]]
+name = "osd_window_records"
+address = 0x3e7c14
+type = "const struct stock_zui_window"
+dim = "[1221]"
+size = 24420
+confidence = "read-high"
+evidence = "window list of page 1 in the image: 1221 records of 20 bytes, the next list follows"
+
+[[data]]
+name = "main_page_positions"
+address = 0x3f18d8
+type = "const struct stock_zui_position"
+dim = "[1221]"
+size = 14652
+confidence = "read-high"
+evidence = "position table of page 1 in the image (what entry 1 of the position pointers holds after boot)"
+
+[[data]]
+name = "main_page_styles"
+address = 0x3f67c0
+type = "const struct stock_zui_style"
+dim = "[1221]"
+size = 14652
+confidence = "read-high"
+evidence = "style table of page 1 in the image (what entry 1 of the style pointers holds after boot)"
+
+[[data]]
+name = "select_row_button_map"
+address = 0x3fdf3c
+type = "const uint8_t"
+dim = "[]"
+confidence = "read-high"
+evidence = "key map of a row whose select key gives action 0x2b2 (the Reset Display row); used by the toggle-row patch in the emulator"

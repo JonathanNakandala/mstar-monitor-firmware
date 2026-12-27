@@ -1,0 +1,148 @@
+# What the functions and variables of compiler/patchkit/stock/api.toml do, for docs/dell-up2718q/functions/checked.md.
+# scripts/gen_function_reference.py reads this; every entry of api.toml needs one here. Prototypes, addresses and
+# confidence come from api.toml. "context" says where a call is known to work; do not write more than is known.
+# main = the main loop, irq = an interrupt handler.
+
+[[group]]
+title = "Menu windows"
+intro = "A *window* is one item of an on-screen menu page, known by its number (`id`). These work on the page that is open: the program sets up the page's variables only when it opens a page, so with no menu open there is nothing valid to read."
+names = ["main_menu_open", "window_show", "window_move", "window_focus_set", "window_focus_get", "window_rect_get", "page_state_build"]
+
+[[group]]
+title = "Drawing"
+intro = "How these fit together: [Drawing on the screen](../../osd/drawing.md)."
+names = ["text_record_load", "text_colour_for_state", "osd_draw_primitive", "osd_fill_surface_rect", "zui_state_text_win_proc", "osd_main_menu_action_dispatcher"]
+
+[[group]]
+title = "Memory and time"
+intro = "For comparing times, use the millisecond counter as the [patch tool's description](https://github.com/JonathanNakandala/mstar-monitor-firmware/blob/main/compiler/patchkit/README.md) says: subtract, never compare with a deadline."
+names = ["heap_alloc", "task_delay_ms"]
+
+[[group]]
+title = "HDR curve arithmetic"
+intro = "Both only work out a number. They change nothing."
+names = ["pq_eotf_code16", "pq_code10_from_nits"]
+
+[function.main_menu_open]
+does = "Opens the main menu: sets the page's variables, builds the window states and draws the page."
+args = "None."
+changes = "The open page and everything that goes with it."
+context = "Main loop (the menu code runs there). Not from an interrupt (inferred). Too long to run as one call in the emulator."
+
+[function.window_show]
+does = "Shows or hides a window and the windows under it in the menu's tree."
+args = "`id`: the window. `on`: 1 show, 0 hide. Returns 1, or 0 for `id` 0xffff."
+changes = "The shown bit of the window and its subtree, sends them messages, marks areas for repainting, and may move the focus."
+context = "Main loop, with a page open. Interrupt: not known; do not."
+
+[function.window_move]
+does = "Puts a window at a new position. The windows under it move by the same distance."
+args = "`id`: the window (up to 0x7cf). `x`, `y`: the new position. Returns 0 for a larger `id`."
+changes = "The run-time rectangles, and marks areas for repainting."
+context = "Main loop, with a page open. Interrupt: not known; do not."
+
+[function.window_focus_set]
+does = "Gives a window the focus, the highlight that the buttons move."
+args = "`id`: the window, or 0xffff for none. Returns 1 when set, 0 when refused (the window cannot take the focus, is hidden or disabled, or has it already)."
+changes = "The focus variable; sends messages and marks both windows for repainting."
+context = "Main loop, with a page open. Interrupt: not known; do not."
+
+[function.window_focus_get]
+does = "Gives the number of the window that has the focus."
+args = "None. Returns the number, 0xffff for none."
+changes = "Nothing."
+context = "Main loop. It reads one word, so an interrupt can call it too (inferred)."
+
+[function.window_rect_get]
+does = "Copies a window's rectangle as it is on screen now."
+args = "`id`: the window. `out`: where to put it; left as it was for `id` 0xffff or above 0x7cf."
+changes = "Only `*out`."
+context = "Main loop, with a page open. Interrupt: not known."
+
+[function.page_state_build]
+does = "Builds the shown and disabled marks and the rectangles of all windows of the open page."
+args = "None. Returns 1, or 0 for a page of more than 1983 windows."
+changes = "The page's marks and rectangles, so earlier moves and hides are lost."
+context = "Main loop, with a page open. Interrupt: not known; do not."
+
+[function.text_record_load]
+does = "Reads the text settings (font and look) of entry `index` from a table."
+args = "`index`: entry number; no range check was seen. `out`: the record to fill. The caller sets `text`."
+changes = "Only `*out`."
+context = "Main loop. It reads a fixed table and writes `*out`, so an interrupt can call it too (inferred)."
+
+[function.text_colour_for_state]
+does = "Gives the text colour for a window in a given state."
+args = "`id`: the window. `state`: 0 normal, 1 focused, 2 disabled. `argb`: the colour to use when the page has no rule of its own. Returns a colour."
+changes = "Nothing seen for page 0; pages 1 and 2 hand over to their own routines, which were not checked."
+context = "Main loop. Interrupt: not known."
+
+[function.osd_draw_primitive]
+does = "Draws one thing on the menu's surface: the kind says whether it is a rectangle, a picture, text (6, UTF-16) and so on, up to 9."
+args = "`kind`; `record`: what to draw, a layout that depends on `kind`; `context`: the buffer, clip rectangle and focused and disabled flags; `rect`: where."
+changes = "Pixels of the menu's surface, through the drawing hardware."
+context = "Main loop, from a window procedure or menu code. Not from an interrupt (inferred: it programs the drawing hardware)."
+
+[function.osd_fill_surface_rect]
+does = "Fills a rectangle of a menu buffer with one colour."
+args = "`buffer`: the address of the buffer's number (one byte). `argb`: the colour. `rect`: where."
+changes = "Pixels of that buffer, through the drawing hardware."
+context = "Main loop. Not from an interrupt (inferred: it programs the drawing hardware)."
+
+[function.zui_state_text_win_proc]
+does = "The window procedure of a text that looks different when focused or disabled. The menu code calls it; a patch wraps it to change what it paints."
+args = "`id`: the window. `message`: message code and data (0x1e: paint). Returns 0 after painting, else what the default procedure gives."
+changes = "Pixels, when painting."
+context = "Main loop, when the menu code sends the window a message. Calling it by hand was not tried."
+
+[function.osd_main_menu_action_dispatcher]
+does = "Does what a main menu row does when chosen: a long list of \"if the action is this number, do that\"."
+args = "`action`: the action number. Returns 0 or 1."
+changes = "Depends on the action: settings, the screen, and in places more. Some actions reset settings."
+context = "Main loop. Do not call it with a number whose effect you have not read. Interrupt: no."
+
+[function.heap_alloc]
+does = "Takes a block of memory from the program's heap. No routine to give it back is described here."
+args = "`bytes`: the size. Returns the address, or 0 when there is none left. The contents are not cleared (inferred)."
+changes = "The heap."
+context = "Main loop. Interrupt: not known; do not."
+
+[function.task_delay_ms]
+does = "Waits, doing nothing else, until the millisecond counter has moved on."
+args = "`milliseconds`; below 10 it waits one more."
+changes = "Nothing, but buttons, menu and control messages all wait with it."
+context = "Main loop, for short waits. Not from an interrupt (inferred: the counter it waits for is advanced by the timer interrupt)."
+
+[function.pq_eotf_code16]
+does = "Turns a PQ (ST 2084) signal value into light, by a table with interpolation."
+args = "`code`: 0 to 0xffff; larger is taken as 0xffff. Returns the light value."
+changes = "Nothing."
+context = "Main loop or interrupt (inferred: it only reads a table and returns)."
+
+[function.pq_code10_from_nits]
+does = "Turns a brightness into the 10-bit PQ signal value."
+args = "`nits`: the brightness. `unit`: 0 for 1 cd/m2, 1 for 0.0001 cd/m2. Returns 0 to 1023."
+changes = "Nothing."
+context = "Main loop or interrupt (inferred: it only reads a table and returns)."
+
+[data]
+ui_state = "What the menu is doing: 0x10 nothing open over a picture, 0x18 main menu."
+ui_page = "Number of the open menu page."
+focus_window = "Window with the focus, 0xffff none."
+page_window_list = "The open page's window records; 0 when no page is open."
+page_positions = "The open page's position table."
+page_window_count = "Number of windows of the open page."
+shown_window_bits = "One bit per window of the open page: set while shown."
+window_rects = "Where each window of the open page is now."
+osd_tables = "One description per menu page (1 to 6; entry 0 is unused)."
+page_position_tables = "The position table of each page, read at every open."
+page_style_tables = "The style table of each page, read at every open."
+ddc_last_code = "Code of the last DDC/CI write from the computer."
+ddc_last_value = "Value of the last DDC/CI write, low byte first."
+ddc_reply_9b = "The six bytes that the reply to the F1 9B message sends."
+page_styles = "The open page's style table."
+page_alpha_list = "The open page's list of per-window transparency."
+osd_window_records = "Page 1's window records as they are in the program file."
+main_page_positions = "Page 1's positions as they are in the program file."
+main_page_styles = "Page 1's styles as they are in the program file."
+select_row_button_map = "Button map of a row whose select button resets the display."

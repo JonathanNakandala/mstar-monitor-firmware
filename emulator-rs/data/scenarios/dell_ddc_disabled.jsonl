@@ -1,0 +1,91 @@
+{"scenario": "dell-ddc_disabled", "description": "DDC walk: Get VCP and the timing report with DDC/CI switched off in Others > DDC/CI and after it is switched on again (the menu setting, in the emulated settings only); strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "picture"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 2: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 45, "digest": "daef07b5780943116e6c2cb25dd372bec3827fd65c490287e624291cb790225e", "name": "step 3: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 54, "digest": "d6be5b644e50741e3b54574f157f54082295a49e29c4981de54658e2213bf31e", "name": "step 4: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 63, "digest": "69a9ae4c64113c08933cc033c848a767ad0d86b36d347da72b458e75dc9192d9", "name": "step 5: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 72, "digest": "71fa82ae82325b6c66bc84a3f9d20cde3825afdfd287b6412b25126ba1f40631", "name": "step 6: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 81, "digest": "332701ecb0ce2f3cc41ec6b1d7b9af8648f263a4bc3bbda7f3c2ec1a67f5b28a", "name": "step 7: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 90, "digest": "54efa889f1b8d8818d0b49b89e1d99823cd9aa89dfa945371a663027234d3765", "name": "step 8: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 99, "digest": "96d33fa829d9da1b4d01f99acfbfaf3269575d2b3c063d645aaad2e051c0c105", "name": "step 9: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 108, "digest": "6f5075118abe8be67e2b652f65721a3683afd28440792558d92d34e9df7e1bd7", "name": "step 10: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 11: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 12: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 13: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 14: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 15: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 640, "digest": "eb52f9604ecb7226c053ebcf70e5ca10ce264f3f4b54b483fa287f9aa0fabfee", "name": "step 16: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1109, "digest": "b693da02c1297091a4aab28f5a1c94aa8af8f1a6d8a83cad9e56c384ac16b437", "name": "step 17: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 18: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 19: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 20: back"}
+{"op": "run", "ticks": 20000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "ddc/ci off"}
+{"op": "ddc", "payload": "07"}
+{"expect": "result", "path": "reply", "equals": "864e00000a0001fd", "name": "ddc off: timing report"}
+{"op": "ddc", "payload": "0110"}
+{"expect": "result", "path": "reply", "equals": "88020010000064004b8b", "name": "ddc off: get VCP 0x10"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "ddc off: get VCP 0x60"}
+{"op": "ddc", "payload": "01df"}
+{"expect": "result", "path": "reply", "equals": "880200df0100ff020196", "name": "ddc off: get VCP 0xdf"}
+{"op": "ddc", "payload": "f30000"}
+{"expect": "result", "path": "reply", "equals": "a3e300002870726f74286d6f6e69746f722974797065286c6364296d6f64656c2855503220", "name": "ddc off: capabilities 0x0"}
+{"op": "ddc", "payload": "f30022"}
+{"expect": "result", "path": "reply", "equals": "a3e30022385129636d64732830312030322030332030372030432045332046332976637016", "name": "ddc off: capabilities 0x22"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 23, "page": 1, "focus": 3, "digest": "9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2", "name": "step 22: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 23: ok"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 280, "digest": "797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936", "name": "step 24: ok"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 282, "digest": "4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250", "name": "step 25: down"}
+{"op": "key", "key": "down", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 26: down"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 637, "digest": "287120584b2f64c0a7c7d8093980dd0212fa327824a6c11eb8035c362d6d8c54", "name": "step 27: ok"}
+{"op": "key", "key": "up", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 640, "digest": "eb52f9604ecb7226c053ebcf70e5ca10ce264f3f4b54b483fa287f9aa0fabfee", "name": "step 28: up"}
+{"op": "key", "key": "ok", "action": "tap", "hold": 300, "gap": 8000}
+{"expect": "record", "ui": 49, "page": 1, "focus": 1109, "digest": "b693da02c1297091a4aab28f5a1c94aa8af8f1a6d8a83cad9e56c384ac16b437", "name": "step 29: ok"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 34, "page": 1, "focus": 284, "digest": "87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b", "name": "step 30: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 24, "page": 1, "focus": 117, "digest": "5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72", "name": "step 31: back"}
+{"op": "key", "key": "back", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "step 32: back"}
+{"op": "run", "ticks": 20000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "ddc/ci on"}
+{"op": "ddc", "payload": "07"}
+{"expect": "result", "path": "reply", "equals": "864e00000a0001fd", "name": "ddc on: timing report"}
+{"op": "ddc", "payload": "0110"}
+{"expect": "result", "path": "reply", "equals": "88020010000064004b8b", "name": "ddc on: get VCP 0x10"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "ddc on: get VCP 0x60"}
+{"op": "ddc", "payload": "01df"}
+{"expect": "result", "path": "reply", "equals": "880200df0100ff020196", "name": "ddc on: get VCP 0xdf"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

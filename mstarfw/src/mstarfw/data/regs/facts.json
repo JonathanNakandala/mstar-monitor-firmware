@@ -1,0 +1,1860 @@
+{
+ "registers": {
+  "0x10280e": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "dp.boot_ge_status",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x102e06": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.win_mux_sel",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x102f05": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "dp.boot_od_port0",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x102f0b": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "dp.boot_od_port1",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x102f11": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "dp.boot_od_port2",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x102f17": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "dp.boot_od_port3",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x103a85": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "dp.boot_trim_port",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x11200c": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "dp.boot_aux_status",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x131406": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.win_cap_cfg_06",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x131408": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.win_cap_cfg_08",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x131410": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.win_cap_cfg_10",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x131414": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.win_cap_cfg_14",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x131416": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.win_cap_cfg_16",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x13141e": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.win_cap_cfg_1e",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x161d19": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "4",
+      "meaning": "",
+      "name": "bit4",
+      "tag": "U"
+     }
+    ],
+    "id": "dp.misc_bits",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x161d5c": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0x161d5c[7:5]",
+      "meaning": "per the DP standard",
+      "name": "bpc",
+      "tag": "I"
+     },
+     {
+      "bits": "0x161d5d[6]",
+      "meaning": "use VSC SDP colorimetry",
+      "name": "vsc_valid",
+      "tag": "I"
+     }
+    ],
+    "id": "dp.msa_misc",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x161d68": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "dp.timing_fields",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1620b2": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "6:5",
+      "meaning": "0 -> x4, 1 -> x2, 2 -> x1, 3 -> x4",
+      "name": "pixel_mode",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.cap_pixmode",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x162702": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "dp.reg_2702",
+    "tag": "I",
+    "width_bits": 16
+   }
+  ],
+  "0x162710": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "3:0",
+      "meaning": "5 VSC, 6 HDR/DRM, 9 SPD",
+      "name": "page",
+      "tag": "C"
+     }
+    ],
+    "id": "dp.sdp_page",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x16271c": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "7:0",
+      "meaning": "any non-zero = absent",
+      "name": "absent",
+      "tag": "C"
+     }
+    ],
+    "id": "dp.sdp_absent",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x162720": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "dp.sdp_data",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x17024a": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_mode_24a",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x170264": [
+   {
+    "access": "W1C",
+    "fields": [
+     {
+      "bits": "15,11,7,3",
+      "meaning": "any set -> clock stable on a lane (event reported)",
+      "name": "clk_stable",
+      "tag": "I"
+     },
+     {
+      "bits": "14,10,6,2",
+      "meaning": "written 1 to clear the clock-big-change latch of the lane",
+      "name": "clk_big_change_clr",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_ev_264",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x170278": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_clk_count",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1702b4": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_rate",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x1702c0": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_signal_chk",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1702c2": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_eq_c2",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1702c4": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_eq_c4",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1702d6": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_eq_d6",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1702de": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_eq_de",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x1702e6": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.phy_lane_codes",
+    "tag": "I",
+    "width_bits": 16
+   }
+  ],
+  "0x170308": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_cfg_308",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x170360": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "3",
+      "meaning": "set for TMDS character rates above 340 Mcsc",
+      "name": "clk_ratio40",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_ratio40",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x170380": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "1",
+      "meaning": "clock valid; cleared by a write of 2 to 0x170383 (0x211a09)",
+      "name": "clock_valid",
+      "tag": "I"
+     },
+     {
+      "bits": "2",
+      "meaning": "taken by hdmi_status_bit2_take; meaning U",
+      "name": "ev2",
+      "tag": "U"
+     },
+     {
+      "bits": "3",
+      "meaning": "no input clock; set -> signal reset path (name hdmi_status_no_input_clock_take 0x212592)",
+      "name": "no_input_clk",
+      "tag": "I"
+     },
+     {
+      "bits": "6",
+      "meaning": "clock big change; taken by 0x2124e5, which then writes 2 to 0x171237",
+      "name": "clk_big_change",
+      "tag": "I"
+     },
+     {
+      "bits": "7",
+      "meaning": "taken by 0x2126f1; tested at the top of the PHY lock state machine; meaning U",
+      "name": "ev7",
+      "tag": "U"
+     }
+    ],
+    "id": "hdmi.rx_status_380",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171001": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "receiver on",
+      "name": "rx_enable",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.phy_ctl",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171030": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "3,7,11",
+      "meaning": "0x216e9a returns 1 when bit 3 or bit 7 is set, and bit 11 as its result",
+      "name": "error_flags",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.phy_chan_state",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x171032": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "3",
+      "meaning": "set when a source is locked, cleared on loss",
+      "name": "sig_flag",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.phy_misc",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x17104e": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "1",
+      "meaning": "measured clock doubled",
+      "name": "clk_x2",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.phy_17104e",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171062": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "6",
+      "meaning": "data-enable timing stable (5 consecutive reads); not TMDS lock",
+      "name": "de_stable",
+      "tag": "I"
+     },
+     {
+      "bits": "1",
+      "meaning": "pulsed set then clear: reset of the DE-change detector",
+      "name": "de_change_reset",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.phy_lock",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171064": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "7:4",
+      "meaning": "1 = plain, 3 = FreeSync SPD seen",
+      "name": "vrr_mode",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.phy_freesync",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171066": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.phy_171066",
+    "tag": "I",
+    "width_bits": 16
+   }
+  ],
+  "0x17107e": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "6",
+      "meaning": "polled after receiver enable",
+      "name": "phy_ready",
+      "tag": "I"
+     },
+     {
+      "bits": "5:4",
+      "meaning": "mask 0x30 writes",
+      "name": "phy_mode",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.phy_17107e",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1710c6": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_pulse_10c6",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171202": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "1 = HDMI input, 0 = DVI input (port record +0x2b is_hdmi); not a clock-present flag",
+      "name": "hdmi_mode",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.phy_171202",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171203": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.phy_event_171203",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171205": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.phy_event_171205",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x171237": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.phy_171237",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1712cc": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "read by the firmware; not a video signal. What it means is not established",
+      "name": "bit0",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.phy_1712cc",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x173002": [
+   {
+    "access": "W1C",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "InfoFrame 0x85 seen",
+      "name": "rx_mpeg_if",
+      "tag": "C"
+     },
+     {
+      "bits": "1",
+      "meaning": "InfoFrame 0x84 seen (audio-present gate 0x23ac7e tests it)",
+      "name": "rx_audio_if",
+      "tag": "C"
+     },
+     {
+      "bits": "2",
+      "meaning": "InfoFrame 0x83 seen (bit position by elimination: the reader of type 0x83 uses no mask bit)",
+      "name": "rx_spd_if",
+      "tag": "I"
+     },
+     {
+      "bits": "3",
+      "meaning": "InfoFrame 0x82 (AVI) seen",
+      "name": "rx_avi_if",
+      "tag": "C"
+     },
+     {
+      "bits": "4",
+      "meaning": "packet type 3 (General Control) seen",
+      "name": "rx_gcp",
+      "tag": "C"
+     },
+     {
+      "bits": "5",
+      "meaning": "packet type 2 (audio sample) seen; also used for 0xE0",
+      "name": "rx_audio_sample",
+      "tag": "C"
+     },
+     {
+      "bits": "6",
+      "meaning": "packet type 1 (audio clock regeneration) seen",
+      "name": "rx_acr",
+      "tag": "C"
+     },
+     {
+      "bits": "7",
+      "meaning": "InfoFrame 0x81 (vendor specific) seen",
+      "name": "rx_vsif",
+      "tag": "C"
+     },
+     {
+      "bits": "8",
+      "meaning": "packet type 0 (null) seen",
+      "name": "rx_null",
+      "tag": "C"
+     },
+     {
+      "bits": "9",
+      "meaning": "packet type 6",
+      "name": "rx_isrc2",
+      "tag": "C"
+     },
+     {
+      "bits": "10",
+      "meaning": "packet type 5",
+      "name": "rx_isrc1",
+      "tag": "C"
+     },
+     {
+      "bits": "11",
+      "meaning": "packet type 4 (audio content protection)",
+      "name": "rx_acp",
+      "tag": "C"
+     },
+     {
+      "bits": "12",
+      "meaning": "packet type 8",
+      "name": "rx_type8",
+      "tag": "C"
+     },
+     {
+      "bits": "13",
+      "meaning": "packet type 0xA (gamut metadata)",
+      "name": "rx_gamut",
+      "tag": "C"
+     },
+     {
+      "bits": "14",
+      "meaning": "packet type 9 (HBR audio)",
+      "name": "rx_type9",
+      "tag": "C"
+     },
+     {
+      "bits": "15",
+      "meaning": "InfoFrame 0x86 seen",
+      "name": "rx_ntsc_vbi",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_pkt_flags",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x173004": [
+   {
+    "access": "W1C",
+    "fields": [
+     {
+      "bits": "14",
+      "meaning": "InfoFrame 0x87 seen -> received mask bit 0x10000",
+      "name": "rx_drm_if",
+      "tag": "C"
+     },
+     {
+      "bits": "15",
+      "meaning": "-> received mask bit 0x20000, meaning",
+      "name": "rx_unk17",
+      "tag": "U"
+     },
+     {
+      "bits": "6",
+      "meaning": "event 0 is kept only while this bit is set (0x215d77)",
+      "name": "ev0_valid",
+      "tag": "C"
+     },
+     {
+      "bits": "7",
+      "meaning": "event 1 is kept only while this bit is set (sign test)",
+      "name": "ev1_valid",
+      "tag": "C"
+     },
+     {
+      "bits": "5",
+      "meaning": "acknowledged status event (0x2121d5 per index; handle not re-verified)",
+      "name": "status5",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_pkt_flags2",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x173008": [
+   {
+    "access": "W1C",
+    "fields": [
+     {
+      "bits": "5:4",
+      "meaning": "tested with mask 0x30 by the event collector (event 0x80)",
+      "name": "err_pair",
+      "tag": "C"
+     },
+     {
+      "bits": "7:6,3:0",
+      "meaning": "any of bits 0xCF counts as an error in the per-port poll",
+      "name": "err_other",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_status_err",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173009": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "2",
+      "meaning": "kept while set",
+      "name": "ev5_valid",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_status_09",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x17300f": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "5:4",
+      "meaning": "0b11 = gamut (type 0xA), 0b00/0b01 = ISRC1 (type 5)",
+      "name": "win40_sel",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_pkt_select",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173013": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_acr",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173024": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "15:0 (+0)",
+      "meaning": "latched audio CTS after an all-ones write",
+      "name": "cts_capture",
+      "tag": "I"
+     },
+     {
+      "bits": "15:0 (+2) and 7:0 (+4)",
+      "meaning": "latched audio N after an all-ones write",
+      "name": "n_capture",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_event_words",
+    "tag": "I",
+    "width_bits": 16
+   }
+  ],
+  "0x17302a": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0x17302b[3:0]",
+      "meaning": "CD: 0 or 4 = 24 bpp (code 1), 5 = 30 bpp (2), 6 = 36 bpp (3), 7 = 48 bpp (4), 1..3 and >7 -> code 5 (reserved)",
+      "name": "gcp_cd",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_gcp",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x17302e": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_acp",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173040": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_isrc",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173060": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_vsif",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173080": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0x173080[6:5]",
+      "meaning": "colour format Y",
+      "name": "avi_y",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173081[7:6]",
+      "meaning": "colorimetry C",
+      "name": "avi_c",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173082[7]",
+      "meaning": "IT content (0x212370)",
+      "name": "avi_itc",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173082[6:4]",
+      "meaning": "extended colorimetry, values 0..6 accepted else 0xF",
+      "name": "avi_ec",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173082[3:2]",
+      "meaning": "RGB quantisation range",
+      "name": "avi_q",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173084[7:6]",
+      "meaning": "YCC quantisation range",
+      "name": "avi_yq",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173084[3:0]",
+      "meaning": "pixel repetition, values above 9 -> 10",
+      "name": "avi_pr",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_avi",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x17308e": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0x17308e",
+      "meaning": "0x1A for an AMD source",
+      "name": "spd_pb1",
+      "tag": "C"
+     },
+     {
+      "bits": "0x173093[0]",
+      "meaning": "FreeSync supported flag (AMD layout)",
+      "name": "spd_pb6_b0",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_spd",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1730a8": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_audio_if",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1730b4": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "6",
+      "meaning": "inverse used in the audio-present gate",
+      "name": "gate6",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_ev_b4",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x1730bf": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.rx_bf",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x1730c4": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.rx_cfg_1730c4",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1730ca": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "13:0",
+      "meaning": "pixels per line as the receiver measures them",
+      "name": "h_active",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.rx_timing0",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x17314c": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "3",
+      "meaning": "event reported through the received mask",
+      "name": "evt_unk",
+      "tag": "U"
+     }
+    ],
+    "id": "hdmi.rx_ev_314c",
+    "tag": "C",
+    "width_bits": 16
+   }
+  ],
+  "0x173160": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_timing1",
+    "tag": "I",
+    "width_bits": 16
+   }
+  ],
+  "0x1731a2": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.rx_cfg_1731a2",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1731c0": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.rx_drm",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173910": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.mux_sel",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173966": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "3",
+      "meaning": "",
+      "name": "rx0_en",
+      "tag": "C"
+     },
+     {
+      "bits": "4",
+      "meaning": "",
+      "name": "rx1_en",
+      "tag": "C"
+     },
+     {
+      "bits": "5",
+      "meaning": "",
+      "name": "rx2_en",
+      "tag": "C"
+     },
+     {
+      "bits": "6",
+      "meaning": "",
+      "name": "rx3_en",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.rx_enable_bits",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x17398b": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "CTS/N over range",
+      "name": "cts_n_range",
+      "tag": "I"
+     },
+     {
+      "bits": "1",
+      "meaning": "clock big change",
+      "name": "clk_big_change",
+      "tag": "I"
+     },
+     {
+      "bits": "2",
+      "meaning": "AV mute",
+      "name": "av_mute",
+      "tag": "I"
+     },
+     {
+      "bits": "3",
+      "meaning": "no input clock",
+      "name": "no_input_clk",
+      "tag": "I"
+     },
+     {
+      "bits": "5",
+      "meaning": "audio channel status change",
+      "name": "chan_status_change",
+      "tag": "I"
+     },
+     {
+      "bits": "7",
+      "meaning": "audio sample error (the bit tested by hdmi_rx_event_collect_ack)",
+      "name": "audio_sample_err",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.ev_src_398b",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173994": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.ev_agg",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173995": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.ev_agg_b",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x17399c": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.audio_clock",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1739e3": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.ev_src_39e3",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1739eb": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.ev_src_39eb",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1739f3": [
+   {
+    "access": "R",
+    "fields": [],
+    "id": "hdmi.ev_src_39f3",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x173a00": [
+   {
+    "access": "W",
+    "fields": [],
+    "id": "hdmi.common_init",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x1804": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.scdc",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x180a": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.scdc_cfg_180a",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x180e": [
+   {
+    "access": "RW",
+    "fields": [],
+    "id": "hdmi.scdc_status_180e",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x2860": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "7",
+      "meaning": "DPCD 0x107 bit 7 (source enables adaptive sync)",
+      "name": "msa_ignore",
+      "tag": "I"
+     }
+    ],
+    "id": "dp.dpcd107",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x2f40": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4",
+      "meaning": "HPD output value",
+      "name": "hpd_out",
+      "tag": "I"
+     },
+     {
+      "bits": "3",
+      "meaning": "HPD output enable",
+      "name": "hpd_oen",
+      "tag": "I"
+     },
+     {
+      "bits": "5",
+      "meaning": "set in both orders; meaning U",
+      "name": "hpd_c",
+      "tag": "U"
+     },
+     {
+      "bits": "7",
+      "meaning": "CBUS pull-down select; not written by the Dell HPD routine",
+      "name": "cbus_pulldown",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.hpd",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3e45": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "7",
+      "meaning": "",
+      "name": "edid_ddc_en",
+      "tag": "I"
+     },
+     {
+      "bits": "5",
+      "meaning": "",
+      "name": "edid_b5",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.edid_en",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3eeb": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.edid_base_cpu",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3eec": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.edid_base_d0",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3eed": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.edid_base_d1",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3ef6": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.edid_base_d2",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3ef7": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.edid_base_d3",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0x3ef8": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "I"
+     }
+    ],
+    "id": "hdmi.edid_base_dpaux",
+    "tag": "I",
+    "width_bits": 8
+   }
+  ],
+  "0x3efa": [
+   {
+    "access": "RW",
+    "fields": [
+     {
+      "bits": "4:0",
+      "meaning": "SRAM block base",
+      "name": "edid_base",
+      "tag": "C"
+     }
+    ],
+    "id": "hdmi.edid_base_vga",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0xa0000870": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "5:4",
+      "meaning": "bit 4 = rx0, bit 5 = rx1",
+      "name": "gate",
+      "tag": "C"
+     }
+    ],
+    "id": "pm.cable_dp_gate",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0xa0000904": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "0 = connected",
+      "name": "cable_n",
+      "tag": "C"
+     }
+    ],
+    "id": "pm.cable_hdmi0",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ],
+  "0xa000090c": [
+   {
+    "access": "R",
+    "fields": [
+     {
+      "bits": "0",
+      "meaning": "0 = connected",
+      "name": "cable_n",
+      "tag": "C"
+     }
+    ],
+    "id": "pm.cable_hdmi1",
+    "tag": "C",
+    "width_bits": 8
+   }
+  ]
+ },
+ "sequences": {
+  "dp.dpcd107": [
+   {
+    "fn": "0x00211f68",
+    "op": "read",
+    "seq": "SEQ-dp-sdp"
+   }
+  ],
+  "dp.msa_misc": [
+   {
+    "fn": "0x00211da6",
+    "op": "read",
+    "seq": "SEQ-dp-sdp"
+   }
+  ],
+  "dp.sdp_absent": [
+   {
+    "fn": "0x00211d2a",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   },
+   {
+    "fn": "0x00211e4b",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   }
+  ],
+  "dp.sdp_data": [
+   {
+    "fn": "0x00211d2a",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   },
+   {
+    "fn": "0x00211e4b",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   },
+   {
+    "fn": "0x00211c70",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   }
+  ],
+  "dp.sdp_page": [
+   {
+    "fn": "0x00211d2a",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   },
+   {
+    "fn": "0x00211e4b",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   },
+   {
+    "fn": "0x00211c70",
+    "op": "write+read",
+    "seq": "SEQ-dp-sdp"
+   }
+  ],
+  "hdmi.audio_clock": [
+   {
+    "fn": "0x0022ffdc",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.common_init": [
+   {
+    "fn": "0x00213bc8",
+    "op": "write",
+    "seq": "SEQ-boot"
+   }
+  ],
+  "hdmi.hpd": [
+   {
+    "fn": "0x002157c0",
+    "op": "write",
+    "seq": "SEQ-boot"
+   }
+  ],
+  "hdmi.mux_sel": [
+   {
+    "fn": "0x0020eee5",
+    "op": "write",
+    "seq": "SEQ-source-switch"
+   },
+   {
+    "fn": "0x00213dba",
+    "op": "write",
+    "seq": "SEQ-source-switch"
+   }
+  ],
+  "hdmi.phy_17104e": [
+   {
+    "fn": "0x00216d04",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.phy_171202": [
+   {
+    "fn": "0x002125da",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x00230025",
+    "op": "write",
+    "seq": "SEQ-unplug"
+   }
+  ],
+  "hdmi.phy_171237": [
+   {
+    "fn": "0x002124e5",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.phy_freesync": [
+   {
+    "fn": "0x00217856",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.phy_lane_codes": [
+   {
+    "fn": "0x00215fdd",
+    "op": "write",
+    "seq": "SEQ-boot"
+   }
+  ],
+  "hdmi.phy_lock": [
+   {
+    "fn": "0x002159f9",
+    "op": "state machine",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0021265e",
+    "op": "poll",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0020e365",
+    "op": "gate",
+    "seq": "SEQ-lock-to-ui"
+   }
+  ],
+  "hdmi.phy_rate": [
+   {
+    "fn": "0x00215fdd",
+    "op": "write",
+    "seq": "SEQ-boot"
+   }
+  ],
+  "hdmi.phy_signal_chk": [
+   {
+    "fn": "0x002159f9",
+    "op": "state machine",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.rx_acr": [
+   {
+    "fn": "0x0022ffdc",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.rx_avi": [
+   {
+    "fn": "0x00212398",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0022f33d",
+    "op": "compute",
+    "seq": "SEQ-lock-to-ui"
+   },
+   {
+    "fn": "0x00212398",
+    "op": "read",
+    "seq": "SEQ-mode-change"
+   }
+  ],
+  "hdmi.rx_clk_count": [
+   {
+    "fn": "0x00216d04",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0022f33d",
+    "op": "compute",
+    "seq": "SEQ-lock-to-ui"
+   },
+   {
+    "fn": "0x00245d57",
+    "op": "classify",
+    "seq": "SEQ-lock-to-ui"
+   },
+   {
+    "fn": "0x00216d04",
+    "op": "read",
+    "seq": "SEQ-mode-change"
+   }
+  ],
+  "hdmi.rx_enable_bits": [
+   {
+    "fn": "0x00214f82",
+    "op": "write",
+    "seq": "SEQ-boot"
+   },
+   {
+    "fn": "0x0020eee5",
+    "op": "write",
+    "seq": "SEQ-source-switch"
+   }
+  ],
+  "hdmi.rx_ev_264": [
+   {
+    "fn": "0x0021487c",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0020e365",
+    "op": "gate",
+    "seq": "SEQ-lock-to-ui"
+   }
+  ],
+  "hdmi.rx_ev_314c": [
+   {
+    "fn": "0x00213826",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.rx_event_words": [
+   {
+    "fn": "0x00215bd6",
+    "op": "write",
+    "seq": "SEQ-boot"
+   }
+  ],
+  "hdmi.rx_gcp": [
+   {
+    "fn": "0x0022f33d",
+    "op": "compute",
+    "seq": "SEQ-lock-to-ui"
+   }
+  ],
+  "hdmi.rx_pkt_flags": [
+   {
+    "fn": "0x00215bd6",
+    "op": "write",
+    "seq": "SEQ-boot"
+   },
+   {
+    "fn": "0x00213826",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0023ac7e",
+    "op": "gate",
+    "seq": "SEQ-lock-to-ui"
+   }
+  ],
+  "hdmi.rx_pkt_flags2": [
+   {
+    "fn": "0x00215bd6",
+    "op": "write",
+    "seq": "SEQ-boot"
+   },
+   {
+    "fn": "0x00213826",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.rx_ratio40": [
+   {
+    "fn": "0x00216d04",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0022f33d",
+    "op": "compute",
+    "seq": "SEQ-lock-to-ui"
+   },
+   {
+    "fn": "0x00216d04",
+    "op": "read",
+    "seq": "SEQ-mode-change"
+   }
+  ],
+  "hdmi.rx_spd": [
+   {
+    "fn": "0x00217856",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   }
+  ],
+  "hdmi.rx_status_380": [
+   {
+    "fn": "0x00212592",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x002159f9",
+    "op": "state machine",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x002124e5",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x00212592",
+    "op": "read+ack",
+    "seq": "SEQ-unplug"
+   }
+  ],
+  "hdmi.rx_status_err": [
+   {
+    "fn": "0x0021269d",
+    "op": "read+ack",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x0022f76d",
+    "op": "read+ack",
+    "seq": "SEQ-mode-change"
+   }
+  ],
+  "hdmi.rx_timing0": [
+   {
+    "fn": "0x0020e3e8",
+    "op": "read",
+    "seq": "SEQ-lock-to-ui"
+   },
+   {
+    "fn": "0x0023b9e0",
+    "op": "read",
+    "seq": "SEQ-mode-change"
+   }
+  ],
+  "hdmi.scdc": [
+   {
+    "fn": "0x0021574e",
+    "op": "write",
+    "seq": "SEQ-boot"
+   }
+  ],
+  "pm.cable_hdmi0": [
+   {
+    "fn": "0x0022f514",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   },
+   {
+    "fn": "0x00213c9e",
+    "op": "read",
+    "seq": "SEQ-lock-to-ui"
+   },
+   {
+    "fn": "0x0022f514",
+    "op": "read",
+    "seq": "SEQ-unplug"
+   }
+  ],
+  "pm.cable_hdmi1": [
+   {
+    "fn": "0x0022f514",
+    "op": "read",
+    "seq": "SEQ-plugin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,223 @@
+{"scenario":"dell-halt-pbp-swap","description":"The PIP/PBP swap route of the Dell UP2718Q on the stock dump, strict (an unknown register stops the machine, and the run would end the scenario): Display panel, last entry, PIP/PBP mode 1 to 3, options 0 to 3 (12 sequences, as emu-keys/tests/swap.rs, restored from named states instead of a fresh boot each). No halt; the state each sequence ends in is the observed one (UI, page, focus).","needs":["firmware-library/UP2718Q-full-1.bin"]}
+{"op":"load","image":"firmware-library/UP2718Q-full-1.bin","board":"dell-up2718q","cache":true}
+{"op":"event","name":"source_plug_dp1"}
+{"op":"run","ticks":10000}
+{"op":"snapshot","name":"s0"}
+{"op":"restore","name":"s0"}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":8000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":30000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":8000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":40000}
+{"op":"snapshot","name":"m1"}
+{"op":"restore","name":"m1"}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":4,"page":4,"focus":150,"name":"mode 1 entry 4 option 0: ends in the observed state"}
+{"expect":"no_halt","name":"mode 1 entry 4 option 0: no halt"}
+{"op":"restore","name":"m1"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":4,"page":4,"focus":150,"name":"mode 1 entry 4 option 1: ends in the observed state"}
+{"expect":"no_halt","name":"mode 1 entry 4 option 1: no halt"}
+{"op":"restore","name":"m1"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"name":"mode 1 entry 4 option 2: ends in the observed state"}
+{"expect":"no_halt","name":"mode 1 entry 4 option 2: no halt"}
+{"op":"restore","name":"m1"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"name":"mode 1 entry 4 option 3: ends in the observed state"}
+{"expect":"no_halt","name":"mode 1 entry 4 option 3: no halt"}
+{"op":"restore","name":"s0"}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":8000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":30000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":8000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":40000}
+{"op":"snapshot","name":"m2"}
+{"op":"restore","name":"m2"}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":4,"page":4,"focus":150,"name":"mode 2 entry 4 option 0: ends in the observed state"}
+{"expect":"no_halt","name":"mode 2 entry 4 option 0: no halt"}
+{"op":"restore","name":"m2"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":4,"page":4,"focus":150,"name":"mode 2 entry 4 option 1: ends in the observed state"}
+{"expect":"no_halt","name":"mode 2 entry 4 option 1: no halt"}
+{"op":"restore","name":"m2"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"name":"mode 2 entry 4 option 2: ends in the observed state"}
+{"expect":"no_halt","name":"mode 2 entry 4 option 2: no halt"}
+{"op":"restore","name":"m2"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"name":"mode 2 entry 4 option 3: ends in the observed state"}
+{"expect":"no_halt","name":"mode 2 entry 4 option 3: no halt"}
+{"op":"restore","name":"s0"}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":8000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":30000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":8000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":40000}
+{"op":"snapshot","name":"m3"}
+{"op":"restore","name":"m3"}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":4,"page":4,"focus":150,"name":"mode 3 entry 3 option 0: ends in the observed state"}
+{"expect":"no_halt","name":"mode 3 entry 3 option 0: no halt"}
+{"op":"restore","name":"m3"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":4,"page":4,"focus":150,"name":"mode 3 entry 3 option 1: ends in the observed state"}
+{"expect":"no_halt","name":"mode 3 entry 3 option 1: no halt"}
+{"op":"restore","name":"m3"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"name":"mode 3 entry 3 option 2: ends in the observed state"}
+{"expect":"no_halt","name":"mode 3 entry 3 option 2: no halt"}
+{"op":"restore","name":"m3"}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"down","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"ok","action":"tap","hold":300,"gap":20000}
+{"op":"run","ticks":40000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"key","key":"back","action":"tap","hold":300,"gap":3000}
+{"op":"run","ticks":20000}
+{"op":"state"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"name":"mode 3 entry 3 option 3: ends in the observed state"}
+{"expect":"no_halt","name":"mode 3 entry 3 option 3: no halt"}

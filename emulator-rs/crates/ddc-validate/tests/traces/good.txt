@@ -1,0 +1,6 @@
+# A clean Get VCP 10 exchange, Set VCP 10 = 50 after the 50 ms gap, then a short capabilities reply.
+0   > 51 82 01 10 AC
+45  < 88 02 00 10 00 00 64 00 4B 8B
+100 > 51 84 03 10 00 32 9A
+160 > 51 83 F3 00 00 4F
+210 < 85 E3 00 00 28 29 59

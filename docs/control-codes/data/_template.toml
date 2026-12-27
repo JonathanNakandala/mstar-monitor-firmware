@@ -1,0 +1,43 @@
+# Copy this file to MODEL.toml (for example acme-x27.toml), fill it in and run
+#   poetry run python scripts/gen_control_codes.py
+# docs/control-codes/adding-a-monitor.md explains every step. Files whose name begins with "_" are not used.
+
+[monitor]
+name = "Maker and model"
+firmware = "Version, as the monitor or the file names it"
+# page = "../../monitors/acme-x27.md"      # optional: this monitor's page here, if there is one
+commands = "01 02 03 07 0C E3 F3"          # the part in cmds( )
+vcp = "10 12 60(0F 11)"                    # the part in vcp( )
+read_sweep = false                         # true only if all 256 codes were asked
+notes = []
+sources = ["Where the rows come from, and what was not checked."]
+
+# One entry for every code, in order. Every code in vcp above needs one.
+#   read:   monitor, emulator, code, none, unknown
+#   set:    monitor, emulator, code, no-effect, none, unknown
+#   danger: care, do-not-send (leave it out otherwise)
+[[code]]
+code = "10"
+read = "unknown"
+set = "unknown"
+values = "0 to 100"
+
+[[code]]
+code = "12"
+read = "unknown"
+set = "unknown"
+
+[[code]]
+code = "60"
+read = "unknown"
+set = "unknown"
+effect = "Anything a reader should know before using it"
+[code.meaning]
+"0F" = "DisplayPort"
+"11" = "HDMI 1"
+
+# Harmful messages: say what and why, never the whole message.
+# [[do_not_send]]
+# what = "Code `0C` with a value above 2"
+# why = "What happens"
+# evidence = "emulator"

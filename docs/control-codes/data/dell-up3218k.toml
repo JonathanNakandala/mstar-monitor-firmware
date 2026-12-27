@@ -1,0 +1,309 @@
+[monitor]
+name = "Dell UP3218K"
+firmware = "M2T204"
+page = "../../monitors/dell-up3218k.md"
+commands = "01 02 03 07 0C E3 F3"
+vcp = "02 04 05 08 10 12 14(01 04 05 06 08 09 0B 0C) 16 18 1A 52 60(0F 13) AA(01 02 03 04) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 03 05) DF E0 E1 E2(00 02 04 07 0B 0C 0D 0F 10 11 13 14 1A 1B 1D 0A 15) E4 F0(00 02 05 06 09 0A 0C) F1 F2 FD"
+read_sweep = true
+notes = [
+  "Many codes look like the UP2718Q's, but their meaning was not checked here. Do not take the UP2718Q page as a guide.",
+  "How it handles a set was not identified.",
+]
+sources = [
+  "Advertised: the list in the firmware file (`mstarfw matrix --only vcp`).",
+  "The older M2T102 file advertises the same list.",
+  "Read, emulator: all 256 codes asked, with DisplayPort connected. The place where messages arrive was matched from the UP2718Q (inferred).",
+  "No message was sent to a real monitor of this model by this project.",
+]
+
+[[code]]
+code = "02"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "04"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "05"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "06"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "08"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0B"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0C"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "10"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "12"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "14"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "16"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "17"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "18"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "1A"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "1B"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "1D"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "1E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "20"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "30"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "3E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "52"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "5F"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "60"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "62"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "6C"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "6E"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "70"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "A8"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AA"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AC"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AE"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B2"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B4"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C0"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C8"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C9"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "CA"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "D6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "DC"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "DF"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E0"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E1"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E2"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E3"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E4"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "EB"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "F0"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "F1"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "F2"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FA"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FD"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FF"
+name = "Not known"
+read = "emulator"
+set = "unknown"

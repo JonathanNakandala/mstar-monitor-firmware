@@ -1,0 +1,32 @@
+{
+"schema": "emu.recipe/1",
+"name": "hdr-rgb-range",
+"description": "HDR RGB honours limited range (built from patch.toml); SDR, YCbCr, full and unstated range as stock",
+"pokes_file": ".mstarfw/patchkit/out/hdr-rgb-range/pokes.json",
+"scenarios": [
+  {"name": "range", "kind": "python", "module": "hdr_rgb_range/behaviour.py", "args": {"ports": ["hdmi1", "dp1"]}},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "range/hdmi1-rgb-hdr-limited/matrix"},
+    {"key": "range/dp1-rgb-hdr-limited/matrix"},
+    {"key": "range/hdmi1-live-0-hdr-limited/matrix"},
+    {"key": "range/hdmi1-live-4-hdr-limited/matrix"},
+    {"key": "range/dp1-live-0-hdr-limited/matrix"},
+    {"key": "range/dp1-live-4-hdr-limited/matrix"}
+  ],
+  "require": [
+    {"key": "range/hdmi1-rgb-hdr-default/hdr_state", "equals": "01"},
+    {"key": "range/hdmi1-rgb-hdr-limited/hdr_state", "equals": "01"},
+    {"key": "range/hdmi1-rgb-hdr-full/hdr_state", "equals": "01"},
+    {"key": "range/dp1-rgb-hdr-default/hdr_state", "equals": "01"},
+    {"key": "range/dp1-rgb-hdr-limited/hdr_state", "equals": "01"},
+    {"key": "range/dp1-rgb-hdr-full/hdr_state", "equals": "01"},
+    {"key": "range/hdmi1-rgb-hdr-limited/range_word", "equals": "00"},
+    {"key": "range/dp1-rgb-hdr-limited/range_word", "equals": "00"},
+    {"key": "range/hdmi1-rgb-hdr-full/range_word", "equals": "01"},
+    {"key": "range/dp1-rgb-hdr-full/range_word", "equals": "01"}
+  ]
+}
+}

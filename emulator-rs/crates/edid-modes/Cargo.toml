@@ -1,0 +1,27 @@
+[package]
+name = "edid-modes"
+description = "Every display mode each firmware of the library advertises per input (EDID), and its input timing recognition table, as emu.display-modes/1 JSON"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "edid-modes"
+path = "src/main.rs"
+
+[dependencies]
+emu-core.workspace = true
+emu-deflate = { path = "../emu-deflate" } # the application stream
+mstar-image.workspace = true # the partition table, to find the application
+serde_json.workspace = true
+sha2.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+emu-source.workspace = true # the synthetic EDID builder
+
+[lints]
+workspace = true

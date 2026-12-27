@@ -1,0 +1,15 @@
+[package]
+name = "mstar-codescan"
+description = "Finds code, function starts, calls and built addresses in an unpacked AEON application (mstarfw code)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-aeon-decode.workspace = true
+emu-core.workspace = true
+
+[lints]
+workspace = true

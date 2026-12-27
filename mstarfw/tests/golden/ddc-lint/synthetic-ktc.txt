@@ -1,0 +1,50 @@
+exit=1
+21 command line(s) checked against 1 family(ies)
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 2 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 3 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 4 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 5 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 6 [ktc]) [C]
+  [FAIL] ddc-flash-write: sub f7 (tier1): SPI flash erase and program from the staging buffer, from flash address 0 (line 7 [ktc]) [C chain, I address 0]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 8 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 9 [ktc]) [C]
+  [FAIL] ddc-reg-write: sub a7 (tier1): arbitrary register WRITE: 32-bit address plus one byte, no range check (line 10 [ktc]) [C]
+  [WARN] ddc-write: opcode 03: standard Set VCP: writes a setting (persistence not traced) (line 11 [ktc]) [I]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 12 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 13 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 14 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 15 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 16 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 17 [ktc]) [C]
+  [INFO] ddc-no-effect: the MStar vendor router returns 0 at once for F0 and F1 (the vendor sub-commands are reached with CC); emulator: F0 3A and F1 3A get the null message (line 18 [ktc]) [C]
+  [FAIL] ddc-cc-backlight: sub d0 (tier1): CC D0: backlight/PWM-shaped handler (KTC read statically, no clamp visible in the decoded excerpt); the Dell D0 is confirmed unclamped and unlocked, the same code is assumed here by analogy; project policy (line 19 [ktc]) [I]
+  [FAIL] ddc-cc-panel-enable: sub d1 (tier1): CC D1: panel/enable-shaped handler, NOT read in detail [I]; treated as dangerous by conservative project policy, not because a hazard was shown (line 20 [ktc]) [I]
+  [FAIL] ddc-cc-backlight-ramp: sub d2 (tier1): CC D2: backlight-ramp-shaped handler [I]; treated as dangerous by conservative project policy and for a specific suspected hazard: in the KTC code (read statically), sub-commands 2 and 3 of D2 (selector buffer[3]) use buffer[4], a raw unauthenticated wire byte, as a table index and as the bound of a write loop into a RAM table, with no comparison against the table size seen; the table size is unproven (sibling table 72 bytes away suggests it is small), so this is a suspected, not a confirmed, overflow [I]; read on KTC only, the other families share the opening and are NOT re-traced (by analogy) (line 21 [ktc]) [I]
+  [FAIL] ddc-flash-write: sub f7 (tier1): SPI flash erase and program from the staging buffer, from flash address 0 (line 22 [ktc]) [C chain, I address 0]
+static lint of command text against the known tables: nothing is sent, no device is opened. A vendor-tool 'get' can be a write (on the Dell F0 writes and F1 reads; on the MStar families the vendor sub-commands are reached with CC and F0 and F1 return 0)
+severity: ok read-only, info no effect or inferred read, warn writes or unverified, fail dangerous; A 'get' in a vendor tool can be a write. On the Dell F0 writes and F1 reads, so a get built from F0 is a write. On the MStar families the vendor router sends CC into the sub-command tiers and returns 0 for F0 and F1, so the MStar vendor sub-commands (A7, A8, D0..D2, F2..FB) are reached with CC and the sub-command number decides.
+
+Per-family verdicts
+line  command               ktc
+2     F0 79                 no-effect
+3     F1 79                 no-effect
+4     51 82 F1 31           no-effect
+5     6e 51 83 f1 a7 00     no-effect
+6     F1 a7 00 00 10 00 55  no-effect
+7     sub F7                DANGEROUS
+8     F1 FA                 no-effect
+9     F0 fb                 no-effect
+10    cc a7                 DANGEROUS
+11    03 10 32              write
+12    F0 F4                 no-effect
+13    F0 70                 no-effect
+14    F1 70                 no-effect
+15    F1 44                 no-effect
+16    F0 44                 no-effect
+17    F0 02                 no-effect
+18    F0 a8 00 00 10 00     no-effect
+19    cc d0 01 ff           DANGEROUS
+20    cc d1 01              DANGEROUS
+21    cc d2 01              DANGEROUS
+22    CC F7                 DANGEROUS
+worst: fail (14 info, 1 warn, 6 fail)

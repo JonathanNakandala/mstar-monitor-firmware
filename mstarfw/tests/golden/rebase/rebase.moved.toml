@@ -1,0 +1,16 @@
+name = "demo"
+reason = "t"
+evidence = "[C]"
+
+[applies-to]
+family = "MST9U4"
+family-id = "fam-a"
+image-sha256 = ["a22a7095ee01f2861ee79a35ed7c057410532914873f22b74666d133678c1e44", "d8f8bb029d6ae671673e7cd4c2bad3b78bc4392c83f6dd493b8cc6ee476f1250"]
+
+[[edit]]
+target = "0820"
+offset = 1037
+old = "4272696768746e6573732f436f6e747261737400"
+new = "4272696768746e6573352f436f6e747261737400"
+evidence = "[C]"
+anchor = "win:16:16:049c5a2bdea63d81"

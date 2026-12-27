@@ -1,0 +1,302 @@
+{
+ "schema": "emu.board/1",
+ "id": "dell-up3218k",
+ "name": "Dell UP3218K (M2T204 update image, a flash prefix)",
+ "family": "dell-up3218k",
+ "soc": "MST9U4",
+ "monitor": "dell-up3218k",
+ "notes": "The Dell UP3218K update image M2T204 (2,334,756 bytes, flash prefix). Does NOT extend dell-up2718q: only the register table borrows it (shared base table plus a sidecar, as the KTC does). Grades: interrupt and hooks [I] (handler found by static reading, then run: both images leave the delay spin, reach the main loop and later the standby routine); the register rows carry a grade each (118 rows U latch defaults, 104 C, 41 I, 73 bootstrap I borrowed), none checked against hardware. The sibling dell-up3218k-m2t102 holds the M2T102 image's own handler, tick word and hooks; the two are told apart by the descriptor words at 0x10008. Events (plug/unplug, six keys), pm_read and pm_key_xdata added [I]; the DDC map is data/ddc/dell-up3218k.json (read side) and the OSD map data/osd/dell-up3218k.json (both are picked by themselves). No module_load or flash_read.",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x10000",
+  "partition_table_offset": "0x32080",
+  "checks": [
+   {
+    "at": "0x10000",
+    "hex": "80000300"
+   },
+   {
+    "at": "0x32080",
+    "hex": "54454c0958336900"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4170722032382032303137"
+   },
+   {
+    "at": "0x10008",
+    "hex": "618a2800e18a0b00"
+   }
+  ],
+  "evidence": "descriptor word 0 is the prefix flash offset 0x30080; table magic 'TEL' 09 'X3i' 00; boot string 'MST9U4 ' at 0xff00; stage-1 build date 'Apr 28 2017' at 0xffc0 (the UP2718Q has 'Apr 14 2017' there). The first four hold in both UP3218K images; the descriptor words at 0x10008 (8 bytes) differ and tell M2T204 (618a2800 e18a0b00) from M2T102 (7b822800 fb820b00)."
+ },
+ "flash": {
+  "status": "proposed",
+  "size": 16777216,
+  "present": 2334756,
+  "fill": "0xff",
+  "prefix_only": true,
+  "notes": "the size is an assumption of the emulator, as on the UP2718Q: the chip is not known. present is the length of the update file"
+ },
+ "registers": {
+  "status": "proposed",
+  "table": "emulator-rs/data/boards/dell-up2718q/registers.json",
+  "extra": [
+   "registers/dell-up3218k.registers.json"
+  ],
+  "provenance": "The shared Dell table (borrowed, [I]) plus the sidecar registers/dell-up3218k.registers.json: 336 rows from the discover overlay (263 rows, one grade and note each) and a bootstrap set (73 further rows, grade I). Both images converge on the same rows (0 unknown reads at 300 M instructions). Not checked against hardware."
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this image (M2T204): stage 2 at instruction 249,830, prefix at 36,662,599, application entry (0x285859, read from the prefix jump) at 37,445,583"
+ },
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x2a21b2",
+  "tick_word": "0x375634",
+  "sr_mask": "0x2",
+  "instructions_per_tick": 2000,
+  "return_address": "0xffffff0",
+  "budget": 100000,
+  "notes": "handler = entry 0 of the application's handler table (slot at 0x374128), increments the word at 0x375634; in a run every step of that word was written by this handler; the application arms the OpenRISC tick timer (mtspr 0x5000/0x5001) in the routine at 0x2988c6. sr_mask, instructions_per_tick, return_address and budget are the emulator's generic defaults."
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": "0x298896",
+  "delay_ms": "0x298a5e",
+  "assert": "0x29eaf8",
+  "flash_read": null,
+  "main_loop": "0x25a9b2",
+  "standby": "0x20ff57",
+  "pm_read": "0x20fecb",
+  "pm_key_xdata": "0x5f80",
+  "pm_xdata": [
+   {
+    "address": "0x5f97",
+    "value": "0x10",
+    "grade": "I",
+    "evidence": "The main loop reads the standby CPU byte 0x5f97 through pm_read (M2T204 0x26acde, M2T102 0x26aab1) and hands it to the OSD orientation handler (0x26ab9a): 0x10 selects mode 0 (landscape, OSD at the bottom right), 0x00 mode 2 (top left). The firmware itself calls the handler with 0x10 at 0x275804 once a signal is stable. Reading the byte as an orientation sensor is inferred from the code shape; the UP3218K has no PM model, so the bridge would return 0."
+   }
+  ],
+  "module_load": null,
+  "notes": "main_loop = first call of each pass of the loop at 0x25b194; standby = the never-returning power-down routine (masks interrupts, loads a table, polls 0x10fc, spins at 0x20ffa1); delay_ms = the wait on the tick word. module_load and flash_read are not found. pm_read 0x20fecb and pm_key_xdata 0x5f80 [I] (structural match of the Dell pm_read 28 of 30, and the key scan calls it with r3 = 0x5f80; same address on both images). delay_busy 0x298896 and assert 0x29eaf8 [I]: same instruction fingerprint and shape as the UP2718Q routines; assert has 3 jal callers, the two read pass r3 = string, r4 = line."
+ },
+ "dma": {
+  "status": "proposed",
+  "noop_modes": [],
+  "withheld": [],
+  "withheld_partitions": [
+   "0109"
+  ],
+  "boot_blob_partition": "none"
+ },
+ "fixed_reads": {
+  "status": "proposed",
+  "entries": [
+   {
+    "addr": "0xa0005844",
+    "value": "0x1",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa0244000",
+    "value": "0x8000",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa02444f0",
+    "value": "0x8000",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa0244a00",
+    "value": "0x8000",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa0244ef0",
+    "value": "0x8000",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa0245400",
+    "value": "0x8000",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa02458f0",
+    "value": "0x8000",
+    "role": "scratch (discover overlay)"
+   },
+   {
+    "addr": "0xa0000854",
+    "value": "0x40",
+    "role": "discover overlay P0003"
+   },
+   {
+    "addr": "0xa00013b8",
+    "value": "0x1",
+    "role": "discover overlay P0003"
+   },
+   {
+    "addr": "0xa020501c",
+    "value": "0xf880",
+    "role": "discover overlay P0001"
+   },
+   {
+    "addr": "0xa0207505",
+    "value": "0x10",
+    "role": "discover overlay P0001"
+   },
+   {
+    "addr": "0xa0207509",
+    "value": "0x40",
+    "role": "discover overlay P0002"
+   }
+  ]
+ },
+ "devices": [
+  {
+   "id": "upg4-a0222d85",
+   "kind": "boot-stub",
+   "base": "0xa0222d85",
+   "present": true,
+   "component": "upg4",
+   "model": "self-clear:0xa0222d85:0x40",
+   "status": "proposed"
+  },
+  {
+   "id": "upg6-lut-port-start",
+   "kind": "boot-stub",
+   "base": "0xa0205ff9",
+   "present": true,
+   "component": "lut-port",
+   "model": "self-clear:0xa0205ff9,0xa02057f9,0xa02057e9,0xa0205fe9:0x80",
+   "status": "proposed"
+  },
+  {
+   "id": "freeze1-colour-table-strobe",
+   "kind": "boot-stub",
+   "base": "0xa0205fc0",
+   "present": true,
+   "component": "lut-port",
+   "model": "self-clear:0xa0205fc0,0xa02057c0:0x08",
+   "status": "proposed",
+   "evidence": "The three colour table loaders of the M2T102 image (poll sites 0x20aae6, 0x20ad6a, 0x20b0ae) write an entry, set bit 3 of register 0xe0 of bank 0x102f or 0x102b (window table at 0x379388) and poll it, up to 100 tries of 1 ms per entry [C code]. With a latch the bit never clears and moving through Color > Preset Modes exceeds the 600e6 instruction limit [C run]. The same strobe as the UP2718Q's 0xa0205fe0 (register 0xf0) and the Dough's 0xa0205fc0/0xa02057c0. That hardware clears the bit is [I]."
+  }
+ ],
+ "events": {
+  "status": "proposed",
+  "notes": "Only the plug/unplug of the 4K60 source and the six keys with the Dell's key bits, all [I] from the structural match; menu and button2 have a run behind them [C]. Events are per board (not inherited). Not defined: HPD, cable, lane lock, standby request, DDC-borne events [U]. There is no PM firmware model for the UP3218K: the key byte is an xdata read hook, so a key stays in the byte until key_release_all.",
+  "events": {
+   "source_plug_dp1": {
+    "what": "A stable 3840x2160 60 Hz DisplayPort source appears on port 1 (receiver 1): the 4K60 input-signal rows read back.",
+    "effects": [
+     {
+      "kind": "signal",
+      "action": "attach",
+      "set": "displayport_4k60",
+      "reads": "signal rows of emu-devices inputsignal.rs (displayport_4k60), the same set the strict signal runs of board_up3218k.rs attach [C: main loop reached, UI state byte stays 9 with the signal, 30,000 ticks strict]; which function of this image reads which row is not decoded [U]. "
+     }
+    ]
+   },
+   "source_unplug_dp1": {
+    "what": "The DisplayPort source on port 1 goes away: the input-signal rows read back as no signal; the application then walks to its no-signal power saving (no-signal box, UI state walk 9, 6, 3, 2).",
+    "effects": [
+     {
+      "kind": "signal",
+      "action": "detach",
+      "set": "displayport_4k60",
+      "reads": "signal rows of emu-devices inputsignal.rs (displayport_4k60), the same set the strict signal runs of board_up3218k.rs attach [C: main loop reached, UI state byte stays 9 with the signal, 30,000 ticks strict]; which function of this image reads which row is not decoded [U]. Detached, the no-signal box is drawn and the UI byte walks 9, 6, 3, 2 [C]; no standby request is defined (the standby routine 0x20ff57 is reached by the application on its own timing)."
+     }
+    ]
+   },
+   "key_press_button1": {
+    "what": "Press the button 1 button: the standby CPU's button byte has bit 0x20 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 32,
+      "reads": "key scan 0x25c771 (structural match of the Dell key scan 0x2666ef, [I]) calls pm_read 0x20fecb (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata) [I, run: earlier work saw the call]. Key-to-bit mapping is the Dell's (bit 0x20), [I]; debounce and key index bytes of this image are not located [U]; no PM firmware model exists, only the xdata read hook. No run of this key on the UP3218K [U]."
+     }
+    ]
+   },
+   "key_press_menu": {
+    "what": "Press the menu button: the standby CPU's button byte has bit 0x10 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 16,
+      "reads": "key scan 0x25c771 (structural match of the Dell key scan 0x2666ef, [I]) calls pm_read 0x20fecb (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata) [I, run: earlier work saw the call]. Key-to-bit mapping is the Dell's (bit 0x10), [I]; debounce and key index bytes of this image are not located [U]; no PM firmware model exists, only the xdata read hook. Run [C] (scratch profile with these events, plug, wait 9000, tap menu): the UI state byte 0x36e804 goes 9 -> 0x0f."
+     }
+    ]
+   },
+   "key_press_button3": {
+    "what": "Press the button 3 button: the standby CPU's button byte has bit 0x8 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 8,
+      "reads": "key scan 0x25c771 (structural match of the Dell key scan 0x2666ef, [I]) calls pm_read 0x20fecb (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata) [I, run: earlier work saw the call]. Key-to-bit mapping is the Dell's (bit 0x8), [I]; debounce and key index bytes of this image are not located [U]; no PM firmware model exists, only the xdata read hook. No run of this key on the UP3218K [U]."
+     }
+    ]
+   },
+   "key_press_button2": {
+    "what": "Press the button 2 button: the standby CPU's button byte has bit 0x4 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 4,
+      "reads": "key scan 0x25c771 (structural match of the Dell key scan 0x2666ef, [I]) calls pm_read 0x20fecb (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata) [I, run: earlier work saw the call]. Key-to-bit mapping is the Dell's (bit 0x4), [I]; debounce and key index bytes of this image are not located [U]; no PM firmware model exists, only the xdata read hook. Run [C] (scratch profile): after the menu tap, tap button2 takes the UI state byte 0x36e804 to 0x1f."
+     }
+    ]
+   },
+   "key_press_exit": {
+    "what": "Press the exit button: the standby CPU's button byte has bit 0x2 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 2,
+      "reads": "key scan 0x25c771 (structural match of the Dell key scan 0x2666ef, [I]) calls pm_read 0x20fecb (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata) [I, run: earlier work saw the call]. Key-to-bit mapping is the Dell's (bit 0x2), [I]; debounce and key index bytes of this image are not located [U]; no PM firmware model exists, only the xdata read hook. No run of this key on the UP3218K [U]."
+     }
+    ]
+   },
+   "key_press_power": {
+    "what": "Press the power button: the standby CPU's button byte has bit 0x1 set until released.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "or",
+      "value": 1,
+      "reads": "key scan 0x25c771 (structural match of the Dell key scan 0x2666ef, [I]) calls pm_read 0x20fecb (hooks.pm_read) with r3 = 0x5f80 (hooks.pm_key_xdata) [I, run: earlier work saw the call]. Key-to-bit mapping is the Dell's (bit 0x1), [I]; debounce and key index bytes of this image are not located [U]; no PM firmware model exists, only the xdata read hook. No run of this key; what the power key does here is not established [U]."
+     }
+    ]
+   },
+   "key_release_all": {
+    "what": "Release every button: the button byte reads 0.",
+    "effects": [
+     {
+      "kind": "key",
+      "op": "set",
+      "value": 0,
+      "reads": "key scan 0x25c771: the byte read through pm_read 0x20fecb (r3 0x5f80) is the standby CPU's published button byte; zero means none by the Dell scan's shape [I]."
+     }
+    ]
+   }
+  }
+ }
+}

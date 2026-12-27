@@ -1,0 +1,116 @@
+{
+  "schema": "fald_sim.profile/1",
+  "id": "ktc_gp27u",
+  "name": "KTC M27P20 Pro 2.0.3A and Cooler Master GP27U 1.45 (576 zones)",
+  "origin": "Settings read with `mstarfw fald info` from the makers' firmware of both monitors, which hold the same values. The curve, strength, ring and time-filter stages were run in the emulator on the KTC's firmware and gave the same integers as the Python model.",
+  "not_known": [
+    "which output curve each picture mode uses",
+    "the power limit, the LED message and the protection against long heavy use",
+    "how the light of one zone spreads"
+  ],
+  "sim": {
+    "id": "ktc-gp27u",
+    "title": "KTC M27P20 Pro / Cooler Master GP27U",
+    "zones": [
+      32,
+      18
+    ],
+    "uses_dell_curves": false,
+    "params": {
+      "blend": 0,
+      "input_curve": 0,
+      "output_curve": 0,
+      "spatial": "rings",
+      "weights": [
+        128,
+        255,
+        255,
+        255,
+        255
+      ],
+      "up": 64,
+      "down": 246,
+      "low_th": 20,
+      "high_th": 54,
+      "per_zone": false,
+      "max_speed": 0,
+      "strength": 255,
+      "min_clamp": 0,
+      "global_strength": 255,
+      "level16": 65535,
+      "budget": 285120
+    },
+    "modes": {
+      "normal": {},
+      "vivid": {
+        "blend": 8
+      }
+    },
+    "optics": {
+      "sigma": 0.6,
+      "tail_weight": 0.15,
+      "tail_sigma": 1.5,
+      "contrast": 1000,
+      "gamma": 2.2,
+      "peak": 1200
+    },
+    "sources": {
+      "zones": [
+        "firmware",
+        "config bytes of both images"
+      ],
+      "statistics": [
+        "firmware",
+        "one average and one maximum per zone, as the firmware programmes the hardware; what the hardware counts is assumed"
+      ],
+      "mode normal (blend 0)": [
+        "assumed",
+        "the firmware writes 1 at boot; a per-update 0 or 8 switch as on the Dell is assumed"
+      ],
+      "mode vivid (blend 8)": [
+        "assumed",
+        "as on the Dell"
+      ],
+      "curves": [
+        "assumed",
+        "none (identity); which table the product uses per picture mode is not known"
+      ],
+      "spatial, weights": [
+        "firmware",
+        "ring filter, first ring 128, the rest off"
+      ],
+      "up 64, down 246": [
+        "firmware",
+        ""
+      ],
+      "thresholds 20/54, per_zone, max_speed": [
+        "firmware",
+        ""
+      ],
+      "strength, min_clamp, global_strength": [
+        "firmware",
+        ""
+      ],
+      "level16": [
+        "assumed",
+        "full drive, as in the Dell's HDR mode"
+      ],
+      "power budget": [
+        "assumed",
+        "the Dell's share, 495 of 1600 per zone on average"
+      ],
+      "light spread (sigma, tail)": [
+        "assumed",
+        "never measured; in zone sizes, so it shrinks with smaller zones"
+      ],
+      "contrast, gamma, peak": [
+        "assumed",
+        "not measured"
+      ],
+      "delay of 1 update at 60 Hz": [
+        "assumed",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+exit=1
+--stdout--
+<TMP>/synthetic.bin: 346369 bytes, sha256 58c5ffb2a14bb8c427228374232f65e7a29342e90ada115c08983195f0e9028d
+  [WARN] string-glyphs: strings lang0: 5 text(s) use 14 character(s) that no font of the image has: G(U+0047) I(U+0049) J(U+004A) L(U+004C) M(U+004D) N(U+004E) O(U+004F) Q(U+0051) R(U+0052) S(U+0053) T(U+0054) U(U+0055) ... [I]
+  [WARN] string-glyphs: strings lang1: 5 text(s) use 6 character(s) that no font of the image has: H(U+0048) K(U+004B) M(U+004D) N(U+004E) Q(U+0051) R(U+0052) [I]
+result: warnings
+
+--stderr--
+
+(advice)

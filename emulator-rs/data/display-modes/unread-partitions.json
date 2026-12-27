@@ -1,0 +1,15 @@
+{
+ "schema": "emu.display-unread/1",
+ "note": "Partitions known or thought to hold EDIDs that are deliberately not read. The reason goes into the output beside each image that has one.",
+ "partitions": [
+  {
+   "id": "010f",
+   "default": "probably input chip firmware, not screened: not read",
+   "monitors": {
+    "KTC M27P20P": "this image is not among those screened and approved (screened-partitions.json): not read",
+    "Cooler Master GP27U": "this image is not among those screened and approved (screened-partitions.json): not read",
+    "Dough Spectrum One 4K 144 Hz": "this image is not among those screened and approved (screened-partitions.json): not read"
+   }
+  }
+ ]
+}

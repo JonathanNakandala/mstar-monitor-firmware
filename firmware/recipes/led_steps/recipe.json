@@ -1,0 +1,20 @@
+{
+"schema": "emu.recipe/1",
+"name": "led-steps",
+"description": "Finer backlight steps (build patch.toml with patch.py first). Mode word unset: stock. Set: 2x2 pattern of duty >> 4 and one more",
+"pokes_file": ".mstarfw/patchkit/out/led-steps/pokes.json",
+"scenarios": [
+  {"name": "led_steps", "kind": "python", "module": "led_steps/scenario.py"},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "led_steps/on/sdr_distinct_levels"}
+  ],
+  "may_differ": [
+    "led_steps/on/*",
+    "led_steps/probe*:mmio/*",
+    "*:mmio/0xa0201214"
+  ]
+}
+}

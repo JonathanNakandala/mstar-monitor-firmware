@@ -1,0 +1,27 @@
+# Template for an mstarfw patch file (copy to NAME.toml). Fields marked [U] must be filled from recorded evidence:
+# never invent bytes. `mstarfw patch check NAME.toml IMAGE` is a dry run; nothing is written until `patch apply --to`.
+name = "my-patch"
+description = "one line"
+reason = "why the bytes change, and how you found them"
+evidence = "[U]"                     # [C] confirmed by bytes or a run, [I] inferred, [U] unknown
+# requires = ["things the edits need that this file does not carry; apply refuses unless --allow-incomplete"]
+
+[applies-to]
+family = "MST9U4"                    # SoC string in the boot area
+# fw-version = "..."                 # the "FW/" string in the application, when the image has one
+# image-sha256 = ["64 hex digits"]   # the exact input image(s)
+
+[applies-to.target-crc32]            # CRC-32 (zlib) of the decoded target before the patch; optional
+# "app" = "00000000"
+# "0820" = "00000000"
+
+[[edit]]
+target = "app"                       # "app" or a partition id such as "0820"; never 0109, 0817, 0827, d000, boot, trailer, signature
+offset = 0                           # [U] offset in the decoded target; or `address = 0x...` (app only, run-time address)
+old = "00"                           # [U] hex of the bytes that must be there; a mismatch refuses the whole patch
+new = "00"                           # [U] hex of the replacement, same length
+# Anchor policy: a committed recipe holds at most 32 bytes of vendor data in `old`. To guard a longer window, keep `old`/`new`
+# to the bytes that change and add: anchor_sha256_16 = "16 hex" (first 16 hex of the sha256 of the window), anchor_len = <bytes>,
+# anchor_before = <bytes of the window that lie before `offset`>. apply/check refuse the edit if the image's window hashes differently.
+evidence = "[U]"
+note = ""

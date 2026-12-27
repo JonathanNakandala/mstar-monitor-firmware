@@ -1,0 +1,26 @@
+exit=0
+synthetic-dough  349,754 B  (update package; 16,427,462 B of the 16 MiB flash not covered)
+[BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBDDD########################RT]  B boot, D descriptor, A application, R resource, P other part, # opaque, T trailer, . free, ? other
+|-- 0x0000000  boot-and-pm           196,736 B  8051 stub, loader, PM code
+|-- 0x0030080  descriptor             14,336 B  partition table and descriptor
+|-- 0x0033880  application             1,993 B  inflated      6,000  ratio 33.2%  deflate stream + 6 byte tail
+|-- 0x0034049  gap                         5 B  not all 0xFF
+|-- 0x003404e  partition 0109        131,080 B  opaque: Secure R2 CPU firmware (off limits)
+|-- 0x0054056  partition 0110             32 B  inflated        128  ratio 25.0%  tnof-font
+|-- 0x0054076  partition 0111             32 B  inflated        128  ratio 25.0%  tnof-font
+|-- 0x0054096  partition 0112            504 B  inflated        589  ratio 85.6%  tnof-font
+|-- 0x005428e  partition 0120             32 B  inflated        128  ratio 25.0%  tnof-font
+|-- 0x00542ae  partition 0121             32 B  inflated        128  ratio 25.0%  tnof-font
+|-- 0x00542ce  partition 0122            328 B  inflated        415  ratio 79.0%  tnof-font
+|-- 0x0054416  partition 0817            320 B  opaque: HDCP key material [I, ES07D03 doc]
+|-- 0x0054556  partition 0827            216 B  opaque: HDCP key material [I, ES07D03 doc]
+|-- 0x005462e  partition 010f          4,096 B  opaque: protected, not opened
+|-- 0x005562e  partition d000              8 B  opaque: end marker, 8 raw bytes
+`-- 0x0055636  trailer crc32               4 B  CRC-32 of [0, trailer)
+   used 349,754 B, free (0xFF) 0 B, other gaps 5 B; compressed parts 2,953 B stored / 7,516 B inflated = 39.3%
+
+synthetic-dough: 4 areas left out, 135,712 bytes: 4 precaution (closed to be safe, it may be something else)
+  file 0x3404e-0x54056  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)
+  file 0x54416-0x54556  left out by mstarfw: precaution (partition 0817, known only by its number: menu pictures on known monitors, called a key partition in one document)
+  file 0x54556-0x5462e  left out by mstarfw: precaution (partition 0827, known only by its number: menu texts on known monitors, called a key partition in one document)
+  file 0x5462e-0x5562e  left out by mstarfw: precaution (partition 010f, known only by its number: on known monitors the firmware of an input chip)

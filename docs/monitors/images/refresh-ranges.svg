@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1223" width="720" height="1223" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>Refresh ranges, FreeSync ranges, main and fastest modes stated in each monitor's EDIDs, per input</title>
+<rect width="720" height="1223" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="15" text-anchor="start" fill="#191919" font-weight="bold">Refresh rates stated in the EDIDs (what the firmware files hold, not a test of the panels)</text>
+<rect x="16.0" y="41.0" width="24.0" height="5.0" fill="#257de0"/>
+<text x="47.0" y="48.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">range of the input</text>
+<rect x="190.0" y="41.0" width="24.0" height="5.0" fill="#f47230"/>
+<text x="221.0" y="48.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">FreeSync range</text>
+<rect x="345.0" y="41.0" width="24.0" height="5.0" fill="#00b894"/>
+<text x="376.0" y="48.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">HDMI variable rate</text>
+<circle cx="28.0" cy="66.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="47.0" y="71.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">main mode</text>
+<polygon points="202.0,60.0 208.0,66.0 202.0,72.0 196.0,66.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="221.0" y="71.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">fastest mode listed</text>
+<text x="376.0" y="71.0" font-size="13" text-anchor="start" fill="#191919" font-weight="normal">Several bars of one colour: several variants</text>
+<line x1="284.0" y1="110.0" x2="284.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="284.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">30</text>
+<text x="284.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">30</text>
+<line x1="332.0" y1="110.0" x2="332.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="332.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">60</text>
+<text x="332.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">60</text>
+<line x1="380.0" y1="110.0" x2="380.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="380.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">90</text>
+<text x="380.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">90</text>
+<line x1="428.0" y1="110.0" x2="428.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="428.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">120</text>
+<text x="428.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">120</text>
+<line x1="476.0" y1="110.0" x2="476.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="476.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">150</text>
+<text x="476.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">150</text>
+<line x1="524.0" y1="110.0" x2="524.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="524.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">180</text>
+<text x="524.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">180</text>
+<line x1="572.0" y1="110.0" x2="572.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="572.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">210</text>
+<text x="572.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">210</text>
+<line x1="620.0" y1="110.0" x2="620.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="620.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">240</text>
+<text x="620.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">240</text>
+<line x1="668.0" y1="110.0" x2="668.0" y2="1173.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="668.0" y="104.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">270</text>
+<text x="668.0" y="1190.0" font-size="13" text-anchor="middle" fill="#5c5c5c" font-weight="normal">270</text>
+<line x1="16.0" y1="111.5" x2="700.0" y2="111.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="128.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Dell UP2718Q</text>
+<text x="256.0" y="128.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="282.4" y="131.0" width="91.2" height="5.0" fill="#257de0"/>
+<circle cx="284.0" cy="122.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="122.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="122.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,116.0 338.0,122.0 332.0,128.0 326.0,122.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="160.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="282.4" y="163.0" width="91.2" height="5.0" fill="#257de0"/>
+<circle cx="284.0" cy="154.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="154.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="154.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,148.0 338.0,154.0 332.0,160.0 326.0,154.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="175.5" x2="700.0" y2="175.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="192.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Dell UP3218K</text>
+<text x="256.0" y="192.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="274.4" y="195.0" width="81.6" height="5.0" fill="#257de0"/>
+<circle cx="332.0" cy="186.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="186.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,180.0 338.0,186.0 332.0,192.0 326.0,186.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="207.5" x2="700.0" y2="207.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="224.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">KTC M27P20P</text>
+<text x="256.0" y="224.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="312.8" y="227.0" width="179.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="235.0" width="179.2" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="218.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="492.0,212.0 498.0,218.0 492.0,224.0 486.0,218.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="264.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="312.8" y="267.0" width="179.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="275.0" width="179.2" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="283.0" width="179.2" height="5.0" fill="#00b894"/>
+<circle cx="332.0" cy="258.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="492.0,252.0 498.0,258.0 492.0,264.0 486.0,258.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="295.5" x2="700.0" y2="295.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="312.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Cooler Master GP27U</text>
+<text x="256.0" y="312.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="312.8" y="315.0" width="179.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="323.0" width="179.2" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="306.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="492.0,300.0 498.0,306.0 492.0,312.0 486.0,306.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="352.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="312.8" y="355.0" width="179.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="363.0" width="179.2" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="371.0" width="179.2" height="5.0" fill="#00b894"/>
+<circle cx="332.0" cy="346.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="492.0,340.0 498.0,346.0 492.0,352.0 486.0,346.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="383.5" x2="700.0" y2="383.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="400.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Dough ES07D03</text>
+<text x="256.0" y="400.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="312.8" y="403.0" width="44.8" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="411.0" width="153.6" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="419.0" width="153.6" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="394.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="466.4,388.0 472.4,394.0 466.4,400.0 460.4,394.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="448.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="300.0" y="451.0" width="166.4" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="459.0" width="44.8" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="467.0" width="153.6" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="475.0" width="153.6" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="483.0" width="153.6" height="5.0" fill="#00b894"/>
+<circle cx="332.0" cy="442.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="466.4,436.0 472.4,442.0 466.4,448.0 460.4,442.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="495.5" x2="700.0" y2="495.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="512.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Dough ES07D02</text>
+<text x="256.0" y="512.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="312.8" y="515.0" width="44.8" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="523.0" width="371.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="531.0" width="307.2" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="506.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="684.0,500.0 690.0,506.0 684.0,512.0 678.0,506.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="560.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="312.8" y="563.0" width="44.8" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="571.0" width="331.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="579.0" width="307.2" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="587.0" width="371.2" height="5.0" fill="#00b894"/>
+<circle cx="332.0" cy="554.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="684.0,548.0 690.0,554.0 684.0,560.0 678.0,554.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="599.5" x2="700.0" y2="599.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="616.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">LG 28MQ780</text>
+<text x="256.0" y="616.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="330.4" y="619.0" width="3.2" height="5.0" fill="#257de0"/>
+<circle cx="332.0" cy="610.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="610.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,604.0 338.0,610.0 332.0,616.0 326.0,610.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="648.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="330.4" y="651.0" width="3.2" height="5.0" fill="#257de0"/>
+<circle cx="284.0" cy="642.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="642.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="642.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,636.0 338.0,642.0 332.0,648.0 326.0,642.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="663.5" x2="700.0" y2="663.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="680.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">LG 27GP950</text>
+<text x="256.0" y="680.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="300.0" y="683.0" width="32.0" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="691.0" width="19.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="699.0" width="115.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="707.0" width="153.6" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="715.0" width="179.2" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="723.0" width="96.0" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="731.0" width="134.4" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="739.0" width="115.2" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="747.0" width="153.6" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="755.0" width="179.2" height="5.0" fill="#f47230"/>
+<rect x="332.0" y="763.0" width="96.0" height="5.0" fill="#f47230"/>
+<rect x="332.0" y="771.0" width="134.4" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="674.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="492.0,668.0 498.0,674.0 492.0,680.0 486.0,674.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="800.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="284.0" y="803.0" width="48.0" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="811.0" width="115.2" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="819.0" width="153.6" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="827.0" width="96.0" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="835.0" width="134.4" height="5.0" fill="#257de0"/>
+<rect x="312.8" y="843.0" width="115.2" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="851.0" width="153.6" height="5.0" fill="#f47230"/>
+<rect x="332.0" y="859.0" width="96.0" height="5.0" fill="#f47230"/>
+<rect x="332.0" y="867.0" width="134.4" height="5.0" fill="#f47230"/>
+<rect x="312.8" y="875.0" width="115.2" height="5.0" fill="#00b894"/>
+<rect x="312.8" y="883.0" width="153.6" height="5.0" fill="#00b894"/>
+<rect x="332.0" y="891.0" width="134.4" height="5.0" fill="#00b894"/>
+<circle cx="284.0" cy="794.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="794.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="466.4,788.0 472.4,794.0 466.4,800.0 460.4,794.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="903.5" x2="700.0" y2="903.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="920.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">LG 27GL850</text>
+<text x="268.0" y="920.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">not found: which EDID it uses is not known</text>
+<line x1="16.0" y1="936.5" x2="700.0" y2="936.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="953.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">HP U28 4K HDR</text>
+<text x="256.0" y="953.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="284.0" y="956.0" width="48.0" height="5.0" fill="#257de0"/>
+<rect x="300.0" y="964.0" width="32.0" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="947.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="947.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,941.0 338.0,947.0 332.0,953.0 326.0,947.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="993.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="284.0" y="996.0" width="48.0" height="5.0" fill="#257de0"/>
+<rect x="300.0" y="1004.0" width="32.0" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="987.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="987.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,981.0 338.0,987.0 332.0,993.0 326.0,987.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="1016.5" x2="700.0" y2="1016.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="1033.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Samsung Odyssey G5</text>
+<text x="256.0" y="1033.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">DisplayPort</text>
+<rect x="316.0" y="1036.0" width="40.0" height="5.0" fill="#257de0"/>
+<rect x="316.0" y="1044.0" width="80.0" height="5.0" fill="#257de0"/>
+<rect x="316.0" y="1052.0" width="184.0" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="1060.0" width="168.0" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="1068.0" width="168.0" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="1027.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="396.0" cy="1027.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="500.0,1021.0 506.0,1027.0 500.0,1033.0 494.0,1027.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<text x="256.0" y="1097.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="316.0" y="1100.0" width="40.0" height="5.0" fill="#257de0"/>
+<rect x="316.0" y="1108.0" width="80.0" height="5.0" fill="#257de0"/>
+<rect x="316.0" y="1116.0" width="184.0" height="5.0" fill="#257de0"/>
+<rect x="332.0" y="1124.0" width="64.0" height="5.0" fill="#f47230"/>
+<circle cx="332.0" cy="1091.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="396.0" cy="1091.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="500.0,1085.0 506.0,1091.0 500.0,1097.0 494.0,1091.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.0" y1="1136.5" x2="700.0" y2="1136.5" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="16.0" y="1153.0" font-size="13" text-anchor="start" fill="#191919" font-weight="bold">Dell S718QL (projector)</text>
+<text x="256.0" y="1153.0" font-size="13" text-anchor="end" fill="#5c5c5c" font-weight="normal">HDMI</text>
+<rect x="274.4" y="1156.0" width="153.6" height="5.0" fill="#257de0"/>
+<circle cx="284.0" cy="1147.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="1147.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<circle cx="332.0" cy="1147.0" r="7.5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<polygon points="332.0,1141.0 338.0,1147.0 332.0,1153.0 326.0,1147.0" fill="#191919" stroke="#ffffff" stroke-width="1"/>
+<line x1="268.0" y1="1173.0" x2="700.0" y2="1173.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="484.0" y="1211.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="normal">pictures per second, Hz</text>
+</svg>

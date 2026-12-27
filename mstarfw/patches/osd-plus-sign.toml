@@ -1,0 +1,24 @@
+name = "osd-plus-sign"
+description = "Main menu item Brightness/Contrast reads Brightness+Contrast (English only); changes the OSD string partition 0820, which the boot loader does not check."
+reason = "First test patch: a same-length string edit in partition 0820 (English string id 3)."
+evidence = "[C]"
+
+[applies-to]
+family = "MST9U4"
+# The M2T102 update image. A dump of your own monitor has another hash: add it here after checking that the dry run
+# finds the same bytes.
+image-sha256 = ["8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2"]
+
+[applies-to.target-crc32]
+"0820" = "49d1ef35"
+
+[[edit]]
+target = "0820"
+offset = 11380
+old = "2f"
+new = "2b"
+anchor_sha256_16 = "2b85f5babfcf725f"
+anchor_len = 38
+anchor_before = 20
+evidence = "[C]"
+note = "English string id 3: UTF-16LE Brightness/Contrast -> Brightness+Contrast"

@@ -1,0 +1,18 @@
+[package]
+name = "fw-image"
+description = "Image structures, the boot loader's checks, module and second-slot rules (shared with the flashing tool)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-deflate.workspace = true
+fw-layout.workspace = true
+mstar-checksums.workspace = true
+mstar-image.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

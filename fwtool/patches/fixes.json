@@ -1,0 +1,79 @@
+{
+  "name": "fixes",
+  "description": "Fixes: boot clamp, DDC/CI fixes, calibration slots survive Factory Reset outside factory mode, boot logo guard, standby request kept, FreeSync limit. Never used on a monitor.",
+  "firmware": "dell-up2718q/M2T102",
+  "patches": [
+    {
+      "target": "app",
+      "offset": 35006,
+      "expected_sha256_16": "8b8b693a1edd91e9",
+      "length": 4,
+      "replacement": "e42d24ad",
+      "note": "hook at the entry of dell_cal_subcode_dispatch"
+    },
+    {
+      "target": "app",
+      "offset": 130138,
+      "expected_sha256_16": "7d47d0594f0ada0c",
+      "length": 4,
+      "replacement": "e42a37f5",
+      "note": "FreeSync limit: a FreeSync source below 49 Hz, above 62 Hz or above the link rate is synced as any other"
+    },
+    {
+      "target": "app",
+      "offset": 133011,
+      "expected_sha256_16": "25a90bdd56a427e6",
+      "length": 6,
+      "replacement": "e42a22958001",
+      "note": "FreeSync limit: the FreeSync clock request is at most 576 MHz"
+    },
+    {
+      "target": "app",
+      "offset": 245646,
+      "expected_sha256_16": "2887f4ca1ada7792",
+      "length": 7,
+      "replacement": "e426b163000000",
+      "note": "standby race: the window signal reset keeps the standby request while the no-signal debounce is armed"
+    },
+    {
+      "target": "app",
+      "offset": 398363,
+      "expected_sha256_16": "8448e14402a760f1",
+      "length": 5,
+      "replacement": "e42209b500",
+      "note": "hook at the entry of settings_sanitize_clamp"
+    },
+    {
+      "target": "app",
+      "offset": 447498,
+      "expected_sha256_16": "3dea9138c152dcff",
+      "length": 4,
+      "replacement": "e4208837",
+      "note": "CAL erase in the reset executor only in factory mode"
+    },
+    {
+      "target": "app",
+      "offset": 477650,
+      "expected_sha256_16": "e127b0a1f6fa1485",
+      "length": 6,
+      "replacement": "e41f9e738001",
+      "note": "hook at the entry of ddc_ci_command_dispatch"
+    },
+    {
+      "target": "app",
+      "offset": 633401,
+      "expected_sha256_16": "9a25cb545bdd20d7",
+      "length": 6,
+      "replacement": "e41ae2418001",
+      "note": "hook at the entry of partition_load: boot logo guard"
+    },
+    {
+      "target": "app",
+      "offset": 1513472,
+      "expected_sha256_16": "5286ef6bb75c095d",
+      "length": 1489,
+      "replacement": "9c340d4108e7ddf8371c21c80d2134e7e06393fc21ff74e7d2e1571c21e40d2118e7e5243dc0e00781ece7fd72f0e70c3b54e70220e01ce7d2d1cee7df77a7eceaa46254e70420e02a44e62ceceabb55e7d94e8bd14103eed16803ce50e06040ee3bc0a00781fca5ef148ce508a71f08c72120a17c20c17010e71c54e7105ce00148e1134c85099501c908d4c08c88408429e90f7d3321005040a43b4ee5088cb74d0808d4a800319960c90003e84084434ca6098c854084319c8598aa40842940843bfc84ffcfc8a0000dd48500319960d1650046e7d5d9ade7d5c70bc0800101c884ca005c641f4864188943e7d5c280e7d5dd511c21fc0d2100e4000856e7fffe020d21021c210485291c21fc0d21004c8330c0a00901c8a578e28ca4f085000010e50198c2c0e018a8200071c0e0196c200099c0e018c02000b5c0e019042000a998c590ead0e10742d0e30712c0e0180420005d90d9c0e019802000d1c0e01e6420001d98c390c754c7fec0c01e0420031d11050254c8fd5cc60920018198c6c0e01e042002a510c5049cc690a110e502c0e01428200071c0e014cc2000b5c0e014402000d1c0e0148420014d98cb907e5ce6a12001155ce7212000751cc017c0e010842000e59066c0e014e0200419c0e015042000a598c6905498c5c100164c2003655d08012003c15d0e81200101c100164023fdc190d898c890325507fd98c55d06212000a1c0e01a00200361c0e014c02000615ce6e920036910c50398e499035cc00148c838900498c454e47f9880d4c703f5108501208d2210850310c5041105021ce0645d02c12000a956e8f552f7085ee3012000791ee894d2e4009550e0ff9b014ef8bc56f71522e026d10c009698e24c844044c4359880d4c7019d108501c0801984200089108502c0801a0420006110850320844a1085045c8c932000251c8064188504e7fffaba888388640d21021c21048529c100166023fdbdc100168023fa7dc10016a023fd8598c2935c98c7935898c39908c0e01e0048c830934b10c50398e399045cc02148c838933c5507fb98c35d060123fcc998c29903c0e0120048c830c0e014a048c830931d1c21fc0d21004ca430c0c00901c8c678e48ca6f0c50000c0601e0420002de7fff9c288a39017d0c8ffc598a098e14cc734fce0011444c63c20c39888650d21021c210485291c21ec0d21100d410c0d61080d81040da10089468965898489a3086d01c0611004200631c0713101ec0310410cad0a0c6d06888be7e51d0a0c8d0a1c64fe9b00c0a006e19ae0d06307f9fcc555b0c8e0f0008918430b440f180257380f4f5821575a0f4f7761475ade4f5a088f460b5a014ef72046fabe47573c4f5a614739d64f39088f260b39014ef72046f7ce4f372046f73c4ef7614f5861575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f5841575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f58a1575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f5881575a0f46fabe4ef7088ee60af70146f9be4f372046f73c4ef7614f58e146fabe4ef7088ee60af70146f9be4f37a04f398146f73c4ef7614f18c157180f46f8be4ef7088ee60af70146f9be1f08049d08d503f889d478029140cbc440e4c59cfefca555b0c900f0004f17611326004f5921471ac64f18088f050b18014ef72046f8be4f17a04f188146f7444ef76157390f46f9be4ef7088ee50af70146f8be9cc19cff20e3168c8b1084ff8c6b1063004c63404483259860d6e40086886d888c88ab88cae7fff61a0da1020d81060d610a0d410e0d21121c21148529c0600781ec63fd72fc831cecfca30ce4fcc30c99fce30c8999009ae21f00649b248b44137a002768191afa001f5a239f3f2323ca4327441359005f4c932000191b19004326441359005f4c932000191b19004325441359005f4c932000191b1900fc84008c9d01d104fdc6fc631f1b1c80101ca06410c3005ccc9320001918a3009c619c9f2083c28529000005800f800a001b801e0014001180338036003c00398028002d802780220000",
+      "note": "code in the zero cave"
+    }
+  ]
+}

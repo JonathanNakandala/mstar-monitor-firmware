@@ -1,0 +1,11 @@
+exit=0
+--stdout--
+string coverage of <TMP>/synthetic.bin
+
+Languages
+own text = a text of its own; alias = same as another language; empty = no text
+language  ids  own text  alias  empty  glyph-missing texts  missing chars
+lang0     5    5         0      0      n/a (no --font)
+lang1     5    5         0      0      n/a (no --font)
+
+--stderr--

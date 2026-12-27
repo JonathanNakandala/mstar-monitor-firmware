@@ -1,0 +1,18 @@
+{
+  "schema": "mstarfw.family/1",
+  "id": "cooler-master-gp27u",
+  "name": "Cooler Master GP27U",
+  "soc": "MST9U4",
+  "evidence": "read from the images; the field table reproduces them [C]",
+  "detect": {"descriptor_at": "0x10000", "table_at": "0x32080", "signature_family": null},
+  "layout_policy": null,
+  "field_table": "dell-up2718q",
+  "trust_map": null,
+  "signature": {"family": null, "checked_by": "none", "policy": "none"},
+  "chip": {"jedec": null, "flash_bytes": null, "source": "unknown [U]: no live contact"},
+  "transport": "unknown",
+  "image_kind": "bare update image, no trailer wrapper",
+  "second_slot": "none",
+  "levels_allowed": ["L0"],
+  "levels_note": "no live contact, no chip id, loader not read; admitted to L1 only after these are known"
+}

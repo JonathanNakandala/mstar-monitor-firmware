@@ -1,0 +1,17 @@
+[package]
+name = "emu-bus"
+description = "Memory regions, MMIO trait, DRAM and the plain-latch register file"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-core.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

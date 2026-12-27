@@ -1,0 +1,88 @@
+{
+ "schema": "mstarfw.protected-domains/2",
+ "family": "dell-xps2720",
+ "policy": "HDCP / content protection is off limits for patches in every family; a changed span that intersects any entry with domain hdcp is refused with the entry's reason and no override. Entries with domain dangerous need a catalogue approval id. Offsets, lengths, ids and hashes only; never key bytes.",
+ "hash_note": "sha256_16 is filled only for dangerous ranges that are neither HDCP key material nor Secure R2 (a 16-hex prefix computed in memory from the inflated application). For every hdcp range (unresolved extents included) it is null on purpose, hash_status is withheld-by-policy, and those bytes are never hashed or stored. A null hash in an hdcp range is the expected state.",
+ "partition_id_rule": {
+  "hdcp_ids": [
+   "0109",
+   "010a",
+   "010f",
+   "0817",
+   "0827"
+  ],
+  "reason": "family-neutral rule by id: a partition with one of these ids is protected wherever it sits. This family is a raw 8051 image with no partition table, so the rule matches nothing today; it is kept so that the data is uniform"
+ },
+ "images": [
+  {
+   "name": "dell-xps2720_a00_firmware-image_7762d235e50a.bin",
+   "image_sha256": "7762d235e50ab383d53ed4ae75bcc2ac3f69377541fbb56303642d8e101e4506",
+   "prefix": "0x0",
+   "table": "0x0",
+   "ranges": [
+    {
+     "domain": "hdcp",
+     "kind": "image",
+     "space": "flash",
+     "id": "whole-image-unresolved",
+     "start": "0x0",
+     "end": "0x60000",
+     "sha256_16": null,
+     "hash_status": "withheld-by-policy",
+     "role": "unresolved-image",
+     "tag": "[U]",
+     "reason": "raw 8051 flash image of the XPS One 2720 scaler (six 64 KiB windows, no MStar descriptor or partition table); whether it holds an HDCP key area, where, is unknown and nothing was searched for, so the whole image is protected: nothing in it is writable",
+     "catalogue_row": "x.xps2720-image",
+     "classification": {
+      "class": "U",
+      "state": "protected",
+      "evidence": [
+       {
+        "kind": "legacy",
+        "source": "first record of whole-image-unresolved: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+        "grade": "[U]"
+       }
+      ],
+      "release_decision": null,
+      "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+     }
+    }
+   ]
+  }
+ ],
+ "family_ranges": [
+  {
+   "domain": "hdcp",
+   "kind": "image",
+   "space": "flash",
+   "id": "any-image-of-this-family",
+   "start": "0x0",
+   "end": null,
+   "sha256_16": null,
+   "role": "unresolved-image",
+   "tag": "[U]",
+   "reason": "any raw 8051 image of this family is protected from byte 0 to the end until an extent is resolved; no register map or key location is known for this older MStar scaler",
+   "catalogue_row": "x.xps2720-image",
+   "classification": {
+    "class": "U",
+    "state": "protected",
+    "evidence": [
+     {
+      "kind": "legacy",
+      "source": "first record of any-image-of-this-family: read from the partition table, `mstarfw list` and `pm info`; offsets, lengths and ids only",
+      "grade": "[U]"
+     }
+    ],
+    "release_decision": null,
+    "notes": "migrated from schema v1: class from the role, no evidence beyond the v1 reason and tag"
+   }
+  }
+ ],
+ "dangerous_family_ranges": [],
+ "unresolved": [
+  "older MStar 8051-only scaler (pre-MST9U) [I]; no HDCP key location, EEPROM/flash split or register map is known for it",
+  "no dangerous domains (backlight, panel timing, power) were catalogued for this image: nothing in it is writable by any tool",
+  "the Windows flasher in the package (ISP_AIO_GPIO.exe) was never run; how it writes the image, and which parts, is not known [U]"
+ ],
+ "evidence": "`mstarfw list` and `pm info` on the listed images; offsets, lengths and ids only"
+}

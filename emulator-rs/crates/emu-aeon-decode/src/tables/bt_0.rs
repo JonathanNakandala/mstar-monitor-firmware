@@ -1,0 +1,36 @@
+//! Generated from the opcode table of another project: `mod.rs` says which, and its licence. Do not edit by hand.
+
+use super::Row;
+
+pub(super) const ROWS: &[Row] = &[
+    ("bt.trap", "10000000000GGGG0", "iGs0"),
+    ("bt.nop", "10000000000GGGG1", "iGs0"),
+    ("bt.stack", "100000?????FFFFf", "r?,iFu0,ifu0"),
+    ("bt.rfe", "100001..---00000", ""),
+    ("bt.ei", "100001..---00001", ""),
+    ("bt.di", "100001..---00010", ""),
+    ("bt.sys", "100001..---00011", ""),
+    ("bt.wait", "100001..---00100", ""),
+    ("bt.synci", "100001..---00101", ""),
+    ("bt.syncd", "100001..---00110", ""),
+    ("bt.return", "100001..---00111", ""),
+    ("bt.jalr", "100001AAAAA01000", "rA"),
+    ("bt.jr", "100001AAAAA01001", "rA"),
+    ("bt.pop", "100001DDDDD01010", "rD"),
+    ("bt.push", "100001AAAAA01011", "rA"),
+    ("bt.syncp", "100001..---01100", ""),
+    ("bt.sfgtui_minus32769", "100001AAAAA10000", "rA"),
+    ("bt.sfleui_minus32769", "100001AAAAA10001", "rA"),
+    ("bt.sfgtsi_minus32769", "100001AAAAA10010", "rA"),
+    ("bt.sflesi_minus32769", "100001AAAAA10011", "rA"),
+    ("bt.add16", "100001DDDDD10100", "rD"),
+    ("bt.mov16", "100001DDDDD10101", "rD"),
+    ("bt.dm", "100001..---10110", ""),
+    ("bt.em", "100001..---10111", ""),
+    ("bt.mov", "100010DDDDDAAAAA", "rD,rA"),
+    ("bt.add", "100011DDDDDAAAAA", "rD,rA"),
+    ("bt.j", "100100TTTTTTTTTT", "tTs0"),
+    ("bt.movhi", "100101DDDDDHHHHH", "rD,iHu0"),
+    ("bt.movi", "100110DDDDDIIIII", "rD,iIs0"),
+    ("bt.addi", "100111DDDDDIIIII", "rD,iIs0"),
+];

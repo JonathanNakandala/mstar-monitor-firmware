@@ -1,0 +1,67 @@
+{
+  "schema": "emu.persist_allow/1",
+  "note": "Writes to lasting memory that a patch may make and stock does not, one reviewed line each; see gate_persist.py. The loader's record is written only with a module installed. Whether the settings memory at 0x1ff00 is unused on a real monitor was never read.",
+  "allow": [
+    {
+      "images": [
+        "safe-loader*",
+        "fixes-with-loader*",
+        "loader-page*"
+      ],
+      "pattern": "*:i2c/settings/0xa2/write@0xff00+2",
+      "why": "the loader's attempt record: its mark (firmware/loader)"
+    },
+    {
+      "images": [
+        "safe-loader*",
+        "fixes-with-loader*",
+        "loader-page*"
+      ],
+      "pattern": "*:i2c/settings/0xa2/write@0xff02+4",
+      "why": "the loader's attempt record: checksum of the module, attempts left and their complement"
+    },
+    {
+      "images": [
+        "safe-loader*",
+        "fixes-with-loader*",
+        "loader-page*"
+      ],
+      "pattern": "*:eeprom/0x01ff00",
+      "why": "the 16-byte block that holds the loader's attempt record"
+    },
+    {
+      "images": [
+        "safe-loader*",
+        "fixes-with-loader*",
+        "loader-page*"
+      ],
+      "pattern": "dell_factory_menu_values/end3:i2c/settings/0xa0/write@0x0c01+1",
+      "within": 4,
+      "why": "stock's own time counter in factory mode (one more per 1000 ticks at 0x0c01): with the loader a save lands a few hundred ticks later, so the stored byte is a few counts on; at the end of the walk the settings memory equals stock's"
+    },
+    {
+      "images": [
+        "loader-page*"
+      ],
+      "pattern": "*:i2c/settings/0xa2/write@0xff10+8",
+      "why": "the menu manager's record of the copy that it set aside: mark, check, checksum"
+    },
+    {
+      "images": [
+        "loader-page*"
+      ],
+      "pattern": "*:eeprom/0x01ff10",
+      "why": "the 16-byte block that holds the manager's record"
+    },
+    {
+      "images": [
+        "loader-page*"
+      ],
+      "pattern": "dell_mdp_tile/end*:mmio/0xa0000840",
+      "values": [
+        128
+      ],
+      "why": "pins of the settings memory: stock's own driver writes 128 there in 76 scenarios; in this one stock only reads, and the loader writes its record"
+    }
+  ]
+}

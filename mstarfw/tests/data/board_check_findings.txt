@@ -1,0 +1,64 @@
+cooler-master-gp27u: inherited from dell-up2718q, not verified on this board: fixed_reads: entries (group status here: learned)
+cooler-master-gp27u: inherited from dell-up2718q, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+cooler-master-gp27u: inherited from dell-up2718q, not verified on this board: registers: table (group status here: learned)
+cooler-master-gp27u: mstarfw does not record the flash chip size (emulator: 0x1000000)
+cooler-master-gp27u: unconfirmed groups (proposed): hooks
+dell-s718ql: has emulator profile, protected-area file but no mstarfw profile
+dell-s718ql: unconfirmed groups (proposed): hooks, dma, fixed_reads
+dell-up2718q-update: has emulator profile but no mstarfw profile, protected-area file
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: boot: app_entry, prefix, reset, stage2 (group status here: measured)
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: devices: whole list
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: dma: boot_blob_partition, withheld (group status here: measured)
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: fixed_reads: entries (group status here: measured)
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: hooks: assert, delay_busy, delay_ms, flash_read, main_loop, module_load, pm_key_xdata, pm_read, standby (group status here: measured)
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: identify: checks, descriptor_offset, partition_table_offset (group status here: measured)
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: interrupt: budget, handler, instructions_per_tick, return_address, sr_mask, tick_word (group status here: measured)
+dell-up2718q-update: inherited from dell-up2718q, not verified on this board: registers: extra, table (group status here: measured)
+dell-up3218k-m2t102: has emulator profile but no mstarfw profile, protected-area file
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: devices: whole list
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: dma: boot_blob_partition, withheld_partitions (group status here: proposed)
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: fixed_reads: entries (group status here: proposed)
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: flash: fill, prefix_only, present, size (group status here: proposed)
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: identify: descriptor_offset, partition_table_offset (group status here: measured)
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+dell-up3218k-m2t102: inherited from dell-up3218k, not verified on this board: registers: extra, table (group status here: proposed)
+dell-up3218k-m2t102: unconfirmed groups (proposed): flash, registers, hooks, dma, fixed_reads
+dell-up3218k: mstarfw does not record the flash chip size (emulator: 0x1000000)
+dell-up3218k: unconfirmed groups (proposed): flash, registers, hooks, dma, fixed_reads
+dell-xps2720: has protected-area file but no emulator profile, mstarfw profile
+dough-spectrum-black: has mstarfw profile but no emulator profile, protected-area file
+dough-spectrum-one: inherited from dell-up2718q, not verified on this board: fixed_reads: entries (group status here: learned)
+dough-spectrum-one: inherited from dell-up2718q, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+dough-spectrum-one: inherited from dell-up2718q, not verified on this board: registers: table (group status here: learned)
+dough-spectrum-one: mstarfw does not record the flash chip size (emulator: 0x1000000)
+dough-spectrum-one: unconfirmed groups (proposed): hooks
+hp-u28: inherited from dell-up2718q, not verified on this board: devices: whole list
+hp-u28: inherited from dell-up2718q, not verified on this board: fixed_reads: entries (group status here: measured)
+hp-u28: inherited from dell-up2718q, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+hp-u28: inherited from dell-up2718q, not verified on this board: registers: table (group status here: learned)
+hp-u28: mstarfw does not record the flash chip size (emulator: 0x1000000)
+hp-u28: unconfirmed groups (proposed): hooks
+ktc-m27p20p: inherited from dell-up2718q, not verified on this board: fixed_reads: entries (group status here: learned)
+ktc-m27p20p: inherited from dell-up2718q, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+ktc-m27p20p: inherited from dell-up2718q, not verified on this board: registers: table (group status here: learned)
+ktc-m27p20p: mstarfw does not record the flash chip size (emulator: 0x1000000)
+ktc-m27p20p: unconfirmed groups (proposed): hooks
+lg-27gl850: has emulator profile, protected-area file but no mstarfw profile
+lg-27gp950: has emulator profile but no mstarfw profile, protected-area file
+lg-27gp950: inherited from lg-28mq780, not verified on this board: devices: whole list
+lg-27gp950: inherited from lg-28mq780, not verified on this board: dma: boot_blob_partition, destination_mask, noop_modes (group status here: measured)
+lg-27gp950: inherited from lg-28mq780, not verified on this board: fixed_reads: add_entries, entries (group status here: proposed)
+lg-27gp950: inherited from lg-28mq780, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+lg-27gp950: inherited from lg-28mq780, not verified on this board: registers: table (group status here: learned)
+lg-27gp950: unconfirmed groups (proposed): hooks, fixed_reads
+lg-28mq780: inherited from dell-up2718q, not verified on this board: devices: whole list
+lg-28mq780: inherited from dell-up2718q, not verified on this board: fixed_reads: entries (group status here: proposed)
+lg-28mq780: inherited from dell-up2718q, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+lg-28mq780: inherited from dell-up2718q, not verified on this board: registers: table (group status here: learned)
+lg-28mq780: mstarfw does not record the flash chip size (emulator: 0x1000000)
+lg-28mq780: unconfirmed groups (proposed): hooks, fixed_reads
+samsung-odyssey-g5: inherited from lg-28mq780, not verified on this board: dma: destination_mask, noop_modes (group status here: measured)
+samsung-odyssey-g5: inherited from lg-28mq780, not verified on this board: fixed_reads: add_entries, entries (group status here: proposed)
+samsung-odyssey-g5: inherited from lg-28mq780, not verified on this board: interrupt: budget, instructions_per_tick, return_address, sr_mask (group status here: measured)
+samsung-odyssey-g5: mstarfw does not record the flash chip size (emulator: 0x1000000)
+samsung-odyssey-g5: unconfirmed groups (proposed): hooks, fixed_reads

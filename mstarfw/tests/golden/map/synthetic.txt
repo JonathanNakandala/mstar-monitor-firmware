@@ -1,0 +1,19 @@
+exit=0
+synthetic  346,369 B  (update package; 16,430,847 B of the 16 MiB flash not covered)
+[BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBDDD########################?]  B boot, D descriptor, A application, R resource, P other part, # opaque, T trailer, . free, ? other
+|-- 0x0000000  boot-and-pm           196,736 B  8051 stub, loader, PM code
+|-- 0x0030080  descriptor             14,336 B  partition table and descriptor
+|-- 0x0033880  application             1,993 B  inflated      6,000  ratio 33.2%  deflate stream + 6 byte tail
+|-- 0x0034049  gap                         4 B  not all 0xFF
+|-- 0x003404d  partition 0109        131,080 B  opaque: Secure R2 CPU firmware (off limits)
+|-- 0x0054055  partition 0110             40 B  inflated        134  ratio 29.8%  tnof-font
+|-- 0x005407d  partition 0111          1,656 B  inflated      1,694  ratio 97.8%  tnof-font
+|-- 0x00546f5  partition 0810            320 B  inflated        350  ratio 91.4%  mst-bitmaps
+|-- 0x0054835  partition 0820            128 B  inflated        240  ratio 53.3%  mst-strings
+|-- 0x00548b5  partition d000              8 B  opaque: end marker, 8 raw bytes
+|-- 0x00548bd  trailer crc32               4 B  CRC-32 of [0, trailer)
+`-- 0x00548c1  after trailer              64 B  0 B are 0xFF, the rest is not parsed (content not shown)
+   used 346,369 B, free (0xFF) 0 B, other gaps 68 B; compressed parts 4,137 B stored / 8,418 B inflated = 49.1%
+
+synthetic: 1 area left out, 131,080 bytes: 1 precaution (closed to be safe, it may be something else)
+  file 0x3404d-0x54055  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)

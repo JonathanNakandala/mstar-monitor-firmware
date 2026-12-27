@@ -1,0 +1,10 @@
+{
+ "about": "Which output of which LED driver chip lights which backlight zone of the Dell UP2718Q. Source: the table in Dell's firmware that places each zone in the message to the chips (code); that the message follows it was checked in the emulator, not on the board. Columns and rows count from 1 at the top left of the picture. Inside each group of eight the outputs count up from top to bottom on odd chips and down on even ones.",
+ "monitor": "dell-up2718q",
+ "columns": 24,
+ "rows": 16,
+ "outputs_per_chip": 16,
+ "chip_of_first_column": 1,
+ "upper_half_outputs": {"odd": [9, 16], "even": [1, 8]},
+ "message": {"header": 3, "bytes_per_zone": 2, "trailer": 23}
+}

@@ -1,0 +1,20 @@
+{"scenario": "ddc-checks-short-stock", "description": "short.jsonl as the fixes mean it: refused requests left out. Stock runs it; see ../GATE.md."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03100032", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "01"}
+{"op": "ddc", "payload": "f30000"}
+{"op": "ddc", "payload": "f3"}
+{"op": "ddc", "payload": "f300"}
+{"op": "run", "ticks": 40000}
+{"op": "ddc", "payload": "0110"}
+{"op": "state"}

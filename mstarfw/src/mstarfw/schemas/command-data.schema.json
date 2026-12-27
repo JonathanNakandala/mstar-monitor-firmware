@@ -1,0 +1,854 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mstarfw command data shapes: the `data` member of a mstarfw.report/1 document, per command",
+ "description": "Commands whose data is {output: [...]} print text only; their --json carries the printed lines. A command not listed here has data validated by the report schema only (data: object).",
+ "commands": {
+  "identify": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "app_stream": {
+     "type": "object"
+    },
+    "checks": {
+     "type": "object"
+    },
+    "descriptor_at": {
+     "type": "integer"
+    },
+    "end": {
+     "type": "integer"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "length": {
+     "type": "integer"
+    },
+    "package": {
+     "type": "string"
+    },
+    "partitions": {
+     "type": "array"
+    },
+    "prefix": {
+     "type": "integer"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "size": {
+     "type": "integer"
+    },
+    "table_at": {
+     "type": "integer"
+    }
+   },
+   "description": "a file's identity (kind, size, sha256, details) or, with --archive, {items: [...]}"
+  },
+  "list": {
+   "type": "object",
+   "required": [
+    "app_stream",
+    "checks",
+    "descriptor_at",
+    "end",
+    "length",
+    "partitions",
+    "prefix",
+    "sha256",
+    "table_at"
+   ],
+   "properties": {
+    "app_stream": {
+     "type": "object"
+    },
+    "checks": {
+     "type": "object"
+    },
+    "descriptor_at": {
+     "type": "integer"
+    },
+    "end": {
+     "type": "integer"
+    },
+    "length": {
+     "type": "integer"
+    },
+    "partitions": {
+     "type": "array"
+    },
+    "prefix": {
+     "type": "integer"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "table_at": {
+     "type": "integer"
+    }
+   }
+  },
+  "extract": {
+   "type": "object",
+   "required": [
+    "files",
+    "image",
+    "opaque",
+    "package",
+    "parts",
+    "pm_layout",
+    "tool"
+   ],
+   "properties": {
+    "files": {
+     "type": "array"
+    },
+    "image": {
+     "type": "object"
+    },
+    "opaque": {
+     "type": "array"
+    },
+    "package": {
+     "type": "string"
+    },
+    "parts": {
+     "type": "array"
+    },
+    "pm_layout": {
+     "type": "array"
+    },
+    "tool": {
+     "type": "string"
+    }
+   }
+  },
+  "verify": {
+   "type": "object",
+   "required": [
+    "application",
+    "checks",
+    "identical",
+    "partitions",
+    "rebuilt_sha256",
+    "sha256"
+   ],
+   "properties": {
+    "application": {
+     "type": "object"
+    },
+    "checks": {
+     "type": "object"
+    },
+    "identical": {
+     "type": "boolean"
+    },
+    "partitions": {
+     "type": "array"
+    },
+    "rebuilt_sha256": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    }
+   }
+  },
+  "encode": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "replace": {
+   "type": "object",
+   "required": [
+    "checks",
+    "moved_later_partitions",
+    "new_length",
+    "old_length",
+    "partition"
+   ],
+   "properties": {
+    "checks": {
+     "type": "object"
+    },
+    "moved_later_partitions": {
+     "type": "boolean"
+    },
+    "new_length": {
+     "type": "integer"
+    },
+    "old_length": {
+     "type": "integer"
+    },
+    "partition": {
+     "type": "string"
+    }
+   }
+  },
+  "edid": {
+   "type": "object",
+   "required": [
+    "bad_checksum",
+    "blocks",
+    "edids"
+   ],
+   "properties": {
+    "bad_checksum": {
+     "type": "integer"
+    },
+    "blocks": {
+     "type": "integer"
+    },
+    "edids": {
+     "type": "array"
+    }
+   }
+  },
+  "matrix": {
+   "type": "object",
+   "required": [
+    "labels"
+   ],
+   "properties": {
+    "identity": {
+     "type": "object"
+    },
+    "labels": {
+     "type": "array"
+    },
+    "reference": {
+     "type": "string"
+    },
+    "skipped": {
+     "type": "array"
+    }
+   }
+  },
+  "resources": {
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "items": {
+     "type": "array"
+    }
+   }
+  },
+  "tables list": {
+   "type": "object",
+   "required": [
+    "application_sha256",
+    "not_found",
+    "schema_version",
+    "tables"
+   ],
+   "properties": {
+    "application_sha256": {
+     "type": "string"
+    },
+    "not_found": {
+     "type": "object"
+    },
+    "schema_version": {
+     "type": "integer"
+    },
+    "tables": {
+     "type": "array"
+    }
+   }
+  },
+  "tables extract": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "tables compare": {
+   "type": "object",
+   "required": [
+    "a",
+    "b",
+    "both",
+    "not_found_a",
+    "not_found_b",
+    "only_a",
+    "only_b",
+    "schema_version"
+   ],
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "b": {
+     "type": "string"
+    },
+    "both": {
+     "type": "array"
+    },
+    "not_found_a": {
+     "type": "object"
+    },
+    "not_found_b": {
+     "type": "object"
+    },
+    "only_a": {
+     "type": "array"
+    },
+    "only_b": {
+     "type": "array"
+    },
+    "schema_version": {
+     "type": "integer"
+    }
+   }
+  },
+  "strings list": {
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "items": {
+     "type": "array"
+    }
+   }
+  },
+  "strings get": {
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "items": {
+     "type": "array"
+    }
+   }
+  },
+  "strings set": {
+   "type": "object",
+   "required": [
+    "changed",
+    "container_size",
+    "unchanged",
+    "warnings",
+    "written"
+   ],
+   "properties": {
+    "changed": {
+     "type": "array"
+    },
+    "container_size": {
+     "type": "object"
+    },
+    "unchanged": {
+     "type": "integer"
+    },
+    "warnings": {
+     "type": "array"
+    },
+    "written": {
+     "type": "array"
+    }
+   }
+  },
+  "strings check": {
+   "type": "object",
+   "required": [
+    "issues",
+    "missing_own_text"
+   ],
+   "properties": {
+    "issues": {
+     "type": "array"
+    },
+    "missing_own_text": {
+     "type": "object"
+    }
+   }
+  },
+  "strings export": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "strings set-many": {
+   "type": "object",
+   "required": [
+    "blank_ignored",
+    "changed",
+    "container_size",
+    "encoding_problems",
+    "grew",
+    "unchanged",
+    "unknown_ids",
+    "unknown_languages",
+    "warnings",
+    "written"
+   ],
+   "properties": {
+    "blank_ignored": {
+     "type": "integer"
+    },
+    "changed": {
+     "type": "integer"
+    },
+    "container_size": {
+     "type": "object"
+    },
+    "encoding_problems": {
+     "type": "array"
+    },
+    "grew": {
+     "type": "array"
+    },
+    "unchanged": {
+     "type": "integer"
+    },
+    "unknown_ids": {
+     "type": "array"
+    },
+    "unknown_languages": {
+     "type": "array"
+    },
+    "warnings": {
+     "type": "array"
+    },
+    "written": {
+     "type": "array"
+    }
+   }
+  },
+  "bitmaps list": {
+   "type": "object",
+   "required": [
+    "align",
+    "bitmaps",
+    "tail_bytes"
+   ],
+   "properties": {
+    "align": {
+     "type": "integer"
+    },
+    "bitmaps": {
+     "type": "array"
+    },
+    "tail_bytes": {
+     "type": "integer"
+    }
+   }
+  },
+  "bitmaps export": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "bitmaps import": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "app-strings list": {
+   "type": "object",
+   "required": [
+    "application_bytes",
+    "coded_tables",
+    "glyph_table",
+    "identity"
+   ],
+   "properties": {
+    "application_bytes": {
+     "type": "integer"
+    },
+    "coded_tables": {
+     "type": "array"
+    },
+    "glyph_table": {},
+    "identity": {
+     "type": "object"
+    }
+   }
+  },
+  "app-strings export": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "app-strings menu": {
+   "type": "object",
+   "required": [
+    "glyph_count",
+    "languages",
+    "tables"
+   ],
+   "properties": {
+    "glyph_count": {},
+    "languages": {
+     "type": "object"
+    },
+    "tables": {
+     "type": "array"
+    }
+   }
+  },
+  "font info": {
+   "type": "object",
+   "required": [
+    "blocks",
+    "bpp",
+    "glyphs",
+    "height",
+    "row_bytes",
+    "stride",
+    "width"
+   ],
+   "properties": {
+    "blocks": {
+     "type": "array"
+    },
+    "bpp": {
+     "type": "integer"
+    },
+    "glyphs": {
+     "type": "integer"
+    },
+    "height": {
+     "type": "integer"
+    },
+    "row_bytes": {
+     "type": "integer"
+    },
+    "stride": {
+     "type": "integer"
+    },
+    "width": {
+     "type": "integer"
+    }
+   }
+  },
+  "font sheet": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font glyph": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font set-glyph": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font export": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font import": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font to-bdf": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font to-psf": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font diff": {
+   "type": "object",
+   "required": [
+    "a",
+    "b",
+    "comparable",
+    "differing",
+    "identical_shared",
+    "only_a",
+    "only_b",
+    "shared"
+   ],
+   "properties": {
+    "a": {
+     "type": "object"
+    },
+    "b": {
+     "type": "object"
+    },
+    "comparable": {
+     "type": "boolean"
+    },
+    "differing": {
+     "type": "array"
+    },
+    "identical_shared": {
+     "type": "boolean"
+    },
+    "only_a": {
+     "type": "array"
+    },
+    "only_b": {
+     "type": "array"
+    },
+    "shared": {
+     "type": "integer"
+    }
+   }
+  },
+  "font remove": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "font coverage": {
+   "type": "object",
+   "required": [
+    "output"
+   ],
+   "properties": {
+    "output": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "compare partitions": {
+   "type": "object",
+   "required": [
+    "inputs",
+    "partitions"
+   ],
+   "properties": {
+    "inputs": {
+     "type": "array"
+    },
+    "partitions": {
+     "type": "array"
+    }
+   }
+  },
+  "compare resources": {
+   "type": "object",
+   "required": [
+    "base",
+    "comparisons"
+   ],
+   "properties": {
+    "base": {
+     "type": "string"
+    },
+    "comparisons": {
+     "type": "array"
+    }
+   }
+  },
+  "compare runs": {
+   "type": "object",
+   "required": [
+    "a",
+    "a_size",
+    "b",
+    "b_size",
+    "largest",
+    "min_run",
+    "part",
+    "run_count",
+    "runs",
+    "shared_bytes",
+    "shared_fraction_of_a",
+    "shared_fraction_of_b"
+   ],
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "a_size": {
+     "type": "integer"
+    },
+    "b": {
+     "type": "string"
+    },
+    "b_size": {
+     "type": "integer"
+    },
+    "largest": {
+     "type": "object"
+    },
+    "min_run": {
+     "type": "integer"
+    },
+    "part": {
+     "type": "string"
+    },
+    "run_count": {
+     "type": "integer"
+    },
+    "runs": {
+     "type": "array"
+    },
+    "shared_bytes": {
+     "type": "integer"
+    },
+    "shared_fraction_of_a": {
+     "type": "number"
+    },
+    "shared_fraction_of_b": {
+     "type": "number"
+    }
+   }
+  },
+  "compare summary": {
+   "type": "object",
+   "required": [
+    "identical_applications",
+    "identical_files",
+    "images"
+   ],
+   "properties": {
+    "identical_applications": {
+     "type": "array"
+    },
+    "identical_files": {
+     "type": "array"
+    },
+    "images": {
+     "type": "array"
+    }
+   }
+  }
+ }
+}

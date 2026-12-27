@@ -1,0 +1,46 @@
+# Finer backlight steps, off by default. Tried in the emulator only.
+# README.md beside this file. Combines with ../sdr_dimming and ../dimming (different call sites).
+name = "led-steps"
+description = "Finer backlight steps: a fixed 2x2 zone pattern of duty >> 4 and one more, within stock's duty sum"
+sources = ["led_steps.c"]
+cave = 0x376c20   # zero stretch: above hdr_tone (0x376400, 2069 bytes), below sdr_dimming
+reserve_heap = 0x5424f0   # the loader's reservation; our two words are at 0x533564 and 0x53356c
+
+# The frame scheduler's "brightness changed" byte: also set while the choice differs from the frame sent last.
+[[instructions]]
+at = 0x23df99
+expect = "bg.lbz r7,-0x45fb(r7)"
+clobbers = ["r3", "r4", "r5", "r6", "r8"]
+asm = """
+bg.lbz r3,-0x45fb(r7)
+bg.jal steps_need_update
+bt.mov r7,r3
+"""
+
+# In the send routine just before the packet loop: r17 = duty per zone, -0x3c(r22) = zone count, r16 = factory test
+# mode on, r3 = its parameter (still needed afterwards).
+[[instructions]]
+at = 0x23cfac
+expect = "bt.mov r14,r3\nbn.lwz r7,-0x3c(r22)"
+clobbers = ["r4", "r5", "r6", "r7", "r8", "r14"]
+asm = """
+bn.addi r1,r1,-0x10
+bn.sw 0x0(r1),r3
+bt.mov r3,r17
+bn.lwz r4,-0x3c(r22)
+bt.mov r5,r16
+bg.jal led_steps
+bn.lwz r3,0x0(r1)
+bn.addi r1,r1,0x10
+bt.mov r14,r3
+bn.lwz r7,-0x3c(r22)
+"""
+
+[lint]
+writes = [
+  { addr = 0x53356c, len = 4, why = "which choice the last frame was sent with, in reserve_heap" },
+]
+
+[check]
+behaviour = "same"     # with the mode word unset
+result = "same"

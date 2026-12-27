@@ -1,0 +1,18 @@
+# real key walk (depth first, closed loop, real button events, no poke); ids and numbers only
+board cooler-master-gp27u
+image cooler-master-gp27u_1.45_update-image_b9695ae252f7
+state 0x45068c
+keyidx 0x450782
+names raw_04,raw_08,raw_02,raw_10,power
+noplug
+node 0 parent -1 key - press 0 release 0 check 23555 at 6 0
+control 0 after 13395 to 80 0
+node 1 parent 0 key w press 23555 release 23555 check 36950 at 80 0
+edge 1 80 0 0 80 0 press 36950 release 50954 check 51861 acc 0 raced 0
+edge 1 80 0 1 80 0 press 36950 release 50954 check 51861 acc 0 raced 0
+edge 1 80 0 2 80 0 press 36950 release 50954 check 51861 acc 0 raced 0
+edge 1 80 0 3 80 0 press 36950 release 50954 check 51862 acc 0 raced 0
+edge 0 6 0 0 6 0 press 23555 release 23581 check 24486 acc 1 raced 0
+edge 0 6 0 1 6 0 press 23555 release 23581 check 24486 acc 1 raced 0
+edge 0 6 0 2 6 0 press 23555 release 23581 check 24486 acc 1 raced 0
+edge 0 6 0 3 6 0 press 23555 release 23581 check 24486 acc 1 raced 0

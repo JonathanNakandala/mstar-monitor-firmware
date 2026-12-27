@@ -1,0 +1,32 @@
+{"scenario": "pbp", "description": "In PBP Set and Get 0x60 act on the main window.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"layout": "pbp"}}}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "mem", "address": 5171382, "length": 3}
+{"expect": "result", "path": "hex", "equals": "020001", "name": "pbp, window 0 on mDP"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "pbp: main window"}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171382, "length": 3}
+{"expect": "result", "path": "hex", "equals": "020002", "name": "pbp set 0x11: main window"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "pbp get 0x11"}
+{"op": "ddc", "payload": "03600012", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171382, "length": 3}
+{"expect": "result", "path": "hex", "equals": "020003", "name": "pbp set 0x12: main window"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f12c7", "name": "pbp get 0x12"}
+{"op": "ddc", "payload": "0360000f", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171382, "length": 3}
+{"expect": "result", "path": "hex", "equals": "020000", "name": "pbp set 0xf: main window"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f0fda", "name": "pbp get 0xf"}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 5171382, "length": 3}
+{"expect": "result", "path": "hex", "equals": "020001", "name": "pbp set 0x10: main window"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "pbp get 0x10"}

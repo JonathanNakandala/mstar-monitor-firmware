@@ -1,0 +1,41 @@
+# HDR10 tone choice (stock, BT.2390 roll-off, clip) and selectable HLG decode, VCP EF. Tried in the
+# emulator only. It contains hlg_decode's curve: do not combine the two.
+name = "hdr-tone"
+description = "VCP EF: HDR10 roll-off or clip in Vivid; HLG decode and HLG in the DisplayPort EDID. Default: stock"
+sources = ["hdr_tone.c"]
+cave = 0x376400      # not 0x375000 (ddc_checks, ddc_new_codes, fixes, hlg_decode) nor 0x376000 (dimming)
+reserve_heap = 0x5424f0   # the loader's reservation; the setting is at 0x533540
+
+[[wrap]]
+function = "hdr_metadata_sanitise"
+around = "tone_sanitise"
+proto = "uint32_t (uint8_t *record)"
+
+[[wrap]]
+function = "pq_st2084_lut513_build"
+around = "tone_build_lut"
+proto = "void (uint32_t *lut)"
+
+[[wrap]]
+function = 0x216925  # EDID SRAM loader: port, block count, buffer
+before = "tone_edid_load"
+proto = "void (uint32_t port, uint32_t blocks, uint8_t *edid)"
+
+# The same site as ddc_new_codes. For both, build with -DPARSER=ddc_new_codes_dispatch and list both sources.
+[[instructions]]
+at = 0x210643
+expect = "bg.jal 2781d2"
+asm = "bg.jal tone_ddc_dispatch\nbt.mov r3,r3"    # longer than the call on purpose: it then runs from the cave
+
+[lint]
+writes = [
+  { addr = 0x533540, len = 6, why = "the setting and its magic word, in reserve_heap" },
+  { addr = 0x4006b2, len = 4, why = "clip and normalisation around one stock table build, put back" },
+  { addr = 0x4878e2, len = 128, why = "the DDC reply stock built in its port buffer, for Get VCP EF" },
+  { addr = 0x4735e4, len = 1, why = "stock's parameters-changed byte of the HDR task" },
+]
+
+[check]
+behaviour = "differs"
+result = "same"
+script = "check.py"

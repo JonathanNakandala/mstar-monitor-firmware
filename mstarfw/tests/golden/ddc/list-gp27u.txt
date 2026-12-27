@@ -1,0 +1,84 @@
+exit=0
+Cooler Master GP27U: 69 sub-command(s)
+reference only: this tool never talks to a monitor; safety classes are documentation, not advice to send anything
+family gp27u from family name [I]; source reading of the DDC/CI dispatch code of each firmware
+F0/F1: On the MStar vendor path (KTC, GP27U, Dough, LG) the router starts `sfnei r4,0xcc` / `bnf`: CC enters the sub-command tiers and F0 and F1 return 0 at once (emulator on KTC, GP27U and LG 28MQ780, `CC 3A` gets a reply, `F0 3A` and `F1 3A` get the null message; Dough read statically only [I]). The vendor sub-commands are therefore reached with CC, and only the sub-command number decides whether one writes [C].
+
+Tier 1
+sub  safety        handler   tag                                                                   what
+30   writes state  0x27ea14  C for call flow, I for "test pattern" meaning                         Test-pattern/solid fill on-off: buf[3] kept in RAM word 0x43a018; non-zero calls 2072ce then 204ccb(mode 1,...
+31   writes state  0x27ea54  C flow, I meaning                                                     Solid colour: args buf[3..5] -> RAM 0x43a010.., 2072ce then 204ccb(1,r,g,b) (writes pattern colour registers)
+34   writes state  0x27e9bf  C flow, I meaning                                                     Window/pattern fill off or on (buf[3] flag, RAM 0x43a018): 20483e(port,0/1,...) writes per-window registers...
+35   writes state  0x27eab0  C flow, I meaning                                                     Window colour: copies 6 arg bytes to RAM 0x43a00d.., calls 20483e(port,1,3 x 16-bit values)
+36   read-only     0x27eb70  C (string read from image)                                            Reply = C string "MST9U4_Panel..." (panel config name) from the application image
+37   writes state  0x27eb24  I (PWM meaning), C (no flash/EEPROM sink in call graph)               Backlight/PWM level: arg 0 no-op; 1 = 23e3a5(u16 buf[4..5]) then 23e34a; 2 = 23e34a(0x80); 23e34a -> 23b788...
+38   writes state  0x27eb4c  C                                                                     buf[3]==0: reply 1 byte RAM variable; else store buf[4] into that RAM variable (no hardware effect in handler)
+3a   read-only     0x27ebc9  C                                                                     Reply 6 bytes "1.1.6" + NUL (constant, protocol/tool version string)
+3b   writes state  0x27f394  C flow, I meaning (video mute)                                        Blank/restore: asks 243a3c(port) for a bit mask; arg 0 restores saved register bytes (RAM 0x4419BC..) via 2...
+3c   writes state  0x27f2f1  C flow, I meaning                                                     Pattern/gradient setup: saves 8 bytes (276ac2 -> RAM 0x4419A8), then 8 iterations of 20478c(port,args,index...
+3e   writes state  0x27f36c  I                                                                     Brightness/OSD-level: buf[3] kept in RAM word, 23e38f -> 26b33f/23e353 -> 23b788
+3f   read-only     0x27f250  C flow, U for content                                                 Reply = C string from RAM 0x4f34cf (runtime-filled; length-prefixed) or 1 byte 1 when empty
+8d   read-only     0x27f406  C                                                                     Reply 8 bytes from RAM 0x4419A8.. (the bytes stored by 0x3c)
+8e   read-only     0x27f2be  C                                                                     Reply u16 from RAM word 0x43a018 (shared scratch)
+8f   read-only     0x27f2e7  C                                                                     Reply u16 from RAM word 0x43a016 (0xd3 handler stores 0xd3 there)
+90   writes state  0x27f09a  C                                                                     Store buf[3] into RAM flag 0x43b19f; no reply
+a7   DANGEROUS     0x27f0b4  C flow                                                                Arbitrary register write: 32-bit register address (buf[3..6] big-endian) + data byte buf[7]; 276b75 loops o...
+a8   read-only     0x27f0fd  C flow                                                                Arbitrary register read: 32-bit address buf[3..6] -> reply 1 byte (276b2b -> 243067)
+a9   read-only     0x27f148  C                                                                     Reply 1 byte RAM flag 0x43b19f (set by 0x90)
+ac   read-only     0x27f168  C                                                                     Reply 6 bytes RAM 0x43a010.. (the colour bytes stored by 0x31)
+d0   writes state  0x27f1aa  I                                                                     Backlight/PWM: arg 1 -> 23b766(1)+23b762(0x460), else 23b766(0)+23b762(0x640) (tail-jumps into 23b1xx PWM s...
+d1   writes state  0x27f1ce  I                                                                     Panel/enable pair: arg 1 clears bits via 243304 on 0x10902f5e/0x10902b5e... and 23b75e(1), else 23b75e(0)
+d2   writes state  0x27f209  I                                                                     Backlight ramp: reads current level (23b9b9(0xcc)), sub-mode buf[3] 0/1/2/3 steps/ramp through 23b74a/23b75...
+d3   writes state  0x27ebf8  C flow, U effect                                                      Sends a 2-byte message {table[a].b4, table[b].b8} through 23c6e5 -> 23c3fd (command FIFO at 0x1033c0, class...
+f0   read-only     0x27ec3c  C                                                                     Reply 4 bytes = RAM staging-buffer base pointer (word at 0x3b15c0, high bit masked)
+f1   read-only     0x27ec7a  C                                                                     Reply constant EF CD AB 89 (handshake/ID)
+f2   writes state  0x27eca7  C flow                                                                Update-session start: u32 size buf[3..6] -> RAM 0x4419B4; memset(staging buffer,0xFF,size) via 27903a; clea...
+f3   read-only     0x27ed1e  C                                                                     Reply u32 size from RAM 0x4419B4
+f4   writes state  0x27ed59  C flow                                                                Write chunk into the RAM staging buffer: n = (buf[0]&0x7f)-2 bytes from buf[3..] to buffer+offset (offset w...
+f5   read-only     0x27edc4  C                                                                     Reply u32 offset + u16 running sum (6 bytes)
+f6   writes state  0x27ee13  C                                                                     Set staging offset u32 buf[3..6]; clear sum
+f7   DANGEROUS     0x27ee57  C for call chain and ISP command bytes, I for "image from address 0"  Program SPI flash from the staging buffer: clears status, calls 24b239(1,0,buffer,length,0) -> 278e10 (watc...
+f8   read-only     0x27ee84  C                                                                     Reply 1 byte status 0x3b15e8
+f9   read-only     0x27eea5  C                                                                     Reply constant 00 (1 byte)
+fa   DANGEROUS     0x27eebe  C for call to 24a8aa, I for compare-then-write                        Block-wise flash update/verify: reads u32 fields, uses staging-buffer struct 0x3b15c0.. and 276cd7/276caa/2...
+fb   DANGEROUS     0x27efcb  C writes, I effect (reboot)                                           Writes the watchdog registers 0x5810=0x1b00, 0x5814=0xb7 (same pair the reset function 24b283 writes before...
+fd   read-only     0x27f07e  C                                                                     Reply constant 00 00 (2 bytes)
+fe   read-only     0x27efd4  C                                                                     Reply 2 bytes: (buf[3]+buf[4])&0xff; echo/self-test
+ff   read-only     0x27effd  I                                                                     Reply 6 bytes: input timing/measurement record for the selected input (22212b/224a24 select, 20d88a validit...
+
+Tier 2
+sub  safety        handler  tag                                         what
+32   writes state  -        I (list B identical to KTC; body not read)  Upload bytes into a RAM table: buf[3] low 2 bits = table 0..2, buf[4] = count, buf[5..6] = start index, byt...
+33   writes state  -        I (list B identical to KTC; body not read)  Calls 0x2046ca(buf[3],buf[4],buf[5]) (switch on 0/4/6)
+39   writes state  -        I (list B identical to KTC; body not read)  Address u32 from buf[3..6]; copies 3 x 320 bytes read from that address (via 0x28c465) into the RAM tables ...
+42   writes state  -        I (list B identical to KTC; body not read)  Picture-preset/mode select: buf[3] 0..5 (jump table 0x2c155c) sets brightness 0x32 (23e125), RGB gain 0x80 ...
+52   read-only     -        I (list B identical to KTC; body not read)  Reply 1 byte 0 (constant)
+53   read-only     -        I (list B identical to KTC; body not read)  Reply 2 bytes FF 00 (constant)
+56   writes state  -        I (list B identical to KTC; body not read)  Copies 6 arg bytes into RAM 0x439E90 (0x204384), XOR checksum reply, applies with 0x20453c
+57   read-only     -        I (list B identical to KTC; body not read)  Echo: reply u16 = buf[3]
+58   writes state  -        I (list B identical to KTC; body not read)  0x204290(buf[3]) then 0x24c4db(.., buf[3]); echo reply
+59   read-only     -        I (list B identical to KTC; body not read)  Echo reply u16 = buf[3]
+5a   writes state  -        I (list B identical to KTC; body not read)  Copies 40 bytes (0x2be8ee) to a stack struct, XOR checksum over buf[3..0x2a], applies with 0x2044f5/0x2045d4
+5b   writes state  -        I (list B identical to KTC; body not read)  4-byte struct then 0x20440f and 0x20459b; reply xor of 3 bytes
+5c   writes state  -        I (list B identical to KTC; body not read)  Single call 0x204736 (reach ~40 functions)
+5d   read-only     -        I (list B identical to KTC; body not read)  Reply constant 70 E0 9A 00 (4 bytes)
+5e   read-only     -        I (list B identical to KTC; body not read)  Echo reply u16 = buf[3]
+5f   writes state  -        I (list B identical to KTC; body not read)  Copies 22 bytes, XOR over buf[3..0x18], applies with 0x2043b3 (struct to 0x4E3E08) and 0x20457e
+80   writes state  -        I (list B identical to KTC; body not read)  Echo + 0x204a23(port id, buf[3])
+84   writes state  -        I (list B identical to KTC; body not read)  9 pairs of 16-bit values -> 0x204201(index,value) plus 0x20460f(buf[3],buf[5]); xor reply
+9a   read-only     -        I (list B identical to KTC; body not read)  Reply "2.1.0" (6 bytes, constant version string)
+
+Tier 3
+sub  safety     handler   tag  what
+a0   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+a1   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+a2   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+a3   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+a4   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+a5   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+a6   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+aa   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+ab   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+b0   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+b1   read-only  0x2341ff  C    accepted by list C; the handler is a stub that returns 0 (no effect)
+safety: 36 read-only, 29 writes state, 4 DANGEROUS

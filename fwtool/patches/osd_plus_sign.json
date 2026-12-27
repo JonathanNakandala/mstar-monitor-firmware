@@ -1,0 +1,17 @@
+{
+  "name": "osd-plus-sign",
+  "description": "First test: the main menu item Brightness/Contrast reads Brightness+Contrast (English). Changes only the OSD string partition 0820, which the boot loader does not check.",
+  "firmware": "dell-up2718q/M2T102",
+  "patches": [
+    {
+      "target": "partition:0820",
+      "offset": 11380,
+      "expected": "2f",
+      "replacement": "2b",
+      "anchor_sha256_16": "2b85f5babfcf725f",
+      "anchor_len": 38,
+      "anchor_before": 20,
+      "note": "English string id 3"
+    }
+  ]
+}

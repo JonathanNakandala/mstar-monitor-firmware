@@ -1,0 +1,43 @@
+# Local dimming Stock / Fast / Boost, Dell UP2718Q. See README.md.
+# Build with build_dimming.py (same directory), which moves the code to 0x376000 and adds the entry header for the menu.
+name = "dimming"
+description = "Local dimming: Stock (default), Fast (faster fades, scene cuts), Boost (Fast plus small highlights)"
+sources = ["dimming.c"]
+# The mode word (0x533550) is in the RAM the loader reserves. A reservation made here owns it without the loader too:
+# stock's main stack starts at 0x5324f0 and covers that address. The loader's reservation.
+reserve_heap = 0x5424f0
+
+# Each of the four calls is made through a small stub so that it can name the C function. The second instruction
+# only makes the replacement longer than the call, so that it runs from the cave.
+[[instructions]]
+at = 0x2dea6a
+expect = "bg.jal 2dd042"
+asm = "bg.jal dim_blocks_to_zones\nbt.mov r3,r3"
+
+[[instructions]]
+at = 0x2dea9f
+expect = "bg.jal 2dce70"
+asm = "bg.jal dim_temporal\nbt.mov r3,r3"
+
+[[instructions]]
+at = 0x2dceb1
+expect = "bg.jal 23bb07"
+asm = "bg.jal dim_fall\nbt.mov r3,r3"
+
+[[instructions]]
+at = 0x2dceb8
+expect = "bg.jal 23b9bc"
+asm = "bg.jal dim_rise\nbt.mov r3,r3"
+
+[lint]
+# The only stores outside our code and the stack.
+writes = [
+  { addr = 0x47ec04, len = 768, why = "the temporal filter's own previous result, moved toward the target at a scene cut" },
+  { addr = 0x533550, len = 4, why = "the mode word, in reserve_heap (dim_menu only)" },
+]
+# Stock functions the function table does not list; stock itself calls both (from 0x2dce70).
+entries = [0x23bb07, 0x23b9bc]
+
+[check]
+behaviour = "differs"
+result = "same"

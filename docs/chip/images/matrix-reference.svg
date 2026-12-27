@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">
+<title>The colour matrices of the Reference modes next to two plain ones</title>
+<rect width="720" height="460" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="14" text-anchor="start" fill="#191919" font-weight="normal">Blue: adds light. Orange: takes light away. 1.00 on the diagonal and 0 elsewhere would change nothing.</text>
+<text x="20.0" y="66.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">Textbook</text>
+<text x="20.0" y="85.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">BT.2020 signal to a Display P3 panel</text>
+<text x="116.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">red in</text>
+<text x="176.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">green in</text>
+<text x="236.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">blue in</text>
+<text x="310.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">row sum</text>
+<text x="20.0" y="140.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">red out</text>
+<rect x="88.0" y="118.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="88.0" y="118.0" width="58" height="34" fill="#257de0" fill-opacity="0.45"/>
+<text x="116.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.34</text>
+<rect x="148.0" y="118.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="148.0" y="118.0" width="58" height="34" fill="#f47230" fill-opacity="0.09"/>
+<text x="176.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.28</text>
+<rect x="208.0" y="118.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="208.0" y="118.0" width="58" height="34" fill="#f47230" fill-opacity="0.02"/>
+<text x="236.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.06</text>
+<text x="310.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.00</text>
+<text x="20.0" y="176.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">green out</text>
+<rect x="88.0" y="154.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="88.0" y="154.0" width="58" height="34" fill="#f47230" fill-opacity="0.02"/>
+<text x="116.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.07</text>
+<rect x="148.0" y="154.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="148.0" y="154.0" width="58" height="34" fill="#257de0" fill-opacity="0.36"/>
+<text x="176.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.08</text>
+<rect x="208.0" y="154.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="208.0" y="154.0" width="58" height="34" fill="#f47230" fill-opacity="0.00"/>
+<text x="236.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.01</text>
+<text x="310.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.00</text>
+<text x="20.0" y="212.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">blue out</text>
+<rect x="88.0" y="190.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="88.0" y="190.0" width="58" height="34" fill="#257de0" fill-opacity="0.00"/>
+<text x="116.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">0.00</text>
+<rect x="148.0" y="190.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="148.0" y="190.0" width="58" height="34" fill="#f47230" fill-opacity="0.01"/>
+<text x="176.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.02</text>
+<rect x="208.0" y="190.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="208.0" y="190.0" width="58" height="34" fill="#257de0" fill-opacity="0.34"/>
+<text x="236.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.02</text>
+<text x="310.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.00</text>
+<text x="380.0" y="66.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">From this panel's readings</text>
+<text x="380.0" y="85.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">panel primaries only, BT.2020 signal</text>
+<text x="476.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">red in</text>
+<text x="536.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">green in</text>
+<text x="596.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">blue in</text>
+<text x="670.0" y="110.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">row sum</text>
+<text x="380.0" y="140.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">red out</text>
+<rect x="448.0" y="118.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="448.0" y="118.0" width="58" height="34" fill="#257de0" fill-opacity="0.37"/>
+<text x="476.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.11</text>
+<rect x="508.0" y="118.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="508.0" y="118.0" width="58" height="34" fill="#f47230" fill-opacity="0.03"/>
+<text x="536.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.09</text>
+<rect x="568.0" y="118.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="568.0" y="118.0" width="58" height="34" fill="#f47230" fill-opacity="0.01"/>
+<text x="596.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.02</text>
+<text x="670.0" y="140.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.00</text>
+<text x="380.0" y="176.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">green out</text>
+<rect x="448.0" y="154.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="448.0" y="154.0" width="58" height="34" fill="#f47230" fill-opacity="0.02"/>
+<text x="476.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.06</text>
+<rect x="508.0" y="154.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="508.0" y="154.0" width="58" height="34" fill="#257de0" fill-opacity="0.35"/>
+<text x="536.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.04</text>
+<rect x="568.0" y="154.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="568.0" y="154.0" width="58" height="34" fill="#f47230" fill-opacity="0.01"/>
+<text x="596.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.02</text>
+<text x="670.0" y="176.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">0.95</text>
+<text x="380.0" y="212.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">blue out</text>
+<rect x="448.0" y="190.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="448.0" y="190.0" width="58" height="34" fill="#257de0" fill-opacity="0.00"/>
+<text x="476.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">0.00</text>
+<rect x="508.0" y="190.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="508.0" y="190.0" width="58" height="34" fill="#f47230" fill-opacity="0.02"/>
+<text x="536.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.05</text>
+<rect x="568.0" y="190.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="568.0" y="190.0" width="58" height="34" fill="#257de0" fill-opacity="0.33"/>
+<text x="596.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.00</text>
+<text x="670.0" y="212.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">0.95</text>
+<text x="20.0" y="276.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">Loaded in Reference</text>
+<text x="20.0" y="295.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">the same, x 1.35, saturation x 1.3</text>
+<text x="116.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">red in</text>
+<text x="176.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">green in</text>
+<text x="236.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">blue in</text>
+<text x="310.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">row sum</text>
+<text x="20.0" y="350.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">red out</text>
+<rect x="88.0" y="328.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="88.0" y="328.0" width="58" height="34" fill="#257de0" fill-opacity="0.60"/>
+<text x="116.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.85</text>
+<rect x="148.0" y="328.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="148.0" y="328.0" width="58" height="34" fill="#f47230" fill-opacity="0.14"/>
+<text x="176.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.43</text>
+<rect x="208.0" y="328.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="208.0" y="328.0" width="58" height="34" fill="#f47230" fill-opacity="0.02"/>
+<text x="236.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.07</text>
+<text x="310.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.35</text>
+<text x="20.0" y="386.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">green out</text>
+<rect x="88.0" y="364.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="88.0" y="364.0" width="58" height="34" fill="#f47230" fill-opacity="0.07"/>
+<text x="116.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.21</text>
+<rect x="148.0" y="364.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="148.0" y="364.0" width="58" height="34" fill="#257de0" fill-opacity="0.52"/>
+<text x="176.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.56</text>
+<rect x="208.0" y="364.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="208.0" y="364.0" width="58" height="34" fill="#f47230" fill-opacity="0.02"/>
+<text x="236.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.06</text>
+<text x="310.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.29</text>
+<text x="20.0" y="422.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">blue out</text>
+<rect x="88.0" y="400.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="88.0" y="400.0" width="58" height="34" fill="#f47230" fill-opacity="0.04"/>
+<text x="116.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.11</text>
+<rect x="148.0" y="400.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="148.0" y="400.0" width="58" height="34" fill="#f47230" fill-opacity="0.11"/>
+<text x="176.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.34</text>
+<rect x="208.0" y="400.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="208.0" y="400.0" width="58" height="34" fill="#257de0" fill-opacity="0.58"/>
+<text x="236.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.74</text>
+<text x="310.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.29</text>
+<text x="380.0" y="276.0" font-size="16" text-anchor="start" fill="#191919" font-weight="bold">Loaded in Reference zoned</text>
+<text x="380.0" y="295.0" font-size="13" text-anchor="start" fill="#5c5c5c" font-weight="normal">the same, x 1.8, saturation x 1.3</text>
+<text x="476.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">red in</text>
+<text x="536.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">green in</text>
+<text x="596.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">blue in</text>
+<text x="670.0" y="320.0" font-size="12" text-anchor="middle" fill="#5c5c5c" font-weight="normal">row sum</text>
+<text x="380.0" y="350.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">red out</text>
+<rect x="448.0" y="328.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="448.0" y="328.0" width="58" height="34" fill="#257de0" fill-opacity="0.60"/>
+<text x="476.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">2.47</text>
+<rect x="508.0" y="328.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="508.0" y="328.0" width="58" height="34" fill="#f47230" fill-opacity="0.19"/>
+<text x="536.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.58</text>
+<rect x="568.0" y="328.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="568.0" y="328.0" width="58" height="34" fill="#f47230" fill-opacity="0.03"/>
+<text x="596.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.09</text>
+<text x="670.0" y="350.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.80</text>
+<text x="380.0" y="386.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">green out</text>
+<rect x="448.0" y="364.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="448.0" y="364.0" width="58" height="34" fill="#f47230" fill-opacity="0.09"/>
+<text x="476.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.28</text>
+<rect x="508.0" y="364.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="508.0" y="364.0" width="58" height="34" fill="#257de0" fill-opacity="0.60"/>
+<text x="536.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">2.08</text>
+<rect x="568.0" y="364.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="568.0" y="364.0" width="58" height="34" fill="#f47230" fill-opacity="0.03"/>
+<text x="596.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.09</text>
+<text x="670.0" y="386.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.72</text>
+<text x="380.0" y="422.0" font-size="12" text-anchor="start" fill="#5c5c5c" font-weight="normal">blue out</text>
+<rect x="448.0" y="400.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="448.0" y="400.0" width="58" height="34" fill="#f47230" fill-opacity="0.05"/>
+<text x="476.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.14</text>
+<rect x="508.0" y="400.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="508.0" y="400.0" width="58" height="34" fill="#f47230" fill-opacity="0.15"/>
+<text x="536.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">-0.46</text>
+<rect x="568.0" y="400.0" width="58.0" height="34.0" fill="none" stroke="#c2c2c2"/>
+<rect x="568.0" y="400.0" width="58" height="34" fill="#257de0" fill-opacity="0.60"/>
+<text x="596.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">2.32</text>
+<text x="670.0" y="422.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="normal">1.72</text>
+</svg>

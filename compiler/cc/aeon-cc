@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Compile and link a C program for an AEON R2 board that needs no firmware.
+
+    aeon-cc [--board ID] [clang options] file.c ... [-o program.elf]
+    aeon-cc --list-boards
+
+Files may be .c, .S, .s and .o. The start-up code and a small C library (stdio.h, stdlib.h, string.h) are added.
+Options that are not listed here go to clang, for example -O2, -g, -Wall, -DNAME=1 and -Idir. The default is -Os.
+
+  --board ID      the board, default aeon-r2-generic
+  -o FILE         the program, default: the name of the first file with .elf
+  --list-boards   print the boards this command can build for
+  -v              print the commands
+
+The result is an ELF file for the emulator only: `emu run program.elf`. It is not a firmware image and must never be
+written to a monitor. The compiler is taken from AEON_LLVM_BIN, or from toolchain-work/llvm-build/bin.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+COMPILER = HERE.parent
+sys.path.insert(0, str(COMPILER / "targets"))
+import freestanding  # noqa: E402
+from target_loader import TargetError, list_boards, repo_root, resolve_target  # noqa: E402
+
+DEFAULT_BOARD = "aeon-r2-generic"
+SOURCES = (".c", ".S", ".s", ".o")
+TAKES_VALUE = ("-I", "-D", "-U", "-include", "-isystem", "-iquote", "-mllvm", "-Xclang")
+# Another output, another target, or a step of the build this command does itself.
+REFUSED = ("-c", "-S", "-E", "-shared", "-T", "-l", "-L", "-Wl,", "-Xlinker", "--target", "-target", "-maeon-board", "-aeon-board",
+           "-x")
+# The target is free-standing by default, where a main without a return statement returns a random value. Library calls
+# stay as written, because the library here is small. A -ffreestanding from the user comes later and wins.
+HOSTED = ["-fhosted", "-fno-builtin"]
+SHARED = COMPILER / "runtime"
+# The library: source and extra options. memfill.s has the faster memset.
+RUNTIME = [
+    (HERE / "runtime/start.S", []),
+    (HERE / "runtime/console.c", []),
+    (HERE / "runtime/printf.c", []),
+    (SHARED / "memlib.c", ["-Dmemset=memset_byte_loop"]),
+    (SHARED / "libc_extra.c", []),
+    (SHARED / "memfill.s", []),
+    # 64-bit and floating point arithmetic. LLVM's passes would turn __muldi3 and others into calls to themselves.
+    (SHARED / "aeon_rt.ll", ["-Wno-override-module", "-Xclang", "-disable-llvm-passes"]),
+]
+# For a board whose data says `"soft_float": "ieee"`: the correctly rounded routine takes the place of the usual one.
+FLOAT_IEEE = (SHARED / "float_ieee.c", [])
+WRAP_IEEE = "--wrap=__floatunsisf"
+
+
+class Refused(Exception):
+    """Something the user has to change; printed as one line."""
+
+
+def parse(argv: list[str]) -> dict:
+    out: dict = {"board": DEFAULT_BOARD, "output": None, "verbose": False, "files": [], "clang": []}
+    args = iter(argv)
+
+    def value(option: str) -> str:
+        try:
+            return next(args)
+        except StopIteration:
+            raise Refused(f"{option} needs a value") from None
+
+    for a in args:
+        if a == "--board":
+            out["board"] = value(a)
+        elif a.startswith("--board="):
+            out["board"] = a.split("=", 1)[1]
+        elif a == "-o":
+            out["output"] = Path(value(a))
+        elif a == "-v":
+            out["verbose"] = True
+        elif a in TAKES_VALUE:
+            v = value(a)
+            if v.startswith(REFUSED):
+                raise Refused(f"{a} {v}: aeon-cc sets this itself")
+            out["clang"] += [a, v]
+        elif a.startswith(REFUSED):
+            raise Refused(f"{a}: aeon-cc always compiles and links one ELF program and chooses the target from --board")
+        elif a.startswith("-"):
+            out["clang"].append(a)
+        elif a.endswith(SOURCES):
+            out["files"].append(Path(a))
+        else:
+            raise Refused(f"{a}: expected a file ending in {', '.join(SOURCES)}")
+    if not out["files"]:
+        raise Refused("no input file (see aeon-cc --help)")
+    if out["output"] is None:
+        out["output"] = Path(out["files"][0].stem + ".elf")
+    if out["output"].suffix.lower() in (".bin", ".img", ".rom", ".hex"):
+        raise Refused(f"{out['output']}: aeon-cc writes ELF programs for the emulator, never a flash image")
+    return out
+
+
+def board_dir(board: str) -> Path:
+    """The generated files of the board, or a refusal that says why there are none."""
+    if board not in list_boards():
+        raise Refused(f"unknown board {board}; boards: {', '.join(usable_boards())}")
+    reason = freestanding.why_not(resolve_target(board))
+    if reason:
+        raise Refused(f"{reason}. Boards that can be used: {', '.join(usable_boards())}")
+    return freestanding.OUT / board
+
+
+def usable_boards() -> list[str]:
+    return [b for b in list_boards() if not freestanding.why_not(resolve_target(b))]
+
+
+def tools() -> tuple[Path, Path]:
+    where = Path(os.environ.get("AEON_LLVM_BIN") or repo_root() / "toolchain-work/llvm-build/bin")
+    clang, lld = where / "clang", where / "ld.lld"
+    if not clang.is_file() or not lld.is_file():
+        raise Refused(f"no clang and ld.lld with the AEON target in {where}; set AEON_LLVM_BIN")
+    return clang, lld
+
+
+def run(cmd: list[str], verbose: bool) -> None:
+    if verbose:
+        print(" ".join(cmd), file=sys.stderr)
+    status = subprocess.run(cmd).returncode
+    if status:
+        raise SystemExit(status if status > 0 else 1)
+
+
+def build(a: dict) -> None:
+    files = board_dir(a["board"])
+    clang, lld = tools()
+    base = [str(clang), f"@{files / 'flags'}"]
+    include = ["-isystem", str(HERE / "include"), "-isystem", str(files)]
+    with tempfile.TemporaryDirectory(prefix="aeon-cc-") as tmp:
+        objects = []
+        jobs = [(f, ["-Os", *(HOSTED if f.suffix == ".c" else []), *a["clang"]]) for f in a["files"]]
+        ieee = resolve_target(a["board"]).board.get("soft_float") == "ieee"
+        jobs += [(f, ["-Os", *extra]) for f, extra in [*RUNTIME, *([FLOAT_IEEE] if ieee else [])]]
+        for n, (source, options) in enumerate(jobs):
+            if source.suffix == ".o":
+                objects.append(str(source))
+                continue
+            obj = str(Path(tmp) / f"{n}-{source.stem}.o")
+            preprocessed = include if source.suffix in (".c", ".S") else ["-Wno-unused-command-line-argument"]
+            run([*base, *options, *preprocessed, "-c", str(source), "-o", obj], a["verbose"])
+            objects.append(obj)
+        run([str(lld), "-m", "aeonelf", "--gc-sections", *([WRAP_IEEE] if ieee else []), "-T", str(files / "link.ld"), "-o", str(a["output"]), *objects],
+            a["verbose"])
+
+
+def main(argv: list[str]) -> int:
+    if "--help" in argv or "-h" in argv:
+        print(__doc__.strip())
+        return 0
+    try:
+        if argv == ["--list-boards"]:
+            print("\n".join(usable_boards()))
+            return 0
+        build(parse(argv))
+    except (Refused, TargetError) as e:
+        print(f"aeon-cc: error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

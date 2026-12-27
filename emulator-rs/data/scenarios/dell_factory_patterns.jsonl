@@ -1,0 +1,48 @@
+{"scenario": "dell-factory-patterns", "description": "DDC C8 02 D5 (window) and D9 (backlight zones) without factory mode: RAM only, no button ends them, D9 0 does not stop the zone sweep.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 0, "name": "test mode off"}
+{"op": "ddc", "payload": "c802d50001", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 1, "name": "D5 window on"}
+{"expect": "memory", "address": 3926646, "size": 2, "equals": 0, "name": "global backlight level 0"}
+{"expect": "memory", "address": 5171355, "size": 1, "equals": 33, "name": "flag word low byte: no factory mode needed"}
+{"op": "key", "key": "button1", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 1, "name": "button1 does not end it"}
+{"op": "key", "key": "exit", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "key", "key": "exit", "action": "tap", "hold": 300, "gap": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 1, "name": "exit does not end it"}
+{"op": "key", "key": "exit", "action": "tap", "hold": 300, "gap": 3000}
+{"op": "ddc", "payload": "c802d50000", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 0, "name": "D5 0 ends it"}
+{"expect": "memory", "address": 3926646, "size": 2, "not_equals": 0, "name": "level restored"}
+{"op": "ddc", "payload": "c802d90040", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 0, "name": "D9 is refused with a picture"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 2, "name": "no signal"}
+{"op": "ddc", "payload": "c802d90040", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 1, "name": "D9 zone 0 on"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "name": "signal back"}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 1, "name": "the zone test survives the signal"}
+{"op": "ddc", "payload": "c802d90000", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 0, "name": "D9 0 ends it"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "cache": true}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "c802d90020", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"op": "ddc", "payload": "c802d90000", "allow_writes": true}
+{"op": "run", "ticks": 3000}
+{"op": "run", "ticks": 5000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 1, "name": "the sweep goes on after D9 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true, "wake_cause": 0}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": 4635134, "size": 1, "equals": 0, "name": "a power cycle ends it"}

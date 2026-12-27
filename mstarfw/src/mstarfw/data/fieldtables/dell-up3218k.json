@@ -1,0 +1,175 @@
+{
+ "schema": "mstarfw.fieldtable/1",
+ "family": "dell-up3218k",
+ "doc": "The computed fields of the Dell UP3218K update files: as in dell-up2718q.json, without the trailer CRC-32 (the field holds zeros and stays zero) and with the CRC-32 of the whole file.",
+ "fields": [
+  {
+   "id": "app-inflated-size",
+   "label": "inflated size of the application (u32 at the start of the 6-byte application tail)",
+   "location": "app_end - 6",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "u32-expr",
+   "tag": "[C]",
+   "source": "containers.parse_image checks it",
+   "expr": "app_inflated"
+  },
+  {
+   "id": "image-end",
+   "label": "descriptor +0xc: end of the application (image end of the boot range)",
+   "location": "descriptor_at + 12",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "u32-expr",
+   "tag": "[C]",
+   "source": "writer.write",
+   "expr": "app_end",
+   "deps": [
+    "app-inflated-size"
+   ]
+  },
+  {
+   "id": "load-end",
+   "label": "descriptor +0x8: load address + (end - prefix)",
+   "location": "descriptor_at + 8",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "u32-expr",
+   "tag": "[C]",
+   "source": "writer.write; holds on all 17 repository images; holds on both UP3218K files",
+   "expr": "load_base + app_end - prefix",
+   "deps": [
+    "image-end"
+   ]
+  },
+  {
+   "id": "length-word",
+   "label": "prefix +0x114a: application image length (end - prefix)",
+   "location": "prefix + 4426",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "u32-expr",
+   "tag": "[C]",
+   "source": "writer.write",
+   "expr": "app_end - prefix",
+   "deps": [
+    "image-end"
+   ]
+  },
+  {
+   "id": "pointer-word",
+   "label": "prefix +0x114e: second-slot pointer, equals the application offset in the prefix (0x3800)",
+   "location": "prefix + 4430",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "u32-expr",
+   "tag": "[I]",
+   "source": "0x3800 on all 17 images; holds on both UP3218K files",
+   "expr": "app_start - prefix"
+  },
+  {
+   "id": "table-address",
+   "label": "partition table entry: address of the partition as placed (packed behind application + kept gap)",
+   "location": "table_at + 14 + 11 * part_index + 2",
+   "width": 4,
+   "endian": "be",
+   "algorithm": "u32-expr",
+   "tag": "[C]",
+   "source": "containers.assemble",
+   "expr": "part_addr",
+   "deps": [
+    "image-end"
+   ],
+   "each": "table"
+  },
+  {
+   "id": "trailer-position",
+   "label": "descriptor +0x20: position of the trailer CRC-32 (end of the last partition)",
+   "location": "descriptor_at + 32",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "u32-expr",
+   "tag": "[C]",
+   "source": "writer.write",
+   "expr": "trailer_at",
+   "deps": [
+    "table-address"
+   ]
+  },
+  {
+   "id": "boot-crc32",
+   "label": "descriptor +0x14: CRC-32 of [prefix, application end), checked by the loader",
+   "location": "descriptor_at + 20",
+   "width": 4,
+   "endian": "le",
+   "algorithm": "crc32-0x04C11DB7-seed0",
+   "tag": "[C]",
+   "source": "read from the loader and application code",
+   "inputs": [
+    [
+     "prefix",
+     "app_end"
+    ]
+   ],
+   "deps": [
+    "table-address",
+    "length-word",
+    "pointer-word",
+    "app-inflated-size"
+   ]
+  },
+  {
+   "id": "partition-crc16",
+   "label": "partition CRC-16 over the stored blob without its last 2 bytes",
+   "location": "part_addr + part_len - 2",
+   "width": 2,
+   "endian": "be",
+   "algorithm": "crc16-0x8005",
+   "tag": "[C]",
+   "source": "recomputed by `mstarfw fix-crc`",
+   "inputs": [
+    [
+     "part_addr",
+     "part_addr + part_len - 2"
+    ]
+   ],
+   "each": "crc16"
+  },
+  {
+   "id": "d000-crc16",
+   "label": "d000 end marker: CRC-16 over its first 6 bytes",
+   "location": "part_addr + 6",
+   "width": 2,
+   "endian": "be",
+   "algorithm": "crc16-0x8005",
+   "tag": "[I]",
+   "source": "holds on all 17 repository images; holds on both UP3218K files",
+   "inputs": [
+    [
+     "part_addr",
+     "part_addr + 6"
+    ]
+   ],
+   "each": "d000"
+  },
+  {
+   "id": "whole-file-crc32",
+   "label": "CRC-32 of the whole file, in its last four bytes (who checks it is unknown)",
+   "location": "size - 4",
+   "width": 4,
+   "endian": "be",
+   "algorithm": "crc32-0x04C11DB7-seed0",
+   "tag": "[C]",
+   "source": "fits both UP3218K update files; no code that reads it was found",
+   "inputs": [
+    [
+     "0",
+     "size - 4"
+    ]
+   ],
+   "deps": [
+    "*"
+   ]
+  }
+ ]
+}

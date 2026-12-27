@@ -1,0 +1,39 @@
+{"scenario": "dell-mdp-alone", "description": "a source on Mini DisplayPort alone (source map dp1, the firmware's mDP, port record 1, receiver 1): lock, mode change, lane lock lost and regained, unplug, replug. Then the same lane lock events on DP (dp0).", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp1": "d"}, "signals": {"fhd": {"timing": "cta:16"}, "uhd": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}, {"at": {"ticks": 15000}, "do": "mode", "port": "dp1", "signal": "fhd"}, {"at": {"ticks": 30000}, "do": "blank", "port": "dp1"}, {"at": {"ticks": 31000}, "do": "plug", "port": "dp1", "signal": "fhd"}, {"at": {"ticks": 45000}, "do": "unplug", "port": "dp1"}, {"at": {"ticks": 50000}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 14000}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "4K60: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "4K60: mDP accepted"}
+{"expect": "memory", "address": "0x3bef94", "size": 2, "equals": 2250, "name": "4K60: mDP v total"}
+{"expect": "memory", "address": "0x4ed994", "size": 1, "equals": 1, "name": "4K60: window 0 shows mDP"}
+{"op": "ddc", "payload": "0160", "expect_reply": "88 02 00 60 00 00 0e 0f 10 c5"}
+{"op": "run", "ticks": 15000}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "1080p: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "1080p: mDP accepted"}
+{"expect": "memory", "address": "0x3bef94", "size": 2, "equals": 1125, "name": "1080p: mDP v total"}
+{"op": "run", "ticks": 1500}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 1, "name": "blank: mDP not locked"}
+{"op": "run", "ticks": 10000}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "regained: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "regained: mDP accepted"}
+{"expect": "memory", "address": "0x3bef94", "size": 2, "equals": 1125, "name": "regained: mDP v total"}
+{"op": "run", "ticks": 8000}
+{"expect": "record", "ui": 8, "name": "unplug: no signal"}
+{"op": "run", "ticks": 12000}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "equals": 4, "name": "replug: mDP record locked"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 64, "name": "replug: mDP accepted"}
+{"expect": "memory", "address": "0x3bef94", "size": 2, "equals": 2250, "name": "replug: mDP v total"}
+{"expect": "memory", "address": "0x4ed994", "size": 1, "equals": 1, "name": "replug: window 0 shows mDP"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d"}, "signals": {"uhd": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "uhd"}, {"at": {"ticks": 15000}, "do": "blank", "port": "dp0"}, {"at": {"ticks": 16000}, "do": "plug", "port": "dp0", "signal": "uhd"}]}}
+{"op": "run", "ticks": 14000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "DP: DP record locked"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "DP: DP accepted"}
+{"expect": "memory", "address": "0x3bef34", "size": 2, "equals": 2250, "name": "DP: DP v total"}
+{"op": "ddc", "payload": "0160", "expect_reply": "88 02 00 60 00 00 0e 0f 0f da"}
+{"op": "run", "ticks": 1500}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 1, "name": "blank: DP not locked"}
+{"op": "run", "ticks": 10000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "DP regained: DP record locked"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "DP regained: DP accepted"}
+{"expect": "memory", "address": "0x3bef34", "size": 2, "equals": 2250, "name": "DP regained: DP v total"}

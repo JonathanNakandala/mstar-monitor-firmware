@@ -1,0 +1,73 @@
+{"scenario": "dell-settings-profiles", "description": "Each named setting of an emu.settings/1 profile takes effect by the firmware's own behaviour: the level word it derives from brightness (0x3BEA76), its DDC replies (10, E2, DC), the HDR state byte 0x473650, the Smart HDR Normal/Vivid tone table at 0x40f1b4 and the applied Uniformity bit (settings+0xC3F bit 6). Strict: no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3BEA76", "size": 2, "equals": 12407, "name": "no profile: brightness 75 gives level word 0x3077"}
+{"expect": "memory", "address": "0x4ee89f", "size": 1, "equals": 2, "name": "no profile: Uniformity is not applied"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"brightness": 20}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3BEA76", "size": 2, "equals": 4483, "name": "brightness 20: level word 0x1183"}
+{"op": "ddc", "payload": "0110"}
+{"expect": "result", "path": "reply", "equals": "880200100000640014d4", "name": "brightness 20: DDC get 10 reports 20"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "standard", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff0000a9", "name": "preset standard: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "comfortview", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff001db4", "name": "preset comfortview: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "movie", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff0002ab", "name": "preset movie: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "game", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff0004ad", "name": "preset game: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "color_temp", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff000fa6", "name": "preset color_temp: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "color_space", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff0007ae", "name": "preset color_space: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"preset": "custom", "smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"op": "ddc", "payload": "01e2"}
+{"expect": "result", "path": "reply", "equals": "880200e20000ff0014bd", "name": "preset custom: DDC get E2"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": "emulator-rs/data/settings/dell-hdr-normal.json"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "smart_hdr normal, HDR10 source: HDR state 1"}
+{"expect": "memory", "address": "0x40f1b4", "size": 4, "equals": 874977031, "name": "smart_hdr normal: highlight-lift tone table"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": "emulator-rs/data/settings/dell-hdr-vivid.json"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 1, "name": "smart_hdr vivid, HDR10 source: HDR state 1"}
+{"expect": "memory", "address": "0x40f1b4", "size": 4, "equals": 942151688, "name": "smart_hdr vivid: identity tone table"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"smart_hdr": "off"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97", "hdr": "hdr10", "colorimetry": "bt2020"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x473650", "size": 1, "equals": 0, "name": "smart_hdr off, HDR10 source: HDR state stays 0"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": {"schema": "emu.settings/1", "board": "dell-up2718q", "settings": {"uniformity": true, "preset": "standard"}}}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x4ee89f", "size": 1, "equals": 66, "name": "uniformity on, Standard: the firmware sets settings+0xC3F bit 6"}
+{"expect": "memory", "address": "0x3BEA76", "size": 2, "equals": 14799, "name": "uniformity on: brightness goes through the uniformity knee"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "settings": "emulator-rs/data/settings/dell-sdr-uniformity.json"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp1": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x4ee89f", "size": 1, "equals": 66, "name": "sdr-uniformity file: applied"}
+{"op": "ddc", "payload": "0110"}
+{"expect": "result", "path": "reply", "equals": "880200100000640014d4", "name": "sdr-uniformity file: brightness 20"}
+{"expect": "no_halt", "name": "strict: no halt"}

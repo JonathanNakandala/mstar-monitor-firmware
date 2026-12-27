@@ -1,0 +1,42 @@
+# Usual names of the control codes in the MCCS standard. A monitor file only names the codes that are not here.
+# "care" is a warning shown for every monitor whose file does not say more. "same" is true for codes that mean the same on most monitors, whoever made them.
+[names]
+"02" = { name = "New control value (something changed)" }
+"04" = { name = "Factory reset", care = "Loses all settings" }
+"05" = { name = "Reset brightness and contrast", care = "Loses the brightness and contrast settings" }
+"06" = { name = "Reset picture position and size" }
+"08" = { name = "Reset colour", care = "Loses the colour settings" }
+"0B" = { name = "Colour temperature step" }
+"0C" = { name = "Colour temperature request" }
+"0E" = { name = "Analogue clock" }
+"10" = { name = "Brightness", same = true }
+"12" = { name = "Contrast", same = true }
+"14" = { name = "Colour preset", same = true }
+"16" = { name = "Red gain", same = true }
+"18" = { name = "Green gain", same = true }
+"1A" = { name = "Blue gain", same = true }
+"1E" = { name = "Automatic setup (analogue)" }
+"20" = { name = "Horizontal position" }
+"30" = { name = "Vertical position" }
+"3E" = { name = "Analogue clock phase" }
+"52" = { name = "Which control changed" }
+"60" = { name = "Input", same = true }
+"62" = { name = "Volume", same = true }
+"6C" = { name = "Red black level" }
+"6E" = { name = "Green black level" }
+"70" = { name = "Blue black level" }
+"AA" = { name = "Screen orientation" }
+"AC" = { name = "Horizontal frequency" }
+"AE" = { name = "Vertical frequency" }
+"B2" = { name = "Sub-pixel layout" }
+"B4" = { name = "Source timing mode" }
+"B6" = { name = "Panel type" }
+"C0" = { name = "Hours used" }
+"C6" = { name = "Application enable key" }
+"C8" = { name = "Scaler type" }
+"C9" = { name = "Firmware version" }
+"CA" = { name = "Menu and button lock" }
+"CC" = { name = "Menu language" }
+"D6" = { name = "Power mode", care = "The monitor may stop answering", same = true }
+"DC" = { name = "Picture mode" }
+"DF" = { name = "MCCS version" }

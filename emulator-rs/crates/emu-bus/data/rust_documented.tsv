@@ -1,0 +1,19 @@
+# Rust-only additions to documented.tsv (the generated Python data stays byte for byte as it is). Same line format.
+# Addresses, access and tags only; what each register is and its evidence sits in the emu-devices module that names it.
+# capture_window: input capture window of the pipe block at bank 0x1302 and the DisplayPort rx0 MSA width.
+range rust 0xa0260448 0xa0260449 r I -
+range rust 0xa026044c 0xa026044d r I -
+range rust 0xa0260450 0xa0260451 r I -
+range rust 0xa0260454 0xa0260455 r I -
+range rust 0xa02c3ad8 0xa02c3ad9 r I -
+# edid_sram: SoC EDID SRAM write window, bank 0x3E handles 0x3EEB (block select), 0x3E4B (byte index), 0x3E4C (data), 0x3E43 (control, strobe bit 5). The three data registers are write-only to the firmware (reads stay refused in the strict table); the attached model still reads them back for tests.
+range rust 0xa0007dd5 0xa0007dd5 w I -
+range rust 0xa0007c95 0xa0007c95 w I -
+range rust 0xa0007c98 0xa0007c98 w I -
+range rust 0xa0007c85 0xa0007c85 rw I -
+# hdmi_edid: the HDMI DDC pad bytes of the external EDID EEPROM bit-bang master. 0xA0000901/904/909/90C, 0xA0000858/85C and 0xA0000868/86C are already rows of the board table; only the first byte of each pad pair is new (handles 0x480 and 0x484).
+range rust 0xa0000900 0xa0000900 rw I -
+range rust 0xa0000908 0xa0000908 rw I -
+# lut_port: the busy bit (3) of the colour LUT port control register (bank 0x102f sub-bank 0x24 offset 0x60): the
+# firmware sets it to write an entry and polls it (up to 100 ms each) until it reads clear (DDC F0 35, F1 35, preset load).
+scsub 0x24 0xa0205ec0 0x08

@@ -1,0 +1,6 @@
+{
+ "schema": "emu.recipe/1",
+ "name": "data-unread",
+ "description": "A planted mistake for gate.py (data only): one byte of the unused zero stretch at 0x375000. Nothing reads it: gate.py must answer not_covered (exit 5).",
+ "edits": [{"offset": "0x171800", "old": "00", "new": "5a"}]
+}

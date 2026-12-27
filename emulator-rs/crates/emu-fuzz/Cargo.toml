@@ -1,0 +1,19 @@
+[package]
+name = "emu-fuzz"
+description = "Coverage-guided input fuzzer for the emulator: keys, DDC/CI and source events, from snapshots. Emulator only."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "emu-fuzz"
+path = "src/main.rs"
+
+[dependencies]
+emu-session = { path = "../emu-session" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

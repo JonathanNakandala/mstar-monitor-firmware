@@ -1,0 +1,24 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "dell-up3218k",
+  "profile": "emulator-rs/data/boards/dell-up3218k.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "inherits": {
+    "board": "dell-up2718q",
+    "groups": [
+      "memory_map",
+      "link",
+      "abi",
+      "stock_link",
+      "compiler_evidence"
+    ],
+    "state": "inherited-unverified",
+    "reason": "same SoC (MST9U4) as the Dell UP2718Q; layout assumed, not measured here (the emulator profile boots its firmware, but holds no toolchain facts)"
+  },
+  "confidence": {
+    "evidence": "inherited",
+    "inherit_from": "dell-up2718q",
+    "notes": "no tiers of its own yet; the tier file's boards.dell-up3218k section, when present, overrides this"
+  }
+}

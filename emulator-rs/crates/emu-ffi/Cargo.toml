@@ -1,0 +1,24 @@
+[package]
+name = "emu-ffi"
+description = "Stable C ABI cdylib: the optional Python hook"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+emu-core.workspace = true
+emu-bus.workspace = true
+emu-devices.workspace = true
+emu-i8051.workspace = true
+emu-machine.workspace = true
+
+[dev-dependencies]
+emu-testkit.workspace = true
+
+[lints]
+workspace = true

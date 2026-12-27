@@ -1,0 +1,52 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "dell-s718ql",
+  "profile": "emulator-rs/data/boards/dell-s718ql.json",
+  "core": "aeon-r2",
+  "soc": "mst9u3",
+  "abi": "aeon-r2-stock",
+  "memory_map": {
+    "status": "unknown",
+    "regions": [],
+    "notes": "the profile has boot milestones but no toolchain memory map has been derived; the application loads at 0x180000, not 0x200000"
+  },
+  "link": {
+    "status": "unknown"
+  },
+  "stock_link": {
+    "status": "unknown",
+    "symbols": null,
+    "prototypes": null,
+    "image_family": null
+  },
+  "compiler_evidence": {
+    "status": "unknown",
+    "compiler": null,
+    "flags": null,
+    "tag": "U"
+  },
+  "confidence": {
+    "evidence": "none",
+    "inherit_from": null,
+    "notes": "different SoC: never inherits tiers from other boards. Its firmware is not in the census, so the compiler uses no instruction without -maeon-allow-unconfirmed"
+  },
+  "notes": "abi [I], this board's own evidence, not taken from another board. Real projector, as reported by the author of github.com/joshado/s718ql-firmware-patch: version 11 changes the second argument of a stock function in r4, leaves the first in r3, uses r7 freely at the entry, and goes on into stock code that saves the return address r9 on the stack r1; it does what it should. Earlier versions, which also ran, call stock functions with bg.jal and arguments in r3 and r4. In the stock code (read, not run on hardware for this): 0x1ac05b and 0x1c6fe9 save r9 to r13 and r9 to r16 before they use them. In the emulator our C functions built with this convention stand in front of both and return. Assumed, not shown: more than two arguments, results, 64-bit values, that r17 to r22 are kept and r2 is never used, and the 4-byte stack alignment. No compiled code has run on this projector.",
+  "mmio_windows": [
+    {
+      "id": "uart-stage1",
+      "kind": "device",
+      "base": "0x90000000",
+      "size": 256,
+      "tag": "I",
+      "evidence": "board profile memory_windows: 16550-style UART used by stage 1"
+    },
+    {
+      "id": "uart-application",
+      "kind": "device",
+      "base": "0xe0000000",
+      "size": 256,
+      "tag": "I",
+      "evidence": "board profile memory_windows: 16550-style UART initialised by the application"
+    }
+  ]
+}

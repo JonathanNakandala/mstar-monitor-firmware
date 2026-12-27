@@ -1,0 +1,60 @@
+{
+ "schema": "emu.osd.map/1",
+ "board": "samsung-odyssey-g5",
+ "status": "proposed",
+ "notes": "build 1005.3 only, (run-time addresses found by structural match to the Dell UP2718Q functions and checked by hooks during the walk). The fills, presents and draws are what the renderer uses; MoveWindow is not hooked because the screen position is not modelled [U].",
+ "draw": {
+  "pc": "0x2a3ae4",
+  "kind_reg": 3,
+  "record_reg": 4,
+  "dc_reg": 5,
+  "rect_reg": 6,
+  "record_bytes": 24,
+  "reads": "match 75 of 80 instructions; 202 calls in the walk [C]; the record layouts of kinds 2, 3, 4, 6 are the Dell's"
+ },
+ "show": {
+  "pc": "0x2a6288",
+  "hwnd_reg": 3,
+  "on_reg": 4,
+  "reads": "match 62 of 80 (same code shape); 84 calls [C]"
+ },
+ "present": {
+  "pc": "0x2a4864",
+  "rect_reg": 3,
+  "reads": "match 66 of 79; 46 calls [C]"
+ },
+ "fill": {
+  "pc": "0x2a454f",
+  "dc_reg": 3,
+  "colour_reg": 4,
+  "rect_reg": 5,
+  "reads": "match 43 of 43; 36 calls, key colour ffff00ff [C]; no fill_all counterpart found"
+ },
+ "state": {
+  "ui_state": "0x4cebe4",
+  "focus_word": "0x44be7c",
+  "idle_ui": [
+   1
+  ],
+  "reads": "ui_state: the mode byte of (1, 3, 4, 27, 28, 32 seen); idle_ui [I]: mode 1 draws only the key colour; focus_word: the half word the 3-instruction focus getter loads [C]"
+ },
+ "partitions": {
+  "bitmaps": "0816",
+  "strings": "0826",
+  "reads": "released read-side; the fonts 0110 to 0203 too (structure check)"
+ },
+ "windows": {
+  "pos_current": "0x4c1ca4",
+  "reads": "word holding the pointer to the current page's 12-byte position records; record 0 is the root window, whose size is the size of the page's plane [C read]"
+ },
+ "canvas": {
+  "width": 1960,
+  "height": 1120,
+  "reads": "the largest rectangle the pages fill (the plane of the 1920x1080 page); not the panel"
+ },
+ "plane": {
+  "width": 800,
+  "height": 600,
+  "reads": "the frame a smaller plane is centred in: presentation only, the position on the panel is not modelled [U]"
+ }
+}

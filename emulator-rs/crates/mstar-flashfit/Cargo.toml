@@ -1,0 +1,14 @@
+[package]
+name = "mstar-flashfit"
+description = "Re-encode a patched application into a stock DEFLATE stream so that few flash sectors differ"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-deflate = { path = "../emu-deflate" } # canonical Huffman codes
+
+[lints]
+workspace = true

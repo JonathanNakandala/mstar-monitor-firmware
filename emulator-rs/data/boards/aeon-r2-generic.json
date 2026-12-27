@@ -1,0 +1,27 @@
+{
+ "schema": "emu.board/1",
+ "id": "aeon-r2-generic",
+ "extends": "bare-aeon",
+ "name": "Generic AEON R2 board (synthetic, not a monitor)",
+ "family": "aeon-r2-generic",
+ "identify": {
+  "status": "proposed",
+  "checks": [
+   {
+    "at": "0x100",
+    "hex": "41454f4e2d52322d47454e45524943"
+   }
+  ]
+ },
+ "boot": {
+  "status": "proposed",
+  "reset": "0x201000",
+  "evidence": "a chosen address, equal to harness.load. Not the reset address of the chip: a program starts at the entry of its ELF file"
+ },
+ "harness": {
+  "status": "proposed",
+  "load": "0x201000",
+  "sp": "0x800000",
+  "notes": "Chosen values, not measured. load is the address programs are linked at, above a 4 KiB area kept free for exception vectors at 0x200000. sp is the top of the stack and the end of the RAM a program may use. The console and exit ports come from bare-aeon: they are devices of the emulator and no monitor has them. The linker script and board.h in compiler/targets/generated/aeon-r2-generic are made from these numbers."
+ }
+}

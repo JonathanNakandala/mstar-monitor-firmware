@@ -1,0 +1,36 @@
+{"scenario": "dell-mdp-tile", "description": "a 3840x4320 source on DP and on mDP makes the firmware group the two inputs (two tiles of 7680x4320), then refuse the timing as unsupported on this 4K panel. With either cable detect off there is no group, and the two DisplayPort cable events keep each other's bit.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d", "dp1": "d"}, "signals": {"tile": {"timing": {"hactive": 3840, "vactive": 4320, "htotal": 3920, "vtotal": 4381, "pixel_clock_khz": 687000}, "format": "ycbcr420", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "tile"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "tile"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef68", "size": 4, "equals": 1, "name": "both cables: DP tile count"}
+{"expect": "memory", "address": "0x3befc8", "size": 4, "equals": 1, "name": "both cables: mDP tile count"}
+{"expect": "memory", "address": "0x3befcc", "size": 4, "equals": 1, "name": "both cables: mDP tile index"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 32, "name": "both: DP timing flagged, not accepted"}
+{"expect": "memory", "address": "0x3bef90", "size": 1, "equals": 32, "name": "both: mDP timing flagged, not accepted"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "event", "name": "cable_unplug_dp1"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d", "dp1": "d"}, "signals": {"tile": {"timing": {"hactive": 3840, "vactive": 4320, "htotal": 3920, "vtotal": 4381, "pixel_clock_khz": 687000}, "format": "ycbcr420", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "tile"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "tile"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef68", "size": 4, "equals": 0, "name": "mDP cable out: DP tile count"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "event", "name": "cable_unplug_dp0"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d", "dp1": "d"}, "signals": {"tile": {"timing": {"hactive": 3840, "vactive": 4320, "htotal": 3920, "vtotal": 4381, "pixel_clock_khz": 687000}, "format": "ycbcr420", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "tile"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "tile"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef68", "size": 4, "equals": 0, "name": "DP cable out: DP tile count"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "event", "name": "cable_unplug_dp0"}
+{"op": "event", "name": "cable_unplug_dp1"}
+{"op": "event", "name": "cable_plug_dp1"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d", "dp1": "d"}, "signals": {"tile": {"timing": {"hactive": 3840, "vactive": 4320, "htotal": 3920, "vtotal": 4381, "pixel_clock_khz": 687000}, "format": "ycbcr420", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "tile"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "tile"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef68", "size": 4, "equals": 0, "name": "both out, mDP back: DP tile count"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "event", "name": "cable_unplug_dp0"}
+{"op": "event", "name": "cable_unplug_dp1"}
+{"op": "event", "name": "cable_plug_dp1"}
+{"op": "event", "name": "cable_plug_dp0"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr3", "lanes": 4}}, "h": {"kind": "pc", "link": "hdmi"}}, "ports": {"dp0": "d", "dp1": "d"}, "signals": {"tile": {"timing": {"hactive": 3840, "vactive": 4320, "htotal": 3920, "vtotal": 4381, "pixel_clock_khz": 687000}, "format": "ycbcr420", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "tile"}, {"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "tile"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "memory", "address": "0x3bef68", "size": 4, "equals": 1, "name": "both back: DP tile count"}
+{"expect": "memory", "address": "0x3befc8", "size": 4, "equals": 1, "name": "both back: mDP tile count"}
+{"expect": "memory", "address": "0x3befcc", "size": 4, "equals": 1, "name": "both back: mDP tile index"}

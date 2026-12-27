@@ -1,0 +1,11 @@
+exit=0
+--stdout--
+t: anchors added from <TMP>/img.bin, written to <TMP>/anchored.toml
+wrote <TMP>/anchored.toml; <TMP>/t.toml itself was not modified
+an anchor only helps relocate an edit later: it never changes what `old`/`new` require, and a wrong rebase is still refused by the usual old-bytes guard
+
+Edits
+target  offset  result
+app     0xc8    anchor added (50 skeleton byte(s))
+
+--stderr--

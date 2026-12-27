@@ -1,0 +1,429 @@
+{
+ "schema": "aeon.flag_spec/1",
+ "note": "Expected admit/refuse of one instruction per policy. limit null = no flag. allow_banned is the assembler-only -aeon-allow-banned=<mnemonic>. Tested by the Rust crate aeon-confidence and by compiler/tests; the compiler has no allow_banned.",
+ "compiler_flag_errors": {
+  "T3": "compiler cannot emit decode-only forms"
+ },
+ "cases": [
+  {
+   "limit": null,
+   "tier": "T0",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": null,
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": null,
+   "tier": "T1",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T2",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T3",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T4",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": null,
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T0",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T1",
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T1",
+   "tier": "T1",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T1",
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T1",
+   "tier": "T2",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T3",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T4",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T1",
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T0",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T2",
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T2",
+   "tier": "T1",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T2",
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T2",
+   "tier": "T2",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T2",
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T2",
+   "tier": "T3",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T4",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T2",
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T0",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T0",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T1",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T1",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T2",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T2",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T3",
+   "banned": false,
+   "allow_banned": false,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T3",
+   "banned": true,
+   "allow_banned": true,
+   "admit": true
+  },
+  {
+   "limit": "T3",
+   "tier": "T4",
+   "banned": false,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": false,
+   "admit": false
+  },
+  {
+   "limit": "T3",
+   "tier": "T4",
+   "banned": true,
+   "allow_banned": true,
+   "admit": false
+  }
+ ]
+}

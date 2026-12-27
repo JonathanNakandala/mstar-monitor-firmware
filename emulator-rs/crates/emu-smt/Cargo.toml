@@ -1,0 +1,18 @@
+[package]
+name = "emu-smt"
+description = "Bit-vector terms implementing the executor's Word trait, an SMT-LIB2 QF_BV printer and a small evaluator (std only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+emu-aeon-exec = { path = "../emu-aeon-exec" }
+emu-aeon-decode = { path = "../emu-aeon-decode" }
+
+[dev-dependencies]
+emu-core.workspace = true # Addr for the decoder link test
+
+[lints]
+workspace = true

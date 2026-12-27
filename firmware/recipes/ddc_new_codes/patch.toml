@@ -1,0 +1,16 @@
+# Vendor VCP codes EC (Response Time), ED (Smart HDR Off/Normal/Vivid) and EE (patches running), Dell UP2718Q.
+# Tried in the emulator only. Separate from ddc_checks; the two share the cave start, so one image with both needs one
+# description that lists both (checked: it builds and runs).
+name = "ddc-new-codes"
+description = "DDC: VCP EC Response Time, ED Smart HDR mode, EE read-only patch list"
+sources = ["ddc_new_codes.c"]
+
+[[instructions]]
+at = 0x210643
+expect = "bg.jal 2781d2"
+asm = "bg.jal ddc_new_codes_dispatch\nbt.mov r3,r3"    # longer than the call on purpose: it then runs from the cave
+
+[check]
+behaviour = "differs"
+result = "same"
+script = "check.py"

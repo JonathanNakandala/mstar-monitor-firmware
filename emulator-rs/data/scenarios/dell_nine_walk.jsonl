@@ -1,0 +1,138 @@
+{"scenario":"dell-nine-walk","description":"The Dell UP2718Q nine-menu key walk of on the stock dump: plug, settle 10,000 ticks, 65 taps. Each step expects the UI state, page and focus of the stored walk (66 marks) and the digest of the OSD picture (steps 2 to 66 equal the 'emu osd render --osd-frames' digests of the stock run; the settled frame is this session's own because the plug is processed 6,000 instructions earlier than in that runner).","needs":["firmware-library/UP2718Q-full-1.bin"]}
+{"op":"load","image":"firmware-library/UP2718Q-full-1.bin","board":"dell-up2718q","cache":true}
+{"op":"event","name":"source_plug_dp1"}
+{"op":"run","ticks":10000}
+{"op":"mark","label":"settled"}
+{"expect":"record","ui":16,"page":0,"focus":65535,"digest":"33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b","name":"settled: picture"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":23,"page":1,"focus":3,"digest":"9ae7d788e7556f3072db2d74678200db38e908d5f739b1c8733f582058955ab2","name":"step 2: tap ok"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":45,"digest":"daef07b5780943116e6c2cb25dd372bec3827fd65c490287e624291cb790225e","name":"step 3: tap ok"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":25,"page":1,"focus":127,"digest":"1d984d2848aad3ca4f97c99bd2f18c22fb3cb563f99572806415ce58e2cff821","name":"step 4: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":25,"page":1,"focus":127,"digest":"ff831f8ef39c93eac5da422fd9d7bbec16f9eba76ea7fb6a4f656bef4e39ffe1","name":"step 5: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":25,"page":1,"focus":127,"digest":"bf3c32d37c41c99c0407096160e9d16b216d5fc3e151e0aac589f28e9d0cd170","name":"step 6: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":25,"page":1,"focus":127,"digest":"cee4b5f5a899f0a719f97566869699d2ad038267b7d1ef0ca29ac662590dc627","name":"step 7: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":25,"page":1,"focus":127,"digest":"8317e8a65bdbe830d130cef48448097d87503f77b0ef854acf5a25be77819465","name":"step 8: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":45,"digest":"eb7357c7c5f4a462598ff71b28cdb24428776e555e3a96b328b5e2cfa414369e","name":"step 9: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":54,"digest":"d6be5b644e50741e3b54574f157f54082295a49e29c4981de54658e2213bf31e","name":"step 10: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":26,"page":1,"focus":139,"digest":"7a2a354ea48c9d5fceaed316942dc9b7d502cf69d7debb30a515e2a38668b292","name":"step 11: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":26,"page":1,"focus":142,"digest":"fd089ed20dca1bca7a94b8ec233bdf4860c41788d65200394c1d3176f0721d00","name":"step 12: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":26,"page":1,"focus":145,"digest":"79ecdbac114abd6f08c7d8e7830a0742a398446a5880cc4b37b0e066f22b1aa2","name":"step 13: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":26,"page":1,"focus":148,"digest":"f55762d7224f817094439ca697cb4e3997227e7e2f8b3f919478fb71d802d6cc","name":"step 14: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":26,"page":1,"focus":150,"digest":"a5fb5f3095119ff492812dc4f5851e429d5f78f44e51ebe727cb325b180ec585","name":"step 15: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":54,"digest":"d6be5b644e50741e3b54574f157f54082295a49e29c4981de54658e2213bf31e","name":"step 16: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":63,"digest":"69a9ae4c64113c08933cc033c848a767ad0d86b36d347da72b458e75dc9192d9","name":"step 17: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":27,"page":1,"focus":156,"digest":"d6cc9b608fa865885cc74bc3b99a793a359159589bb297a39162b3e5bac0627b","name":"step 18: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":27,"page":1,"focus":158,"digest":"7110a00bca5252b19781cfc1c87a78a99e58353070d4ed04a58f0f5322e0604f","name":"step 19: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":27,"page":1,"focus":164,"digest":"479a6d897fe91691f6a741ec65df22827dfe3505b1b8075bfe5453c3dd417895","name":"step 20: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":27,"page":1,"focus":156,"digest":"d6cc9b608fa865885cc74bc3b99a793a359159589bb297a39162b3e5bac0627b","name":"step 21: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":27,"page":1,"focus":158,"digest":"7110a00bca5252b19781cfc1c87a78a99e58353070d4ed04a58f0f5322e0604f","name":"step 22: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":63,"digest":"69a9ae4c64113c08933cc033c848a767ad0d86b36d347da72b458e75dc9192d9","name":"step 23: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":72,"digest":"71fa82ae82325b6c66bc84a3f9d20cde3825afdfd287b6412b25126ba1f40631","name":"step 24: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":176,"digest":"0a1771b4481e051108c6d45f9c9fa9a72744c75dd0e8071ab4b7cde1e5b2dc39","name":"step 25: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":178,"digest":"56459de34fa144484169a3568f23e2da3a7c815075e77bc03d2a4fcf1dfad80c","name":"step 26: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":180,"digest":"3b0dcd1d76144aa6e6f8ec184adeedba92b10c058db7124b6062df729e0e33d4","name":"step 27: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":182,"digest":"af590a8b0daa9a76253033beff0e112de0a34d4b47313bd8af9072dfb1cd08e1","name":"step 28: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":184,"digest":"8d09db91c24dfd91892ea1456c54d64f6fe7a9f2761186fb16b01c39d9bf37e4","name":"step 29: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":72,"digest":"71fa82ae82325b6c66bc84a3f9d20cde3825afdfd287b6412b25126ba1f40631","name":"step 30: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":81,"digest":"332701ecb0ce2f3cc41ec6b1d7b9af8648f263a4bc3bbda7f3c2ec1a67f5b28a","name":"step 31: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":29,"page":1,"focus":200,"digest":"0f69797339b57fd27bc4840f0292ecf40e3513e2784904250465742d422d433b","name":"step 32: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":29,"page":1,"focus":200,"digest":"0f69797339b57fd27bc4840f0292ecf40e3513e2784904250465742d422d433b","name":"step 33: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":29,"page":1,"focus":200,"digest":"0f69797339b57fd27bc4840f0292ecf40e3513e2784904250465742d422d433b","name":"step 34: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":29,"page":1,"focus":200,"digest":"0f69797339b57fd27bc4840f0292ecf40e3513e2784904250465742d422d433b","name":"step 35: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":29,"page":1,"focus":200,"digest":"0f69797339b57fd27bc4840f0292ecf40e3513e2784904250465742d422d433b","name":"step 36: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":81,"digest":"332701ecb0ce2f3cc41ec6b1d7b9af8648f263a4bc3bbda7f3c2ec1a67f5b28a","name":"step 37: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":90,"digest":"54efa889f1b8d8818d0b49b89e1d99823cd9aa89dfa945371a663027234d3765","name":"step 38: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":30,"page":1,"focus":226,"digest":"80d9bc82ef35dc312908d5dd64e9ee37437dfef50a17f1b13814af2814b36e7d","name":"step 39: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":30,"page":1,"focus":228,"digest":"09c5aa3f78ba3f0d24183d099255a352b914b789c4191284165e7df6ffeea198","name":"step 40: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":30,"page":1,"focus":226,"digest":"80d9bc82ef35dc312908d5dd64e9ee37437dfef50a17f1b13814af2814b36e7d","name":"step 41: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":30,"page":1,"focus":228,"digest":"09c5aa3f78ba3f0d24183d099255a352b914b789c4191284165e7df6ffeea198","name":"step 42: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":30,"page":1,"focus":226,"digest":"80d9bc82ef35dc312908d5dd64e9ee37437dfef50a17f1b13814af2814b36e7d","name":"step 43: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":90,"digest":"54efa889f1b8d8818d0b49b89e1d99823cd9aa89dfa945371a663027234d3765","name":"step 44: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":99,"digest":"96d33fa829d9da1b4d01f99acfbfaf3269575d2b3c063d645aaad2e051c0c105","name":"step 45: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":32,"page":1,"focus":236,"digest":"bee4ae0555eec68594c6b7b1646f35e113fdc7cdae862b7c205583835eef1745","name":"step 46: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":32,"page":1,"focus":238,"digest":"ac88c5381eba04c570e7a8cab4ef2e9f9a060d742338dc153676eb8d2cdfb7b1","name":"step 47: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":32,"page":1,"focus":240,"digest":"6efba61b345202e0800ae3d265b685978bd146cb3d00a969c10a6bb38bffec4d","name":"step 48: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":32,"page":1,"focus":242,"digest":"7069cc3a1a07c1a14e7cd76a50f967bf676088405907e24a37d20391e2fa4581","name":"step 49: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":32,"page":1,"focus":236,"digest":"bee4ae0555eec68594c6b7b1646f35e113fdc7cdae862b7c205583835eef1745","name":"step 50: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":99,"digest":"96d33fa829d9da1b4d01f99acfbfaf3269575d2b3c063d645aaad2e051c0c105","name":"step 51: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":108,"digest":"6f5075118abe8be67e2b652f65721a3683afd28440792558d92d34e9df7e1bd7","name":"step 52: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":33,"page":1,"focus":252,"digest":"64daf8721ed53aa191ac442b334f3673e1b3d4ad5b2fe9e9e071a7eee23c3d27","name":"step 53: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":33,"page":1,"focus":254,"digest":"406b829262fa3123c978c5dd6b08ec6972a70887ac5ecbf7d4097674b88d49df","name":"step 54: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":33,"page":1,"focus":256,"digest":"a5ef08970f039a3d0b56cb18e4169344b8eef31735435a6017321513640c38db","name":"step 55: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":33,"page":1,"focus":258,"digest":"56c37c386d7443a5976d82bc0eeb209ac22570200416147cfca96ab744a531ff","name":"step 56: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":33,"page":1,"focus":260,"digest":"51330fe699553daa9a244e9d42623c03a065aa8cda16eaef9c6846cbb6bec10b","name":"step 57: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":108,"digest":"6f5075118abe8be67e2b652f65721a3683afd28440792558d92d34e9df7e1bd7","name":"step 58: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":117,"digest":"5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72","name":"step 59: tap down"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":34,"page":1,"focus":280,"digest":"797f2d0df4329a459f3add8b80debe4bb66a218e2f8c97f20095b9bfef922936","name":"step 60: tap ok"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":34,"page":1,"focus":282,"digest":"4068dbd617e3e8f417c49a3241ce7dfa8442e5054df62a8e65b8170ace22f250","name":"step 61: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":34,"page":1,"focus":284,"digest":"87096ccfc76ec62814befcebe079914395af1cf7decac040a6e12f8be3f5273b","name":"step 62: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":34,"page":1,"focus":286,"digest":"30183aa8f805d733cdd3ef1a437f46589f84dea990d5f53420bc1e284f813915","name":"step 63: tap down"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":34,"page":1,"focus":288,"digest":"ee4bbc461bb60bb63362538b42bfa881f921ca3f0fa94f5c767d18636f68528a","name":"step 64: tap down"}
+{"op":"key","key":"back","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":117,"digest":"5e4a970d47369d8df4b82247b2de397ac9260c20ceec9a6be60de364fd36ce72","name":"step 65: tap back"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":45,"digest":"eb7357c7c5f4a462598ff71b28cdb24428776e555e3a96b328b5e2cfa414369e","name":"step 66: tap down"}
+{"expect":"no_halt"}
+{"expect":"result","path":"record.icount","equals":861071295,"within":1000,"name":"instructions at the end of the walk: the stock total (861,071,295) within 1,000"}

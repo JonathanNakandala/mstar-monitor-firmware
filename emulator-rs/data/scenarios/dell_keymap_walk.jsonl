@@ -1,0 +1,42 @@
+{"scenario":"dell-keymap-walk","description":"The 18-key walk of emu-keys/scripts/dell_menu_walk.keys (shortcut bar, main menu, Display panel, down six, up six). The focus window after each key is the one the stored capture of the reference emulator gives ( 3, 45, 54, 63, 72, 176, then the panel rows 178 to 186, 176, and back up 186 to 176), which is also what the offline key-map replay predicts for the 15 navigation steps; page is 1 after the first key.","needs":["firmware-library/UP2718Q-full-1.bin"]}
+{"op":"load","image":"firmware-library/UP2718Q-full-1.bin","board":"dell-up2718q","cache":true}
+{"op":"event","name":"source_plug_dp1"}
+{"op":"run","ticks":10000}
+{"op":"mark","label":"settled"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":23,"page":1,"focus":3,"name":"ok: focus 3 (stored capture)"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":45,"name":"ok: focus 45 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":54,"name":"down: focus 54 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":63,"name":"down: focus 63 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":24,"page":1,"focus":72,"name":"down: focus 72 (stored capture)"}
+{"op":"key","key":"ok","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":176,"name":"ok: focus 176 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":178,"name":"down: focus 178 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":180,"name":"down: focus 180 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":182,"name":"down: focus 182 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":184,"name":"down: focus 184 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":186,"name":"down: focus 186 (stored capture)"}
+{"op":"key","key":"down","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":176,"name":"down: focus 176 (stored capture)"}
+{"op":"key","key":"up","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":186,"name":"up: focus 186 (stored capture)"}
+{"op":"key","key":"up","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":184,"name":"up: focus 184 (stored capture)"}
+{"op":"key","key":"up","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":182,"name":"up: focus 182 (stored capture)"}
+{"op":"key","key":"up","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":180,"name":"up: focus 180 (stored capture)"}
+{"op":"key","key":"up","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":178,"name":"up: focus 178 (stored capture)"}
+{"op":"key","key":"up","action":"tap"}
+{"expect":"record","ui":28,"page":1,"focus":176,"name":"up: focus 176 (stored capture)"}
+{"expect":"no_halt"}

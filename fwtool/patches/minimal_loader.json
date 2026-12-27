@@ -1,0 +1,48 @@
+{
+  "name": "minimal-loader",
+  "description": "An earlier loader for a module in free flash. Prefix only, one 4 KB sector. Never used on a monitor.",
+  "firmware": "dell-up2718q/M2T102",
+  "prefix_spare": 3964,
+  "module_area": 3620864,
+  "patches": [
+    {
+      "target": "prefix",
+      "offset": 263,
+      "expected": "c0f40401",
+      "replacement": "e4001b7b",
+      "note": ".entry at RAM 0x200107"
+    },
+    {
+      "target": "prefix",
+      "offset": 4,
+      "expected_sha256_16": "1a5ce2eb33e4dcd8",
+      "length": 250,
+      "replacement": "1c21f40d21080d4104e40c86fcc1400a61c94a24f00cea06d0e30652d0e205dae4160a500cea06d0e000860c6a0098e10cea04e40001490cea0240633dc8e07530d4e304b598e20cea04e40007441c8a1050a020e413c374d06003fa0cea12c0c889a1c8c64541d4e603860cea1ac0d924e1c8c6621cd4e6030e0cea1e1cca30d4e602be0caa22fce5ffffc8c00fdfd4e602450cea26d4a70209e40006a41c63201c8a30e413c2d4d060017a1c6a180c8a224084541c8430e40004100cea16d46700c61c6a10c8802000e41bdf9ce40005e498e30cea040d41060d210a1c210c85290c6a0a1ce3010cea080cea2640e7541ce73084e8e7ffffc3",
+      "note": ".tick at RAM 0x200004"
+    },
+    {
+      "target": "prefix",
+      "offset": 3780,
+      "expected_sha256_16": "5514e3463923ca82",
+      "length": 175,
+      "replacement": "c0600a61c86324f00c03000c03040c0308c06008c1c8639cd40c8302c0a00a61c8a524f05c850d2001f1c0a00521c8a5ddb6088500c09ffce42001a9088502c0805f84200181c0c004c1c8c64bc1108600c0801ce4200139108601c0801fe4200111108602c0801de42000e9108603c08012842000c15080e71886005080f3188601508068188602508086188603c0800a81c88424f00c8300c88001800c85010c8503f4000005c0f40401e7ffe339",
+      "note": ".patch at RAM 0x200ec4"
+    },
+    {
+      "target": "prefix",
+      "offset": 708,
+      "expected_sha256_16": "ea659cdc838619b3",
+      "length": 54,
+      "replacement": "98bfc11db701c908832010c30044a53698e854c5014ca50940c03544c64444a5361ce7ffd0e0ff761c6301d464fefe98df4465368529",
+      "note": ".crc at RAM 0x2002c4"
+    },
+    {
+      "target": "prefix",
+      "offset": 964,
+      "expected_sha256_16": "ea659cdc838619b3",
+      "length": 54,
+      "replacement": "c0e0011ffcc0ffe944c734c0c0011d9860c8802000c8a02002c065000d5c640d1c632023ffd9c0e0011d8529c06006e1c86340008529",
+      "note": ".icache at RAM 0x2003c4"
+    }
+  ]
+}

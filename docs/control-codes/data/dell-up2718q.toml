@@ -1,0 +1,451 @@
+[monitor]
+name = "Dell UP2718Q"
+firmware = "M2T102 (stock)"
+page = "../../dell-up2718q/index.md"
+commands = "01 02 03 07 0C E3 F3"
+vcp = "02 04 05 08 10 12 14(01 04 05 06 08 09 0B 0C) 16 18 1A 52 60(11 12 0F 10) AA(01 02) AC AE B2 B6 C6 C8 C9 D6(01 04 05) DC(00 03 05) DF E0 E1 E2(00 02 04 07 0B 0C 0D 0F 10 11 13 14 1A 1B 1C 1D 0A 15) E4 E5 E7 E8 E9(00 21 22 24) EA F0(00 02 05 06 09 0A 0B 0C) F1 F2 FD"
+read_sweep = true
+intro = "The guide to using these, and why care is needed, is [Control from a computer](../../dell-up2718q/control.md)."
+notes = [
+  "**Every \"set\" is followed by a save** of the settings, 1 to 3 seconds later, even for a code that does nothing.",
+  "**Reading again and again puts that save off** (code only). Stop reading for a few seconds before you switch the monitor off.",
+  "**A code the monitor does not know** is answered with result 1 and a maximum of 65535. That is not a value.",
+  "**Setting brightness-related codes in HDR:** contrast, a gain or the preset sent while HDR is showing dims HDR to about 73 % until Smart HDR is turned off and on (seen).",
+]
+sources = [
+  "Read, emulator: all 256 codes asked in one run with default settings and no source.",
+  "Set, emulator: single messages, then a look at what changed in memory, registers and settings.",
+  "Monitor: only the codes marked so, on one unit.",
+]
+
+[[code]]
+code = "02"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "04"
+read = "emulator"
+set = "emulator"
+danger = "care"
+values = "Any value but 0"
+effect = "Loses all settings and erases the CAL1 and CAL2 calibrations"
+
+[[code]]
+code = "05"
+read = "emulator"
+set = "emulator"
+danger = "care"
+effect = "Brightness and contrast go back to 75"
+
+[[code]]
+code = "06"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "08"
+read = "emulator"
+set = "emulator"
+danger = "care"
+effect = "Colour settings are lost"
+
+[[code]]
+code = "0B"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "0C"
+read = "emulator"
+set = "emulator"
+danger = "do-not-send"
+effect = "Above 2, wrong colours are saved: [Do not send](#do-not-send)"
+
+[[code]]
+code = "0E"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "10"
+read = "monitor"
+set = "monitor"
+values = "0 to 100"
+effect = "101 to 255 count as 100. From 256 on only the low byte counts: 256 sets 0, 300 sets 44. No effect on the picture in HDR"
+
+[[code]]
+code = "12"
+read = "monitor"
+set = "monitor"
+values = "25 to 100"
+effect = "Below 25 counts as 25, 101 to 255 are ignored. From 256 on only the low byte counts: 256 sets 25, 300 sets 44. Still acts in HDR"
+
+[[code]]
+code = "14"
+read = "monitor"
+set = "monitor"
+effect = "Other values are ignored"
+[code.meaning]
+"01" = "sRGB"
+"04" = "5000 K"
+"05" = "6500 K"
+"06" = "7500 K"
+"08" = "9300 K"
+"09" = "10000 K"
+"0B" = "5700 K"
+"0C" = "Custom Color"
+
+[[code]]
+code = "16"
+read = "monitor"
+set = "monitor"
+values = "0 to 100"
+effect = "Switches the preset to Custom Color. Low values read back as 30"
+
+[[code]]
+code = "18"
+read = "monitor"
+set = "emulator"
+values = "0 to 100"
+effect = "As `16`"
+
+[[code]]
+code = "1A"
+read = "monitor"
+set = "emulator"
+values = "0 to 100"
+effect = "As `16`"
+
+[[code]]
+code = "1E"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "20"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "30"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "3E"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "52"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "60"
+read = "monitor"
+set = "emulator"
+danger = "care"
+effect = "On an input without a signal the monitor goes to standby, where it may not answer. Use the low byte of the answer: the high byte is always `0F`"
+[code.meaning]
+"0F" = "DisplayPort"
+"10" = "mini DisplayPort"
+"11" = "HDMI 1"
+"12" = "HDMI 2"
+
+[[code]]
+code = "62"
+read = "emulator"
+set = "no-effect"
+
+[[code]]
+code = "6C"
+read = "monitor"
+set = "emulator"
+values = "0 to 100, 50 is neutral"
+
+[[code]]
+code = "6E"
+read = "monitor"
+set = "emulator"
+values = "0 to 100, 50 is neutral"
+
+[[code]]
+code = "70"
+read = "monitor"
+set = "emulator"
+values = "0 to 100, 50 is neutral"
+
+[[code]]
+code = "A8"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AA"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AC"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "AE"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B2"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B4"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "B6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C0"
+read = "monitor"
+set = "unknown"
+effect = "16 bits, so it starts again at 0 after 65,535 hours"
+
+[[code]]
+code = "C6"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C8"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "C9"
+read = "monitor"
+set = "unknown"
+
+[[code]]
+code = "CA"
+read = "emulator"
+set = "emulator"
+danger = "care"
+effect = "Locks or unlocks the menu"
+[code.meaning]
+"01" = "Locked"
+"02" = "Not locked"
+
+[[code]]
+code = "D6"
+read = "emulator"
+set = "emulator"
+danger = "care"
+effect = "The monitor may stop answering: plan to wake it with the button. Acts only from the input that is on screen"
+[code.meaning]
+"01" = "On"
+"04" = "Standby"
+"05" = "Off"
+
+[[code]]
+code = "DC"
+read = "monitor"
+set = "monitor"
+effect = "Reads 0 in every other preset"
+[code.meaning]
+"00" = "Standard"
+"03" = "Movie"
+"05" = "Game"
+
+[[code]]
+code = "DF"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E0"
+name = "A backlight condition, not settled"
+read = "monitor"
+set = "emulator"
+danger = "care"
+effect = "Only 1 acts, and only from the input on screen. What it is for is not known"
+
+[[code]]
+code = "E1"
+name = "A power mode"
+read = "emulator"
+set = "emulator"
+danger = "care"
+effect = "Acts only from the input on screen. What it is for is not known"
+
+[[code]]
+code = "E2"
+name = "Preset in use, all presets"
+read = "monitor"
+set = "none"
+effect = "Read only: no code for a set was found"
+[code.meaning]
+"00" = "Standard"
+"02" = "Movie"
+"04" = "Game"
+"07" = "Adobe RGB"
+"0A" = "CAL1"
+"0B" = "sRGB"
+"0C" = "5000 K"
+"0D" = "5700 K"
+"0F" = "6500 K"
+"10" = "7500 K"
+"11" = "9300 K"
+"13" = "10000 K"
+"14" = "Custom Color"
+"15" = "CAL2"
+"1A" = "REC709"
+"1B" = "DCI-P3"
+"1C" = "REC2020"
+"1D" = "ComfortView"
+
+[[code]]
+code = "E3"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "E4"
+name = "Uniformity compensation"
+read = "monitor"
+set = "emulator"
+[code.meaning]
+"00" = "Off"
+"01" = "On"
+
+[[code]]
+code = "E5"
+name = "Swap the two pictures (PIP, PBP)"
+read = "emulator"
+set = "emulator"
+danger = "care"
+effect = "Acts even when there is only one picture, and saves only part of the change"
+
+[[code]]
+code = "E7"
+name = "Which USB port follows which input"
+read = "emulator"
+set = "emulator"
+values = "Low byte for one USB port, high byte for the other: input numbers as in `60`"
+effect = "USB devices are connected again. In the plain custom menu this code is [used for something else](../../dell-up2718q/control.md#with-the-custom-firmware)"
+
+[[code]]
+code = "E8"
+name = "Input of the second picture"
+read = "emulator"
+set = "none"
+effect = "Read only: no code for a set was found"
+
+[[code]]
+code = "E9"
+name = "PIP and PBP"
+read = "monitor"
+set = "emulator"
+[code.meaning]
+"00" = "Off"
+"21" = "PIP, small"
+"22" = "PIP, large"
+"24" = "PBP"
+
+[[code]]
+code = "EA"
+name = "Smart HDR"
+read = "monitor"
+set = "monitor"
+danger = "care"
+effect = "All inputs are disconnected and connected again, and DisplayPort is set to version 1.2"
+[code.meaning]
+"FE00" = "Off"
+"FE01" = "On"
+
+[[code]]
+code = "F0"
+name = "Preset by colour space"
+read = "monitor"
+set = "monitor"
+effect = "Reads only 02, 05, 06 or 0C, and 0 in any other preset. `E2` tells them all apart"
+[code.meaning]
+"02" = "Adobe RGB"
+"05" = "CAL1"
+"06" = "CAL2"
+"09" = "REC709"
+"0A" = "DCI-P3"
+"0B" = "REC2020"
+"0C" = "ComfortView"
+
+[[code]]
+code = "F1"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "F2"
+name = "Not known; `40` while Smart HDR is on"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "F4"
+name = "Save settings"
+read = "none"
+set = "emulator"
+values = "Any value but 0"
+effect = "Not needed: every set is saved"
+
+[[code]]
+code = "FA"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FD"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[code]]
+code = "FF"
+name = "Not known"
+read = "emulator"
+set = "unknown"
+
+[[do_not_send]]
+what = "Code `0C` with a value above 2"
+why = "Stray memory becomes the colour gains and is saved: wrong colours, also after a power cycle. Choosing a preset in the menu repairs it"
+evidence = "emulator"
+
+[[do_not_send]]
+what = "Factory message `CC`, sub-command `D0`"
+why = "Can drive the backlight zones past the limit that stock keeps to"
+evidence = "code"
+
+[[do_not_send]]
+what = "All other `CC` messages"
+why = "Among them: brightness without a range check, writing any register of the chip, and commands that save even without data"
+evidence = "emulator"
+
+[[do_not_send]]
+what = "Factory messages `C0`, `C6` and `C8`"
+why = "They write settings memory, factory levels and the monitor's description of itself (EDID)"
+evidence = "code"
+
+[[do_not_send]]
+what = "Calibration messages (first byte `F0` or `F1`, not the code `F0` above)"
+why = "Pairs that differ by one digit: one writes, one reads. Some that look like reads save or change tables"
+evidence = "code"

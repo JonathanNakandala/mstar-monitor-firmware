@@ -1,0 +1,9 @@
+# A control for gate.py: a transparent wrapper of a function that runs only while booting: it must count as executed.
+name = "boot-only"
+description = "control: transparent wrapper of a boot-time function"
+sources = ["boot.c"]
+
+[[wrap]]
+function = "window_records_init"
+around = "pass_through"
+proto = "uint32_t (uint32_t a, uint32_t b, uint32_t c)"

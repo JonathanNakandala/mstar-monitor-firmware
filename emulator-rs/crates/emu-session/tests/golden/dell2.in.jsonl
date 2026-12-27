@@ -1,0 +1,18 @@
+{"op":"load","id":1,"image":"{IMAGE}","board":"dell-up2718q","cache":true}
+{"op":"event","id":2,"name":"source_plug_dp1"}
+{"op":"run_until","id":3,"ticks":10000,"until":[{"kind":"halt"}]}
+{"op":"expect","id":4,"kind":"no_halt"}
+{"op":"flash","id":5}
+{"op":"flash","id":6,"partition":"0810","offset":0,"length":4}
+{"op":"flash","id":7,"partition":"0817","offset":0,"length":4}
+{"op":"flash","id":8,"partition":"0830","offset":0,"length":4}
+{"op":"host_read","id":9,"port":"dp1"}
+{"op":"ddc","id":10,"payload":"01 10"}
+{"op":"ddc","id":11,"payload":"03 10 00 01"}
+{"op":"write_mem","id":12,"address":"0xa0000000","hex":"00"}
+{"op":"break","id":13,"action":"set","pc":"0x0"}
+{"op":"break","id":14,"action":"clear_all"}
+{"op":"key","id":15,"key":"ok","action":"tap"}
+{"op":"run_until","id":16,"ticks":4000,"until":[{"kind":"ui","changed":true}]}
+{"op":"state","id":17}
+{"op":"expect","id":18,"kind":"ui","not_equals":0}

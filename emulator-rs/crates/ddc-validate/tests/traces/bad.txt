@@ -1,0 +1,5 @@
+# Wrong checksum, early read, no reply, too-close requests, null reply to a Get VCP.
+0   > 51 82 01 10 AD
+20  < 80 BE
+30  > 51 82 01 10 AC
+60  > 51 84 03 AC 00 01 00

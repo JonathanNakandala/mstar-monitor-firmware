@@ -1,0 +1,1238 @@
+{
+ "about": "Values in `hand` were written by hand from the pages and tool named in `sources`; values in `measured` are read from the file by gen_monitor_tables.py.",
+ "sources": {
+  "screen": [
+   "monitors/*.md",
+   "chip/windows.md",
+   "dell-up2718q/index.md",
+   "chip/latency.md"
+  ],
+  "led_driver": [
+   "chip/pins.md",
+   "mstarfw components",
+   "monitors/dough-spectrum-one.md"
+  ],
+  "windows": [
+   "chip/windows.md"
+  ],
+  "menu": [
+   "osd/approaches.md"
+  ],
+  "languages": [
+   "monitors/*.md"
+  ],
+  "update, signature, at_start": [
+   "signatures.md",
+   "monitors/*.md"
+  ],
+  "buttons": [
+   "chip/pins.md",
+   "emulator-rs/data/boards/*.json"
+  ],
+  "sound": [
+   "chip/picture-hardware.md",
+   "chip/index.md",
+   "mstarfw components",
+   "control-codes/monitors/dough-spectrum-one.md"
+  ],
+  "strength": [
+   "chip/latency.md",
+   "reading the firmware of each monitor (no page before this one)"
+  ]
+ },
+ "monitors": [
+  {
+   "key": "dell-up2718q",
+   "name": "Dell UP2718Q",
+   "sha256": "8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2",
+   "size": 2892996,
+   "edid_name": "DELL UP2718Q",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "none; LG Display (inferred, from the update file name)",
+    "screen": "27 inch, 3840x2160",
+    "refresh": "60 Hz",
+    "led_driver": "24 chips of 16 outputs, part unknown (emulator)",
+    "windows": "PIP and PBP: 2 (code)",
+    "menu": "drawn pictures (seen)",
+    "languages": "8 (code)",
+    "update": "Dell's program for Mac or Windows",
+    "signature": "Yes, checked by the update program (code)",
+    "at_start": "Checksum only (code)",
+    "buttons": "6 (code)",
+    "sound": "Line-out (seen), level fixed, mute (code, emulator)",
+    "strength": "3 (Normal) or 20 (Fast) (code)"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "24x16 (384 zones)",
+     "statistics grid": "24x16",
+     "rise (Up)": "246",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "0",
+     "style": "blur 5-tap (bit6 set)",
+     "spatial weights": "92,48,34,0,0"
+    },
+    "codes": 36,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "1920x2160 at 60 Hz",
+       "3840x2160 at 30 Hz",
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "29 to 86 Hz"
+      ],
+      "freesync": [
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "1015 / 400 / 0.045",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 60 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "1920x2160 at 60 Hz",
+       "3840x2160 at 30 Hz",
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "29 to 86 Hz"
+      ],
+      "freesync": [
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "1015 / 400 / 0.045",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 60 Hz",
+      "bits": [
+       12
+      ],
+      "tmds": 600,
+      "frl": 0,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "dell-up3218k",
+   "name": "Dell UP3218K",
+   "sha256": "dc25f35062a591b723519e7b1387765e74191b0f537dbbb0b2874e370643a125",
+   "size": 2334756,
+   "edid_name": "DELL UP3218K",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "none; LG Display (inferred, from a code in the file)",
+    "screen": "32 inch, 8K",
+    "refresh": "unknown",
+    "led_driver": "unknown",
+    "windows": "PIP and PBP (texts)",
+    "menu": "drawn pictures (emulator)",
+    "languages": "8 (code)",
+    "update": "Dell's program for Mac or Windows",
+    "signature": "None found (code); the program seems to compare SHA-256 values (inferred)",
+    "at_start": "Not looked at",
+    "buttons": "6 (inferred, from the match with the UP2718Q)",
+    "sound": "unknown",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": null,
+    "codes": 31,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "24 to 75 Hz"
+      ],
+      "freesync": [
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "none"
+      ],
+      "light": [
+       "not given"
+      ],
+      "gamut": [
+       "not listed"
+      ],
+      "top": "3840x4320 at 60 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     }
+    ]
+   }
+  },
+  {
+   "key": "ktc-m27p20p",
+   "name": "KTC M27P20P",
+   "sha256": "e1c8ae48a9ada8dab79087be8cb0e330dadf64f13f12fc88fa4e4bef5535e519",
+   "size": 1989724,
+   "edid_name": "M27P20P",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "`K270WD-UT1000Q1` (code)",
+    "screen": "27 inch, 4K",
+    "refresh": "unknown",
+    "led_driver": "unknown",
+    "windows": "2 (inferred)",
+    "menu": "character cells (emulator)",
+    "languages": "21 text tables (code)",
+    "update": "USB stick (inferred, from menu texts)",
+    "signature": "None found (code)",
+    "at_start": "Checksum; no signature check found (code)",
+    "buttons": "7 key codes in the emulator's board file",
+    "sound": "Mute code (code); menu texts about sound (inferred)",
+    "strength": "0, 22, 42 or 63, by menu level (code)"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "32x18 (576 zones)",
+     "statistics grid": "128x72",
+     "rise (Up)": "64",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "128,255,255,255,255"
+    },
+    "codes": 23,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "48 to 160 Hz"
+      ],
+      "freesync": [
+       "48 to 160 Hz"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ"
+      ],
+      "light": [
+       "1015 / 658 / 0.17"
+      ],
+      "gamut": [
+       "BT.2020"
+      ],
+      "top": "3840x2160 at 160 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "48 to 160 Hz"
+      ],
+      "freesync": [
+       "48 to 160 Hz",
+       "none"
+      ],
+      "vrr": [
+       "48 to 160 Hz",
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ"
+      ],
+      "light": [
+       "1015 / 630 / 0.19"
+      ],
+      "gamut": [
+       "BT.2020"
+      ],
+      "top": "3840x2160 at 160 Hz",
+      "bits": [
+       12
+      ],
+      "tmds": 1200,
+      "frl": 48,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "cooler-master-gp27u",
+   "name": "Cooler Master GP27U",
+   "sha256": "b9695ae252f7963797476a2096e18065b877b72399ed77c1b5e24f4ecb3a947f",
+   "size": 2162524,
+   "edid_name": "GP27-FUS",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "`K270WD-UT1000Q2` (code)",
+    "screen": "27 inch, 4K",
+    "refresh": "unknown",
+    "led_driver": "unknown",
+    "windows": "2 (inferred)",
+    "menu": "character cells (emulator)",
+    "languages": "12 in the language list (code)",
+    "update": "USB stick (inferred, from menu texts)",
+    "signature": "None found (code)",
+    "at_start": "Checksum; no signature check found (code)",
+    "buttons": "7 key codes in the emulator's board file",
+    "sound": "Mute code (code)",
+    "strength": "0, 12, 25 or 56 by mode, or a percentage up to 63 (code)"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "32x18 (576 zones)",
+     "statistics grid": "128x72",
+     "rise (Up)": "64",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "128,255,255,255,255"
+    },
+    "codes": 23,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "48 to 160 Hz"
+      ],
+      "freesync": [
+       "48 to 160 Hz"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ"
+      ],
+      "light": [
+       "1207 / 854 / 0.2"
+      ],
+      "gamut": [
+       "BT.2020"
+      ],
+      "top": "3840x2160 at 160 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "48 to 160 Hz"
+      ],
+      "freesync": [
+       "48 to 160 Hz",
+       "none"
+      ],
+      "vrr": [
+       "48 to 160 Hz",
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ"
+      ],
+      "light": [
+       "1207 / 818 / 0.23"
+      ],
+      "gamut": [
+       "BT.2020"
+      ],
+      "top": "3840x2160 at 160 Hz",
+      "bits": [
+       12
+      ],
+      "tmds": 1200,
+      "frl": 48,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "dough-es07d03",
+   "name": "Dough Spectrum One, ES07D03",
+   "sha256": "136d982c65f8c7615c6f5dd4adc6f9bfa8226f1f877e6e6dcff3d7bb28591757",
+   "size": 2069060,
+   "edid_name": "ES07D03",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "`LM270WR8` (code)",
+    "screen": "27 inch, 4K",
+    "refresh": "up to 144 Hz",
+    "led_driver": "unknown; lit from the edge (other people's notes)",
+    "windows": "Layouts for 4 (code); menu unknown",
+    "menu": "character cells (emulator)",
+    "languages": "16 text tables (code)",
+    "update": "The maker's Windows program",
+    "signature": "None found (code)",
+    "at_start": "Not looked at",
+    "buttons": "6 key codes (emulator)",
+    "sound": "Lists the volume code (code); the rest unknown",
+    "strength": "A value limited to 0 to 63 (inferred)"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "16x1 (16 zones)",
+     "statistics grid": "16x1",
+     "rise (Up)": "244",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "0,0,255,255,255"
+    },
+    "codes": 33,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "1920x2160 at 60 Hz",
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "48 to 144 Hz",
+       "48 to 76 Hz"
+      ],
+      "freesync": [
+       "48 to 144 Hz",
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "718 / 718 / 0.064",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 144 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": true
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "1920x2160 at 60 Hz",
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "40 to 144 Hz",
+       "48 to 144 Hz",
+       "48 to 76 Hz"
+      ],
+      "freesync": [
+       "48 to 144 Hz",
+       "none"
+      ],
+      "vrr": [
+       "48 to 144 Hz",
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "718 / 718 / 0.064",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 144 Hz",
+      "bits": [
+       10,
+       12
+      ],
+      "tmds": 600,
+      "frl": 48,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "dough-es07d02",
+   "name": "Dough Spectrum One, ES07D02",
+   "sha256": "5f0a7bf92119fcc5965f09985d41645a062e86fabd993de86635a515b6e92162",
+   "size": 2014868,
+   "edid_name": "ES07D02",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "`LM270WQB` (code)",
+    "screen": "27 inch, 1440p",
+    "refresh": "up to 280 Hz",
+    "led_driver": "unknown; lit from the edge (other people's notes)",
+    "windows": "unknown",
+    "menu": "character cells (emulator)",
+    "languages": "unknown",
+    "update": "The maker's Windows program",
+    "signature": "None found (code)",
+    "at_start": "Not looked at",
+    "buttons": "6 key codes (emulator)",
+    "sound": "unknown",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "32x1 (32 zones)",
+     "statistics grid": "32x1",
+     "rise (Up)": "244",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "0,0,255,255,255"
+    },
+    "codes": 33,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "1280x1440 at 60 Hz",
+       "2560x1440 at 60 Hz"
+      ],
+      "range": [
+       "48 to 280 Hz",
+       "48 to 76 Hz"
+      ],
+      "freesync": [
+       "48 to 240 Hz",
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "718 / 718 / 0.058",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "2560x1440 at 280 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "1280x1440 at 60 Hz",
+       "2560x1440 at 60 Hz"
+      ],
+      "range": [
+       "48 to 255 Hz",
+       "48 to 76 Hz"
+      ],
+      "freesync": [
+       "48 to 240 Hz",
+       "none"
+      ],
+      "vrr": [
+       "48 to 280 Hz",
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "718 / 718 / 0.058",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "2560x1440 at 280 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 600,
+      "frl": 48,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "lg-28mq780",
+   "name": "LG 28MQ780",
+   "sha256": "966b3b38e7a1d14f0e2df06d78922fa5a7c5aff67d1ed7fbbd1245b12d60a645",
+   "size": 2623092,
+   "edid_name": "LG SDQHD",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "not identified: a list of many (code)",
+    "screen": "28 inch, 2560x2880",
+    "refresh": "unknown",
+    "led_driver": "`NT50510A` named (code)",
+    "windows": "Layouts for 4 (code); menu unknown",
+    "menu": "drawn pictures, probably (inferred)",
+    "languages": "no text tables found (code)",
+    "update": "USB stick looks possible (inferred)",
+    "signature": "None found (code)",
+    "at_start": "Checksum; no signature check found (code)",
+    "buttons": "Remote-control style keys (emulator)",
+    "sound": "Possible audio chips listed: `NTP7515`, `ALC4020`, `ALC5629` (inferred)",
+    "strength": "One byte is written; where it comes from is not traced"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "6x4 (24 zones)",
+     "statistics grid": "6x4",
+     "rise (Up)": "246",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "blur 5-tap (bit6 set)",
+     "spatial weights": "92,48,34,0,0"
+    },
+    "codes": 23,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "1280x2880 at 60 Hz",
+       "2560x1440 at 60 Hz",
+       "2560x2880 at 60 Hz"
+      ],
+      "range": [
+       "59 to 61 Hz"
+      ],
+      "freesync": [
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "PQ",
+       "none"
+      ],
+      "light": [
+       "295 / 295 / 0.3",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "2560x2880 at 60 Hz",
+      "bits": [
+       8,
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "1280x2880 at 60 Hz",
+       "2560x1440 at 60 Hz",
+       "2560x2880 at 30 Hz",
+       "2560x2880 at 60 Hz"
+      ],
+      "range": [
+       "59 to 61 Hz"
+      ],
+      "freesync": [
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "PQ",
+       "none"
+      ],
+      "light": [
+       "295 / 295 / 0.3",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "2560x2880 at 60 Hz",
+      "bits": [
+       8,
+       12
+      ],
+      "tmds": 600,
+      "frl": 0,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "lg-27gp950",
+   "name": "LG 27GP950",
+   "sha256": "762a42af86a8957602fe205571a007ab00da5dbbb295d65569bdd0a87dcc0943",
+   "size": 7547460,
+   "edid_name": "LG ULTRAGEAR+",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "not identified: a list of many (code)",
+    "screen": "27 inch, 4K",
+    "refresh": "144 to 160 Hz",
+    "led_driver": "`NT50510A` named (code)",
+    "windows": "Not looked at",
+    "menu": "unknown",
+    "languages": "unknown",
+    "update": "unknown",
+    "signature": "None found (code)",
+    "at_start": "Not looked at",
+    "buttons": "unknown",
+    "sound": "Possible audio chips listed: `NTP7515`, `ALC5629` (inferred)",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "32x2 (64 zones)",
+     "statistics grid": "32x2",
+     "rise (Up)": "246",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "blur 5-tap (bit6 set)",
+     "spatial weights": "92,48,34,0,0"
+    },
+    "codes": 23,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "40 to 60 Hz",
+       "48 to 120 Hz",
+       "48 to 144 Hz",
+       "48 to 160 Hz",
+       "48 to 60 Hz",
+       "60 to 120 Hz",
+       "60 to 144 Hz"
+      ],
+      "freesync": [
+       "48 to 120 Hz",
+       "48 to 144 Hz",
+       "48 to 160 Hz",
+       "60 to 120 Hz",
+       "60 to 144 Hz",
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "PQ",
+       "none"
+      ],
+      "light": [
+       "604 / 400 / 0.1",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 160 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "3840x2160 at 30 Hz",
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "30 to 60 Hz",
+       "48 to 120 Hz",
+       "48 to 144 Hz",
+       "60 to 120 Hz",
+       "60 to 144 Hz"
+      ],
+      "freesync": [
+       "48 to 120 Hz",
+       "48 to 144 Hz",
+       "60 to 120 Hz",
+       "60 to 144 Hz",
+       "none"
+      ],
+      "vrr": [
+       "48 to 120 Hz",
+       "48 to 144 Hz",
+       "60 to 144 Hz",
+       "none"
+      ],
+      "hdr": [
+       "PQ",
+       "none"
+      ],
+      "light": [
+       "604 / 400 / 0.1",
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 144 Hz",
+      "bits": [
+       8,
+       12
+      ],
+      "tmds": 600,
+      "frl": 48,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "lg-27gl850",
+   "name": "LG 27GL850",
+   "sha256": null,
+   "size": 2097152,
+   "edid_name": null,
+   "hand": {
+    "chip": "MST9U5",
+    "panel": "not identified: a list of many (code)",
+    "screen": "27 inch, 1440p",
+    "refresh": "144 Hz",
+    "led_driver": "`NT50510A` named (code)",
+    "windows": "Not looked at",
+    "menu": "unknown",
+    "languages": "unknown",
+    "update": "unknown",
+    "signature": "None found (code)",
+    "at_start": "Checksum; no signature check found (code)",
+    "buttons": "unknown",
+    "sound": "Possible audio chips listed: `NTP7515`, `ALC5629` (inferred)",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "6x4 (24 zones)",
+     "statistics grid": "6x4",
+     "rise (Up)": "244",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "255,255,255,255,255"
+    },
+    "codes": 24,
+    "overdrive": "87c30c848c67",
+    "edid": []
+   }
+  },
+  {
+   "key": "hp-u28",
+   "name": "HP U28 4K HDR",
+   "sha256": "4034a08de61c867128336d9d40497ec06ef801cafbe84f0a531ce53e7bf84303",
+   "size": 1970238,
+   "edid_name": "HP U28 4K HDR",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "BOE `M280DCA` (code)",
+    "screen": "28 inch, 4K",
+    "refresh": "unknown",
+    "led_driver": "unknown",
+    "windows": "Layouts for 4 (code); texts name a two-way split",
+    "menu": "character cells, a guess",
+    "languages": "94 text tables, shown poorly (code)",
+    "update": "HP's program, through the USB hub (inferred)",
+    "signature": "**Yes**, RSA-2048",
+    "at_start": "**Signature** (code)",
+    "buttons": "unknown",
+    "sound": "unknown",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "8x1 (8 zones)",
+     "statistics grid": "8x16",
+     "rise (Up)": "244",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/160",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "255,255,255,255,255"
+    },
+    "codes": 47,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "30 to 60 Hz"
+      ],
+      "freesync": [
+       "40 to 60 Hz"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ"
+      ],
+      "light": [
+       "436 / 436 / 0.0001"
+      ],
+      "gamut": [
+       "BT.2020"
+      ],
+      "top": "3840x2160 at 60 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "30 to 60 Hz"
+      ],
+      "freesync": [
+       "40 to 60 Hz"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ"
+      ],
+      "light": [
+       "436 / 436 / 0.0001"
+      ],
+      "gamut": [
+       "BT.2020"
+      ],
+      "top": "3840x2160 at 60 Hz",
+      "bits": [
+       12
+      ],
+      "tmds": 600,
+      "frl": 0,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "samsung-g5",
+   "name": "Samsung Odyssey G5",
+   "sha256": "08085c4091728a085145a4e9fbf8ebd8972257546872aa11e3acb68a1e966947",
+   "size": 2932812,
+   "edid_name": "LC34G55T",
+   "hand": {
+    "chip": "MST9U4",
+    "panel": "type text `32A4AF0EK` (code); CSOT and AUO 34-inch panels (inferred)",
+    "screen": "34 inch, 3440x1440",
+    "refresh": "unknown",
+    "led_driver": "unknown",
+    "windows": "PIP and PBP (texts)",
+    "menu": "drawn pictures (emulator)",
+    "languages": "16 (code)",
+    "update": "USB stick looks possible (inferred)",
+    "signature": "None found (code)",
+    "at_start": "Checksum; no signature check found (code)",
+    "buttons": "6 key codes, power not among them (emulator)",
+    "sound": "unknown",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": {
+     "LED grid": "8x1 (8 zones)",
+     "statistics grid": "24x40",
+     "rise (Up)": "244",
+     "fall (Dn)": "246",
+     "thresholds lo/hi": "20/54",
+     "boot strength": "255",
+     "style": "ring/style 2 (bit6 clear)",
+     "spatial weights": "0,255,255,255,255"
+    },
+    "codes": 24,
+    "overdrive": "10334883b42b",
+    "edid": [
+     {
+      "input": "DisplayPort",
+      "main": [
+       "1720x1440 at 60 Hz",
+       "3440x1440 at 100 Hz",
+       "3440x1440 at 60 Hz"
+      ],
+      "range": [
+       "50 to 100 Hz",
+       "50 to 165 Hz",
+       "50 to 75 Hz",
+       "60 to 165 Hz"
+      ],
+      "freesync": [
+       "60 to 165 Hz",
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "PQ",
+       "none"
+      ],
+      "light": [
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3440x1440 at 165 Hz",
+      "bits": [
+       10
+      ],
+      "tmds": 0,
+      "frl": 0,
+      "dsc": false,
+      "y420": false
+     },
+     {
+      "input": "HDMI",
+      "main": [
+       "1720x1440 at 60 Hz",
+       "3440x1440 at 100 Hz",
+       "3440x1440 at 60 Hz"
+      ],
+      "range": [
+       "50 to 100 Hz",
+       "50 to 165 Hz",
+       "50 to 75 Hz"
+      ],
+      "freesync": [
+       "60 to 100 Hz",
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "PQ",
+       "none"
+      ],
+      "light": [
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "1720x1440 at 165 Hz",
+      "bits": [
+       8,
+       12
+      ],
+      "tmds": 600,
+      "frl": 0,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "dell-s718ql",
+   "name": "Dell S718QL (projector)",
+   "sha256": "f5d3d10947049f970ce98cb253667dd9f312397d8efa186b41013e46b4ce48c4",
+   "size": 1486260,
+   "edid_name": "DELL S718QL",
+   "hand": {
+    "chip": "MST9U3",
+    "panel": "none looked for",
+    "screen": "projector",
+    "refresh": "unknown",
+    "led_driver": "laser light source",
+    "windows": "Not looked at",
+    "menu": "not worked out",
+    "languages": "10 (code)",
+    "update": "USB disk (code)",
+    "signature": "None found (code)",
+    "at_start": "Not looked at",
+    "buttons": "unknown",
+    "sound": "unknown",
+    "strength": "Not looked at"
+   },
+   "measured": {
+    "fald": null,
+    "codes": 30,
+    "overdrive": "87c30c848c67",
+    "edid": [
+     {
+      "input": "HDMI",
+      "main": [
+       "3840x2160 at 30 Hz",
+       "3840x2160 at 60 Hz"
+      ],
+      "range": [
+       "24 to 120 Hz"
+      ],
+      "freesync": [
+       "none"
+      ],
+      "vrr": [
+       "none"
+      ],
+      "hdr": [
+       "HDR-gamma, PQ",
+       "none"
+      ],
+      "light": [
+       "not given"
+      ],
+      "gamut": [
+       "BT.2020",
+       "not listed"
+      ],
+      "top": "3840x2160 at 60 Hz",
+      "bits": [
+       12
+      ],
+      "tmds": 600,
+      "frl": 0,
+      "dsc": false,
+      "y420": true
+     }
+    ]
+   }
+  }
+ ]
+}

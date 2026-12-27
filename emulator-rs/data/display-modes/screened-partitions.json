@@ -1,0 +1,15 @@
+{
+ "schema": "emu.display-screened/1",
+ "note": "Partition 010f of these images only after the structure screen fired: only EDID blocks with a valid header and checksum are decoded; the excluded [offset, length] runs (from the partition start) are the screen's high-entropy runs and are not searched. Nothing else of the partition is decoded or written. Another image needs its own screen and approval.",
+ "partition": "010f",
+ "layouts": [
+  {"length": 753672, "excluded": [[52096, 512], [682240, 1280], [687872, 256]],
+   "images": ["ktc-m27p20p_M2720-2.0.3A_update-image_e1c8ae48a9ad.bin"]},
+  {"length": 753672, "excluded": [[52480, 512], [682240, 1280], [687872, 256]],
+   "images": ["cooler-master-gp27u_1.45_update-image_b9695ae252f7.bin"]},
+  {"length": 720904, "excluded": [[48000, 256], [72448, 1024], [650112, 1280], [655104, 256]],
+   "images": ["dough-spectrum-one_es07d02-101_update-image_5f0a7bf92119.bin", "dough-spectrum-one_es07d02-Beta01-rev1167_update-image_e319da9490df.bin", "dough-spectrum-one_es07d03-105_update-image_536d94f761d8.bin", "dough-spectrum-one_es07d03-106_update-image_199bb51c3d31.bin", "dough-spectrum-one_es07d03-107_update-image_ccf83898548c.bin", "dough-spectrum-one_es07d03-108_update-image_136d982c65f8.bin", "dough-spectrum-one_es07d03-Beta01-rev1149_update-image_bf394e15b209.bin", "dough-spectrum-one_es07dc9-100_update-image_435b473e32b2.bin", "dough-spectrum-one_es07dc9-101_update-image_0b5d8350af99.bin"]},
+  {"length": 720904, "excluded": [[46848, 256], [71296, 1024], [650112, 1280], [655104, 256]],
+   "images": ["dough-spectrum-one_es07d03-102_update-image_d0fecef0580f.bin", "dough-spectrum-one_es07d03-104_update-image_62027f7e2b1f.bin"]}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "0xa0205184": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa020518c": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa02051c8": {"access":"rw","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded","phase":"app"},
+  "0xa02051cc": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa02051d8": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa02051dc": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa02051e8": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa02051ec": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa02051f8": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c04": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c08": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c14": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c20": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c24": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c30": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"},
+  "0xa0240c34": {"access":"rw","phase":"app","assumed_zero":true,"grade":"U","note":"Strict run of the LG poke-assisted page 1 walk stopped on this register; modelled as a latch (read 0, write kept); consumer not decoded"}
+}

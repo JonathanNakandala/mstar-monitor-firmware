@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://jonathannakandala.github.io/mstar-monitor-firmware/
+    about: What works, for which monitors, and how to look at a firmware file.

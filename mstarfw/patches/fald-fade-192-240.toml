@@ -1,0 +1,29 @@
+name = "fald-fade-192-240"
+description = "Dell UP2718Q local dimming (FALD) faster fade: temporal filter rise 246 -> 192 and fall 246 -> 240. Two bytes of the LD config block (RAM 0x3bdf6c, +0x34 and +0x35), copied to registers 2E:87 / 2E:49 by ld_config_to_registers at LD setup."
+reason = "Stock rise and fall both use k = 246 (90 % of a step after 58 updates, about 1.1 s rise). Model prediction: 90 % rise 1133 -> 167 ms, fall 833 -> 517 ms, moving square 37 % -> 97 % of still brightness; cost: more flicker beside a 15 Hz blink (swing 3 % -> 9 %). Code reading [C]; timing and flicker are model output [I]; nothing measured on the monitor [U]."
+evidence = "[C]"
+
+[applies-to]
+family = "MST9U4"
+# The M2T102 update image. A dump of your own monitor has another hash: add it here after checking that the dry run
+# finds the same bytes.
+image-sha256 = ["8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2"]
+
+[applies-to.target-crc32]
+"app" = "c927621c"
+
+[[edit]]
+target = "app"
+offset = 0x1BA7A0
+old = "f6"
+new = "c0"
+evidence = "[C]"
+note = "LD config +0x34 (rise k, 2E:87) 246 -> 192; read at 0x2da3e5 by ld_config_to_registers (0x2da300)"
+
+[[edit]]
+target = "app"
+offset = 0x1BA7A1
+old = "f6"
+new = "f0"
+evidence = "[C]"
+note = "LD config +0x35 (fall k, 2E:49) 246 -> 240; read at 0x2da3f3 by ld_config_to_registers"

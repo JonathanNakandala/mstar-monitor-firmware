@@ -1,0 +1,25 @@
+{
+"schema": "emu.recipe/1",
+"name": "ddc-new-codes",
+"description": "VCP codes EC, ED and EE; stock codes must behave as stock",
+"pokes_file": ".mstarfw/patchkit/out/ddc-new-codes/pokes.json",
+"scenarios": [
+  {"name": "stock_codes", "kind": "serve", "file": "firmware/recipes/ddc_new_codes/stock-codes.jsonl"},
+  {"name": "new_codes", "kind": "serve", "file": "firmware/recipes/ddc_new_codes/new-codes.jsonl"},
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"}
+],
+"expect": {
+  "differ": [
+    {"key": "new_codes/005:ddc", "field": "reply", "stock": "880201ec01ffff000058", "patched": "880200ec000001000059"},
+    {"key": "new_codes/006:ddc", "field": "reply", "stock": "880201ed01ffff000059", "patched": "880200ed000002000259"},
+    {"key": "new_codes/007:ddc", "field": "reply", "stock": "880201ee01ffff00005a", "patched": "880200ee00000100015a"},
+    {"key": "new_codes/010:ddc", "field": "reply", "stock": "880201ec01ffff000058", "patched": "880200ec000001000158"},
+    {"key": "new_codes/013:ddc", "field": "reply", "stock": "880201ec01ffff000058", "patched": "880200ec000001000158"},
+    {"key": "new_codes/016:ddc", "field": "reply", "stock": "880201ec01ffff000058", "patched": "880200ec000001000158"},
+    {"key": "new_codes/019:ddc", "field": "reply", "stock": "880201ec01ffff000058", "patched": "880200ec000001000059"},
+    {"key": "new_codes/022:ddc", "field": "reply", "stock": "880201ed01ffff000059", "patched": "880200ed00000200015a"},
+    {"key": "new_codes/026:ddc", "field": "reply", "stock": "880201ed01ffff000059", "patched": "880200ed00000200015a"},
+    {"key": "new_codes/029:ddc", "field": "reply", "stock": "880201ed01ffff000059", "patched": "880200ed00000200005b"}
+  ]
+}
+}

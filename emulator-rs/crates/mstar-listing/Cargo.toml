@@ -1,0 +1,13 @@
+[package]
+name = "mstar-listing"
+description = "Parse a disassembly listing, intern masked instruction forms and build the 4-gram index: std only, no dependencies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

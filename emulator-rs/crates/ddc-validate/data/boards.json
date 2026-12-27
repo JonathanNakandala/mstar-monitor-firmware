@@ -1,0 +1,18 @@
+{
+ "schema": "ddc-validate.boards/1",
+ "note": "What the checks need to know about a board and the other board files do not say. The addresses are in emulator-rs/data/ddc/. A key is a board id, or ID@BUILD for one build only. A board that is not here gets the general rules.",
+ "boards": {
+  "dell-up2718q": {"family": "dell", "length_checks_unfair": true},
+  "dell-up2718q-update": {"family": "dell", "length_checks_unfair": true},
+  "dell-up3218k": {"family": "standard"},
+  "dell-up3218k-m2t102": {"family": "standard"},
+  "ktc-m27p20p": {"family": "mstar", "pm_peer": false, "limit": 2000000000},
+  "cooler-master-gp27u": {"family": "mstar", "pm_peer": false, "limit": 2000000000},
+  "dough-spectrum-one": {"family": "mstar", "one_message": true},
+  "dough-spectrum-one@es07d03-Beta-03": {"family": "mstar", "settle": 5000},
+  "dough-spectrum-one@es07d03-Beta02-rev1169": {"family": "mstar", "settle": 5000},
+  "lg-28mq780": {"family": "mstar"},
+  "samsung-odyssey-g5": {"family": "standard", "pm_peer": false},
+  "samsung-odyssey-g5@1012.1": {"family": "standard", "pm_peer": false, "port_var": "0x4c4ce8"}
+ }
+}

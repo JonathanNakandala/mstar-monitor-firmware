@@ -1,0 +1,28 @@
+exit=0
+Dell UP2718Q vs KTC M27P20 Pro: 7 shared tier-1 number(s)
+  [INFO] overlap-meanings-differ: 7 numbers appear in both (30 31 34 35 36 37 90); 7 of them differ in meaning (number overlap only) [C]
+  [INFO] same-number-different-write: the same number can be a read on one family and a LUT/register write on the other; never assume a sub-command number carries across firmware families [C]
+reference only: this tool never talks to a monitor; safety classes are documentation, not advice to send anything
+source reading of the DDC/CI dispatch code of each firmware
+
+Shared sub-command numbers (tier 1; for the Dell its dispatch table)
+sub  dell safety   dell what                                                     ktc safety    ktc what                                                      relation
+30   writes state  window de-gamma/gamma LUT enable and load (0x23e6c6 windo...  writes state  Test-pattern/solid fill on-off: buf[3] kept in RAM word 0...  DIFFERENT (number overlap only)
+31   writes state  window_gamma_lut_enable 0x23e575 + 0x23e5a2 window_gamma_...  writes state  Solid colour: args buf[3..5] -> RAM 0x43a010.., 2072ce th...  DIFFERENT (number overlap only)
+34   writes state  reply u16 read from RAM 0x46a47a (reads only)                 writes state  Window/pattern fill off or on (buf[3] flag, RAM 0x43a018)...  DIFFERENT (number overlap only)
+35   writes state  LUT thunks 0x23e6f3/0x23e6f7 (loads)                          writes state  Window colour: copies 6 arg bytes to RAM 0x43a00d.., call...  DIFFERENT (number overlap only)
+36   writes state  LUT/float, 0x23e6c6 0x23e8e6                                  read-only     Reply = C string "MST9U4_Panel..." (panel config name) fr...  DIFFERENT (number overlap only)
+37   writes state  window_gamma_lut_enable + load (0x23e575/0x23e5a2)            writes state  Backlight/PWM level: arg 0 no-op; 1 = 23e3a5(u16 buf[4..5...  DIFFERENT (number overlap only)
+90   writes state  0x23e76a thunk_ace_set_hue, 0x267670 hue_osd_to_angle_deg...  writes state  Store buf[3] into RAM flag 0x43b19f; no reply                 DIFFERENT (number overlap only)
+
+Numbers in only one family
+only dell (32): 02 04 08 10 12 14 16 17 18 32 40 44 50 70 71 72 73 74 75 79 7a 7b 8a 9a 9b 9c b0 b1 b2 b3 b4 b5
+only ktc (32): 38 3a 3b 3c 3e 3f 8d 8e 8f a7 a8 a9 ac d0 d1 d2 d3 f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 fa fb fd fe ff
+
+Also shared outside tier 1 [I, derived from the same tables]
+32 9a b0 b1
+
+F0 / F1
+dell: The Dell is the opposite: the sub dispatcher is handed the opcode and the handlers test it. F0 takes the set path for the gated sub-commands (04 08 10 12 16 17 18 31 40 79 7a 7b 8a 90 9a 9b 9c), F1-only handlers return 0 for F0 (44 50 71 75), F0-only handlers return 0 for F1 (70 72 74), and some ignore the opcode (02 14 30..37 73 b0..b5; the LUT sub-commands write whichever opcode is used). Only the first compare of each handler was extracted [C]; exact read/write meaning is [U].
+ktc: On the MStar vendor path (KTC, GP27U, Dough, LG) the router starts `sfnei r4,0xcc` / `bnf`: CC enters the sub-command tiers and F0 and F1 return 0 at once (emulator on KTC, GP27U and LG 28MQ780, `CC 3A` gets a reply, `F0 3A` and `F1 3A` get the null message; Dough read statically only [I]). The vendor sub-commands are therefore reached with CC, and only the sub-command number decides whether one writes [C].
+A Mac-tool 'get' can be a write on this monitor: on the Dell F0 writes and F1 reads only where gated. [C]

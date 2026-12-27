@@ -1,0 +1,22 @@
+# Samsung Odyssey G5 1005.3 focus walk with REAL key presses (no poke). One profile event `source_present` at tick 100,
+# then a tap of the ADC key code every 4000 virtual ticks (first at 3000, held 1500); `u` is a gap with no key.
+# The mode word is the page id (page row = mode); the focus word is a half word: mode 0x4cebe4 focus 0x44be7c. Format: tap CODE MODE FOCUS_AFTER (65535 = none).
+mode real-keys
+hold 1500
+gap 4000
+first 3000
+start 1 65535
+tap 0f 27 19
+tap 04 27 15
+tap 08 27 19
+tap 04 27 15
+tap 08 27 19
+tap 04 27 15
+tap 08 27 19
+tap 0c 28 65535
+tap u 28 65535
+tap u 28 65535
+tap u 28 65535
+tap 80 32 4
+tap 0f 32 4
+tap 04 32 4

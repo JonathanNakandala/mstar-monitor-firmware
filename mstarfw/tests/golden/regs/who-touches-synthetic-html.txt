@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>register 0x173002: 2 sites in 2 firmwares</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}th{background:#eee}.ok{color:#176f2c}.info{color:#0b5b7a}.warn{color:#9a6a00}.fail{color:#b00020;font-weight:600}code,pre{background:#f3f3f3;padding:0 .2rem}pre{padding:.5rem;overflow:auto}</style></head><body>
+<h1>register 0x173002: 2 sites in 2 firmwares</h1>
+<p>Subject: <code>0x173002</code></p>
+<h2>Named bits (names from this project)</h2>
+<table>
+<tr><th>handle</th><th>register</th><th>width</th><th>access</th><th>bits</th><th>field</th><th>meaning</th><th>tag</th></tr>
+<tr><td>0x173002</td><td>hdmi.rx_pkt_flags</td><td>16</td><td>W1C</td><td>0</td><td>rx_mpeg_if</td><td>InfoFrame seen</td><td>C</td></tr>
+</table>
+<h2>Dell bring-up sequence steps that name it</h2>
+<table>
+<tr><th>register</th><th>sequence</th><th>function</th><th>operation</th></tr>
+<tr><td>hdmi.rx_pkt_flags</td><td>SEQ-x</td><td>0x00213826</td><td>read</td></tr>
+</table>
+<h2>Per firmware</h2>
+<table>
+<tr><th>family</th><th>firmware</th><th>sites</th><th>accessor functions</th><th>handles</th></tr>
+<tr><td>Dell UP2718Q</td><td>dell</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>KTC</td><td>ktc</td><td>1</td><td>0</td><td>1</td></tr>
+</table>
+<h2>Sites</h2>
+<table>
+<caption>2 of 2 sites; `site` is the instruction that builds the constant, `accessor` the function called next [C]</caption>
+<tr><th>firmware</th><th>handle</th><th>site</th><th>kind</th><th>accessor</th><th>args</th></tr>
+<tr><td>dell</td><td>0x173002</td><td>0x100</td><td>const</td><td>0x2000</td><td>r4=0x1;r5=0x2</td></tr>
+<tr><td>ktc</td><td>0x173002</td><td>0x200</td><td>const</td><td>-</td><td>-</td></tr>
+</table>
+<p>facts only: sites are constants built in the firmware listings; the access direction and per-port offsets added at run time are not known [I]</p>
+<p>vendor names are not used; bit names are this project&#x27;s</p>
+<p>Result: <span class="ok">ok</span> (exit code 0)</p>
+</body></html>

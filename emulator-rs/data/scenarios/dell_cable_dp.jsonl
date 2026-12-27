@@ -1,0 +1,35 @@
+{"scenario": "dell-cable_dp", "description": "cable walk (DP): hot-plug, lane lock lost and regained, a timing change, unplug, replug at 1080p60, then the HPD pulse and lane-lock events posted by name; strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "rgb", "depth": 8}, "fhd": {"timing": "cta:16", "format": "rgb", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}, {"at": {"ticks": 40000}, "do": "hotplug", "port": "dp1", "gap_ticks": 400}, {"at": {"ticks": 90000}, "do": "blank", "port": "dp1"}, {"at": {"ticks": 100000}, "do": "plug", "port": "dp1", "signal": "uhd"}, {"at": {"ticks": 140000}, "do": "mode", "port": "dp1", "signal": "uhd30"}, {"at": {"ticks": 190000}, "do": "unplug", "port": "dp1"}, {"at": {"ticks": 240000}, "do": "plug", "port": "dp1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 30000"}
+{"op": "run", "ticks": 29995}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 60000"}
+{"op": "run", "ticks": 24991}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 85000"}
+{"op": "run", "ticks": 9994}
+{"expect": "record", "ui": 3, "page": 4, "focus": 78, "digest": "90b808a263b609cc34a2d4568e14632814c3f71355085292478294103c921399", "name": "dp timeline at 95000"}
+{"op": "run", "ticks": 24985}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 120000"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 150000"}
+{"op": "run", "ticks": 49993}
+{"expect": "record", "ui": 3, "page": 4, "focus": 78, "digest": "90b808a263b609cc34a2d4568e14632814c3f71355085292478294103c921399", "name": "dp timeline at 200000"}
+{"op": "run", "ticks": 54998}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 255000"}
+{"op": "run", "ticks": 44969}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "dp timeline at 300000"}
+{"op": "event", "name": "cable_unplug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "cable_unplug_dp1"}
+{"op": "event", "name": "cable_plug_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "cable_plug_dp1"}
+{"op": "event", "name": "lane_lock_lost_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 2, "page": 4, "focus": 29, "digest": "6d0e220720305a8d19da23ae0f2466fb3f2c78d919bac58d6dd597da8ab5a591", "name": "lane_lock_lost_dp1"}
+{"op": "event", "name": "lane_lock_regained_dp1"}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "lane_lock_regained_dp1"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

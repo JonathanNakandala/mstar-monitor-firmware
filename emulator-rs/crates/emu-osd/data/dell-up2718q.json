@@ -1,0 +1,58 @@
+{
+  "schema": "emu.osd.map/1",
+  "board": "dell-up2718q",
+  "status": "measured",
+  "notes": "Run-time addresses of the stock Dell UP2718Q application (listing label = run-time address - 0x3800). Hooks only read.",
+  "draw": {
+    "pc": "0x295da8",
+    "kind_reg": 3,
+    "record_reg": 4,
+    "dc_reg": 5,
+    "rect_reg": 6,
+    "record_bytes": 24,
+    "reads": "osd_draw_primitive (listing label 0x2925a8): r3 = primitive kind, r4 = record pointer, r5 = device context, r6 = rectangle pointer (x, y, w, h as s16)"
+  },
+  "show": {
+    "pc": "0x298a93",
+    "hwnd_reg": 3,
+    "on_reg": 4,
+    "reads": "ShowWindow (label 0x295293): r3 = window id, r4 = show flag"
+  },
+  "move": {
+    "pc": "0x298612",
+    "hwnd_reg": 3,
+    "x_reg": 4,
+    "y_reg": 5,
+    "reads": "MoveWindow (label 0x294e12): r3 = window id, r4 = x, r5 = y, absolute final coordinates, once per visible row (observed (186, 2850, 1791))"
+  },
+  "present": {
+    "pc": "0x297105",
+    "rect_reg": 3,
+    "reads": "the dirty-rectangle copy: after a paint pass it is called once per rectangle (r3 = pointer to x, y, w, h as s16) and blits that rectangle from buffer 0 towards the displayed buffers (breakpoints in emu serve) [I]"
+  },
+  "fill": {
+    "pc": "0x296d7e",
+    "dc_reg": 3,
+    "colour_reg": 4,
+    "rect_reg": 5,
+    "reads": "rectangle fill of an OSD buffer: r3 = pointer to the buffer id byte (0 is the off-screen buffer), r4 = ARGB colour, r5 = rectangle pointer; the draw primitive does not call it; it erases closed popups (key colour ff080800) and wipes the displayed buffer in the menu's close animation (colour 00080800) (breakpoints in emu serve) [I]"
+  },
+  "fill_all": {
+    "pc": "0x296dfc",
+    "dc_reg": 3,
+    "colour_reg": 4,
+    "reads": "the same for the whole buffer (static reading, no call seen) [I]"
+  },
+  "windows": {
+    "pos_ptrs": "0x3f67a4",
+    "reads": "pointer array (7 entries, index = page variable) of the WINDOWPOSDATA tables {u16 parent, u16 last_successor, s16 x, y, w, h}, 12 bytes a window (run check: page 1 record of window 45 is (1, 110) + the (2405, 1351) block origin = the logged MoveWindow (2406, 1461))"
+  },
+  "state": {
+    "ui_state": "0x46e088",
+    "page_var": "0x46e134",
+    "focus_word": "0x3fe22c",
+    "idle_ui": [16],
+    "reads": "ui_state: UI state byte; page_var: page variable 0x46e134 (emulate_menu.py); focus_word: the u16 the focus getter 0x297e9c loads (bg.movhi 0x40, bg.lhz -0x1dd4)"
+  },
+  "canvas": { "width": 3840, "height": 2160, "reads": "The OSD plane is 3840 x 2160 drawn 1:1" }
+}

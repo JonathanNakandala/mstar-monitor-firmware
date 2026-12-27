@@ -1,0 +1,18 @@
+{
+  "schema": "mstarfw.family/1",
+  "id": "dough-spectrum-one",
+  "name": "Dough Spectrum One",
+  "soc": "MST9U4",
+  "evidence": "read from the images; partitions 0817 and 0827 hold pictures and fonts of the on-screen menu",
+  "detect": {"descriptor_at": "0x10000", "table_at": "0x32080", "signature_family": null},
+  "layout_policy": null,
+  "field_table": "dell-up2718q",
+  "trust_map": null,
+  "signature": {"family": null, "checked_by": "none", "policy": "none"},
+  "chip": {"jedec": null, "flash_bytes": null, "source": "unknown [U]: no live contact"},
+  "transport": "unknown",
+  "image_kind": "bare update image",
+  "second_slot": "none",
+  "levels_allowed": ["L0"],
+  "levels_note": "13 images across ES07D02/D03/DC9/E30 boards with per-board loader differences; partitions 0817 and 0827 hold on-screen menu data"
+}

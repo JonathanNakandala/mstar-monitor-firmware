@@ -1,0 +1,14 @@
+Display 1
+   I2C bus:  /dev/i2c-4
+   EDID synopsis:
+      Mfg id:               ACM - Acme
+      Model:                ACME 27
+      Serial number:        INVENTED123
+Unparsed capabilities string: (prot(monitor)type(lcd)cmds(01 02 03 07 0C E3 F3)vcp(10 12 14(05 08 0B) 60(0F 11) 62)mccs_ver(2.1))
+VCP code 0x10 (Brightness                    ): current value =    50, max value =   100
+VCP code 0x12 (Contrast                      ): current value =   120, max value =   100
+VCP code 0x14 (Select color preset           ): 6500 K (sl=0x05)
+VCP code 0x60 (Input Source                  ): DisplayPort-2 (sl=0x10)
+VCP code 0x62 (Audio speaker volume          ): Unsupported feature code
+VCP code 0x87 (Sharpness                     ): current value =     5, max value =    10
+VCP code 0xd6 (Power mode                    ): Maximum retries exceeded

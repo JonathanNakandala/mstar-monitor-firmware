@@ -1,0 +1,25 @@
+exit=0
+--stdout--
+<TMP>/synthetic-dough.bin: 349754 bytes, sha256 a40a46c2ee0fdce6a3fcbd821fe413548f813f5da2df15ab6f61a485d642a6a6
+prefix 0x30080, table 0x32080, image end 0x34049, checks {'descriptor_crc32': True, 'trailer_crc32': True, 'descriptor_trailer_position': True}
+application: 1987 stored, 6000 inflated
+  0109  0x003404e    131080  opaque (Secure R2 CPU firmware (off limits))
+  0110  0x0054056        32  deflate
+  0111  0x0054076        32  deflate
+  0112  0x0054096       504  deflate
+  0120  0x005428e        32  deflate
+  0121  0x00542ae        32  deflate
+  0122  0x00542ce       328  deflate
+  0817  0x0054416       320  opaque (HDCP key material [I, ES07D03 doc])
+  0827  0x0054556       216  opaque (HDCP key material [I, ES07D03 doc])
+  010f  0x005462e      4096  opaque (protected, not opened)  probably input chip firmware (not a listed image)
+  d000  0x005562e         8  opaque (end marker, 8 raw bytes)
+4 areas left out, 135,712 bytes: 4 precaution (closed to be safe, it may be something else)
+  file 0x3404e-0x54056  left out by mstarfw: precaution (partition 0109, known only by its number: on known monitors the firmware of the secure processor)
+  file 0x54416-0x54556  left out by mstarfw: precaution (partition 0817, known only by its number: menu pictures on known monitors, called a key partition in one document)
+  file 0x54556-0x5462e  left out by mstarfw: precaution (partition 0827, known only by its number: menu texts on known monitors, called a key partition in one document)
+  file 0x5462e-0x5562e  left out by mstarfw: precaution (partition 010f, known only by its number: on known monitors the firmware of an input chip)
+
+--stderr--
+
+(advice)

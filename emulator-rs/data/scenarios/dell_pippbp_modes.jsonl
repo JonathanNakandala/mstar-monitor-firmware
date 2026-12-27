@@ -1,0 +1,39 @@
+{"scenario": "dell-pippbp-modes", "description": "one DisplayPort source sends YCbCr 4:2:0 at 4K60, 1080p60 and 4K30, then RGB, then 4:2:0 again; strict, no halt.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "ycbcr420", "depth": 8}, "fhd": {"timing": "cta:16", "format": "ycbcr420", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "ycbcr420", "depth": 8}, "rgb": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "picture"}
+{"expect": "memory", "address": "0x3befd0", "size": 1, "equals": 1, "name": "picture: dp1 input record says 4:2:0"}
+{"expect": "memory", "address": "0x4ed998", "size": 2, "equals": 3, "name": "picture: window 0 extra pipe mask"}
+{"expect": "memory", "address": "0x4ed996", "size": 2, "equals": 2, "name": "picture: window 0 pipe mask (one bit: the two-attached-pipes paths are not entered)"}
+{"expect": "memory", "address": "0x4ed9a4", "size": 1, "equals": 0, "name": "picture: window 0 byte 0x38 is clear"}
+{"expect": "memory", "address": "0x4ed9c5", "size": 1, "equals": 0, "name": "picture: window 0 byte 0x59 is clear"}
+{"expect": "memory", "address": "0x4ed9c7", "size": 1, "equals": 0, "name": "picture: window 0 byte 0x5b is clear"}
+{"expect": "memory", "address": "0x4ed9fc", "size": 1, "equals": 0, "name": "picture: window 0 byte 0x90 is clear"}
+{"expect": "memory", "address": "0x4ed9fd", "size": 1, "equals": 0, "name": "picture: window 0 byte 0x91 is clear"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "ycbcr420", "depth": 8}, "fhd": {"timing": "cta:16", "format": "ycbcr420", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "ycbcr420", "depth": 8}, "rgb": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd"}, {"at": {"ticks": 0}, "do": "mode", "port": "dp1", "signal": "fhd"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "after mode change to fhd"}
+{"expect": "memory", "address": "0x3befd0", "size": 1, "equals": 1, "name": "fhd: 4:2:0 flag"}
+{"expect": "memory", "address": "0x4ed998", "size": 2, "equals": 3, "name": "fhd: window 0 extra pipe mask"}
+{"expect": "memory", "address": "0x4ed996", "size": 2, "equals": 2, "name": "fhd: window 0 pipe mask"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "ycbcr420", "depth": 8}, "fhd": {"timing": "cta:16", "format": "ycbcr420", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "ycbcr420", "depth": 8}, "rgb": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "fhd"}, {"at": {"ticks": 0}, "do": "mode", "port": "dp1", "signal": "uhd30"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "after mode change to uhd30"}
+{"expect": "memory", "address": "0x3befd0", "size": 1, "equals": 1, "name": "uhd30: 4:2:0 flag"}
+{"expect": "memory", "address": "0x4ed998", "size": 2, "equals": 3, "name": "uhd30: window 0 extra pipe mask"}
+{"expect": "memory", "address": "0x4ed996", "size": 2, "equals": 2, "name": "uhd30: window 0 pipe mask"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "ycbcr420", "depth": 8}, "fhd": {"timing": "cta:16", "format": "ycbcr420", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "ycbcr420", "depth": 8}, "rgb": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "uhd30"}, {"at": {"ticks": 0}, "do": "mode", "port": "dp1", "signal": "rgb"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "after mode change to rgb"}
+{"expect": "memory", "address": "0x3befd0", "size": 1, "equals": 0, "name": "rgb: 4:2:0 flag"}
+{"expect": "memory", "address": "0x4ed998", "size": 2, "equals": 2, "name": "rgb: window 0 extra pipe mask"}
+{"expect": "memory", "address": "0x4ed996", "size": 2, "equals": 2, "name": "rgb: window 0 pipe mask"}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"dp": {"kind": "pc", "link": "dp", "dp": {"rate": "hbr2", "lanes": 4}}}, "ports": {"dp1": "dp"}, "signals": {"uhd": {"timing": "cta:97", "format": "ycbcr420", "depth": 8}, "fhd": {"timing": "cta:16", "format": "ycbcr420", "depth": 8}, "uhd30": {"timing": "cta:95", "format": "ycbcr420", "depth": 8}, "rgb": {"timing": "cta:97", "format": "rgb", "depth": 8}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp1", "signal": "rgb"}, {"at": {"ticks": 0}, "do": "mode", "port": "dp1", "signal": "uhd"}]}}
+{"op": "run", "ticks": 40000}
+{"expect": "record", "ui": 16, "page": 0, "focus": 65535, "digest": "33c9aff6d23026135eadf5cd36f5784220bf77c05ed774e7c186a0f812ba0c7b", "name": "after mode change to uhd"}
+{"expect": "memory", "address": "0x3befd0", "size": 1, "equals": 1, "name": "uhd: 4:2:0 flag"}
+{"expect": "memory", "address": "0x4ed998", "size": 2, "equals": 3, "name": "uhd: window 0 extra pipe mask"}
+{"expect": "memory", "address": "0x4ed996", "size": 2, "equals": 2, "name": "uhd: window 0 pipe mask"}
+{"op": "run", "ticks": 1000}
+{"expect": "no_halt", "name": "no halt (strict: an unknown register would stop the machine)"}

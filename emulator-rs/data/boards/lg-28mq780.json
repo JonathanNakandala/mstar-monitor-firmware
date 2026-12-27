@@ -1,0 +1,591 @@
+{
+ "schema": "emu.board/1",
+ "extends": "dell-up2718q",
+ "id": "lg-28mq780",
+ "name": "LG 28MQ780 (3.03 update image)",
+ "family": "lg-28mq780",
+ "soc": "MST9U4",
+ "monitor": "lg-28mq780",
+ "identify": {
+  "status": "measured",
+  "descriptor_offset": "0x11000",
+  "partition_table_offset": "0x33080",
+  "checks": [
+   {
+    "at": "0x11000",
+    "hex": "80100300"
+   },
+   {
+    "at": "0x33080",
+    "hex": "54454c0958336900007b000000180109"
+   },
+   {
+    "at": "0xff00",
+    "hex": "4d535439553420"
+   },
+   {
+    "at": "0xffc0",
+    "hex": "4465632020332032303230"
+   }
+  ]
+ },
+ "flash": {
+  "status": "measured",
+  "size": 16777216,
+  "present": 2555904,
+  "fill": "0xff"
+ },
+ "boot": {
+  "status": "measured",
+  "reset": "0x100",
+  "stage2": "0x1000100",
+  "prefix": "0x200100",
+  "app_entry": null,
+  "app_entry_from_prefix": "0x2001c4",
+  "evidence": "emu boot on this board's own image: stage 2 at instruction 9,516, prefix at 85,464,439, application entry at 86,280,563"
+ },
+ "dma": {
+  "status": "measured",
+  "noop_modes": [
+   "0x2845"
+  ],
+  "withheld": [],
+  "withheld_partitions": [
+   "0109"
+  ],
+  "boot_blob_partition": "0109",
+  "notes": "mode 0x2845 is the application load of the Secure R2 firmware (same BDMA mode the LG 27GL850 uses), a documented no-op that reads nothing; destination_mask: the application sets bit 31 of the BDMA destination (an uncached alias of DRAM [I])",
+  "destination_mask": "0x7fffffff"
+ },
+ "add_devices": [
+  {
+   "id": "secure-r2-ready",
+   "kind": "r2-ready",
+   "present": true,
+   "component": "cpu",
+   "model": "emu-devices::stub_r2: the ready signal only; no doorbell rule, nothing recorded or answered; no R2 code, keys or data",
+   "status": "proposed"
+  }
+ ],
+ "interrupt": {
+  "status": "measured",
+  "handler": "0x31d708",
+  "tick_word": "0x55cc98",
+  "notes": "handler and tick_word: found in the application, then watched in a run of this board's image: every step of the clock word was written by this handler, one at a time. sr_mask, instructions_per_tick, return_address and budget are the emulator's own defaults."
+ },
+ "fixed_reads": {
+  "status": "proposed",
+  "add_entries": [
+   {
+    "addr": "0xa0201328",
+    "value": "0x60",
+    "role": "Line status of the serial port at 0xa0201300 (a 16550-style block: the transmit routine 0x288548 polls the byte at base + 0x28 for bit 0x20, transmitter holding register empty, before each store to base + 0): reads 0x60, holding register and transmitter both empty, so a transmit never waits [C code]; reached after the key ids 0x08, 0x44 and 0x48 (pc 0x288548, the poll at 0x28855c), so without it a strict run stops on the unknown register or, in learn mode, polls it forever [C run]; which handler calls the transmit routine is not traced [U]. That the block is a UART and what it is connected to are [I]; nothing receives the bytes."
+   }
+  ]
+ },
+ "hooks": {
+  "status": "proposed",
+  "delay_busy": "0x2ef1c5",
+  "delay_ms": "0x2ef3f2",
+  "assert": "0x31dfb4",
+  "flash_read": null,
+  "main_loop": "0x25eb8e",
+  "standby": null,
+  "pm_read": null,
+  "pm_key_xdata": null,
+  "module_load": null
+ },
+ "notes": "Handler and hook addresses come from instruction fingerprints of the unpacked application. Hooks.main_loop 0x25eb8e is the once-per-iteration call of the application main function 0x25edce (call sites 0x25ee3a and 0x25ee61, the only two callers), reached in both of its loops, so a Session pass is one iteration of the idle task loop (about 20,000 instructions, first reached at about 102M). It is not the DDC poll: the poll 0x20bdcd has one caller, 0x25ee6c, which runs only while the byte 0x538f8d is nonzero; that byte is 0 after boot and nothing in 1.2G instructions writes it (its writers are the CC sub-command handlers). Left null on purpose: standby (candidate 0x20c808, same shape as the Dell 0x211372) and pm_read (candidate 0x20c71f, same protocol as the Dell 0x2112e6) because the profile this one is extended by (Samsung, which does not set them) would inherit the LG addresses, and pm_key_xdata (no key poll through 0x20c71f was found; its five callers read the DDC buffer at XDATA 0x4700+).",
+ "registers": {
+  "status": "learned",
+  "extra": [
+   "registers/lg-28mq780.registers.json",
+   "registers/lg-28mq780.r2_ready.registers.json"
+  ],
+  "provenance": "shared base table (inherited) plus a delta: emu learn on this image with this profile from an empty table, minus what the base table already allows; not hardware checked"
+ },
+ "events": {
+  "status": "proposed",
+  "notes": "A DDC/CI message arriving on hardware DDC port 2, the port the application polls for the selected input (logical port 2 = hardware port 2 in the table at 0x3fff40; 0x295cfe returns 2 for an input source type outside {3, 8, 0xd, 0xf, 0x10, 0x14}), reaches the firmware as IRQ 110 (first-level pending bit 3 of the status SPR 0x4802). The firmware's own handler fills its buffer and state and its idle task answers; the poll 0x20bdcd and the gate byte 0x538f8d are not involved [C]. Read-only messages only (Get VCP, timing report, capabilities). The other hardware ports (0, 1, 3, 7: status 0x7c24, 0x7c25, 0x7d48, 0x7c20) share the engine 0x20b131 but are not modelled; the queue source (0x2b5a99 reading 0x2aebd1; producer unknown [U]) is not modelled. Key_press_ir and key_release_all use the sequence write mode (a byte list returned one per read) for the code frame read by 0x25ff86 [I].",
+  "events": {
+   "ddc_get_vcp_10": {
+    "what": "A DDC/CI Get VCP feature 0x10 (brightness) request arrives on DDC port 2.",
+    "effects": [
+     {
+      "kind": "ddc",
+      "payload": [
+       "0x01",
+       "0x10"
+      ],
+      "source": "0x51",
+      "xdata_read": "0x20c71f",
+      "fifo_base": "0x4880",
+      "fifo_size": "0x80",
+      "pointer": {
+       "address": "0xa0007da4",
+       "value": 0,
+       "width": 2
+      },
+      "registers": [
+       {
+        "address": "0xa0005670",
+        "value": "0x0004",
+        "width": 2
+       },
+       {
+        "address": "0xa02032f0",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032f4",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032fc",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007800",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007804",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007ca8",
+        "value": "0x88",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c20",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c24",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c25",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dc0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dd4",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007de0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007cad",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d84",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d6c",
+        "value": "0x0",
+        "width": 1
+       }
+      ],
+      "irq": {
+       "spr_bit": 3,
+       "status": {
+        "address": "0xa02032f8",
+        "value": "0x4000",
+        "width": 4
+       }
+      },
+      "reads": "IRQ 110 (grades [C] by run): the first-level vector 0x31d708 takes pending bit 3 of the status SPR 0x4802 (table 0x55b788, entry 4 = group dispatcher 0x31d1e7, arg 4) which reads the second-level status 0x197c (half-word at 0xa0200000+2*0x197c = 0xa02032f8, bit 14; 0x1978/0x197a/0x197e read 0) and calls table 0x55ccc8+4*110 = handler 0x2499cb; that tests 0xa0005670 bit 2 and calls 0x20b8d6, which saves the bridge registers 0x3c00/0x3c02 (0xa0007800/0xa0007804), reads the port status bytes at [0x53772c]=0xa0000000 + 0x7c20, 0x7c24, 0x7c25, 0x7ca8 (bits 0x18; 0x7ca8 is hardware port 2) and calls the port engine 0x20b131(2); the engine reads the status (0x20afaf: bit 0x08 and 0x80), the FIFO pointer half-word 0x7da4 (0x20ab14: low byte index of the last byte, high byte index of the first), 0x7dc0 bit 6 clear (0x20acf6), 0x7dd4 bits 0xc clear, then the bytes from the standby 8051 XDATA 0x4700+0x180 (0x20ab81) through the bridge read 0x20c71f (callers 0x20b2ba, 0x20b2d9, 0x20b32b; the task 0x27e930 reads the first byte again at 0x27e9c1) into the buffer 0x55d734+2*0x80, sets the state byte 0x537570+2 to 5 (0x20b7d7) and the busy flag 0x538fa2 bit 2; the application task 0x2b5a99 (idle chain) asks 0x2e8e34 for logical port 2 (0x295cfe; logical port 2 is hardware port 2 in the table 0x3fff40+0xb8*n) which answers a Get VCP through 0x2e8f2c and the reply builder 0x20b9ad"
+     }
+    ]
+   },
+   "ddc_get_vcp_03": {
+    "what": "A DDC/CI Get VCP request for feature 0x03 (not supported; the reply carries result 1) arrives on DDC port 2.",
+    "effects": [
+     {
+      "kind": "ddc",
+      "payload": [
+       "0x01",
+       "0x03"
+      ],
+      "source": "0x51",
+      "xdata_read": "0x20c71f",
+      "fifo_base": "0x4880",
+      "fifo_size": "0x80",
+      "pointer": {
+       "address": "0xa0007da4",
+       "value": 0,
+       "width": 2
+      },
+      "registers": [
+       {
+        "address": "0xa0005670",
+        "value": "0x0004",
+        "width": 2
+       },
+       {
+        "address": "0xa02032f0",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032f4",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032fc",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007800",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007804",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007ca8",
+        "value": "0x88",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c20",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c24",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c25",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dc0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dd4",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007de0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007cad",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d84",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d6c",
+        "value": "0x0",
+        "width": 1
+       }
+      ],
+      "irq": {
+       "spr_bit": 3,
+       "status": {
+        "address": "0xa02032f8",
+        "value": "0x4000",
+        "width": 4
+       }
+      },
+      "reads": "IRQ 110 (grades [C] by run): the first-level vector 0x31d708 takes pending bit 3 of the status SPR 0x4802 (table 0x55b788, entry 4 = group dispatcher 0x31d1e7, arg 4) which reads the second-level status 0x197c (half-word at 0xa0200000+2*0x197c = 0xa02032f8, bit 14; 0x1978/0x197a/0x197e read 0) and calls table 0x55ccc8+4*110 = handler 0x2499cb; that tests 0xa0005670 bit 2 and calls 0x20b8d6, which saves the bridge registers 0x3c00/0x3c02 (0xa0007800/0xa0007804), reads the port status bytes at [0x53772c]=0xa0000000 + 0x7c20, 0x7c24, 0x7c25, 0x7ca8 (bits 0x18; 0x7ca8 is hardware port 2) and calls the port engine 0x20b131(2); the engine reads the status (0x20afaf: bit 0x08 and 0x80), the FIFO pointer half-word 0x7da4 (0x20ab14: low byte index of the last byte, high byte index of the first), 0x7dc0 bit 6 clear (0x20acf6), 0x7dd4 bits 0xc clear, then the bytes from the standby 8051 XDATA 0x4700+0x180 (0x20ab81) through the bridge read 0x20c71f (callers 0x20b2ba, 0x20b2d9, 0x20b32b; the task 0x27e930 reads the first byte again at 0x27e9c1) into the buffer 0x55d734+2*0x80, sets the state byte 0x537570+2 to 5 (0x20b7d7) and the busy flag 0x538fa2 bit 2; the application task 0x2b5a99 (idle chain) asks 0x2e8e34 for logical port 2 (0x295cfe; logical port 2 is hardware port 2 in the table 0x3fff40+0xb8*n) which answers a Get VCP through 0x2e8f2c and the reply builder 0x20b9ad"
+     }
+    ]
+   },
+   "ddc_timing_report": {
+    "what": "A DDC/CI timing report request (opcode 0x07) arrives on DDC port 2.",
+    "effects": [
+     {
+      "kind": "ddc",
+      "payload": [
+       "0x07"
+      ],
+      "source": "0x51",
+      "xdata_read": "0x20c71f",
+      "fifo_base": "0x4880",
+      "fifo_size": "0x80",
+      "pointer": {
+       "address": "0xa0007da4",
+       "value": 0,
+       "width": 2
+      },
+      "registers": [
+       {
+        "address": "0xa0005670",
+        "value": "0x0004",
+        "width": 2
+       },
+       {
+        "address": "0xa02032f0",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032f4",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032fc",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007800",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007804",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007ca8",
+        "value": "0x88",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c20",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c24",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c25",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dc0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dd4",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007de0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007cad",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d84",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d6c",
+        "value": "0x0",
+        "width": 1
+       }
+      ],
+      "irq": {
+       "spr_bit": 3,
+       "status": {
+        "address": "0xa02032f8",
+        "value": "0x4000",
+        "width": 4
+       }
+      },
+      "reads": "IRQ 110 (grades [C] by run): the first-level vector 0x31d708 takes pending bit 3 of the status SPR 0x4802 (table 0x55b788, entry 4 = group dispatcher 0x31d1e7, arg 4) which reads the second-level status 0x197c (half-word at 0xa0200000+2*0x197c = 0xa02032f8, bit 14; 0x1978/0x197a/0x197e read 0) and calls table 0x55ccc8+4*110 = handler 0x2499cb; that tests 0xa0005670 bit 2 and calls 0x20b8d6, which saves the bridge registers 0x3c00/0x3c02 (0xa0007800/0xa0007804), reads the port status bytes at [0x53772c]=0xa0000000 + 0x7c20, 0x7c24, 0x7c25, 0x7ca8 (bits 0x18; 0x7ca8 is hardware port 2) and calls the port engine 0x20b131(2); the engine reads the status (0x20afaf: bit 0x08 and 0x80), the FIFO pointer half-word 0x7da4 (0x20ab14: low byte index of the last byte, high byte index of the first), 0x7dc0 bit 6 clear (0x20acf6), 0x7dd4 bits 0xc clear, then the bytes from the standby 8051 XDATA 0x4700+0x180 (0x20ab81) through the bridge read 0x20c71f (callers 0x20b2ba, 0x20b2d9, 0x20b32b; the task 0x27e930 reads the first byte again at 0x27e9c1) into the buffer 0x55d734+2*0x80, sets the state byte 0x537570+2 to 5 (0x20b7d7) and the busy flag 0x538fa2 bit 2; the application task 0x2b5a99 (idle chain) asks 0x2e8e34 for logical port 2 (0x295cfe; logical port 2 is hardware port 2 in the table 0x3fff40+0xb8*n) which answers a Get VCP through 0x2e8f2c and the reply builder 0x20b9ad"
+     }
+    ]
+   },
+   "ddc_capabilities_0": {
+    "what": "A DDC/CI capabilities request (offset 0) arrives on DDC port 2.",
+    "effects": [
+     {
+      "kind": "ddc",
+      "payload": [
+       "0xF3",
+       "0x00",
+       "0x00"
+      ],
+      "source": "0x51",
+      "xdata_read": "0x20c71f",
+      "fifo_base": "0x4880",
+      "fifo_size": "0x80",
+      "pointer": {
+       "address": "0xa0007da4",
+       "value": 0,
+       "width": 2
+      },
+      "registers": [
+       {
+        "address": "0xa0005670",
+        "value": "0x0004",
+        "width": 2
+       },
+       {
+        "address": "0xa02032f0",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032f4",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa02032fc",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007800",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007804",
+        "value": "0x0",
+        "width": 4
+       },
+       {
+        "address": "0xa0007ca8",
+        "value": "0x88",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c20",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c24",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007c25",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dc0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007dd4",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007de0",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007cad",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d84",
+        "value": "0x0",
+        "width": 1
+       },
+       {
+        "address": "0xa0007d6c",
+        "value": "0x0",
+        "width": 1
+       }
+      ],
+      "irq": {
+       "spr_bit": 3,
+       "status": {
+        "address": "0xa02032f8",
+        "value": "0x4000",
+        "width": 4
+       }
+      },
+      "reads": "IRQ 110 (grades [C] by run): the first-level vector 0x31d708 takes pending bit 3 of the status SPR 0x4802 (table 0x55b788, entry 4 = group dispatcher 0x31d1e7, arg 4) which reads the second-level status 0x197c (half-word at 0xa0200000+2*0x197c = 0xa02032f8, bit 14; 0x1978/0x197a/0x197e read 0) and calls table 0x55ccc8+4*110 = handler 0x2499cb; that tests 0xa0005670 bit 2 and calls 0x20b8d6, which saves the bridge registers 0x3c00/0x3c02 (0xa0007800/0xa0007804), reads the port status bytes at [0x53772c]=0xa0000000 + 0x7c20, 0x7c24, 0x7c25, 0x7ca8 (bits 0x18; 0x7ca8 is hardware port 2) and calls the port engine 0x20b131(2); the engine reads the status (0x20afaf: bit 0x08 and 0x80), the FIFO pointer half-word 0x7da4 (0x20ab14: low byte index of the last byte, high byte index of the first), 0x7dc0 bit 6 clear (0x20acf6), 0x7dd4 bits 0xc clear, then the bytes from the standby 8051 XDATA 0x4700+0x180 (0x20ab81) through the bridge read 0x20c71f (callers 0x20b2ba, 0x20b2d9, 0x20b32b; the task 0x27e930 reads the first byte again at 0x27e9c1) into the buffer 0x55d734+2*0x80, sets the state byte 0x537570+2 to 5 (0x20b7d7) and the busy flag 0x538fa2 bit 2; the application task 0x2b5a99 (idle chain) asks 0x2e8e34 for logical port 2 (0x295cfe; logical port 2 is hardware port 2 in the table 0x3fff40+0xb8*n) which answers a Get VCP through 0x2e8f2c and the reply builder 0x20b9ad"
+     }
+    ]
+   },
+   "key_press_ir": {
+    "what": "A code frame (4, 0xf4, key id 0, 0) in the PM-domain code FIFO, read once per key poll; a schedule entry may give its own four bytes as `payload`.",
+    "effects": [
+     {
+      "kind": "write",
+      "mode": "sequence",
+      "address": "0xa0007b51",
+      "width": 1,
+      "values": [
+       4,
+       "0xf4",
+       0,
+       0
+      ],
+      "after": "cycle",
+      "reads": "0x25ff86 reads a 4-byte frame from the PM-domain block at 0xa0007b40 (index 0x3da9 -> byte 0xa0007b51 by 0x2472f1: 0xa0000000 + 2*index - (index & 1)), four reads per call, each acknowledged by a write to index 0x3db0 (0xa0007b60) and spaced by 0x25ff57; status index 0x3dad (0xa0007b59) bit 2 = abort, bit 1 = no frame, both 0 by default; decoder 0x2827db called from 0x2a4c7c (key poll 0x2a4a1b when 0x29a257 is 1): frame byte 0 is checked against 4 (no table) or byte0<<8|byte1 against the table at 0x5438a4 (entry 0x04f4), byte 2 is the key id returned through the out pointer, a repeat flag follows from a time delta over 0x6c"
+     }
+    ]
+   },
+   "key_release_all": {
+    "what": "The code FIFO reads as before (no frame).",
+    "effects": [
+     {
+      "kind": "release",
+      "address": "0xa0007b51",
+      "width": 1,
+      "reads": "0x25ff86 data read at 0xa0007b51 (see key_press_ir)"
+     }
+    ]
+   }
+  }
+ }
+}

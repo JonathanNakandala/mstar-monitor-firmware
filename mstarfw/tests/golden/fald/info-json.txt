@@ -1,0 +1,209 @@
+exit=0
+{
+  "schema": "mstarfw.report/1",
+  "command": "fald info",
+  "title": "<TMP>/app.bin: FALD config found, layout B",
+  "subject": "<TMP>/app.bin",
+  "exit_code": 0,
+  "worst": "info",
+  "result": "",
+  "findings": [
+    {
+      "severity": "ok",
+      "code": "config",
+      "message": "config struct at 0x400 (RAM 0x203c00 if loaded at file offset + 0x203800), layout B (same offsets as A, ring style)",
+      "evidence": "[I]",
+      "location": "0x400"
+    },
+    {
+      "severity": "info",
+      "code": "left-out",
+      "message": "nothing left out: this is an application by itself, and it does not say which firmware file it comes from. Copy-protection code in it, if any, is not recognised",
+      "evidence": "[U]",
+      "location": ""
+    }
+  ],
+  "sections": [
+    {
+      "title": "FALD config",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "field",
+            "value",
+            "app offset",
+            "evidence"
+          ],
+          "rows": [
+            [
+              "layout",
+              "B",
+              "0x400",
+              "[I]"
+            ],
+            [
+              "LED grid",
+              "8x1 (8 zones)",
+              "",
+              "[C]"
+            ],
+            [
+              "statistics grid",
+              "24x40",
+              "",
+              "[C]"
+            ],
+            [
+              "rise (Up)",
+              246,
+              "0x434",
+              "[C]"
+            ],
+            [
+              "fall (Dn)",
+              244,
+              "0x435",
+              "[C]"
+            ],
+            [
+              "thresholds lo/hi",
+              "20/160",
+              "0x436",
+              "[C]"
+            ],
+            [
+              "max speed",
+              3,
+              "0x438",
+              "[C]"
+            ],
+            [
+              "global strength",
+              255,
+              "0x42c",
+              "[I]"
+            ],
+            [
+              "boot strength",
+              255,
+              "0x42d",
+              "[C]"
+            ],
+            [
+              "style",
+              "ring/style 2 (bit6 clear)",
+              "0x43c",
+              "[C]"
+            ],
+            [
+              "spatial weights",
+              "92,48,34,0,0",
+              "0x440",
+              "[C]"
+            ],
+            [
+              "min clamp",
+              7,
+              "0x447",
+              "[I]"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "notes": [
+    "reads the decompressed application only; nothing is written and nothing is contacted",
+    "input treated as a raw decompressed application: offsets are file offsets",
+    "evidence: [C] read from the image bytes, [I] inferred (A/B split, what a byte does); what a product does with the config is not shown here"
+  ],
+  "data": {
+    "found": true,
+    "source": "raw application",
+    "app_length": 4096,
+    "app_stream_offset": null,
+    "config": {
+      "layout": "B",
+      "shift": 0,
+      "struct_offset": "0x400",
+      "struct_ram": "0x203c00",
+      "led_grid": "8x1",
+      "zones": 8,
+      "stats_grid": "24x40",
+      "rise": 246,
+      "rise_offset": "0x434",
+      "fall": 244,
+      "fall_offset": "0x435",
+      "threshold_lo": 20,
+      "threshold_hi": 160,
+      "threshold_offset": "0x436",
+      "max_speed": 3,
+      "global_strength": 255,
+      "boot_strength": 255,
+      "style": "ring/style 2 (bit6 clear)",
+      "style_byte": 0,
+      "weights": [
+        92,
+        48,
+        34,
+        0,
+        0
+      ],
+      "min_clamp": 7,
+      "evidence": {
+        "struct": "[C]",
+        "grids": "[C]",
+        "rise_fall": "[C]",
+        "thresholds": "[C]",
+        "boot_strength": "[C]",
+        "style": "[C]",
+        "layout": "[I]",
+        "meaning": "[I]"
+      }
+    },
+    "configs": [
+      {
+        "layout": "B",
+        "shift": 0,
+        "struct_offset": "0x400",
+        "struct_ram": "0x203c00",
+        "led_grid": "8x1",
+        "zones": 8,
+        "stats_grid": "24x40",
+        "rise": 246,
+        "rise_offset": "0x434",
+        "fall": 244,
+        "fall_offset": "0x435",
+        "threshold_lo": 20,
+        "threshold_hi": 160,
+        "threshold_offset": "0x436",
+        "max_speed": 3,
+        "global_strength": 255,
+        "boot_strength": 255,
+        "style": "ring/style 2 (bit6 clear)",
+        "style_byte": 0,
+        "weights": [
+          92,
+          48,
+          34,
+          0,
+          0
+        ],
+        "min_clamp": 7,
+        "evidence": {
+          "struct": "[C]",
+          "grids": "[C]",
+          "rise_fall": "[C]",
+          "thresholds": "[C]",
+          "boot_strength": "[C]",
+          "style": "[C]",
+          "layout": "[I]",
+          "meaning": "[I]"
+        }
+      }
+    ]
+  }
+}

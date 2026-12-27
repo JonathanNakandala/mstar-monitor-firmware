@@ -1,0 +1,121 @@
+{
+ "base_sha256": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc",
+ "scenarios": {
+  "rehearsal": {
+   "outcome": [
+    "done 0"
+   ],
+   "calls": 3164,
+   "trace": "62437e6f6b496a60b645f95749475b84bcdb746902df8befa8093505ecbb2561",
+   "chip": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc"
+  },
+  "apply": {
+   "outcome": [
+    "done 5"
+   ],
+   "calls": 6679,
+   "trace": "8ee9c03f0e3eee026dc27119bed27f823b57426c450d7d9e6a2113c41b7e2535",
+   "chip": "ff918df4c201fc1504edc9b4312806366b541469ae1504d245d14ae4b725a613"
+  },
+  "apply-upper": {
+   "outcome": [
+    "done 1"
+   ],
+   "calls": 77311,
+   "trace": "45f8b569c4ecce7e3190ec85f83262563f94bef4ded90e34a26948053b754626",
+   "chip": "38fd54692d5bc18b53607609b3ff900b6720cc2649fabb489a19e3d4097138e9"
+  },
+  "apply-upper-fast-pages": {
+   "outcome": [
+    "done 1"
+   ],
+   "calls": 3871,
+   "trace": "08f02a1151dd6869c2b13bc55d02854c8d1e1dd537c604b051cab3e5706adde2",
+   "chip": "38fd54692d5bc18b53607609b3ff900b6720cc2649fabb489a19e3d4097138e9"
+  },
+  "apply-trailer-locked-span": {
+   "outcome": [
+    "done 7"
+   ],
+   "calls": 17075,
+   "trace": "aa243a91bde7b02f3e0c00d98cad49946bb1232334e87eede9315f9d31207ebd",
+   "chip": "a6eb8090d79ad65eb182eab4767ce2cbb087aa88e329d53542662024e9af3bd3"
+  },
+  "apply-refused-trailer": {
+   "outcome": [
+    "Refused"
+   ],
+   "calls": 2132,
+   "trace": "be7c9a211f6376afba30d6a42f39eeb86e68299af254b62931be61cd15cb78d5",
+   "chip": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc"
+  },
+  "apply-boot-critical": {
+   "outcome": [
+    "done 13"
+   ],
+   "calls": 12107,
+   "trace": "ee289dd8357272df858f36685119fbebb6bd75202e5a364b2af078e5157c0e77",
+   "chip": "8ab6e57ec40b13d37ebaeaa4cb1c413fdcee36bff119cd82cb76665dc1da7fa8"
+  },
+  "apply-refused-boot-critical": {
+   "outcome": [
+    "Refused"
+   ],
+   "calls": 2132,
+   "trace": "be7c9a211f6376afba30d6a42f39eeb86e68299af254b62931be61cd15cb78d5",
+   "chip": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc"
+  },
+  "power-loss-resume": {
+   "outcome": [
+    "PowerLost",
+    "done 5"
+   ],
+   "calls": 9457,
+   "trace": "e2659e6a5ca8322be5f26ee5bd43258c51522d00a9d38e3512980c26789fdc05",
+   "chip": "ff918df4c201fc1504edc9b4312806366b541469ae1504d245d14ae4b725a613"
+  },
+  "power-loss-restore": {
+   "outcome": [
+    "PowerLost",
+    "done 1"
+   ],
+   "calls": 6709,
+   "trace": "6d84edb7f49dc3a4901cfb3b2bef2d91688ed9637f9370e45145c8b58f29f60d",
+   "chip": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc"
+  },
+  "usb-drop-resume": {
+   "outcome": [
+    "done 5",
+    "done 0"
+   ],
+   "calls": 10885,
+   "trace": "e3bd053e13261f8f6ea7d370ad897416d14af234c9915e92d87d09e4657e006a",
+   "chip": "ff918df4c201fc1504edc9b4312806366b541469ae1504d245d14ae4b725a613"
+  },
+  "stuck-erase": {
+   "outcome": [
+    "WriteFailed"
+   ],
+   "calls": 3370,
+   "trace": "35091835fe3bf03da9fbc43336fd150c1d7051d9e79e3f2e8bdebd82d7818a99",
+   "chip": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc"
+  },
+  "apply-then-restore": {
+   "outcome": [
+    "done 5",
+    "done 5"
+   ],
+   "calls": 13736,
+   "trace": "a2f7282eec4f5991319f46d4537d3fca26f19d655bd49778bf25d071a9ca383b",
+   "chip": "1354f134112bdb74380cd790a639e5c8619c27ae17d4c9684ec3b213d539a3cc"
+  },
+  "quick-disarm": {
+   "outcome": [
+    "done disarmed"
+   ],
+   "calls": 154,
+   "trace": "ed34d7c629ba04b515010826b51cd560cf125526d62152a039a168d5ee2909cb",
+   "chip": "1237b1bbb774f2c0392d72d33cd053ae7928d02003328f65f2fe2fe70615708c"
+  }
+ }
+}

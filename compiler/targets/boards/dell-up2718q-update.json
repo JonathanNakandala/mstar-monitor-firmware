@@ -1,0 +1,24 @@
+{
+  "schema": "aeon.target.board/1",
+  "id": "dell-up2718q-update",
+  "profile": "emulator-rs/data/boards/dell-up2718q-update.json",
+  "core": "aeon-r2",
+  "soc": "mst9u4",
+  "inherits": {
+    "board": "dell-up2718q",
+    "groups": [
+      "memory_map",
+      "link",
+      "abi",
+      "stock_link",
+      "compiler_evidence"
+    ],
+    "state": "inherited-unverified",
+    "reason": "Dell update image: same board, shorter flash prefix"
+  },
+  "confidence": {
+    "evidence": "own",
+    "inherit_from": "dell-up2718q",
+    "notes": "same firmware as dell-up2718q, a flash prefix only; uses the Dell tiers"
+  }
+}

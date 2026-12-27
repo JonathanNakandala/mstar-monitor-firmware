@@ -1,0 +1,31 @@
+{"scenario": "ddc-checks-vendor-short", "description": "short vendor requests after a message whose bytes a stock handler can pick up."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03100020", "allow_writes": true}
+{"op": "run", "ticks": 20000}
+{"op": "ddc", "payload": "0110"}
+# CC 37 with no data: stock writes a byte left by the previous message as the brightness, unchecked
+{"op": "ddc", "payload": "cc3700aa", "allow_writes": true}
+{"op": "ddc", "payload": "cc37", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "0110"}
+# F0 30 cut short: stock fills the LUT staging buffer from left-over bytes
+{"op": "ddc", "payload": "f0300004000055667788", "allow_writes": true}
+{"op": "ddc", "payload": "f13000040000", "allow_writes": true}
+{"op": "ddc", "payload": "f030000400001122", "allow_writes": true}
+{"op": "ddc", "payload": "f13000040000", "allow_writes": true}
+# Dell set without a value, factory mode on
+{"op": "ddc", "payload": "c01103", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "c800160050", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "c60016", "allow_writes": true}
+{"op": "ddc", "payload": "c80016", "allow_writes": true}
+{"op": "run", "ticks": 5000}
+{"op": "ddc", "payload": "c60016", "allow_writes": true}
+# CC 84 with no data: stock saves its matrices
+{"op": "ddc", "payload": "cc84", "allow_writes": true}
+{"op": "run", "ticks": 40000}
+{"op": "ddc", "payload": "0110"}
+{"op": "state"}

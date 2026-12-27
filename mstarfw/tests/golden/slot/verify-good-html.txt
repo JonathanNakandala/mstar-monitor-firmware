@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>second slot: good; the loader boots slot B</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}th{background:#eee}.ok{color:#176f2c}.info{color:#0b5b7a}.warn{color:#9a6a00}.fail{color:#b00020;font-weight:600}code,pre{background:#f3f3f3;padding:0 .2rem}pre{padding:.5rem;overflow:auto}</style></head><body>
+<h1>second slot: good; the loader boots slot B</h1>
+<p>Subject: <code><TMP>/armed.bin</code></p>
+<h2>Findings</h2>
+<ul>
+<li><span class="ok">OK</span> <code>good</code>: all tests pass: stage 2 boots slot B [C]</li>
+</ul>
+<h2>Loader tests</h2>
+<table>
+<caption>stage 2 second-slot tests in listing order (read from the boot code)</caption>
+<tr><th>test</th><th>what</th><th>value</th><th>result</th><th>tag</th></tr>
+<tr><td>armed</td><td>descriptor+0x18</td><td>0x2d0000</td><td>pass</td><td>[C]</td></tr>
+<tr><td>desc-in-image</td><td>second descriptor inside the image</td><td>0x2d0000+32</td><td>pass</td><td>[C]</td></tr>
+<tr><td>window-source</td><td>desc+0x1c (non-zero: R = 4 MB; zero: R = BE u32 at P+0x2008)</td><td>0x1</td><td>pass</td><td>[C]</td></tr>
+<tr><td>range</td><td>P &gt;= L</td><td>P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000</td><td>pass</td><td>[C]</td></tr>
+<tr><td>range</td><td>P &lt; L+R</td><td>P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000</td><td>pass</td><td>[C]</td></tr>
+<tr><td>range</td><td>E &gt;= L</td><td>P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000</td><td>pass</td><td>[C]</td></tr>
+<tr><td>range</td><td>E &lt; L+R</td><td>P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000</td><td>pass</td><td>[C]</td></tr>
+<tr><td>prefix-in-image</td><td>P + 0x3800 and E inside the image</td><td>0x2d1080</td><td>pass</td><td>[C]</td></tr>
+<tr><td>end-magic</td><td>u32 at flash[P+0x114e -&gt; 0x2d0040] == 0x55aaabcd</td><td>0x2d0040</td><td>pass</td><td>[C]</td></tr>
+<tr><td>start-magic</td><td>u32 at P+0x1100 == 0x55aa5678</td><td></td><td>pass</td><td>[C]</td></tr>
+<tr><td>marker</td><td>be ad de at P+0x1147</td><td></td><td>pass</td><td>[C]</td></tr>
+<tr><td>crc</td><td>CRC-32 over [P, E) equals desc+0x14</td><td>stored 0xecbe8f68 computed 0xecbe8f68</td><td>pass</td><td>[C]</td></tr>
+<tr><td>handoff</td><td>load == 0x200000 and load_end-load == length at +0x114a</td><td>load 0x200000 copy 0x3fc9 length 0x3fc9</td><td>pass</td><td>[C]</td></tr>
+</table>
+<p>planning and verifying only: no flash is written, no slot is armed, no file intended for flashing is produced; arming needs an external programmer</p>
+<p>Result: <span class="ok">ok</span> (exit code 0)</p>
+</body></html>

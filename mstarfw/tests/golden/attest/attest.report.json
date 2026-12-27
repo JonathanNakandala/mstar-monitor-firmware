@@ -1,0 +1,1287 @@
+{
+  "schema": "mstarfw.report/1",
+  "command": "attest",
+  "title": "synthetic-stock: attestation of 4de9f8e98e312cad (0x54a25 bytes), verifiers pass",
+  "subject": "synthetic-stock",
+  "exit_code": 1,
+  "worst": "warn",
+  "result": "",
+  "findings": [
+    {
+      "severity": "ok",
+      "code": "attest-hash",
+      "message": "attest_sha256 49c3130b44d5a6b9752336f6d39c9ab643a0072d6c6dd54752946bf82f3b36b1",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "info",
+      "code": "attest-signature",
+      "message": "signature sealed:2f8ab27c in trailer-text (signed range 0x0..0x54905): unchanged; carried, never recomputed",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v01-structure",
+      "message": "7 partitions packed, descriptor words consistent",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v02-fields",
+      "message": "all 20 fields agree",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v03-crc-cross",
+      "message": "2 CRC-32 and 5 CRC-16 inputs agree across formulations",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v04-refuse-ranges",
+      "message": "all 3 refuse ranges equal stock",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v05-trust-classes",
+      "message": "image equals stock",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v06-signature",
+      "message": "no signature tail of a known shape; CRC-32 and sum tags only. Nothing to carry or recompute",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v08-manifest",
+      "message": "manifest and report agree with the image",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "ok",
+      "code": "attest-v09-sealed",
+      "message": "4 sealed region fingerprint(s) match",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "info",
+      "code": "attest-v10-boot-judge",
+      "message": "no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately",
+      "evidence": "[C]",
+      "location": ""
+    },
+    {
+      "severity": "warn",
+      "code": "attest-incomplete",
+      "message": "verifiers skipped: V10-boot-judge (no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately)",
+      "evidence": "[C]",
+      "location": ""
+    }
+  ],
+  "sections": [
+    {
+      "title": "Inputs",
+      "text": "manifest sha256 4a9cf35e80aa690d78832dd220e85895cef95f92036f49e1ed4b89de2fbc7953\nbase 4de9f8e98e312cad4871a6eade96433591d4f9284f033310f0ce4874096b75bd\nfamily dell-up2718q, flash 0x54a25\nfield_table: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\nlayout_policy: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\ntrust_map: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "tables": [],
+      "findings": [],
+      "pre": true
+    },
+    {
+      "title": "Sealed inputs (by hash)",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "id",
+            "start",
+            "length",
+            "hash"
+          ],
+          "rows": [
+            [
+              "boot",
+              "0x0",
+              "0x30080",
+              "sha256:40301aa9a8eea14c265625b4f5b67032e7867d81e73f4e6acc1af2baddf1208f"
+            ],
+            [
+              "partition-0109",
+              "0x3404d",
+              "0x20008",
+              "sha256:2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6"
+            ],
+            [
+              "partition-0817",
+              "0x548b5",
+              "0x44",
+              "sha256:1b790f074ff610be7afc4c508831411957fa174a38259c4b741d59f3999042a3"
+            ],
+            [
+              "trailer-text",
+              "0x54905",
+              "0x100",
+              "sha256:2f8ab27c794db6afcc4f795f819f1d1c0d90fe357d0584cb0c38710838013aa5"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Payload inputs",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "id",
+            "start",
+            "length",
+            "source",
+            "source sha256",
+            "placed sha256"
+          ],
+          "rows": [
+            [
+              "prefix-app",
+              "0x30080",
+              "0x3fcd",
+              "base",
+              "fb80e03532d14aa8",
+              "fb80e03532d14aa8"
+            ],
+            [
+              "partition-0110",
+              "0x54055",
+              "0x28",
+              "base",
+              "e4a389d7c33fd6e8",
+              "e4a389d7c33fd6e8"
+            ],
+            [
+              "partition-0111",
+              "0x5407d",
+              "0x678",
+              "base",
+              "91e5e2a5c6b86409",
+              "91e5e2a5c6b86409"
+            ],
+            [
+              "partition-0810",
+              "0x546f5",
+              "0x140",
+              "base",
+              "b186ae3843f89623",
+              "b186ae3843f89623"
+            ],
+            [
+              "partition-0820",
+              "0x54835",
+              "0x80",
+              "base",
+              "a7934e86b340b096",
+              "a7934e86b340b096"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Computed fields",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "field",
+            "offset",
+            "width",
+            "algorithm",
+            "value",
+            "recomputed"
+          ],
+          "rows": [
+            [
+              "load-end",
+              "0x10008",
+              4,
+              "u32-expr",
+              "00203fc9",
+              ""
+            ],
+            [
+              "image-end",
+              "0x1000c",
+              4,
+              "u32-expr",
+              "00034049",
+              ""
+            ],
+            [
+              "boot-crc32",
+              "0x10014",
+              4,
+              "crc32-0x04C11DB7-seed0",
+              "608d53da",
+              ""
+            ],
+            [
+              "trailer-position",
+              "0x10020",
+              4,
+              "u32-expr",
+              "00054901",
+              ""
+            ],
+            [
+              "length-word",
+              "0x311ca",
+              4,
+              "u32-expr",
+              "00003fc9",
+              ""
+            ],
+            [
+              "pointer-word",
+              "0x311ce",
+              4,
+              "u32-expr",
+              "00003800",
+              ""
+            ],
+            [
+              "table-address:0109",
+              "0x32090",
+              4,
+              "u32-expr",
+              "0003404d",
+              ""
+            ],
+            [
+              "table-address:0110",
+              "0x3209b",
+              4,
+              "u32-expr",
+              "00054055",
+              ""
+            ],
+            [
+              "table-address:0111",
+              "0x320a6",
+              4,
+              "u32-expr",
+              "0005407d",
+              ""
+            ],
+            [
+              "table-address:0810",
+              "0x320b1",
+              4,
+              "u32-expr",
+              "000546f5",
+              ""
+            ],
+            [
+              "table-address:0820",
+              "0x320bc",
+              4,
+              "u32-expr",
+              "00054835",
+              ""
+            ],
+            [
+              "table-address:0817",
+              "0x320c7",
+              4,
+              "u32-expr",
+              "000548b5",
+              ""
+            ],
+            [
+              "table-address:d000",
+              "0x320d2",
+              4,
+              "u32-expr",
+              "000548f9",
+              ""
+            ],
+            [
+              "app-inflated-size",
+              "0x34043",
+              4,
+              "u32-expr",
+              "00001770",
+              ""
+            ],
+            [
+              "partition-crc16:0110",
+              "0x5407b",
+              2,
+              "crc16-0x8005",
+              "4fb9",
+              ""
+            ],
+            [
+              "partition-crc16:0111",
+              "0x546f3",
+              2,
+              "crc16-0x8005",
+              "e006",
+              ""
+            ],
+            [
+              "partition-crc16:0810",
+              "0x54833",
+              2,
+              "crc16-0x8005",
+              "1b8a",
+              ""
+            ],
+            [
+              "partition-crc16:0820",
+              "0x548b3",
+              2,
+              "crc16-0x8005",
+              "cc96",
+              ""
+            ],
+            [
+              "d000-crc16:d000",
+              "0x548ff",
+              2,
+              "crc16-0x8005",
+              "bbb7",
+              ""
+            ],
+            [
+              "trailer-crc32",
+              "0x54901",
+              4,
+              "crc32-0x04C11DB7-seed0",
+              "228ff2c8",
+              "yes"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Output regions",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "id",
+            "kind",
+            "start",
+            "length",
+            "sha256"
+          ],
+          "rows": [
+            [
+              "boot",
+              "sealed",
+              "0x0",
+              "0x30080",
+              "40301aa9a8eea14c"
+            ],
+            [
+              "prefix-app",
+              "payload",
+              "0x30080",
+              "0x3fcd",
+              "fb80e03532d14aa8"
+            ],
+            [
+              "partition-0109",
+              "sealed",
+              "0x3404d",
+              "0x20008",
+              "2fa9582f65448814"
+            ],
+            [
+              "partition-0110",
+              "payload",
+              "0x54055",
+              "0x28",
+              "e4a389d7c33fd6e8"
+            ],
+            [
+              "partition-0111",
+              "payload",
+              "0x5407d",
+              "0x678",
+              "91e5e2a5c6b86409"
+            ],
+            [
+              "partition-0810",
+              "payload",
+              "0x546f5",
+              "0x140",
+              "b186ae3843f89623"
+            ],
+            [
+              "partition-0820",
+              "payload",
+              "0x54835",
+              "0x80",
+              "a7934e86b340b096"
+            ],
+            [
+              "partition-0817",
+              "sealed",
+              "0x548b5",
+              "0x44",
+              "1b790f074ff610be"
+            ],
+            [
+              "partition-d000",
+              "computed",
+              "0x548f9",
+              "0x8",
+              "a9bc3293a8964169"
+            ],
+            [
+              "trailer-crc32",
+              "computed",
+              "0x54901",
+              "0x4",
+              "715e32b0c8c330d2"
+            ],
+            [
+              "trailer-text",
+              "sealed",
+              "0x54905",
+              "0x100",
+              "2f8ab27c794db6af"
+            ],
+            [
+              "fill-54a05",
+              "fill",
+              "0x54a05",
+              "0x20",
+              "66687aadf862bd77"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Verifiers",
+      "text": "",
+      "tables": [
+        {
+          "columns": [
+            "check",
+            "status",
+            "evidence"
+          ],
+          "rows": [
+            [
+              "V01-structure",
+              "pass",
+              "a40fc7bd0c475862"
+            ],
+            [
+              "V02-fields",
+              "pass",
+              "1430b0e9c36897cc"
+            ],
+            [
+              "V03-crc-cross",
+              "pass",
+              "cd70ec474ab00ad2"
+            ],
+            [
+              "V04-refuse-ranges",
+              "pass",
+              "569acd5e45cf7b49"
+            ],
+            [
+              "V05-trust-classes",
+              "pass",
+              "225fad6474f8208c"
+            ],
+            [
+              "V06-signature",
+              "pass",
+              "84c657693057e048"
+            ],
+            [
+              "V08-manifest",
+              "pass",
+              "14637c1e47bc40bc"
+            ],
+            [
+              "V09-sealed",
+              "pass",
+              "454b096357f9a3d3"
+            ],
+            [
+              "V10-boot-judge",
+              "skip",
+              "f0aa5061ff5e7c13"
+            ]
+          ],
+          "caption": ""
+        }
+      ],
+      "findings": []
+    },
+    {
+      "title": "Footprint",
+      "text": "0 changed 4 KiB sector(s) against the base: ",
+      "tables": [],
+      "findings": []
+    }
+  ],
+  "notes": [],
+  "data": {
+    "schema": "mstarfw.attest/1",
+    "attest_version": 1,
+    "name": "synthetic-stock",
+    "toolchain": {
+      "build_schema": "mstarfw.build/1",
+      "verifier_schema": "mstarfw.verify-report/1",
+      "verifier_version": 1,
+      "field_table": "dell-up2718q/1",
+      "tables": {
+        "field_table": {
+          "file": "data/fieldtables/dell-up2718q.json",
+          "sha256": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        "layout_policy": {
+          "file": "data/layout_policy/dell-up2718q.json",
+          "sha256": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        "trust_map": {
+          "file": "data/trustmap/dell-up2718q.json",
+          "sha256": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        }
+      }
+    },
+    "inputs": {
+      "manifest_sha256": "4a9cf35e80aa690d78832dd220e85895cef95f92036f49e1ed4b89de2fbc7953",
+      "family": "dell-up2718q",
+      "flash_bytes": "0x54a25",
+      "base": {
+        "sha256": "4de9f8e98e312cad4871a6eade96433591d4f9284f033310f0ce4874096b75bd",
+        "size": 346661,
+        "family_id": "dell-up2718q",
+        "version": "unversioned",
+        "library_id": "unregistered"
+      },
+      "sealed": [
+        {
+          "id": "boot",
+          "start": "0x0",
+          "length": "0x30080",
+          "hash": "sha256:40301aa9a8eea14c265625b4f5b67032e7867d81e73f4e6acc1af2baddf1208f",
+          "overlay": [
+            {
+              "field": "image-end",
+              "at": "0x1000c",
+              "width": 4
+            },
+            {
+              "field": "load-end",
+              "at": "0x10008",
+              "width": 4
+            },
+            {
+              "field": "trailer-position",
+              "at": "0x10020",
+              "width": 4
+            },
+            {
+              "field": "boot-crc32",
+              "at": "0x10014",
+              "width": 4
+            }
+          ]
+        },
+        {
+          "id": "partition-0109",
+          "start": "0x3404d",
+          "length": "0x20008",
+          "hash": "sha256:2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6",
+          "overlay": []
+        },
+        {
+          "id": "partition-0817",
+          "start": "0x548b5",
+          "length": "0x44",
+          "hash": "sha256:1b790f074ff610be7afc4c508831411957fa174a38259c4b741d59f3999042a3",
+          "overlay": []
+        },
+        {
+          "id": "trailer-text",
+          "start": "0x54905",
+          "length": "0x100",
+          "hash": "sha256:2f8ab27c794db6afcc4f795f819f1d1c0d90fe357d0584cb0c38710838013aa5",
+          "overlay": []
+        }
+      ],
+      "payload": [
+        {
+          "id": "prefix-app",
+          "start": "0x30080",
+          "length": "0x3fcd",
+          "source": "base",
+          "source_sha256": "fb80e03532d14aa89a9b39b5a7b3b4b27ebf39f47f53dd5a4f3045588aad716b",
+          "pad": "none",
+          "slot": "keep",
+          "placed_sha256": "fb80e03532d14aa89a9b39b5a7b3b4b27ebf39f47f53dd5a4f3045588aad716b"
+        },
+        {
+          "id": "partition-0110",
+          "start": "0x54055",
+          "length": "0x28",
+          "source": "base",
+          "source_sha256": "e4a389d7c33fd6e8acbbd451b6302d958d9d4394a8b3f57132f4e4b328ab70e5",
+          "pad": "none",
+          "slot": "keep",
+          "placed_sha256": "e4a389d7c33fd6e8acbbd451b6302d958d9d4394a8b3f57132f4e4b328ab70e5"
+        },
+        {
+          "id": "partition-0111",
+          "start": "0x5407d",
+          "length": "0x678",
+          "source": "base",
+          "source_sha256": "91e5e2a5c6b864097509574331240a1f901b9a289ed18427ff577805f0ae072e",
+          "pad": "none",
+          "slot": "keep",
+          "placed_sha256": "91e5e2a5c6b864097509574331240a1f901b9a289ed18427ff577805f0ae072e"
+        },
+        {
+          "id": "partition-0810",
+          "start": "0x546f5",
+          "length": "0x140",
+          "source": "base",
+          "source_sha256": "b186ae3843f8962316d48fce2f16c710b4d91c278afd81646ace0ae687b46c24",
+          "pad": "none",
+          "slot": "keep",
+          "placed_sha256": "b186ae3843f8962316d48fce2f16c710b4d91c278afd81646ace0ae687b46c24"
+        },
+        {
+          "id": "partition-0820",
+          "start": "0x54835",
+          "length": "0x80",
+          "source": "base",
+          "source_sha256": "a7934e86b340b09632eb16980072ae906a8f9568064f0ebf094b7196e17c359b",
+          "pad": "none",
+          "slot": "keep",
+          "placed_sha256": "a7934e86b340b09632eb16980072ae906a8f9568064f0ebf094b7196e17c359b"
+        }
+      ],
+      "computed": [
+        {
+          "id": "partition-d000",
+          "start": "0x548f9",
+          "length": "0x8",
+          "init": "55aaabcd0000bbb7"
+        },
+        {
+          "id": "trailer-crc32",
+          "start": "0x54901",
+          "length": "0x4",
+          "init": ""
+        }
+      ],
+      "fill": [
+        {
+          "start": "0x54a05",
+          "end": "0x54a25",
+          "byte": "0x0"
+        }
+      ],
+      "expect": {
+        "changed_sectors": 0
+      }
+    },
+    "computed": [
+      {
+        "id": "load-end",
+        "spec": "load-end",
+        "offset": "0x10008",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "little",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "00203fc9",
+        "placed": "00203fc9",
+        "recomputed": false
+      },
+      {
+        "id": "image-end",
+        "spec": "image-end",
+        "offset": "0x1000c",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "little",
+        "inputs": [],
+        "deps": [
+          "app-inflated-size"
+        ],
+        "value": "00034049",
+        "placed": "00034049",
+        "recomputed": false
+      },
+      {
+        "id": "boot-crc32",
+        "spec": "boot-crc32",
+        "offset": "0x10014",
+        "width": 4,
+        "algorithm": "crc32-0x04C11DB7-seed0",
+        "endian": "little",
+        "inputs": [
+          [
+            "0x30080",
+            "0x34049"
+          ]
+        ],
+        "deps": [
+          "table-address:0109",
+          "table-address:0110",
+          "table-address:0111",
+          "table-address:0810",
+          "table-address:0820",
+          "table-address:0817",
+          "table-address:d000",
+          "length-word",
+          "pointer-word",
+          "app-inflated-size"
+        ],
+        "value": "608d53da",
+        "placed": "608d53da",
+        "recomputed": false
+      },
+      {
+        "id": "trailer-position",
+        "spec": "trailer-position",
+        "offset": "0x10020",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "little",
+        "inputs": [],
+        "deps": [
+          "table-address:0109",
+          "table-address:0110",
+          "table-address:0111",
+          "table-address:0810",
+          "table-address:0820",
+          "table-address:0817",
+          "table-address:d000"
+        ],
+        "value": "00054901",
+        "placed": "00054901",
+        "recomputed": false
+      },
+      {
+        "id": "length-word",
+        "spec": "length-word",
+        "offset": "0x311ca",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "little",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "00003fc9",
+        "placed": "00003fc9",
+        "recomputed": false
+      },
+      {
+        "id": "pointer-word",
+        "spec": "pointer-word",
+        "offset": "0x311ce",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "little",
+        "inputs": [],
+        "deps": [],
+        "value": "00003800",
+        "placed": "00003800",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:0109",
+        "spec": "table-address",
+        "offset": "0x32090",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "0003404d",
+        "placed": "0003404d",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:0110",
+        "spec": "table-address",
+        "offset": "0x3209b",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "00054055",
+        "placed": "00054055",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:0111",
+        "spec": "table-address",
+        "offset": "0x320a6",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "0005407d",
+        "placed": "0005407d",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:0810",
+        "spec": "table-address",
+        "offset": "0x320b1",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "000546f5",
+        "placed": "000546f5",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:0820",
+        "spec": "table-address",
+        "offset": "0x320bc",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "00054835",
+        "placed": "00054835",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:0817",
+        "spec": "table-address",
+        "offset": "0x320c7",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "000548b5",
+        "placed": "000548b5",
+        "recomputed": false
+      },
+      {
+        "id": "table-address:d000",
+        "spec": "table-address",
+        "offset": "0x320d2",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "big",
+        "inputs": [],
+        "deps": [
+          "image-end"
+        ],
+        "value": "000548f9",
+        "placed": "000548f9",
+        "recomputed": false
+      },
+      {
+        "id": "app-inflated-size",
+        "spec": "app-inflated-size",
+        "offset": "0x34043",
+        "width": 4,
+        "algorithm": "u32-expr",
+        "endian": "little",
+        "inputs": [],
+        "deps": [],
+        "value": "00001770",
+        "placed": "00001770",
+        "recomputed": false
+      },
+      {
+        "id": "partition-crc16:0110",
+        "spec": "partition-crc16",
+        "offset": "0x5407b",
+        "width": 2,
+        "algorithm": "crc16-0x8005",
+        "endian": "big",
+        "inputs": [
+          [
+            "0x54055",
+            "0x5407b"
+          ]
+        ],
+        "deps": [],
+        "value": "4fb9",
+        "placed": "4fb9",
+        "recomputed": false
+      },
+      {
+        "id": "partition-crc16:0111",
+        "spec": "partition-crc16",
+        "offset": "0x546f3",
+        "width": 2,
+        "algorithm": "crc16-0x8005",
+        "endian": "big",
+        "inputs": [
+          [
+            "0x5407d",
+            "0x546f3"
+          ]
+        ],
+        "deps": [],
+        "value": "e006",
+        "placed": "e006",
+        "recomputed": false
+      },
+      {
+        "id": "partition-crc16:0810",
+        "spec": "partition-crc16",
+        "offset": "0x54833",
+        "width": 2,
+        "algorithm": "crc16-0x8005",
+        "endian": "big",
+        "inputs": [
+          [
+            "0x546f5",
+            "0x54833"
+          ]
+        ],
+        "deps": [],
+        "value": "1b8a",
+        "placed": "1b8a",
+        "recomputed": false
+      },
+      {
+        "id": "partition-crc16:0820",
+        "spec": "partition-crc16",
+        "offset": "0x548b3",
+        "width": 2,
+        "algorithm": "crc16-0x8005",
+        "endian": "big",
+        "inputs": [
+          [
+            "0x54835",
+            "0x548b3"
+          ]
+        ],
+        "deps": [],
+        "value": "cc96",
+        "placed": "cc96",
+        "recomputed": false
+      },
+      {
+        "id": "d000-crc16:d000",
+        "spec": "d000-crc16",
+        "offset": "0x548ff",
+        "width": 2,
+        "algorithm": "crc16-0x8005",
+        "endian": "big",
+        "inputs": [
+          [
+            "0x548f9",
+            "0x548ff"
+          ]
+        ],
+        "deps": [],
+        "value": "bbb7",
+        "placed": "bbb7",
+        "recomputed": false
+      },
+      {
+        "id": "trailer-crc32",
+        "spec": "trailer-crc32",
+        "offset": "0x54901",
+        "width": 4,
+        "algorithm": "crc32-0x04C11DB7-seed0",
+        "endian": "big",
+        "inputs": [
+          [
+            "0x0",
+            "0x54901"
+          ]
+        ],
+        "deps": [
+          "app-inflated-size",
+          "image-end",
+          "load-end",
+          "length-word",
+          "pointer-word",
+          "table-address:0109",
+          "table-address:0110",
+          "table-address:0111",
+          "table-address:0810",
+          "table-address:0820",
+          "table-address:0817",
+          "table-address:d000",
+          "trailer-position",
+          "boot-crc32",
+          "partition-crc16:0110",
+          "partition-crc16:0111",
+          "partition-crc16:0810",
+          "partition-crc16:0820",
+          "d000-crc16:d000"
+        ],
+        "value": "228ff2c8",
+        "placed": "00000000",
+        "recomputed": true
+      }
+    ],
+    "output": {
+      "size": 346661,
+      "sha256": "4de9f8e98e312cad4871a6eade96433591d4f9284f033310f0ce4874096b75bd",
+      "regions": [
+        {
+          "id": "boot",
+          "kind": "sealed",
+          "start": "0x0",
+          "length": "0x30080",
+          "sha256": "40301aa9a8eea14c265625b4f5b67032e7867d81e73f4e6acc1af2baddf1208f"
+        },
+        {
+          "id": "prefix-app",
+          "kind": "payload",
+          "start": "0x30080",
+          "length": "0x3fcd",
+          "sha256": "fb80e03532d14aa89a9b39b5a7b3b4b27ebf39f47f53dd5a4f3045588aad716b"
+        },
+        {
+          "id": "partition-0109",
+          "kind": "sealed",
+          "start": "0x3404d",
+          "length": "0x20008",
+          "sha256": "2fa9582f6544881491f830152a9c66436fc1429252972876af1927ad10f14cb6"
+        },
+        {
+          "id": "partition-0110",
+          "kind": "payload",
+          "start": "0x54055",
+          "length": "0x28",
+          "sha256": "e4a389d7c33fd6e8acbbd451b6302d958d9d4394a8b3f57132f4e4b328ab70e5"
+        },
+        {
+          "id": "partition-0111",
+          "kind": "payload",
+          "start": "0x5407d",
+          "length": "0x678",
+          "sha256": "91e5e2a5c6b864097509574331240a1f901b9a289ed18427ff577805f0ae072e"
+        },
+        {
+          "id": "partition-0810",
+          "kind": "payload",
+          "start": "0x546f5",
+          "length": "0x140",
+          "sha256": "b186ae3843f8962316d48fce2f16c710b4d91c278afd81646ace0ae687b46c24"
+        },
+        {
+          "id": "partition-0820",
+          "kind": "payload",
+          "start": "0x54835",
+          "length": "0x80",
+          "sha256": "a7934e86b340b09632eb16980072ae906a8f9568064f0ebf094b7196e17c359b"
+        },
+        {
+          "id": "partition-0817",
+          "kind": "sealed",
+          "start": "0x548b5",
+          "length": "0x44",
+          "sha256": "1b790f074ff610be7afc4c508831411957fa174a38259c4b741d59f3999042a3"
+        },
+        {
+          "id": "partition-d000",
+          "kind": "computed",
+          "start": "0x548f9",
+          "length": "0x8",
+          "sha256": "a9bc3293a8964169ff9efb36352bc584719fa80edc7fbd181487b6842563fef6"
+        },
+        {
+          "id": "trailer-crc32",
+          "kind": "computed",
+          "start": "0x54901",
+          "length": "0x4",
+          "sha256": "715e32b0c8c330d29091cffc186e74c8f4db6fb4aad1288247cc8d2579225ca0"
+        },
+        {
+          "id": "trailer-text",
+          "kind": "sealed",
+          "start": "0x54905",
+          "length": "0x100",
+          "sha256": "2f8ab27c794db6afcc4f795f819f1d1c0d90fe357d0584cb0c38710838013aa5"
+        },
+        {
+          "id": "fill-54a05",
+          "kind": "fill",
+          "start": "0x54a05",
+          "length": "0x20",
+          "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        }
+      ]
+    },
+    "verifiers": {
+      "target": "usb",
+      "verdict": "pass",
+      "complete": false,
+      "ran": [
+        "V01-structure",
+        "V02-fields",
+        "V03-crc-cross",
+        "V04-refuse-ranges",
+        "V05-trust-classes",
+        "V06-signature",
+        "V08-manifest",
+        "V09-sealed"
+      ],
+      "skipped": [
+        {
+          "id": "V10-boot-judge",
+          "reason": "no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately"
+        }
+      ],
+      "summary": {
+        "pass": 8,
+        "fail": 0,
+        "warn": 0,
+        "skip": 1
+      },
+      "checks": [
+        {
+          "id": "V01-structure",
+          "status": "pass",
+          "summary": "7 partitions packed, descriptor words consistent",
+          "tag": "[C]",
+          "evidence_sha16": "a40fc7bd0c475862"
+        },
+        {
+          "id": "V02-fields",
+          "status": "pass",
+          "summary": "all 20 fields agree",
+          "tag": "[C]",
+          "evidence_sha16": "1430b0e9c36897cc"
+        },
+        {
+          "id": "V03-crc-cross",
+          "status": "pass",
+          "summary": "2 CRC-32 and 5 CRC-16 inputs agree across formulations",
+          "tag": "[C]",
+          "evidence_sha16": "cd70ec474ab00ad2"
+        },
+        {
+          "id": "V04-refuse-ranges",
+          "status": "pass",
+          "summary": "all 3 refuse ranges equal stock",
+          "tag": "[C]",
+          "evidence_sha16": "569acd5e45cf7b49"
+        },
+        {
+          "id": "V05-trust-classes",
+          "status": "pass",
+          "summary": "image equals stock",
+          "tag": "[C]",
+          "evidence_sha16": "225fad6474f8208c"
+        },
+        {
+          "id": "V06-signature",
+          "status": "pass",
+          "summary": "no signature tail of a known shape; CRC-32 and sum tags only. Nothing to carry or recompute",
+          "tag": "[C]",
+          "evidence_sha16": "84c657693057e048"
+        },
+        {
+          "id": "V08-manifest",
+          "status": "pass",
+          "summary": "manifest and report agree with the image",
+          "tag": "[C]",
+          "evidence_sha16": "14637c1e47bc40bc"
+        },
+        {
+          "id": "V09-sealed",
+          "status": "pass",
+          "summary": "4 sealed region fingerprint(s) match",
+          "tag": "[C]",
+          "evidence_sha16": "454b096357f9a3d3"
+        },
+        {
+          "id": "V10-boot-judge",
+          "status": "skip",
+          "summary": "no judge supplied: the loader emulation lives in fwtool and mstarfw does not import it; pass judge=... (see tests) or run the Rust emu separately",
+          "tag": "[C]",
+          "evidence_sha16": "f0aa5061ff5e7c13"
+        }
+      ],
+      "report_sha256": "1afea1ddb5b8054bab55f8c93fe27bda923d155fbb43788c14df5b71b64d3548"
+    },
+    "signature": [
+      {
+        "region": "trailer-text",
+        "signed_range": [
+          "0x0",
+          "0x54905"
+        ],
+        "status": "unchanged",
+        "carried": "sealed:2f8ab27c"
+      }
+    ],
+    "footprint": {
+      "sectors": 0,
+      "offsets": [],
+      "expect": {
+        "changed_sectors": 0
+      }
+    },
+    "invariants": {
+      "I1": "ok",
+      "I2": "ok",
+      "I3": "ok",
+      "I5": "ok (report shows hashes only)"
+    },
+    "notes": [],
+    "attest_sha256": "49c3130b44d5a6b9752336f6d39c9ab643a0072d6c6dd54752946bf82f3b36b1"
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "mstar-checksums"
+description = "The MStar image checksums (boot CRC-32, partition CRC-16, byte sum): std only, no dependencies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+emu-core.workspace = true
+proptest.workspace = true

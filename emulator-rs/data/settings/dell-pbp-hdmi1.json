@@ -1,0 +1,10 @@
+{
+  "schema": "emu.settings/1",
+  "board": "dell-up2718q",
+  "description": "PBP with HDMI 1 as the main window and DP as the sub window.",
+  "settings": {
+    "layout": "pbp",
+    "main_input": "hdmi1",
+    "sub_input": "dp"
+  }
+}

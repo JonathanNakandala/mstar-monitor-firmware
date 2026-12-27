@@ -1,0 +1,2262 @@
+{
+ "excluded": [],
+ "images": [
+  {
+   "children": [
+    "f5d3d10947049f970ce98cb253667dd9f312397d8efa186b41013e46b4ce48c4"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "04e8f6a462299da81010b9535bb152ac",
+   "model": "S718QL",
+   "name": "Dell-s718ql-projector-firmware-m0r006-2019-04-08.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "Dell's driver page for M0R006; SHA-256 computed from the owner's download, not compared with Dell's published value"
+   },
+   "published": true,
+   "sha1": "d21a0516e88a70c5be2a37459fff1b0efbc6dd01",
+   "sha256": "03e7480f12016fee8fd0ad3dbd538250fc503165036e154e7a6087c10735b04a",
+   "size": 283404040,
+   "vendor": "Dell",
+   "version": "M0R006",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "62027f7e2b1fbacea66ac9f1e769524652ea99de80180e8e564957a0aba08d54"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "08feb28f9e2e86daed9e4c5a0617c48e",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_fw_104.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "4c542f53c22f92fe103ad436997f52953ac95afa",
+   "sha256": "062997d8e07b5e72cfd7a53a755dfd2a94fcb51118def84bb23cc6110f721934",
+   "size": 3354704,
+   "vendor": "Dough",
+   "version": "104",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "136d982c65f8c7615c6f5dd4adc6f9bfa8226f1f877e6e6dcff3d7bb28591757"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "e89e82eaa0a425ad9d599e331fc1fb96",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_one_es07d03_scaler_fw_108.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum One"
+   },
+   "published": true,
+   "sha1": "b432664cd6165111625eff64a366d40fd1507422",
+   "sha256": "06eafe9eb83a117a22002832efce255902ccdccefae07a20e5ed44b2d11a19f8",
+   "size": 4090085,
+   "vendor": "Dough",
+   "version": "108",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "bf394e15b209dc739d77b9e5a3217e1639de08eafe6ea8acc9d92a6d545299b3"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "a625dd94bfe55693d69dc0ad4a2be5f4",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_scaler_fw_1149_Beta01.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "392bd12c64c723be4592df466ae67beabd969935",
+   "sha256": "07c1901344205152f1a958b3f5d738fb1251729ff5558c8436d00bacef95a957",
+   "size": 4089684,
+   "vendor": "Dough",
+   "version": "Beta01 rev1149",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "3801ffe188f7de9b2806b25c94079e8c",
+   "models": [
+    "LC34G55T",
+    "M-T5534GCPA"
+   ],
+   "name": "M-T5534GCPA-1012.1[602A].bin",
+   "parent": "30a43e4e80b482d55b833d31189ec89f73414daff5ce2e54b6906bdd227cd30f",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "ZIP file of the firmware update; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "a0f4832d1e010065959f984decc911c3fd274152",
+   "sha256": "08085c4091728a085145a4e9fbf8ebd8972257546872aa11e3acb68a1e966947",
+   "size": 2932812,
+   "trailer_tag": {
+    "sum16": "602A"
+   },
+   "vendor": "Samsung",
+   "version": "1012.1",
+   "version_source": "app-string"
+  },
+  {
+   "build_date": "2022-12-19",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "ff42b8e964471288d58e8f476827aa28",
+   "models": [
+    "ES07DC9"
+   ],
+   "name": "ES07DC9_V101_rev1148_USB update.bin",
+   "parent": "8a09f42099596e3d5f90451db562c0a9fd7c79ba7fa77a7875eb9462db4a7cd9",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum One"
+   },
+   "published": true,
+   "sha1": "e9e7519918c8cb26fb2f41a910ddd4b907ff4a5b",
+   "sha256": "0b5d8350af9997e35b8591b4d5585ae859988129b72b4e7b8d55a3ab68ea56a9",
+   "size": 2069060,
+   "vendor": "Dough",
+   "version": "101",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "mstar-mst9u3",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "1aeddb7a3232cddbc98bf2734d3769d6",
+   "model": "S718QL",
+   "name": "Dell-S718QL-MERGE.bin",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "found on the internet; the original page is not known"
+   },
+   "published": true,
+   "sha1": "a2983b4de135f2f71b9088ac861e846461d7230b",
+   "sha256": "0e752afa54400c0a599dfd9c1638ac4a8aff93ac5210f2b9204c5285bb5a94e9",
+   "size": 1473068,
+   "vendor": "Dell"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "c45dbcb2315c2e064ba6497cb4224c4e",
+   "model": "ES07EFB",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "dough_es07efb_v1.0.16_USB-update.bin",
+   "parent": "21812293fb6365b6e92579f9b55237dd9c7b189a6a20a710e3cb7d7ae58ce649",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "2731ec8269fb66a8a4fd94a7123279e70a82b5ff",
+   "sha256": "0f820659f1ef1b7bd3bf2f118b384db3d34ffab4507845739691e1c4f4bde55f",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.16",
+   "version_source": "app-string"
+  },
+  {
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "7ef5c28d6e2eca40030a75844f177760",
+   "models": [
+    "ES07D03",
+    "ES07DC9"
+   ],
+   "name": "spectrum_es07d03-es07dc9_usb_fw_06A4-0A.89.19.02.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "79145ea5f68def58c0566739beee098cd051e196",
+   "sha256": "13605e7587f2f4269b9d67c0bc253e159566b20395be5979f8a8b8883d14b19b",
+   "size": 1203109,
+   "vendor": "Dough",
+   "version": "06A4/0A.89.19.02",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2022-12-19",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "5da7117660a672b60fa5c80b015e22b3",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "ES07D03_V108_rev1148_USB update.bin",
+   "parent": "06eafe9eb83a117a22002832efce255902ccdccefae07a20e5ed44b2d11a19f8",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum One"
+   },
+   "published": true,
+   "sha1": "51c9837bdfac10c8cae1c20fb1e179fc5b39e434",
+   "sha256": "136d982c65f8c7615c6f5dd4adc6f9bfa8226f1f877e6e6dcff3d7bb28591757",
+   "size": 2069060,
+   "vendor": "Dough",
+   "version": "108",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "e2ee44109b3600229826a1ecc8ce8a5f",
+   "model": "ES07E91",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "dough_es07e91_v1.0.14_USB-update.bin",
+   "parent": "742e716ce4a2d3ce26095f9140ee5a6b6fe39b78620c83cacaa23ef06333e6c6",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "ac140e49c852feb10375f091108b18b38063d91e",
+   "sha256": "15264923fad40f21deff5c25554382a3af89284e96760c702214e02a526f7446",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.14",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "ab2b6cd4276ae02bdefa5e0cc29dee53",
+   "model": "ES07E91/ES07EFE",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "dough_es07efe_v1.0.14_USB-update.bin",
+   "parent": "82fc1c7a5204b2fa2cf783bb4ee872358c71f3b07db3c04ee4d5f4d44129d8d3",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "a2706acaeccb7dc04cdeeb8648cb98d66bb51d02",
+   "sha256": "17b28010b7f8ae4b00cc8c097d31d5673bd321bff1892550ba4551b3bfe455fa",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.14",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "c4eab5ebb070e7d073497746378f9b00cc21e17d7a128d89c787d66341f92fc7"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "811c66253ee9932440a8f4ab3dab3098",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "spectrum_black_es07efb_scaler_fw_1017.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "9340ff048d9e71471f579e3d8bde6505d458d13d",
+   "sha256": "1836c7589ecca4e7fa17da50fba7bc52c43fd5440f2695bdd1a1b4dfbd60bc18",
+   "size": 1346547,
+   "vendor": "Dough",
+   "version": "v.1.0.17",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2022-02-16",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "6f51852f85230d0a1ef47efc8ef832b9",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "BD_EVE_4K_Release_20220216_V106_rev988_USB update.bin",
+   "parent": "f0040fd38cb1785afbf02ec742f8c424b4aaebdeff9a7bffb97f797df7176f91",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "dbccefd602aefeba9604803ad8132db96cec48c7",
+   "sha256": "199bb51c3d31023ffb37542acc250af4bd66cc7059f9a221697ce9c6c5b27ab1",
+   "size": 2056388,
+   "vendor": "Dough",
+   "version": "v.106",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2797p",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "e165d2fd3689b608831cd589f0557f95",
+   "model": "U3818DW",
+   "name": "U3818DW_M3B106_20190523(ISP).UPG",
+   "parent": "8b74e26ec4a7116a722d2983432403468243d40f84e8d02728bd57dedc3c7099",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "0e88d2f88a322b63ca65243d73796171209c68b3",
+   "sha256": "1dea4cf69611874a15fffe747ab2f1ec78bf8ddf93c39238a7bcedcf923bff91",
+   "size": 864448,
+   "vendor": "Dell",
+   "version": "M3B106",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "c54e56344cf286648603514900ec63fdddad20409a931e5886f09e5b67fdcb5f"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "66ada162b227ccae8ec40d5f6c80ac37",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "spectrum_black_es07e91_scaler_fw_1019.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "8ad04a2a8fe6def32534c482c41a752107c6eef3",
+   "sha256": "1e51bd2ade0f3e6ae800f52de3d63710cfbf1f31e1e7cd7ead402c7ba8560e58",
+   "size": 1350163,
+   "vendor": "Dough",
+   "version": "v.1.0.19",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "0f820659f1ef1b7bd3bf2f118b384db3d34ffab4507845739691e1c4f4bde55f"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "abd62bf7e6b2d9917f6af2b2f5881d16",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "spectrum_black_es07efb_scaler_fw_1016.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "2ede87583c931cc88de19e3dc9e9c342d27dec04",
+   "sha256": "21812293fb6365b6e92579f9b55237dd9c7b189a6a20a710e3cb7d7ae58ce649",
+   "size": 1361057,
+   "vendor": "Dough",
+   "version": "v.1.0.16",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "b45334c9e3fcbec8109b16174f3eed31",
+   "model": "ES07EFE",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "dough_es07efe_v1.0.17_USB-update.bin",
+   "parent": "da772ab35a7caa00c30f462c80b53bad6598770050436e93ad084a915d0f8834",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "e15d90da9b8eda0a1b5d209f5ab7e90b39a9d1af",
+   "sha256": "2a806725741de3f7b444b2c0f64e842b0d8e67b452dc4775be018762a5e22db8",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.17",
+   "version_source": "app-string"
+  },
+  {
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "cb017ac1f7d78e21e17d4d89ca12eab8",
+   "models": [
+    "LC34G55T",
+    "M-T5534GCPA"
+   ],
+   "name": "M-T5534GCPA-1005.3[E230].bin",
+   "parent": "7bf9dc609bae654bc525e41e5f861db7bfc5e749e3042d6023b0641c85b7b968",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "ZIP file of the firmware update; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "e7304b649ce8e784ddbe181a868203d0a1377868",
+   "sha256": "2b4d489886939aa58533866b6ad29867cf95ccd3cd942b6f058acdb0cabc39c7",
+   "size": 2883012,
+   "trailer_tag": {
+    "sum16": "E230"
+   },
+   "vendor": "Samsung",
+   "version": "1005.3",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "08085c4091728a085145a4e9fbf8ebd8972257546872aa11e3acb68a1e966947"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "2af2ac49cbdbf1a51a15a3633296d030",
+   "model": "LC34G55T",
+   "models": [
+    "LC34G55T",
+    "M-T5534GCPA"
+   ],
+   "name": "M-T5534GCPA.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "ZIP file of the firmware update; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "afb7d4dcdbbbaba711fe295d57b8cb138f0f7181",
+   "sha256": "30a43e4e80b482d55b833d31189ec89f73414daff5ce2e54b6906bdd227cd30f",
+   "size": 2439173,
+   "vendor": "Samsung",
+   "version": "1012.1",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "db4359ea22aca311d37d54fc84f15647",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_usb_fw_06A4-0A.89.18.02.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "found through a list of drivers on another site; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "9c4e52b738685ca396ce3cff01992480bda7d495",
+   "sha256": "32bad0b1cb52c07f161c4640b2d3dfada3146e51f365a973c9ab3eff75a84381",
+   "size": 1192359,
+   "vendor": "Dough",
+   "version": "06A4/0A.89.18.02",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "ccf83898548ce7cc608ac095571c9520944fed5392684604c681c5f4a8f96180"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "d7113a626e097d86334accfd5fd88422",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_scaler_fw_107.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "b10fb60bd14a0c63b7fc57712dd6fa1aed112118",
+   "sha256": "33ce09e0a93f4bab955727801fd74f05923130bbcbc2dbc8c2f5dc3b42e391c5",
+   "size": 4087597,
+   "vendor": "Dough",
+   "version": "107",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "b452a95c3a0864e758f9d8fc371d0f1b543b6078986e01ea3107b7da5be194a2"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "9ee0d7c1c3ec70590eb6c54b10864337",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "spectrum_black_es07e91_scaler_fw_1016.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "21918c11b3e133fc6e8b9678a9d7de546c2b0865",
+   "sha256": "3a8342bcd5345d16bf541ef9171ffc93af8d787776df317cef0488bb52128264",
+   "size": 1363392,
+   "vendor": "Dough",
+   "version": "v.1.0.16",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "fbc10d1e6539cdb62abd7fd464becaf6526bc50933f59fdac6c37a30e7d51b43"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "a507c641ac8032810d6684205800d251",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "spectrum_black_es07ef5_scaler_fw_1017.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "b81825a8da28c0938073f7a587f4fa9596e49817",
+   "sha256": "3adcfe133103111e2660c2a34f515d50caa8bb91846e360a59f19f1d50df197e",
+   "size": 1346547,
+   "vendor": "Dough",
+   "version": "v.1.0.17",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "mstar-mst9u",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "aedf588be49ac248a2093aabf42e0eb5",
+   "model": "U2718Q",
+   "name": "U2718Q_LGD_LM270WR5-SSB1_[410VM]_M2B102_20171025_1C71(ISP).bin",
+   "parent": "43fc403697083f0e8f2a60c4e5113ba6346b8f73f4ae6708320c98d0ab234f1e",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "8315fbe8dedac03f541119d0e150a8e728bdecc1",
+   "sha256": "3f515dbbcd6bacf2ade01237506a570c6dcb006b22a7203e838420824eaf0f2e",
+   "size": 674808,
+   "vendor": "Dell",
+   "version": "M2B102",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2023-07-25",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "cc8f64e7df27964a9222a172f2298ddb",
+   "model": "HP U28 4K",
+   "name": "HP_U28_PanelM280DCA_E3B_eDP_BD_BOE_U28_IIM251_20230725_48D0_1_0_4_0_Service_Header.bin",
+   "parent": "bc660818070b23c0c4256ef9e498dd801058816d5807ec829515f4454f276337",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "ac61ea2e8c8291cb1f0910908cc521051dd596be",
+   "sha256": "4034a08de61c867128336d9d40497ec06ef801cafbe84f0a531ce53e7bf84303",
+   "size": 1970238,
+   "trailer_tag": {
+    "sum16": "48D0"
+   },
+   "vendor": "HP",
+   "version": "1.0.4.0",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2022-05-23",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "5bc5668deb406792b562f348fee56b19",
+   "models": [
+    "ES07DC9"
+   ],
+   "name": "ES07DC9_V100_rev1056_USB_update.bin",
+   "parent": "7af9094cc8f3e0beaa08dc0629477ea4d570dd2962119de6dfdd829979f7f896",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "a7c7315ffa29ed00fc5e51989e3f31e0ff1206b0",
+   "sha256": "435b473e32b26430c418a5ec45148cd1ba2a7465aba85c38270d52f58063fd4b",
+   "size": 2056356,
+   "vendor": "Dough",
+   "version": "100",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "3f515dbbcd6bacf2ade01237506a570c6dcb006b22a7203e838420824eaf0f2e"
+   ],
+   "family": "dell-firmware-updater-win",
+   "kind": "installer",
+   "locations": [],
+   "md5": "9a989ac2d72de94f19e9eb25ae243057",
+   "model": "U2718Q",
+   "name": "DELL_U2718Q_FWUpdate_M2B102_Windows.exe",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "f437092f3a48a0dde8cff048c0f0bfe59ade363e",
+   "sha256": "43fc403697083f0e8f2a60c4e5113ba6346b8f73f4ae6708320c98d0ab234f1e",
+   "size": 4886304,
+   "vendor": "Dell",
+   "version": "M2B102",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "genesys-gl3523-hub",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "fabe5c29864dadf50986daf1497b7139",
+   "model": "HP U28 4K HDR",
+   "name": "GL3523-OTY3H__BOE_HP_U28_Hub_FW6921sig.bin",
+   "parent": "bc660818070b23c0c4256ef9e498dd801058816d5807ec829515f4454f276337",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "925f702e0afa2af8d9399dcd25adcfbe8806dba4",
+   "sha256": "46c57bacc3aa21d0c276219ca16357f62f0fd39aecb56a6ee6d0213c2263f180",
+   "size": 25362,
+   "vendor": "HP",
+   "version": "FW6921",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "6662e3ff569c057d36470bb9303194186bff73a601784f6271cb4b066275de0c",
+    "966b3b38e7a1d14f0e2df06d78922fa5a7c5aff67d1ed7fbbd1245b12d60a645",
+    "ed792426578284c404e4c75a000dfad4fde670e36c3927b73b98fee3124fd4f1"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "2c8e201db598449cfb011249a6847eac",
+   "model": "28MQ780",
+   "name": "MODEL_28MQ780_SV3.03_PV0.12.16_NV4.18_20221219.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "dfed96c18b6f5a725d467fb92f76b3bf4bf2a457",
+   "sha256": "49da1d19f7b9f83dc4a1e062793630c614d6db8236e09a5ac7bbd28739ab1cc9",
+   "size": 2340695,
+   "vendor": "LG",
+   "version": "SV3.03 PV0.12.16 NV4.18",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2"
+   ],
+   "family": "dell-firmware-utility-mac",
+   "kind": "installer",
+   "locations": [],
+   "md5": "1c3273cb0c0956e44d02ce8b7cf69794",
+   "model": "UP2718Q",
+   "name": "DELL_UP2718Q_MonitorFirmwareUpdateUtility.dmg",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "Dell's support pages, as Monitor Firmware Update Utility"
+   },
+   "published": true,
+   "sha1": "73c2358fbc1d9871eea7eaeabba2a4583768b12e",
+   "sha256": "5188398ff9999b9726db009ef4cf0882f6de990bd52440b821bba740c3eeec35",
+   "size": 35551232,
+   "vendor": "Dell",
+   "version": "M2T102",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "9e1c93fb847531098f6011492ccb45a4a6e341a213f5845006b686293b6fb41b"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "67647c62db838a44e5f4b1f3f7062679",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "spectrum_black_es07efe_scaler_fw_1013.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "29c34e73a8cfb9e24bd3d21faf7adc3fd13ff8c9",
+   "sha256": "5290c37c81f6903652ed509255baeb7bf0fe8eb9d3286aba30c09af0d97ca9a7",
+   "size": 1338604,
+   "vendor": "Dough",
+   "version": "v.1.0.13",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2021-11-26",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "f821d0108868b350dd00b950406bb39f",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "BD_EVE_4K_Release_20211126_V105_rev957_USB update.bin",
+   "parent": "d95de1784ceb799e92ea5cffaf7acf1aae0a64011f4915bab61e47b464d07cca",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "b5889891aef0c3560d714edd875bb5a2ffe6fc86",
+   "sha256": "536d94f761d84fa7d8b616dbf5442b81a2d470f2cb7112cba213bc4fbd10add9",
+   "size": 2056020,
+   "vendor": "Dough",
+   "version": "v.105",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "b8f861c600be4caf2c15f3966e59a5f99e83d93ae445eb2a5e290d15bdbcb95d"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "2398c92909417e1ed0659b90d026d1c0",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "spectrum_black_es07efb_scaler_fw_1019.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "67c9f9312d4c385a1108d7c9fd87616e12e3feff",
+   "sha256": "55e5c4ecebbafbf9cd6aa8c989fd72273ab37f999ddecc9e118459cacf73964c",
+   "size": 1349737,
+   "vendor": "Dough",
+   "version": "v.1.0.19",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2017-09-14",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "ca88e6f5b2f02ffe36206d045cd8a3b7",
+   "model": "UP3218K",
+   "name": "UP3218K_M2T102.bin",
+   "parent": "8c041d709cded400a7190559d1d81939942747f95c360321a11763a919f5514e",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "0d732fa3e78800753a52443d9d0e65f22c21e01e",
+   "sha256": "5b6a81d04eb86e426ba468d2578cec50b4a366da913daf3dad36f008b44728c5",
+   "size": 2334756,
+   "vendor": "Dell",
+   "version": "M2T102",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2022-12-01",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "5177f53cbede911ce6a2fe3794223a76",
+   "models": [
+    "ES07D02"
+   ],
+   "name": "ES07D02_V101_rev1148_USB update.bin",
+   "parent": "fcb298863617ec1194a63cf54bbd74d77562ebbbabc343e0a6566442c48b7f63",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "ee57d7aeb097a7aa86c2fc33bcee0e043160a931",
+   "sha256": "5f0a7bf92119fcc5965f09985d41645a062e86fabd993de86635a515b6e92162",
+   "size": 2014868,
+   "vendor": "Dough",
+   "version": "101",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "bce160dab0486d786a8986f932cdae5ebfd18d344baf61b51c7f407d681dc7ae"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "72164dfa7d8a07afeb33670614fff181",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "spectrum_black_es07efb_scaler_fw_1014.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "346a6192d64b1c979061a75756865a3681185340",
+   "sha256": "60ce610445b3c67f89dca9b93124adc410b439df2d1d220707586c9ef3b1fc0c",
+   "size": 1335814,
+   "vendor": "Dough",
+   "version": "v.1.0.14",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2021-08-23",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "ed69535c55d5af5411929e885945c2fb",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "BD_EVE_4K_Release_20210823_V104_rev943_USB update.bin",
+   "parent": "062997d8e07b5e72cfd7a53a755dfd2a94fcb51118def84bb23cc6110f721934",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "617ccbb628e8a00e362276f7c8b7a2fb7e4c902e",
+   "sha256": "62027f7e2b1fbacea66ac9f1e769524652ea99de80180e8e564957a0aba08d54",
+   "size": 2054556,
+   "vendor": "Dough",
+   "version": "104",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "nxp-lpc11u68-hid",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "1fae30f26efbb57220f97df10561a4bd",
+   "model": "28MQ780",
+   "name": "LPC11U68_NXP_HID_V418_rev7640_210525.bin",
+   "parent": "49da1d19f7b9f83dc4a1e062793630c614d6db8236e09a5ac7bbd28739ab1cc9",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "1c21f7b91134908c124a63e1cf92eb2da4bc86f7",
+   "sha256": "6662e3ff569c057d36470bb9303194186bff73a601784f6271cb4b066275de0c",
+   "size": 57344,
+   "vendor": "LG",
+   "version": "4.18",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "9e50e7902f38d1e054f99063cfc306d0b87fdbe9536e2e74a8fda22195945ae2"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "1ca2a40a5575cd91164523adaf05a966",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "spectrum_black_es07ef5_scaler_fw_1014.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "2a5f4618c5504d5aa7fd84c8cd71fd386d5bc566",
+   "sha256": "67a5c5e21c8ddbbc3c425f9cb461c05ebfd0f7ebabca749a8027167e70b941f5",
+   "size": 1335814,
+   "vendor": "Dough",
+   "version": "v.1.0.14",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "15264923fad40f21deff5c25554382a3af89284e96760c702214e02a526f7446"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "c92911ec1a0d7ad61a1eada9602f785e",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "spectrum_black_es07e91_scaler_fw_1014.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "9447a096b5b462b81209f92ee706ba98ba5e74f0",
+   "sha256": "742e716ce4a2d3ce26095f9140ee5a6b6fe39b78620c83cacaa23ef06333e6c6",
+   "size": 1343461,
+   "vendor": "Dough",
+   "version": "v.1.0.14",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "ae7b980a583a10d7fc2de401361f2c8d",
+   "model": "27GP950",
+   "name": "27GP950_MSTAR_MST9W00V4_V4.4.0_0x3A35F468_shae20ba19_220124.bin",
+   "parent": "add1d64888d4a9b86620b96abda74c33e355045dcda7d080c1b3917756652854",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "299b194d6f6ece3917edcbd36b0d3f3db51b4787",
+   "sha256": "762a42af86a8957602fe205571a007ab00da5dbbb295d65569bdd0a87dcc0943",
+   "size": 7547460,
+   "trailer_tag": {
+    "sum16": "F468"
+   },
+   "vendor": "LG",
+   "version": "4.04",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "mstar-8051-aio",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "9ac69a4fcb46a5b195b13b9d26f06bc2",
+   "model": "XPS One 2720 / XPS 27 AIO (LM270WQ3)",
+   "name": "PIRELLI.BIN",
+   "parent": "e2c58d1359e81e8a96591b656fecc46164ecc31fcbf942598f4d969eb0dc3666",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "262065b4a9e11179eb0fc645b71970ef565c5d40",
+   "sha256": "7762d235e50ab383d53ed4ae75bcc2ac3f69377541fbb56303642d8e101e4506",
+   "size": 393216,
+   "vendor": "Dell",
+   "version": "A00",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "435b473e32b26430c418a5ec45148cd1ba2a7465aba85c38270d52f58063fd4b"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "aebecd635c3527d728a16fe722d82732",
+   "models": [
+    "ES07DC9"
+   ],
+   "name": "spectrum_es07dc9_scaler_fw_100.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "ca2236b2674b8f0470b03f25d07e2ff549d8d2cb",
+   "sha256": "7af9094cc8f3e0beaa08dc0629477ea4d570dd2962119de6dfdd829979f7f896",
+   "size": 4063215,
+   "vendor": "Dough",
+   "version": "100",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "2b4d489886939aa58533866b6ad29867cf95ccd3cd942b6f058acdb0cabc39c7"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "6a405349fa2ca098417f2be1c2c8d470",
+   "model": "LC34G55T",
+   "models": [
+    "LC34G55T",
+    "M-T5534GCPA"
+   ],
+   "name": "M-T5534GCPA-1005.3.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "ZIP file of the firmware update; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "b5f6cbcd9a000453e8577591424f434b82bb184c",
+   "sha256": "7bf9dc609bae654bc525e41e5f861db7bfc5e749e3042d6023b0641c85b7b968",
+   "size": 2425729,
+   "vendor": "Samsung",
+   "version": "1005.3",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "9b5d1fb5483415d7e65c5dd72633f2e2abdf06bb32ac636cd14d1953b8df3cf3"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "9468de732ba20c12af4f1b899f701934",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "spectrum_black_es07e91_scaler_fw_1013.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "8c8c011ba01ec35d86ed42d05292cbf750bc93cb",
+   "sha256": "7f4ed3ec9c68f89ba7add19325da975a8a539954e9415f5a7a2daa9927d13ef6",
+   "size": 1338603,
+   "vendor": "Dough",
+   "version": "v.1.0.13",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "17b28010b7f8ae4b00cc8c097d31d5673bd321bff1892550ba4551b3bfe455fa"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "10b9110bf0716058e7a5f3651232eaf1",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "spectrum_black_es07efe_scaler_fw_1014.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "c45df63e68615b53a897e5c606e0a8afcab3ad23",
+   "sha256": "82fc1c7a5204b2fa2cf783bb4ee872358c71f3b07db3c04ee4d5f4d44129d8d3",
+   "size": 1343465,
+   "vendor": "Dough",
+   "version": "v.1.0.14",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "0b5d8350af9997e35b8591b4d5585ae859988129b72b4e7b8d55a3ab68ea56a9"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "96ab2d8afc50b14739420a9ad9e19326",
+   "models": [
+    "ES07DC9"
+   ],
+   "name": "spectrum_one_es07dc9_scaler_fw_101.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum One"
+   },
+   "published": true,
+   "sha1": "308697e63ca0033c1788b94c16f6ee35cdb2b152",
+   "sha256": "8a09f42099596e3d5f90451db562c0a9fd7c79ba7fa77a7875eb9462db4a7cd9",
+   "size": 4053346,
+   "vendor": "Dough",
+   "version": "101",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "1dea4cf69611874a15fffe747ab2f1ec78bf8ddf93c39238a7bcedcf923bff91"
+   ],
+   "family": "dell-firmware-updater-win",
+   "kind": "installer",
+   "locations": [],
+   "md5": "26328b2ee501fc5f468df8e85d7736e4",
+   "model": "U3818DW",
+   "name": "Dell_U3818DW_FWUpdate_M3B106_Windows.exe",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "09e3a4829884a28e596f5672bc57577d7c18a413",
+   "sha256": "8b74e26ec4a7116a722d2983432403468243d40f84e8d02728bd57dedc3c7099",
+   "size": 8774192,
+   "vendor": "Dell",
+   "version": "M3B106",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "5b6a81d04eb86e426ba468d2578cec50b4a366da913daf3dad36f008b44728c5",
+    "dc25f35062a591b723519e7b1387765e74191b0f537dbbb0b2874e370643a125"
+   ],
+   "family": "dell-firmware-updater-pkg",
+   "kind": "installer",
+   "locations": [],
+   "md5": "c39b50e6ec0792e8a9c4fc2322c4d78f",
+   "model": "UP3218K",
+   "name": "Dell_UP3218K_FWUpdate_M2T204_Mac.pkg",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "497678f16105819fc5d49793af36a5ced22569f7",
+   "sha256": "8c041d709cded400a7190559d1d81939942747f95c360321a11763a919f5514e",
+   "size": 13145415,
+   "vendor": "Dell",
+   "version": "M2T204",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2017-11-14 15:50",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "e5290ab33d1c65757002963d132c90e3",
+   "model": "UP2718Q",
+   "name": "UP2718Q_LGD_MNC9M_M2T102_20171114_D15E.dat",
+   "parent": "5188398ff9999b9726db009ef4cf0882f6de990bd52440b821bba740c3eeec35",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "9c0eb2dd54aaa1611e039871740144185ea2c48a",
+   "sha256": "8c11000b63e1d23f41dd157861a0badad027c684b76c652332e1f0f918079fa2",
+   "size": 2892996,
+   "trailer_tag": {
+    "sum16": "D15E"
+   },
+   "vendor": "Dell",
+   "version": "M2T102",
+   "version_source": "trailer"
+  },
+  {
+   "children": [
+    "b92d11b588f13186bebdb832e4b5d0367c42726b64bf2b16ec4990a7aa05b4c9"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "be9f6f7c9c2bdc4097a625d7dc9f89fe",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "spectrum_black_es07ef5_scaler_fw_1019.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "e0963f63e4d9b5ca565ad3e3e35eb97d6cec4d3a",
+   "sha256": "8ee8101929631d7dd2f31b248c93affdf3a5c57ae42020bb0246515159850cf8",
+   "size": 1349737,
+   "vendor": "Dough",
+   "version": "v.1.0.19",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "c96b114a17e06143f0b4f321f36b8c218e1c91ed9015d48288dee0020eba2a99"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "58dac7c84b35c5d1ff3fce751834ec15",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "spectrum_black_es07ef5_scaler_fw_1016.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "8fab4c39b58408cfb0183b9a522948f91cf8c030",
+   "sha256": "90037f7132777c447db5fe27099dc26e4259cb737a5c429f8e9f4febdf0e486f",
+   "size": 1361057,
+   "vendor": "Dough",
+   "version": "v.1.0.16",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "6ebeb2b3140e97e8ad0dceec3a539855",
+   "model": "ES07E91",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "dough_es07e91_v1.0.6_USB-update.bin",
+   "parent": "e573a4f2ba3ba36470c83f59bfaf88f543810f3fc028769c76bf4e234910c8e6",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "a8e6d888df261ab40914bed43246725c86ec3970",
+   "sha256": "96050da83c44a84f210af904ea5422708b319942073ff2b6a40415ed8ceaa4f4",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.6",
+   "version_source": "app-string"
+  },
+  {
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "359def91eddadcc2fc37fa97406f02a4",
+   "model": "28MQ780",
+   "name": "28MQ780_MSTAR_MST9W00V4_V3.3.0_0x12FBF031_shad4015bb_220317.bin",
+   "parent": "49da1d19f7b9f83dc4a1e062793630c614d6db8236e09a5ac7bbd28739ab1cc9",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "2c3dae16d2602eeea26ecc8ce6f918d7407604f8",
+   "sha256": "966b3b38e7a1d14f0e2df06d78922fa5a7c5aff67d1ed7fbbd1245b12d60a645",
+   "size": 2623092,
+   "vendor": "LG",
+   "version": "3.03",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "bf7e52838cf3268f4c9fff58c3a0c505",
+   "model": "ES07E91",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "dough_es07e91_v1.0.17_USB-update.bin",
+   "parent": "f5853d82a025a3ffa17e17275d80afd585ab678aec73379c110aba1db3f48213",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "798ffd12ea057e5361cb985b170ac42139a8c06d",
+   "sha256": "97a60bfc28cdc82a5ab0da557b311b2a5ad63ba6c7544748013bf02e0fd175ce",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.17",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "0a40c0904a2fcad30d7066e5718c9e52",
+   "model": "ES07E91",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "dough_es07e91_v1.0.13_USB-update.bin",
+   "parent": "7f4ed3ec9c68f89ba7add19325da975a8a539954e9415f5a7a2daa9927d13ef6",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "d997bc2f0516cae456f665654d45ef449f35a8c6",
+   "sha256": "9b5d1fb5483415d7e65c5dd72633f2e2abdf06bb32ac636cd14d1953b8df3cf3",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.17",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "2b433541cb2cafe4b5abcc4f46bdedc2",
+   "model": "ES07EFE",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "dough_es07efe_v1.0.13_USB-update.bin",
+   "parent": "5290c37c81f6903652ed509255baeb7bf0fe8eb9d3286aba30c09af0d97ca9a7",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "edede78c79d98551a8a577d6b29470667fb7a183",
+   "sha256": "9e1c93fb847531098f6011492ccb45a4a6e341a213f5845006b686293b6fb41b",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.13",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "9fb6e88453cfac7300ffa18d60d86099",
+   "model": "ES07EF5",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "dough_es07ef5_v1.0.14_USB-update.bin",
+   "parent": "67a5c5e21c8ddbbc3c425f9cb461c05ebfd0f7ebabca749a8027167e70b941f5",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "f8d58cf15b70f900fa7af117c3d7f3e2e4bf12dd",
+   "sha256": "9e50e7902f38d1e054f99063cfc306d0b87fdbe9536e2e74a8fda22195945ae2",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.14",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "ac2299e193b0f647de456a5e7cfe7a971864dc2fb5eeac72e1cde298810b448d"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "605f5454cbbd373cb32db1864e12f1f8",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_scaler_fw_1169_Beta02_2.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "297451728af7248268d40eb9c108d0f59eee8331",
+   "sha256": "aac4ed75201336a0500c3ca9210e849d4ba822303eec2e30301f3fae8c73299c",
+   "size": 3788158,
+   "vendor": "Dough",
+   "version": "Beta02 rev1169",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "dell-upg3",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "55cbc99e26d46b8208f7a32ae67d917b",
+   "model": "U2722DE",
+   "name": "U2722DE_M3T107_PD1214_20230109.upg",
+   "parent": "ce611f87aedae5d9d9a71b6da51b123283e42751a365c3dc72972b9704aad9fc",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "60c7a83f43dc60c332856ff4e546cc12d9205b6f",
+   "sha256": "abc22ea3416bd627d5d1043c7deb11c287435f5ab780c49cfb87dc2ec29e8388",
+   "size": 13421512,
+   "vendor": "Dell",
+   "version": "M3T107",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2023-10-11",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "c06d80eef7c106cbcd24baf281219f7f",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "ES07D03_Beta02_rev1169_USB_update.bin",
+   "parent": "aac4ed75201336a0500c3ca9210e849d4ba822303eec2e30301f3fae8c73299c",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "703c058bf632dbc4374a04c9966c9cc2df525391",
+   "sha256": "ac2299e193b0f647de456a5e7cfe7a971864dc2fb5eeac72e1cde298810b448d",
+   "size": 1344772,
+   "vendor": "Dough",
+   "version": "Beta02 rev1169",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "762a42af86a8957602fe205571a007ab00da5dbbb295d65569bdd0a87dcc0943"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "08079703a79680a340d9100096bf3048",
+   "model": "27GP950",
+   "name": "MODEL_27GP950_SV4.04_DV31_NV6.06_20220307.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "473918868229131c6d976986598bc595c2509e40",
+   "sha256": "add1d64888d4a9b86620b96abda74c33e355045dcda7d080c1b3917756652854",
+   "size": 7489965,
+   "vendor": "LG",
+   "version": "SV4.04 DV31 NV6.06",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "d9be1e1c7aad81813faa7490a200fe6cfb83d0f371169f4ff94b829ea64c5ce3"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "b8f607cdc95c55c50922817eced3c995",
+   "models": [
+    "ES07D03",
+    "ES07DC9",
+    "ES07E30"
+   ],
+   "name": "spectrum_one_es07d03_scaler_fw_1169-Beta03.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum One"
+   },
+   "published": true,
+   "sha1": "da9893c4a08ce921076f24264dadcf58f41650fe",
+   "sha256": "b227596f273214f00de3176f40fdbbd97d0d6e5216cb1fd02f6bf63b14772db0",
+   "size": 3894825,
+   "vendor": "Dough",
+   "version": "Beta 03",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "dc48c75e7858a15a2c854b5b97e3e2eb",
+   "model": "ES07E91",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "dough_es07e91_v1.0.16_USB-update.bin",
+   "parent": "3a8342bcd5345d16bf541ef9171ffc93af8d787776df317cef0488bb52128264",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "d90336260a233df1cc59388ec6d223fb6dad96f2",
+   "sha256": "b452a95c3a0864e758f9d8fc371d0f1b543b6078986e01ea3107b7da5be194a2",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.16",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "340bebd4da829800ac68464eeb0e0bfe",
+   "model": "ES07EFB",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "dough_es07efb_v1.0.19_USB-update.bin",
+   "parent": "55e5c4ecebbafbf9cd6aa8c989fd72273ab37f999ddecc9e118459cacf73964c",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "3fe0c1ef5b77231b6611d54656203b0192738003",
+   "sha256": "b8f861c600be4caf2c15f3966e59a5f99e83d93ae445eb2a5e290d15bdbcb95d",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.19",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "ea817465632aa75628a998b56160a37e",
+   "model": "ES07EF5",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "dough_es07ef5_v1.0.19_USB-update.bin",
+   "parent": "8ee8101929631d7dd2f31b248c93affdf3a5c57ae42020bb0246515159850cf8",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "0738090da3051c1d4c876aec905f41e068260fe6",
+   "sha256": "b92d11b588f13186bebdb832e4b5d0367c42726b64bf2b16ec4990a7aa05b4c9",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.19",
+   "version_source": "app-string"
+  },
+  {
+   "build_date": "2024-04-26",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "eaff5020fb4d01120269744dbf007768",
+   "model": "GP27U",
+   "name": "Coolermaster GP27U.bin",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "57c198acdac607aa2c1c5994f04b3248f1ce6c07",
+   "sha256": "b9695ae252f7963797476a2096e18065b877b72399ed77c1b5e24f4ecb3a947f",
+   "size": 2162524,
+   "vendor": "Cooler Master",
+   "version": "V1.45",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "c8615dae1d88c98aa1a427669efec7a37d033f3e1e7e27eca3b5ce5121192bb9"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "852342707fcb91f91708160419776c04",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "spectrum_black_es07efe_scaler_fw_1016.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "5b53f0ec76aa019e3a1ac5e236da8df1f1a22e11",
+   "sha256": "baa3099f2b6be0c2564ea5e096b36854c1b743409d2df2d76159059845439e6f",
+   "size": 1363394,
+   "vendor": "Dough",
+   "version": "v.1.0.16",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "e3eeedada1464cfb65b927ed2877ebbeffff0d59ba2d793f0c18ddf7cb8ebd40"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "5d890a70e9e259378712c18e2b0800ef",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "spectrum_black_es07efe_scaler_fw_1019.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "fcdfb038fbd336cc7d3113c0ba65bff99598e769",
+   "sha256": "bbf4f3a35c5ca68c3f429e57927819430716632c44547e099ca9bad9fbc9ae87",
+   "size": 1350164,
+   "vendor": "Dough",
+   "version": "v.1.0.19",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "4034a08de61c867128336d9d40497ec06ef801cafbe84f0a531ce53e7bf84303",
+    "46c57bacc3aa21d0c276219ca16357f62f0fd39aecb56a6ee6d0213c2263f180"
+   ],
+   "family": "hp-softpaq-wrapper",
+   "kind": "installer",
+   "locations": [],
+   "md5": "7fa01b4f660b24e276bc892970edaf99",
+   "model": "HP U28 4K HDR",
+   "name": "HPFirmware.exe",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "e7ceb4ec1d05e487c7968d5440b056a9c7f3d2aa",
+   "sha256": "bc660818070b23c0c4256ef9e498dd801058816d5807ec829515f4454f276337",
+   "size": 16081232,
+   "vendor": "HP",
+   "version": "1.0.4.0",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "08d24e44dea251e8e978cde75824bec9",
+   "model": "ES07EFB",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "dough_es07efb_v1.0.14_USB-update.bin",
+   "parent": "60ce610445b3c67f89dca9b93124adc410b439df2d1d220707586c9ef3b1fc0c",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "3e25fb0f4e892884a95edd449e5ddad23ccf576e",
+   "sha256": "bce160dab0486d786a8986f932cdae5ebfd18d344baf61b51c7f407d681dc7ae",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.14",
+   "version_source": "app-string"
+  },
+  {
+   "build_date": "2023-06-28",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "dd111f1e8ff001182c9040c414e5e619",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "ES07D03_Beta01_rev1149_USB_update.bin",
+   "parent": "07c1901344205152f1a958b3f5d738fb1251729ff5558c8436d00bacef95a957",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "4e209c39ae27f1283dd4e6c37732ec44e3c52058",
+   "sha256": "bf394e15b209dc739d77b9e5a3217e1639de08eafe6ea8acc9d92a6d545299b3",
+   "size": 2068884,
+   "vendor": "Dough",
+   "version": "Beta01 rev1149",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "5ba692879e8a3e0b9c0e3eb687839ecc",
+   "model": "ES07EFB",
+   "models": [
+    "ES07EFB"
+   ],
+   "name": "dough_es07efb_v1.0.17_USB-update.bin",
+   "parent": "1836c7589ecca4e7fa17da50fba7bc52c43fd5440f2695bdd1a1b4dfbd60bc18",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "bb82fc508414b642535c84696d0bdf3577b76c4e",
+   "sha256": "c4eab5ebb070e7d073497746378f9b00cc21e17d7a128d89c787d66341f92fc7",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.17",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "8966ea07241b9c93bde622a6097f48d3",
+   "model": "ES07E91",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "dough_es07e91_v1.0.19_USB-update.bin",
+   "parent": "1e51bd2ade0f3e6ae800f52de3d63710cfbf1f31e1e7cd7ead402c7ba8560e58",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "66fb691ac53f4dbd63df416d99d439532f3bc52b",
+   "sha256": "c54e56344cf286648603514900ec63fdddad20409a931e5886f09e5b67fdcb5f",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.19",
+   "version_source": "app-string"
+  },
+  {
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "c2fe03154e70d61baea90a0934871a5e",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_usb_fw_06A4-0A.89.17.02.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "cf3010be58f49ed84466f145e8a13a6eab191c34",
+   "sha256": "c734affb14d5ca50756beba91d7c511d76f52e91dbc986d9a1d0cbb0dcbca7fa",
+   "size": 1166758,
+   "vendor": "Dough",
+   "version": "USB Firmware v.17.02",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "3b048e7bd9b845ad42ce5097dbd45ed6",
+   "model": "ES07EFE",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "dough_es07efe_v1.0.16_USB-update.bin",
+   "parent": "baa3099f2b6be0c2564ea5e096b36854c1b743409d2df2d76159059845439e6f",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "b136f259d7ab2510ba4bd313a9c464dd794dd510",
+   "sha256": "c8615dae1d88c98aa1a427669efec7a37d033f3e1e7e27eca3b5ce5121192bb9",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.16",
+   "version_source": "app-string"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "9cb46a4f0d97f642115de8313ddfd7a3",
+   "model": "ES07EF5",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "dough_es07ef5_v1.0.16_USB-update.bin",
+   "parent": "90037f7132777c447db5fe27099dc26e4259cb737a5c429f8e9f4febdf0e486f",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "8da4bd18c19537a9abf572ee5f617815d93b720e",
+   "sha256": "c96b114a17e06143f0b4f321f36b8c218e1c91ed9015d48288dee0020eba2a99",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.16",
+   "version_source": "app-string"
+  },
+  {
+   "build_date": "2022-05-25",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "6d69a5e9202df7c979746b1129bfcc90",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "BD_EVE_4K_Release_20220525_V107_rev1067_USB update.bin",
+   "parent": "33ce09e0a93f4bab955727801fd74f05923130bbcbc2dbc8c2f5dc3b42e391c5",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "9c643e16a3a416ab174cbd4e7870400d9b9f6a7e",
+   "sha256": "ccf83898548ce7cc608ac095571c9520944fed5392684604c681c5f4a8f96180",
+   "size": 2056364,
+   "vendor": "Dough",
+   "version": "107",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "abc22ea3416bd627d5d1043c7deb11c287435f5ab780c49cfb87dc2ec29e8388"
+   ],
+   "family": "dell-firmware-updater-pkg",
+   "kind": "installer",
+   "locations": [],
+   "md5": "e50a9d55ae6ba0216146ebbeb442534a",
+   "model": "U2722DE",
+   "name": "Dell_U2722DE_FWUpdate_M3T107_Mac.pkg",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "75676626a4e9f672b3c8b8f9e95340ab46226327",
+   "sha256": "ce611f87aedae5d9d9a71b6da51b123283e42751a365c3dc72972b9704aad9fc",
+   "size": 19986013,
+   "vendor": "Dell",
+   "version": "M3T107",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2021-07-08",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "62f2c47e3f7410d02b04c3faa86c403d",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "BD_EVE_4K_Release_20210708_V102a_rev875_USB update.bin",
+   "parent": "fb2a7e577c07bb6dd7bb90e868c51f86d98dc0ed60c40a2f991fbe071379262d",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "found through a list of drivers on another site; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "6feece4a7e885c64643f26e9be417013595ce157",
+   "sha256": "d0fecef0580f1ab340d10724aee33c707ae564cc0e4569055242422bec54cc1e",
+   "size": 2067412,
+   "vendor": "Dough",
+   "version": "102",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "536d94f761d84fa7d8b616dbf5442b81a2d470f2cb7112cba213bc4fbd10add9"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "60cfc6e6e8b67cfb7debb2ce1ba4b305",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_scaler_fw_105.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "50c4559da870ca8900b1300af4562e2862033935",
+   "sha256": "d95de1784ceb799e92ea5cffaf7acf1aae0a64011f4915bab61e47b464d07cca",
+   "size": 3561078,
+   "vendor": "Dough",
+   "version": "v.105",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2024-07-29",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "ee459e0ba540e3c5560741298e1cad57",
+   "models": [
+    "ES07D03",
+    "ES07DC9",
+    "ES07E30"
+   ],
+   "name": "ES07D03_Beta03_rev1169-E771_USB_update.bin",
+   "parent": "b227596f273214f00de3176f40fdbbd97d0d6e5216cb1fd02f6bf63b14772db0",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum One"
+   },
+   "published": true,
+   "sha1": "d5934ac2fefb691ece58d930ea71ea0ca0ac4f7f",
+   "sha256": "d9be1e1c7aad81813faa7490a200fe6cfb83d0f371169f4ff94b829ea64c5ce3",
+   "size": 1344628,
+   "trailer_tag": {
+    "sum16": "E771"
+   },
+   "vendor": "Dough",
+   "version": "Beta 03",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "2a806725741de3f7b444b2c0f64e842b0d8e67b452dc4775be018762a5e22db8"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "a96f0d183c05c4d71bd0b43919732566",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "spectrum_black_es07efe_scaler_fw_1017.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "bcf12f22a22ef7376163d653a904ad59f2354100",
+   "sha256": "da772ab35a7caa00c30f462c80b53bad6598770050436e93ad084a915d0f8834",
+   "size": 1348186,
+   "vendor": "Dough",
+   "version": "v.1.0.17",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2022-10-07",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "ad346fb2be8973d40c6e9b4166b9d971",
+   "model": "UP3218K",
+   "name": "UP3218K_M2T204.bin",
+   "parent": "8c041d709cded400a7190559d1d81939942747f95c360321a11763a919f5514e",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "8a48c36b76d1947f63fb2412f87db9317b11c7b9",
+   "sha256": "dc25f35062a591b723519e7b1387765e74191b0f537dbbb0b2874e370643a125",
+   "size": 2334756,
+   "vendor": "Dell",
+   "version": "M2T204",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2022-12-02",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "cdee5321a95e5c5e2725bf58c3321c76",
+   "model": "M27P20P",
+   "name": "M27P20P_Ger 2.0.3A-6E82.bin",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "41e0d72a1863cf7df81eefe2113acdf0c3f1fc10",
+   "sha256": "e1c8ae48a9ada8dab79087be8cb0e330dadf64f13f12fc88fa4e4bef5535e519",
+   "size": 1989724,
+   "trailer_tag": {
+    "sum16": "6E82"
+   },
+   "vendor": "KTC",
+   "version": "M2720 2.0.3A",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "7762d235e50ab383d53ed4ae75bcc2ac3f69377541fbb56303642d8e101e4506"
+   ],
+   "family": "dell-aio-scaler-installer",
+   "kind": "installer",
+   "locations": [],
+   "md5": "8d9dc879d8647bce1669995daaa360f7",
+   "model": "XPS One 2720 / XPS 27 AIO (LM270WQ3)",
+   "name": "PL_SCFW-auto_ZPE.exe",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's update package; its page was not recorded"
+   },
+   "published": true,
+   "sha1": "e545065e64144402b81d1a7595e3b57a3d0c2414",
+   "sha256": "e2c58d1359e81e8a96591b656fecc46164ecc31fcbf942598f4d969eb0dc3666",
+   "size": 1176952,
+   "vendor": "Dell",
+   "version": "A00",
+   "version_source": "catalogue-source"
+  },
+  {
+   "build_date": "2023-07-07",
+   "family": "mstar-mst9u4",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "b59e0aed467db27fcbe4d9eeabdeab11",
+   "models": [
+    "ES07D02"
+   ],
+   "name": "ES07D02_Beta01_rev1167_USB_update.bin",
+   "parent": "eb6d1dda4791554fdfbcb93f106e88dd95737f33f215780f4f132520efc8a555",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "4935edb282cccc686edd9fa977d9d5284e8a6e9b",
+   "sha256": "e319da9490df8cec4ff94677385e57a560899a9ef335b6dc7e9b052bf3bcc9f0",
+   "size": 2014868,
+   "vendor": "Dough",
+   "version": "Beta01 rev1167",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "66e29df8674d7b6afda8ea641f8e895f",
+   "model": "ES07EFE",
+   "models": [
+    "ES07EFE"
+   ],
+   "name": "dough_es07efe_v1.0.19_USB-update.bin",
+   "parent": "bbf4f3a35c5ca68c3f429e57927819430716632c44547e099ca9bad9fbc9ae87",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "2e01ea651014b9e6f218b212c2ab287a5d815071",
+   "sha256": "e3eeedada1464cfb65b927ed2877ebbeffff0d59ba2d793f0c18ddf7cb8ebd40",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.19",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "96050da83c44a84f210af904ea5422708b319942073ff2b6a40415ed8ceaa4f4"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "c9566d4e491c7f99425c85d56f151866",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "spectrum_black_es07e91_scaler_fw_1006.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "b74f9bcef3c4a852ce51dc9eaff3d44f1fbfba6c",
+   "sha256": "e573a4f2ba3ba36470c83f59bfaf88f543810f3fc028769c76bf4e234910c8e6",
+   "size": 1326502,
+   "vendor": "Dough",
+   "version": "v.1.0.6",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "e319da9490df8cec4ff94677385e57a560899a9ef335b6dc7e9b052bf3bcc9f0"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "2c6e543cb810168232937d723459e4ba",
+   "models": [
+    "ES07D02"
+   ],
+   "name": "spectrum_es07d02_scaler_fw_1167_Beta01.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "f77407046374a833c361d55e9011a746d22ccf4f",
+   "sha256": "eb6d1dda4791554fdfbcb93f106e88dd95737f33f215780f4f132520efc8a555",
+   "size": 3996150,
+   "vendor": "Dough",
+   "version": "Beta01 rev1167",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rts5450-pd",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "8ed7e1e6627f3222efb28df20c4573a9",
+   "model": "28MQ780",
+   "name": "rts5450_sign_crc_lg_28mq780_V0.12_20221028_silergy_pd1A5_silergy_trysnk_....bin",
+   "parent": "49da1d19f7b9f83dc4a1e062793630c614d6db8236e09a5ac7bbd28739ab1cc9",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "taken out of the update package"
+   },
+   "published": true,
+   "sha1": "3fb54fad78801c1256614d30acd895efa8937941",
+   "sha256": "ed792426578284c404e4c75a000dfad4fde670e36c3927b73b98fee3124fd4f1",
+   "size": 131072,
+   "vendor": "LG",
+   "version": "0.12.16",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "199bb51c3d31023ffb37542acc250af4bd66cc7059f9a221697ce9c6c5b27ab1"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "9fa712d5dc2449294f5d4cd37ea9597c",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_scaler_fw_106.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "the maker's download page as it was in 2023"
+   },
+   "published": true,
+   "sha1": "55fa85260e42dec394f86a8a33c1e479a7a21e7f",
+   "sha256": "f0040fd38cb1785afbf02ec742f8c424b4aaebdeff9a7bffb97f797df7176f91",
+   "size": 4085730,
+   "vendor": "Dough",
+   "version": "v.106",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "97a60bfc28cdc82a5ab0da557b311b2a5ad63ba6c7544748013bf02e0fd175ce"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "6ebb7721f914b082e8335202b591b641",
+   "models": [
+    "ES07E91"
+   ],
+   "name": "spectrum_black_es07e91_scaler_fw_1017.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "dc88c1df3a7074020e3045b4ff8bda19cb920b94",
+   "sha256": "f5853d82a025a3ffa17e17275d80afd585ab678aec73379c110aba1db3f48213",
+   "size": 1348188,
+   "vendor": "Dough",
+   "version": "v.1.0.17",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "mstar-mst9u3",
+   "kind": "update-package",
+   "locations": [],
+   "md5": "6c567c34ce87d9c1fba1cf7f39d58a58",
+   "model": "S718QL",
+   "name": "MERGE.bin",
+   "parent": "03e7480f12016fee8fd0ad3dbd538250fc503165036e154e7a6087c10735b04a",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "Projector FW/MERGE.bin out of that package; SHA-256 computed from the owner's download, not compared with Dell's published value"
+   },
+   "published": true,
+   "sha1": "dc5bfa4cbe842a05613788044e9c01e06b91d3fe",
+   "sha256": "f5d3d10947049f970ce98cb253667dd9f312397d8efa186b41013e46b4ce48c4",
+   "size": 1486260,
+   "vendor": "Dell",
+   "version": "M0R006",
+   "version_source": "catalogue-source"
+  },
+  {
+   "children": [
+    "d0fecef0580f1ab340d10724aee33c707ae564cc0e4569055242422bec54cc1e"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "23bca9669da8e7f04d4734886df077b3",
+   "models": [
+    "ES07D03"
+   ],
+   "name": "spectrum_es07d03_fw_102.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "found through a list of drivers on another site; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "41b6f85f707d5789300eb8568f5c78a9a0fee9be",
+   "sha256": "fb2a7e577c07bb6dd7bb90e868c51f86d98dc0ed60c40a2f991fbe071379262d",
+   "size": 3332706,
+   "vendor": "Dough",
+   "version": "102",
+   "version_source": "catalogue-source"
+  },
+  {
+   "family": "realtek-rtd2739",
+   "kind": "firmware-image",
+   "locations": [],
+   "md5": "d3ecc30ccd201635ba263bf9d0f1621f",
+   "model": "ES07EF5",
+   "models": [
+    "ES07EF5"
+   ],
+   "name": "dough_es07ef5_v1.0.17_USB-update.bin",
+   "parent": "3adcfe133103111e2660c2a34f515d50caa8bb91846e360a59f19f1d50df197e",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "product page of the Spectrum Black"
+   },
+   "published": true,
+   "sha1": "b2ab87455dde56273ec54c950d7e48f8f84763d6",
+   "sha256": "fbc10d1e6539cdb62abd7fd464becaf6526bc50933f59fdac6c37a30e7d51b43",
+   "size": 1638400,
+   "vendor": "Dough",
+   "version": "V1.0.17",
+   "version_source": "app-string"
+  },
+  {
+   "children": [
+    "5f0a7bf92119fcc5965f09985d41645a062e86fabd993de86635a515b6e92162"
+   ],
+   "family": "zip-package",
+   "kind": "vendor-package",
+   "locations": [],
+   "md5": "98aad6056e75c78905b622d5365882d4",
+   "models": [
+    "ES07D02"
+   ],
+   "name": "spectrum_es07d02_scaler_fw_101.zip",
+   "provenance": {
+    "license": "the maker's file; not included in this repository",
+    "source": "shared in a user forum; no page of the maker was recorded"
+   },
+   "published": true,
+   "sha1": "237973ff9e8660f0df08612bdb49012b4be9c3df",
+   "sha256": "fcb298863617ec1194a63cf54bbd74d77562ebbbabc343e0a6566442c48b7f63",
+   "size": 3995303,
+   "vendor": "Dough",
+   "version": "101",
+   "version_source": "catalogue-source"
+  }
+ ],
+ "schema": "mstarfw.library/2"
+}

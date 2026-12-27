@@ -1,0 +1,2025 @@
+{
+ "spec_version": "1.0.0",
+ "firmware": {
+  "image": "Dell UP2718Q application (label = run-time - 0x3800)",
+  "scope_exclusions": "HDCP keys, Secure R2 (0109): not read"
+ },
+ "addressing": {
+  "handle_to_byte": "0xA0000000 + 2*h - (h & 1)",
+  "settings": "S = *(RAM 0x3bfd70) = 0x4edc60; EEPROM offset = S offset"
+ },
+ "emulation_method": "Stock function called on the booted main-loop state, settings written, every RIU access logged and classified against the register table. Run values below are what the unmodified firmware writes in the existing emulator, not hardware reads.",
+ "settings": [
+  {
+   "offset": "0xc56",
+   "name": "pip_pbp_mode",
+   "values": "0 off, 1 PIP, 2 PBP; sanitiser 0x26141b resets >2 to 0",
+   "default_after_boot": 0,
+   "tag": "C"
+  },
+  {
+   "offset": "0xc57",
+   "name": "selected_window",
+   "values": "0..3 (0 after input switch and boot)",
+   "tag": "C"
+  },
+  {
+   "offset": "0xc58",
+   "name": "main_input",
+   "values": "emulated boot default 1; EEPROM v selects window port v+1 (0 = port 1, 1 = HDMI 1, 2 = HDMI 2)",
+   "tag": "C"
+  },
+  {
+   "offset": "0xc59",
+   "name": "sub_input",
+   "values": "0..3; boot default 0",
+   "tag": "C"
+  },
+  {
+   "offset": "0xc5d",
+   "name": "pip_size",
+   "values": "0 small 1344x756, 1 large 1920x1080 (3,4 exist in code, no menu entry); PBP stores 2",
+   "tag": "C"
+  },
+  {
+   "offset": "0xc65/0xc67",
+   "name": "pip_window_x_y_u16",
+   "values": "derived from location by 0x267e08. Run: small top-right x low byte 0xC0 (x=2496), large top-right 0x80 (x=1920)",
+   "tag": "C run"
+  },
+  {
+   "offset": "0xcca",
+   "name": "pbp_fit",
+   "values": "1 keep aspect (default), 0 fill",
+   "tag": "C values, I effect"
+  },
+  {
+   "offset": "0xcd5",
+   "name": "pip_location",
+   "values": "0 top-left, 1 top-right (default), 2 bottom-right, 3 bottom-left",
+   "tag": "C"
+  },
+  {
+   "offset": "0xc3b/0xc3c bit15",
+   "name": "smart_hdr",
+   "values": "default after boot with no EEPROM: 0xD021 = bit15 set (Smart HDR on)",
+   "tag": "C run"
+  },
+  {
+   "offset": "0xce8",
+   "name": "hdr_status_code",
+   "values": "PBP apply with Smart HDR on writes 0x12",
+   "tag": "C run"
+  }
+ ],
+ "state_vars": [
+  {
+   "id": "window_records",
+   "address": "0x4ed96c",
+   "stride": "0xa0",
+   "count": 4,
+   "tag": "C",
+   "meaning": "+0 in use, +4 kind, +0x28 input. Run: off [1,0,0,0]; PIP/PBP [1,1,0,0]"
+  },
+  {
+   "id": "window_count",
+   "fn": "0x263efc",
+   "tag": "C run",
+   "meaning": "1 for off, 2 for PIP and PBP"
+  },
+  {
+   "id": "records_in_use",
+   "fn": "0x220dbf",
+   "tag": "C",
+   "meaning": "number of records in use; the frame-sync chooser refuses FreeSync mode 8 when >=2"
+  },
+  {
+   "id": "pending_flags",
+   "address": "0x46bb54 bit 0x1000, 0x46a464 bit 0",
+   "tag": "C",
+   "meaning": "set by the video swap before apply"
+  },
+  {
+   "id": "usb_follows_sub",
+   "address": "0x46e0e1",
+   "tag": "C",
+   "meaning": "cleared whenever PIP/PBP is off; see topic (a)"
+  }
+ ],
+ "registers": [
+  {
+   "id": "pip.gpio_pin_pairs",
+   "handles": [
+    "0x420",
+    "0x422",
+    "0x434",
+    "0x436"
+   ],
+   "bytes": [
+    "0xA0000840",
+    "0xA0000844",
+    "0xA0000868",
+    "0xA000086C"
+   ],
+   "tag": "C writes, U meaning",
+   "summary": "0x26776b pip_edid_bank_and_replug drives two pin pairs: (0x420 bit2, 0x434 bit0, 0x422 bit2, 0x436 bit0) and (bit3/bit1 versions). 0x420 and 0x422 are also the EEPROM clock/data pair (bits 4,5), so a model must keep bits 2,3 separate from the EEPROM port. Probably EDID bank select lines and a dual-input path switch [I]."
+  },
+  {
+   "id": "pip.hpd_ladders",
+   "handles": [
+    "0x2f40",
+    "0x3140",
+    "0x11ad",
+    "0x12ad"
+   ],
+   "tag": "C",
+   "summary": "hotplug(port 2/3) = three bit writes on 0x2f40 / 0x3140 (the same HPD ladder as hdmi_input_spec ports hpd_base_handle); ports 0/1 (DP) = bit 4 of 0x11ad / 0x12ad."
+  },
+  {
+   "id": "pip.edid_load",
+   "fn": "0x20f258 edid_table_select_and_load(0x436, 0x30)",
+   "tag": "C",
+   "summary": "re-selects and loads the EDID table in PIP/PBP apply."
+  }
+ ],
+ "layout_register_values_emulated": {
+  "note": "last value written (or read, 'kind'=r) while the stock 0x26793d applied the layout. Bank 0xa0205600-0xa02057ff is the scaler window/pipe bank (meaning of single fields U). Values that differ between layouts are the geometry/pixel-mode candidates; the rest are common set-up.",
+  "differing": [
+   {
+    "byte": "0xa0000868",
+    "handle": "0x434",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": "0xc8",
+     "pip_small": "0xc8",
+     "pip_large": "0xc8",
+     "pbp": "0xc9"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0000868",
+    "handle": "0x434",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0xc8",
+     "pip_small": "0xc8",
+     "pip_large": "0xc8",
+     "pbp": "0xcb"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0203f1d",
+    "handle": "0x101f8f",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x7c",
+     "pip_large": "0x7c",
+     "pbp": "0x7c"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0203f1d",
+    "handle": "0x101f8f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205600",
+    "handle": "0x102b00",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x16",
+     "pip_small": "0x1b",
+     "pip_large": "0x1b",
+     "pbp": "0x1b"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205604",
+    "handle": "0x102b02",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205604",
+    "handle": "0x102b02",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205605",
+    "handle": "0x102b03",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x10",
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205605",
+    "handle": "0x102b03",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x30",
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205608",
+    "handle": "0x102b04",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205608",
+    "handle": "0x102b04",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x7a",
+     "pip_large": "0x7a",
+     "pbp": "0x7a"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205609",
+    "handle": "0x102b05",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x80",
+     "pip_large": "0x80",
+     "pbp": "0x80"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205609",
+    "handle": "0x102b05",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x90",
+     "pip_large": "0x90",
+     "pbp": "0x90"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020560c",
+    "handle": "0x102b06",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020560c",
+    "handle": "0x102b06",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x80",
+     "pip_large": "0x80",
+     "pbp": "0x80"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020560d",
+    "handle": "0x102b07",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x28",
+     "pip_large": "0x28",
+     "pbp": "0x28"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020560d",
+    "handle": "0x102b07",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x28",
+     "pip_large": "0x28",
+     "pbp": "0x28"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205610",
+    "handle": "0x102b08",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x70",
+     "pip_large": "0x70",
+     "pbp": "0x70"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205611",
+    "handle": "0x102b09",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205611",
+    "handle": "0x102b09",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205614",
+    "handle": "0x102b0a",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xf",
+     "pip_large": "0xf",
+     "pbp": "0xf"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205615",
+    "handle": "0x102b0b",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x81",
+     "pip_large": "0x81",
+     "pbp": "0x81"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205618",
+    "handle": "0x102b0c",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": "0xf3",
+     "pip_small": "0x8",
+     "pip_large": "0x8",
+     "pbp": "0x8"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020561c",
+    "handle": "0x102b0e",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x1",
+     "pip_small": "0x77",
+     "pip_large": "0x77",
+     "pbp": "0x77"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020561c",
+    "handle": "0x102b0e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x1",
+     "pip_small": "0x77",
+     "pip_large": "0x77",
+     "pbp": "0x77"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020561d",
+    "handle": "0x102b0f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0x8",
+     "pip_large": "0x8",
+     "pbp": "0x8"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205620",
+    "handle": "0x102b10",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0x30",
+     "pip_large": "0xf0",
+     "pbp": "0x70"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205621",
+    "handle": "0x102b11",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x80",
+     "pip_small": "0x8a",
+     "pip_large": "0x87",
+     "pbp": "0x80"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205624",
+    "handle": "0x102b12",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0x6f",
+     "pip_large": "0x6f",
+     "pbp": "0xef"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205625",
+    "handle": "0x102b13",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0xf",
+     "pip_large": "0xf",
+     "pbp": "0x7"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205628",
+    "handle": "0x102b14",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205628",
+    "handle": "0x102b14",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x8",
+     "pip_large": "0x8",
+     "pbp": "0x8"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205629",
+    "handle": "0x102b15",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": true
+   },
+   {
+    "byte": "0xa0205629",
+    "handle": "0x102b15",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": true
+   },
+   {
+    "byte": "0xa020562c",
+    "handle": "0x102b16",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xff",
+     "pip_large": "0xff",
+     "pbp": "0xff"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020562c",
+    "handle": "0x102b16",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xfb",
+     "pip_large": "0x3f",
+     "pbp": "0x77"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020562d",
+    "handle": "0x102b17",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x80",
+     "pip_large": "0x80",
+     "pbp": "0x80"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020562d",
+    "handle": "0x102b17",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x82",
+     "pip_large": "0x84",
+     "pbp": "0x88"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205638",
+    "handle": "0x102b1c",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xa0",
+     "pip_large": "0xa0",
+     "pbp": "0xa0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205639",
+    "handle": "0x102b1d",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x80",
+     "pip_large": "0x80",
+     "pbp": "0x80"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020563c",
+    "handle": "0x102b1e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x70",
+     "pip_large": "0x70",
+     "pbp": "0x70"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020563d",
+    "handle": "0x102b1f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x8",
+     "pip_large": "0x8",
+     "pbp": "0x8"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205640",
+    "handle": "0x102b20",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x1",
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205641",
+    "handle": "0x102b21",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205641",
+    "handle": "0x102b21",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205645",
+    "handle": "0x102b23",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x1"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205648",
+    "handle": "0x102b24",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205649",
+    "handle": "0x102b25",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020564c",
+    "handle": "0x102b26",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xa8",
+     "pip_large": "0xf0",
+     "pbp": "0xf0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020564d",
+    "handle": "0x102b27",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020564d",
+    "handle": "0x102b27",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205659",
+    "handle": "0x102b2d",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205659",
+    "handle": "0x102b2d",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x1",
+     "pip_large": "0x1",
+     "pbp": "0x1"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205685",
+    "handle": "0x102b43",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xf0",
+     "pip_large": "0xf0",
+     "pbp": "0xf0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205690",
+    "handle": "0x102b48",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205690",
+    "handle": "0x102b48",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205698",
+    "handle": "0x102b4c",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205699",
+    "handle": "0x102b4d",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020569c",
+    "handle": "0x102b4e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020569d",
+    "handle": "0x102b4f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056a0",
+    "handle": "0x102b50",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056a1",
+    "handle": "0x102b51",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056a4",
+    "handle": "0x102b52",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056a5",
+    "handle": "0x102b53",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056a8",
+    "handle": "0x102b54",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056a9",
+    "handle": "0x102b55",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056ac",
+    "handle": "0x102b56",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056ad",
+    "handle": "0x102b57",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056b0",
+    "handle": "0x102b58",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056b1",
+    "handle": "0x102b59",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056b4",
+    "handle": "0x102b5a",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056b5",
+    "handle": "0x102b5b",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056b8",
+    "handle": "0x102b5c",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056b9",
+    "handle": "0x102b5d",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056bc",
+    "handle": "0x102b5e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x30",
+     "pip_large": "0x30",
+     "pbp": "0x30"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056d8",
+    "handle": "0x102b6c",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056d9",
+    "handle": "0x102b6d",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056dc",
+    "handle": "0x102b6e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056dd",
+    "handle": "0x102b6f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056e0",
+    "handle": "0x102b70",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02056e1",
+    "handle": "0x102b71",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020571c",
+    "handle": "0x102b8e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x1",
+     "pip_small": "0xf8",
+     "pip_large": "0xf8",
+     "pbp": "0xf8"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020571d",
+    "handle": "0x102b8f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205720",
+    "handle": "0x102b90",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205721",
+    "handle": "0x102b91",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205724",
+    "handle": "0x102b92",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205725",
+    "handle": "0x102b93",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x4",
+     "pip_large": "0x4",
+     "pbp": "0x4"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205734",
+    "handle": "0x102b9a",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xff",
+     "pip_large": "0xff",
+     "pbp": "0xff"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205735",
+    "handle": "0x102b9b",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205738",
+    "handle": "0x102b9c",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xff",
+     "pip_large": "0xff",
+     "pbp": "0xff"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205739",
+    "handle": "0x102b9d",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020573c",
+    "handle": "0x102b9e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xff",
+     "pip_large": "0xff",
+     "pbp": "0xff"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020573d",
+    "handle": "0x102b9f",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205740",
+    "handle": "0x102ba0",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x20",
+     "pip_large": "0x20",
+     "pbp": "0x20"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205740",
+    "handle": "0x102ba0",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x20",
+     "pip_large": "0x20",
+     "pbp": "0x20"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020574c",
+    "handle": "0x102ba6",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020574c",
+    "handle": "0x102ba6",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x3",
+     "pip_large": "0x3",
+     "pbp": "0x3"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020575c",
+    "handle": "0x102bae",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x10",
+     "pip_large": "0x10",
+     "pbp": "0x10"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020575c",
+    "handle": "0x102bae",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x10",
+     "pip_large": "0x10",
+     "pbp": "0x10"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020575d",
+    "handle": "0x102baf",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa020575d",
+    "handle": "0x102baf",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205780",
+    "handle": "0x102bc0",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0xc0",
+     "pip_large": "0xc0",
+     "pbp": "0xc0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205780",
+    "handle": "0x102bc0",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x80",
+     "pip_large": "0x80",
+     "pbp": "0x80"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02057ac",
+    "handle": "0x102bd6",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0x11",
+     "pip_large": "0x11",
+     "pbp": "0x11"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02057b0",
+    "handle": "0x102bd8",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02057b1",
+    "handle": "0x102bd9",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02057c1",
+    "handle": "0x102be1",
+    "kind": "r",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa02057c1",
+    "handle": "0x102be1",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x1",
+     "pip_large": "0x1",
+     "pbp": "0x1"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205c08",
+    "handle": "0x102e04",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": null,
+     "pip_small": "0x1",
+     "pip_large": "0x1",
+     "pbp": "0x1"
+    },
+    "strict_stop": true
+   },
+   {
+    "byte": "0xa0205e1c",
+    "handle": "0x102f0e",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x1",
+     "pip_small": "0x77",
+     "pip_large": "0x77",
+     "pbp": "0x77"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205e20",
+    "handle": "0x102f10",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x70",
+     "pip_small": "0x70",
+     "pip_large": "0x70",
+     "pbp": "0xf0"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205e21",
+    "handle": "0x102f11",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0x0",
+     "pip_small": "0x0",
+     "pip_large": "0x0",
+     "pbp": "0x7"
+    },
+    "strict_stop": false
+   },
+   {
+    "byte": "0xa0205e4c",
+    "handle": "0x102f26",
+    "kind": "w",
+    "last_value_by_layout": {
+     "pip_off_apply": "0xe0",
+     "pip_small": "0xe0",
+     "pip_large": "0xe0",
+     "pbp": "0xf0"
+    },
+    "strict_stop": false
+   }
+  ],
+  "common_writes_in_all_pip_pbp": [
+   {
+    "byte": "0xa0205618",
+    "handle": "0x102b0c",
+    "value": "0x8"
+   },
+   {
+    "byte": "0xa0205619",
+    "handle": "0x102b0d",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205640",
+    "handle": "0x102b20",
+    "value": "0x3"
+   },
+   {
+    "byte": "0xa0205644",
+    "handle": "0x102b22",
+    "value": "0x3"
+   },
+   {
+    "byte": "0xa0205664",
+    "handle": "0x102b32",
+    "value": "0x62"
+   },
+   {
+    "byte": "0xa020568d",
+    "handle": "0x102b47",
+    "value": "0x27"
+   },
+   {
+    "byte": "0xa0205700",
+    "handle": "0x102b80",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205701",
+    "handle": "0x102b81",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205704",
+    "handle": "0x102b82",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205705",
+    "handle": "0x102b83",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205708",
+    "handle": "0x102b84",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205709",
+    "handle": "0x102b85",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa020570c",
+    "handle": "0x102b86",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa020570d",
+    "handle": "0x102b87",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205710",
+    "handle": "0x102b88",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205711",
+    "handle": "0x102b89",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205714",
+    "handle": "0x102b8a",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205715",
+    "handle": "0x102b8b",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205718",
+    "handle": "0x102b8c",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205719",
+    "handle": "0x102b8d",
+    "value": "0x40"
+   },
+   {
+    "byte": "0xa0205758",
+    "handle": "0x102bac",
+    "value": "0x2"
+   },
+   {
+    "byte": "0xa0205790",
+    "handle": "0x102bc8",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205791",
+    "handle": "0x102bc9",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205794",
+    "handle": "0x102bca",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205795",
+    "handle": "0x102bcb",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205798",
+    "handle": "0x102bcc",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa0205799",
+    "handle": "0x102bcd",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa020579c",
+    "handle": "0x102bce",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa020579d",
+    "handle": "0x102bcf",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057a0",
+    "handle": "0x102bd0",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057a1",
+    "handle": "0x102bd1",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057a4",
+    "handle": "0x102bd2",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057a5",
+    "handle": "0x102bd3",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057a8",
+    "handle": "0x102bd4",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057a9",
+    "handle": "0x102bd5",
+    "value": "0x0"
+   },
+   {
+    "byte": "0xa02057ad",
+    "handle": "0x102bd7",
+    "value": "0x0"
+   }
+  ]
+ },
+ "geometry_by_layout": {
+  "off": "window 0 (0,0) 3840x2160",
+  "pip_small": "window 0 full; window 1 1344x756 at the chosen corner",
+  "pip_large": "window 1 1920x1080",
+  "pbp": "window 0 x=1920 1920x2160 (right half), window 1 x=0 1920x2160 (left half) [C numbers, I what is seen]",
+  "tag": "C"
+ },
+ "sequences": [
+  {
+   "id": "SEQ-apply",
+   "fn": "0x26793d apply_multiwindow_mode",
+   "tag": "C",
+   "steps": [
+    "clear bit 3 of RAM word 0x46a464",
+    "if mode !=0: Smart HDR block (0x26793d): clears bit15 only if HDR engaged (RAM 0x473650)",
+    "layout apply 0x261b71 (label 0x25e371) with (mode, size)",
+    "tail jump 0x26af6b pip_edid_bank_and_replug(arg)"
+   ]
+  },
+  {
+   "id": "SEQ-edid-replug",
+   "fn": "label 0x26776b",
+   "tag": "C (instrumented run, pip_edid_probe.json)",
+   "steps": [
+    "mode 0 or 1, Smart HDR clear: 0x420 bit2=1, 0x434 bit0=0, 0x422 bit2=0, 0x436 bit0=0; 0x420 bit3=1, 0x434 bit1=0, 0x422 bit3=0, 0x436 bit1=0",
+    "mode 0 or 1, Smart HDR set: the same with 0x420 bits 2,3 = 0",
+    "mode 2 (PBP): if Smart HDR set clear bit15 of S+0xc3b/c and S+0xce8=0x12; 0x420 bits 2,3 = 0 and 0x434 bits 0,1 = 1 (0xa0000868 reads 0xcb afterwards)",
+    "then edid_table_select_and_load; delay 100; hotplug(2,0); hotplug(3,0); [arg!=0: hotplug(0,0); hotplug(1,0)]; delay 650; hotplug(2,1); hotplug(3,1); [arg!=0: hotplug(0,1); hotplug(1,1)]"
+   ],
+   "note": "arg is 1 from the normal callers (0x26d157, 0x26f9ac, 0x277c4a), so all four inputs drop HPD for 650 ms on every apply; the tail call from 0x26b203 passes (0x46e0cb==0)."
+  },
+  {
+   "id": "SEQ-swap",
+   "fn": "0x267c45 pip_video_swap",
+   "tag": "C run",
+   "steps": [
+    "exchange S+0xc58 and S+0xc59 (run: 1,2 -> 2,1) in PBP and also with PIP off",
+    "set 0x46bb54 |= 0x1000, 0x46a464 bit0",
+    "apply (398 register accesses non-GPIO in PBP)",
+    "OSD case then 0x278bd9 and the shared case tail sets 0x46bb6d (save at OSD close); DDC E5=F000 does not"
+   ]
+  },
+  {
+   "id": "SEQ-mode-set",
+   "fn": "0x267b58 vcp_apply_multiwindow_mode",
+   "tag": "C",
+   "steps": [
+    "write S+0xc5d, S+0xc56; if sub==main move sub to (main+1)&3; apply"
+   ]
+  }
+ ],
+ "ddc": {
+  "E9_get": "0x00 off, 0x21 PIP small, 0x22 PIP large, 0x24 PBP keep-aspect (PBP fill reads 0x00)",
+  "E9_set": "same codes",
+  "E8_get": "0x0F DP, 0x10 mDP, 0x11 HDMI 1, 0x12 HDMI 2 (sub input)",
+  "E5_set": "F000 swaps, no mode check",
+  "tag": "C run (pip_pbp_check.py)"
+ },
+ "scenarios": [
+  {
+   "id": "pip_off",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "0"
+    }
+   ],
+   "expected_records": {
+    "window_records": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "window_count": 1,
+    "gpio_0xa0000868": "0xc8 (bits 0,1 clear)",
+    "ddc_E9_get": "0x00",
+    "usb_follows_sub": 0,
+    "hpd": "pulse on the apply as in SEQ-edid-replug (arg 1)"
+   },
+   "expected_ui": "no second window; Video Swap still exchanges inputs",
+   "tag": "C run"
+  },
+  {
+   "id": "pip_small_top_right",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "1"
+    },
+    {
+     "reg": "S+0xc5d",
+     "value": "0"
+    },
+    {
+     "reg": "S+0xcd5",
+     "value": "1"
+    },
+    {
+     "reg": "S+0xc59",
+     "value": "1"
+    }
+   ],
+   "expected_records": {
+    "window_records": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "window_count": 2,
+    "S+0xc65_low": "0xC0",
+    "gpio_0xa0000868": "0xc8",
+    "ddc_E9_get": "0x21",
+    "smart_hdr": "cleared only if HDR engaged"
+   },
+   "expected_ui": "1344x756 window top-right",
+   "tag": "C run (registers), I (look)"
+  },
+  {
+   "id": "pip_large_top_right",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "1"
+    },
+    {
+     "reg": "S+0xc5d",
+     "value": "1"
+    }
+   ],
+   "expected_records": {
+    "S+0xc65_low": "0x80",
+    "ddc_E9_get": "0x22",
+    "window_records": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "tag": "C run"
+  },
+  {
+   "id": "pbp",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "2"
+    },
+    {
+     "reg": "S+0xc5d",
+     "value": "2"
+    }
+   ],
+   "expected_records": {
+    "window_records": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "window_count": 2,
+    "gpio_0xa0000868": "0xcb (0x434 bits 0,1 set)",
+    "smart_hdr": "S+0xc3c bit7 cleared and S+0xce8=0x12 when it was on (default after boot: on)",
+    "ddc_E9_get": "0x24 (cca=1)",
+    "frame_sync": "mode 8 refused, mode 5 refused (0x23dff8, from doc, not run)"
+   },
+   "expected_ui": "two half-width windows; main input shown on the right half (x=1920) [I]",
+   "tag": "C run"
+  },
+  {
+   "id": "video_swap_pbp",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "2"
+    },
+    {
+     "reg": "S+0xc58/c59",
+     "value": "1/2"
+    }
+   ],
+   "expected_records": {
+    "S+0xc58/c59 after": "2/1",
+    "flags": "0x46bb54 bit 0x1000"
+   },
+   "strict_note": "reads 0xa02e6055 (HDMI GCP window, handle 0x17302b) and the 0x205629 / 0x205c08 pair",
+   "tag": "C run"
+  },
+  {
+   "id": "pip_with_usb_two_hosts",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "S+0xc56",
+     "value": "2"
+    },
+    {
+     "reg": "gpio.in_424",
+     "value": "0x03"
+    }
+   ],
+   "expected_records": "USB Select Switch enabled; toggle flips 0x46e0e1; see usb_select_spec.json",
+   "tag": "C run"
+  },
+  {
+   "id": "ddc_e9_set_pbp_from_off",
+   "status": "proposed",
+   "sets": [
+    {
+     "reg": "vcp E9",
+     "value": "0x24"
+    }
+   ],
+   "expected_records": "mode 2, size 2, cca 1, applied once (pip_pbp_check.py)",
+   "tag": "C run"
+  }
+ ],
+ "strict_stops_expected": [
+  {
+   "byte": "0xa0205629",
+   "handle": "0x102b15",
+   "kind": "r",
+   "last_value_by_layout": {
+    "pip_off_apply": null,
+    "pip_small": "0x0",
+    "pip_large": "0x0",
+    "pbp": "0x0"
+   },
+   "strict_stop": true
+  },
+  {
+   "byte": "0xa0205629",
+   "handle": "0x102b15",
+   "kind": "w",
+   "last_value_by_layout": {
+    "pip_off_apply": null,
+    "pip_small": "0x0",
+    "pip_large": "0x0",
+    "pbp": "0x0"
+   },
+   "strict_stop": true
+  },
+  {
+   "byte": "0xa0205c08",
+   "handle": "0x102e04",
+   "kind": "w",
+   "last_value_by_layout": {
+    "pip_off_apply": null,
+    "pip_small": "0x1",
+    "pip_large": "0x1",
+    "pbp": "0x1"
+   },
+   "strict_stop": true
+  },
+  {
+   "note": "video swap path adds",
+   "items": [
+    {
+     "byte": "0xa0205c08",
+     "handle": "0x102e04",
+     "kind": "w",
+     "first_pc": "0x242477"
+    },
+    {
+     "byte": "0xa0205629",
+     "handle": "0x102b15",
+     "kind": "r",
+     "first_pc": "0x242441"
+    },
+    {
+     "byte": "0xa0205629",
+     "handle": "0x102b15",
+     "kind": "w",
+     "first_pc": "0x24253a"
+    },
+    {
+     "byte": "0xa02e6055",
+     "handle": "0x17302b",
+     "kind": "r",
+     "first_pc": "0x242402"
+    }
+   ]
+  }
+ ],
+ "cannot_derive": [
+  {
+   "id": "P1",
+   "what": "meaning of every geometry register in the 0xa0205600-0xa02057ff bank (field layout of 0x205620/24/2c/4c)",
+   "cheapest_measurement": "read-only dump of that bank in off, PIP small, PIP large, PBP (needs the live register read path)"
+  },
+  {
+   "id": "P2",
+   "what": "electrical meaning of GPIO 0x420/0x422 bits 2,3 and 0x434/0x436 bits 0,1",
+   "cheapest_measurement": "read those handles in off and PBP; trace the board"
+  },
+  {
+   "id": "P3",
+   "what": "second-window capture engine values (bases 0xA0260400..0xA0261800) and their stability when two sources lock",
+   "cheapest_measurement": "read CC A8 rows with two sources in PBP"
+  },
+  {
+   "id": "P4",
+   "what": "which half shows the main input in PBP",
+   "cheapest_measurement": "look at the monitor once"
+  },
+  {
+   "id": "P5",
+   "what": "how long a source takes to renegotiate after the 650 ms HPD drop, and whether each OS re-reads the EDID",
+   "cheapest_measurement": "host-side log"
+  },
+  {
+   "id": "P6",
+   "what": "whether every apply path ends in a settings save (Smart HDR clear persistence)",
+   "cheapest_measurement": "static trace of callers of 0x26793d"
+  },
+  {
+   "id": "P7",
+   "what": "frame-sync outcome in PIP/PBP end to end (0x23dff8 not run)",
+   "cheapest_measurement": "run 0x23dff8 with records in use = 2 (emulator, no hardware)"
+  }
+ ],
+ "executed_in_existing_runs": {
+  "display_layout_apply 0x25e371": true,
+  "apply_multiwindow_mode 0x26793d": false,
+  "pip_edid_bank_and_replug 0x26776b": true,
+  "pip_video_swap 0x267c45": false,
+  "window_frame_sync_select 0x23dff8": false,
+  "window_count_in_use 0x220dbf": false,
+  "layout_init_boot 0x25ea91": true
+ }
+}

@@ -1,0 +1,23 @@
+# Refuse control messages (DDC/CI) that are too short or out of range. See README.md. Tried in the emulator only.
+name = "ddc-checks"
+description = "DDC: drop short Get VCP, Set VCP and Capabilities frames; F1 no longer runs the write sub-codes 02, 04, 08; out-of-range Set VCP ignored; CC D0 01 level capped at 0x64"
+sources = ["ddc_checks.c"]
+
+[[wrap]]
+function = "ddc_ci_command_dispatch"
+around = "ddc_checked_parse"
+proto = "uint32_t (uint32_t port)"
+
+[[wrap]]
+function = "dell_cal_subcode_dispatch"
+around = "ddc_checked_vendor"
+proto = "uint32_t (uint32_t type, uint32_t port)"
+
+[lint]
+# The one store into stock RAM: the level byte of a received CC D0 01 frame (buffer of port p at 0x4878e2 + p * 0x40).
+writes = [{ addr = 0x4878e2, len = 0x100, why = "lower the CC D0 01 level in the receive buffer to 0x64" }]
+
+[check]
+behaviour = "differs"   # for refused frames and CC D0 01 above 0x64; check.py requires equality for every other input
+result = "differs"      # a refused frame returns 0 (null message); check.py requires the stock result otherwise
+script = "check.py"

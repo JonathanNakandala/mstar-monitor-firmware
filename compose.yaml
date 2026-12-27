@@ -1,0 +1,25 @@
+# Linux container for building and testing: docker/README.md.
+# The repository has the same path inside as outside, because the compiler's build keeps full paths.
+x-common: &common
+  build:
+    context: docker
+  image: mstar-monitor-firmware-dev
+  user: "${DEV_UID:-1000}:${DEV_GID:-1000}"
+  working_dir: ${PWD}
+  volumes:
+    - ${PWD}:${PWD}
+    - home:/container-home
+
+services:
+  # Work and tests. No network, and no USB device is passed in: nothing here can reach a monitor.
+  dev:
+    <<: *common
+    network_mode: none
+
+  # Downloads only.
+  setup:
+    <<: *common
+    command: ["docker/setup.sh"]
+
+volumes:
+  home:

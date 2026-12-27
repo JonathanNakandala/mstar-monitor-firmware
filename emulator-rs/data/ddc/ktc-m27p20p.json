@@ -1,0 +1,14 @@
+{
+ "board": "ktc-m27p20p",
+ "status": "proposed",
+ "note": "DDC poll function (loop over 8 ports, state 5 = complete); found by static read",
+ "main_loop": "0x20c037",
+ "buffers": "0x4e4870",
+ "buffer_size": "0x80",
+ "lengths": "0x43a48c",
+ "states": "0x439eea",
+ "complete": 5,
+ "parser": "0x274f08",
+ "checksummed": "0x20bc15",
+ "pass_limit": 600000000
+}

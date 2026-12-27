@@ -1,0 +1,10 @@
+exit=0
+--stdout--
+bitmap round trip of <TMP>/synthetic.bin
+  [OK  ] round-trip: every bitmap round-trips [C]
+
+Bitmap partitions
+partition  bitmaps  sheets  round-trip  error
+0810       4        1       4
+
+--stderr--

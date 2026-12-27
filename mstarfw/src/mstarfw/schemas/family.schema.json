@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mstarfw.family/1",
+  "title": "mstarfw family profile",
+  "description": "One product line (board generation): what identifies its images, which policy and tables it uses, the chip it was measured with, and the highest capability levels allowed. Unmeasured facts are null, never another family's values. A family with levels_allowed [\"L0\"], no layout policy or a null chip has no write path (gate G0). Files: mstarfw/src/mstarfw/data/profiles/<id>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "soc", "evidence", "detect", "layout_policy", "field_table", "trust_map", "signature", "chip", "transport", "image_kind", "second_slot", "levels_allowed", "levels_note"],
+  "properties": {
+    "schema": {"const": "mstarfw.family/1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "name": {"type": "string", "minLength": 1},
+    "soc": {"type": "string"},
+    "evidence": {"type": "string"},
+    "detect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descriptor_at", "table_at", "signature_family"],
+      "properties": {
+        "descriptor_at": {"type": ["string", "null"], "pattern": "^0x[0-9a-f]+$"},
+        "table_at": {"type": ["string", "null"], "pattern": "^0x[0-9a-f]+$"},
+        "signature_family": {"enum": [null, "ecdsa-p521-132", "rsa2048-786"]}
+      }
+    },
+    "layout_policy": {"type": ["string", "null"], "pattern": "^[a-z0-9-]+\\.json$", "description": "file under data/layout_policy; null: no sector can be classified, so no write"},
+    "field_table": {"type": ["string", "null"]},
+    "trust_map": {"type": ["string", "null"]},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "checked_by", "policy"],
+      "properties": {
+        "family": {"enum": [null, "ecdsa-p521-132", "rsa2048-786"]},
+        "checked_by": {"type": "string"},
+        "policy": {"enum": ["none", "carry-stale", "read-only"], "description": "read-only: no write path, no bypass"}
+      }
+    },
+    "chip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jedec", "flash_bytes", "source"],
+      "properties": {
+        "jedec": {"type": ["string", "null"], "pattern": "^[0-9a-f]{6}$"},
+        "flash_bytes": {"type": ["integer", "null"], "minimum": 1},
+        "source": {"type": "string"}
+      }
+    },
+    "transport": {"type": "string"},
+    "image_kind": {"type": "string"},
+    "second_slot": {"type": "string"},
+    "levels_allowed": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
+      "contains": {"const": "L0"},
+      "description": "an upper bound, not a statement of evidence; the ledger still decides per unit"
+    },
+    "levels_note": {"type": "string"}
+  }
+}

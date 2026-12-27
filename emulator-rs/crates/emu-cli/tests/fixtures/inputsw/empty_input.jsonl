@@ -1,0 +1,24 @@
+{"scenario": "empty_input", "description": "An input without signal is kept (standby) until a Set or the menu changes it, a cold start goes back to the input with a signal. App-only model: on a monitor the standby processor takes over in standby and whether DDC is answered then is unknown.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 300000}
+{"op": "mem", "address": 4645000, "length": 1}
+{"expect": "result", "path": "hex", "equals": "02", "name": "no signal although mDP still has one"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f11c4", "name": "stays on the empty input"}
+{"op": "ddc", "payload": "03600010", "allow_writes": true}
+{"op": "run", "ticks": 30000}
+{"op": "mem", "address": 4645000, "length": 1}
+{"expect": "result", "path": "hex", "equals": "10", "name": "a Set 0x10 switches back (app-only model)"}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "back"}
+{"op": "ddc", "payload": "03600011", "allow_writes": true}
+{"op": "run", "ticks": 100000}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "effects": {"devices": true}, "keep_eeprom": true}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "run", "ticks": 100000}
+{"op": "ddc", "payload": "0160"}
+{"expect": "result", "path": "reply", "equals": "8802006000000e0f10c5", "name": "a restart goes to the input that has a signal"}

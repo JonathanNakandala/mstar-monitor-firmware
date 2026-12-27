@@ -1,0 +1,46 @@
+{
+  "schema": "mstarfw.layout-policy/2",
+  "family": "dell-up2718q",
+  "descriptor_at": "0x10000",
+  "table_at": "0x32080",
+  "write_floor": "0x30000",
+  "chip": {"jedec": "c22018", "size": 16777216},
+  "image_kind": "full-dump or update-package (image + 0x260 trailer)",
+  "levels_allowed": ["L0", "L1", "L2", "L3", "L4", "L5"],
+  "device": "Dell UP2718Q, 16 MiB MX25L12835F",
+  "note": "Single source for the write policy and the family-level addresses. Optional 'relocated_by' on a locked-span range names how its address follows the image when the last partition grows (checked as a string only; none is set for the Dell today). Read by fwtool/layout.py (by path, no mstarfw import) and mstarfw/image/flashplan.py. Hex strings are flash offsets, end exclusive. Only the 'refuse' class is honoured today; 'locked-span' and 'commit-last' are recorded and change nothing yet.",
+  "sector": 4096,
+  "refuse": [
+    {"start": "0x000000", "end": "0x030000", "label": "boot code and descriptor"},
+    {"start": "0x15E478", "end": "0x17E480", "label": "security processor firmware (partition 0109)"},
+    {"start": "0x2C2258", "end": "0x2D0000", "label": "trailer: d000, trailer CRC-32, ECDSA signature string and strings"}
+  ],
+  "locked-span": [
+    {"start": "0x2C2258", "end": "0x2C2260", "label": "partition d000"},
+    {"start": "0x2C2264", "end": "0x2D0000", "label": "trailer text, ECDSA signature string, gap"}
+  ],
+  "commit-last": [
+    {"start": "0x2C2000", "end": "0x2C3000", "label": "trailer sector"}
+  ],
+  "open": [
+    {"start": "0x030000", "end": "0x15E478", "label": "partitions, table and application"},
+    {"start": "0x17E480", "end": "0x2C2258", "label": "partitions up to the trailer"},
+    {"start": "0x2D0000", "end": "0x400000", "label": "free area, zero-filled"}
+  ],
+  "code-copies": [
+    {"start": "0xA10000", "end": "0xA20000", "label": "menu manager code copy A", "reason": "One of the menu manager's two code copies. Accepted only when every changed sector of a plan lies in this one block (flashplan.usb_plan). Not a range class; fwtool asks for its own ledger records (gate.required, ladder.py)."},
+    {"start": "0xA20000", "end": "0xA30000", "label": "menu manager code copy B", "reason": "As code copy A."}
+  ],
+  "calibration-copies": [
+    {"start": "0xA30000", "end": "0xA40000", "label": "calibration copy A", "reason": "For calibration data only. Without this key fwtool and preflight refuse every write to 0xA30000-0xA4FFFF. The stored HDR calibration of the Custom menu (firmware/livecal), data only. Accepted only when every changed sector of a plan lies in this one block and the block then holds one whole format 2 calibration and nothing else, or is erased (flashplan.usb_plan, image/calstore.py). Not a range class; fwtool judges the content again, writes the block's sector last and asks for its own ledger records (ladder.py cal-a, cal-b; calstore.py)."},
+    {"start": "0xA40000", "end": "0xA50000", "label": "calibration copy B", "reason": "As calibration copy A."}
+  ],
+  "scratch": {
+    "start": "0xFF0000", "end": "0xFF1000", "label": "scratch sector (first write test, step test-sector)",
+    "reason": "One 4 KB sector of unused flash on the Dell UP2718Q, so that the first USB write and its undo (step test-sector) can pass preflight. Zero-filled on a stock monitor like everything from 0x2D0000; no partition, loader, slot, module or stock routine was found to use it, and the application cannot read from 0x800000 up. It is not a range class: classify_sector still refuses it. Only a plan whose single changed sector is this one is accepted (flashplan.usb_plan); with any other changed sector it is refused as before. fwtool does not read this key (its own gate.SCRATCH_SECTOR names the same address)."
+  },
+  "page-scratch": {
+    "start": "0xA03000", "end": "0xA04000", "label": "page-write practice sector",
+    "reason": "A practice area for whole-page program commands. One 4 KB sector of unused flash, zero-filled on a stock monitor, above the application's 8 MiB read limit, in no partition, slot, module or code copy. fwtool sends its pages as one command each only with --fast-pages (flasher.fast_page_ok). Chosen so that a lost or repeated address byte lands in zero-filled free flash (page 0 of blocks 0x30-0x3f, 0xa00000, 0xa0a000), and a repeated 02 lands in the erased padding page 0x02a000, in a sector that holds no code. A program that loses its 02 byte sends the chip A0, which its datasheet does not list. Not a range class: classify_sector still refuses it. Only a plan whose single changed sector is this one is accepted (flashplan.usb_plan). fwtool does not read this key (its own gate.PAGE_SCRATCH_SECTOR names the same address)."
+  }
+}

@@ -1,0 +1,43 @@
+language pack for <TMP>/in.bin
+  [FAIL] rebuild: rebuild refused: new stream needs 176 bytes (stream + u32 size + BE EF + CRC-16), the slot is 152; use --allow-resize [C]
+  [INFO] grew: 1 entries are longer than before (the partition budget decides; see rebuild) [C]
+  [FAIL] over-budget: 0820: the import needs 176 bytes, the slot is 152 (over by 24); in file order the first edit that no longer fits is 4 lang0 (0820) [C]
+  [INFO] drop: 0820: dropping these edits fits: 4 lang0 (31 B) (0820) [C]
+  [INFO] slot-growth: 0820: 0 free bytes after the slot (next partition d000); needs 24 more bytes; a resize would move d000; preflight after a resize: no failure (0820) [I]
+  [FAIL] blocked: nothing written: fix the problems above [C]
+
+Coverage before
+per language, as the image is
+language  ids  own text  alias  empty  glyph-missing texts  missing chars
+lang0     5    4         0      1      n/a (no --font)
+lang1     5    4         0      1      n/a (no --font)
+
+Coverage after
+per language, after the import
+language  ids  own text  alias  empty  glyph-missing texts  missing chars
+lang0     5    4         0      1      n/a (no --font)
+lang1     5    4         0      1      n/a (no --font)
+
+Slot budget
+bytes; stream + 8 bytes (size, BE EF, CRC-16) must fit the slot; alone = size(with this edit only) - size(stock); together = all edits; interaction = together - sum(alone) (deflate window matches and per-block Huffman tables)
+partition  slot  stock stream  free before  all edits cost  sum of single costs  interaction  need after  headroom after  fits
+0820       152   137           7            31              31                   0            176         -24             no
+
+Cost per edit
+marginal compressed bytes of each edit applied alone
+partition  id  language  old text bytes  new text bytes  compressed cost  over alone  method
+0820       4   lang0     8               8002            31               yes
+
+Equivalent encodings 0820
+only gzip133 -9 is stock; other streams are valid DEFLATE but firmware acceptance is [U]; use --encoder smallest to opt in
+encoder                      size  stock
+zlib level 9 mem 8 filtered  157   False
+zlib level 9 mem 9 filtered  157   False
+zlib level 6 mem 8 filtered  157   False
+zlib level 6 mem 9 filtered  157   False
+gzip133 -9 (stock)           168   True
+zlib level 9 mem 8 default   168   False
+
+Edits
+language  texts changed
+lang0     1

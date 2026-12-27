@@ -1,0 +1,112 @@
+#!/bin/sh
+# 1. Refuses staged content that must not be published: private paths and addresses, keys, your own email, and
+#    firmware or other binary files. Checks added lines only, except for the kind of file.
+# 2. Checks the code of the parts this commit touches: cargo fmt and clippy for Rust, ruff for Python. These read the files as they
+#    are on disk. HOOK_SKIP names tools to leave out: HOOK_SKIP=clippy git commit, or HOOK_SKIP="clippy ruff".
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+failed=0
+
+# Text. The hooks themselves hold these patterns, so they are left out.
+patterns='/Users/[A-Za-z]|/home/[a-z]|C:\\Users\\|(^|[^0-9.])(192\.168|10\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]+\.[0-9]+|-----BEGIN [A-Z ]*PRIVATE KEY'
+added=$(git diff --cached --no-color --no-ext-diff -U0 --diff-filter=ACMR -- . ':!.githooks' | grep -a '^+' | grep -av '^+++ ' |
+    sed 's#https://www\.dell\.com/support/home/#https://www.dell.com/support/#g' || true) # that part of Dell's links looks like a private path
+if printf '%s\n' "$added" | grep -aEn "$patterns" >&2; then
+    echo "pre-commit: a private path, a private address or a key is staged (above)." >&2
+    failed=1
+fi
+for scope in --global --system; do
+    own=$(git config $scope user.email || true)
+    case $own in '' | *@users.noreply.github.com) continue ;; esac
+    if git diff --cached --no-color --no-ext-diff -U0 | grep -aFiq -- "$own"; then
+        echo "pre-commit: your own email address is staged." >&2
+        failed=1
+    fi
+done
+
+# Files. Git calls a file binary when it cannot show it as text. The project's own ones are listed by path.
+binary=$(git diff --cached --numstat --no-renames --diff-filter=ACMR | awk -F '\t' '$1 == "-" && $2 == "-" { print $3 }')
+if [ -n "$binary" ]; then
+    unlisted=$(printf '%s\n' "$binary" | grep -Fxv -f .githooks/binary-files.txt || true)
+    if [ -n "$unlisted" ]; then
+        printf '%s\n' "$unlisted" >&2
+        echo "pre-commit: binary files (above) that .githooks/binary-files.txt does not list." >&2
+        failed=1
+    fi
+fi
+
+# The catalogue of firmware files: only the makers' files, by their hashes. `mstarfw library ... --write` adds your own.
+if git diff --cached --no-color --no-ext-diff -U0 -- firmware-library/catalog.json | grep -Eq '^\+.*("full-flash-dump"|"path":)'; then
+    echo "pre-commit: firmware-library/catalog.json lists files of your own, or a dump. To undo that:" >&2
+    echo "    git restore --staged --worktree firmware-library/catalog.json" >&2
+    failed=1
+fi
+
+skipped() { case " ${HOOK_SKIP:-} " in *" $1 "*) return 0 ;; esac; return 1; }
+missing() { # tool, what it is needed for, how to get it, the words for HOOK_SKIP
+    echo "pre-commit: $1 is not installed; this commit changes $2. Get it: $3" >&2
+    echo "    To commit without this check: HOOK_SKIP=\"$4\" git commit ..." >&2
+    failed=1
+}
+
+# Python: ruff, on the changed files.
+if ! skipped ruff && ! git diff --cached --quiet --diff-filter=ACMR -- '*.py'; then
+    if command -v ruff >/dev/null; then set -- ruff; else set -- poetry run ruff; fi
+    if "$@" --version >/dev/null 2>&1; then
+        git diff --cached --name-only -z --diff-filter=ACMR -- '*.py' | xargs -0 "$@" check --quiet --force-exclude -- || {
+            echo "pre-commit: ruff found the faults above. It can correct many of them: ruff check --fix" >&2
+            failed=1
+        }
+    else
+        missing ruff "Python files" "poetry install" ruff
+    fi
+fi
+
+# Rust: three workspaces, each with a Cargo.lock of its own. Formatting of the whole workspace (about a second); clippy only for the
+# crates this commit touches, or all of them when the workspace's own files change.
+touched() { git diff --cached --name-only --no-renames -- "$@"; }
+rust() { # folder, then clippy's words for which crates
+    folder=$1
+    shift
+    if ! skipped rustfmt; then
+        if ! cargo fmt --version >/dev/null 2>&1; then
+            missing rustfmt "Rust files" "rustup component add rustfmt" rustfmt
+        elif ! (cd "$folder" && cargo fmt --all --check >/dev/null 2>&1); then
+            echo "pre-commit: Rust files in $folder are not formatted. Run: (cd $folder && cargo fmt --all)" >&2
+            failed=1
+        fi
+    fi
+    if ! skipped clippy; then
+        if ! cargo clippy --version >/dev/null 2>&1; then
+            missing clippy "Rust files" "rustup component add clippy" clippy
+        elif ! found=$(cd "$folder" && cargo clippy --quiet --locked --all-targets "$@" -- -D warnings 2>&1); then
+            printf '%s\n' "$found" >&2
+            echo "pre-commit: clippy found the faults above in $folder." >&2
+            failed=1
+        fi
+    fi
+}
+rust_files='\.rs$|(^|/)(Cargo\.(toml|lock)|clippy\.toml|rustfmt\.toml|rust-toolchain\.toml)$'
+emulator=$(touched emulator-rs ':!emulator-rs/emu-window-winit' | grep -E "$rust_files" || true)
+window=$(touched emulator-rs/emu-window-winit | grep -E "$rust_files" || true)
+module=$(touched mstar-py | grep -E "$rust_files" || true)
+if [ -n "$emulator$window$module" ] && ! { skipped rustfmt && skipped clippy; }; then
+    if ! command -v cargo >/dev/null; then
+        missing cargo "Rust files" "https://rustup.rs, then: rustup toolchain install 1.98.1" "rustfmt clippy"
+    else
+        if [ -n "$emulator" ]; then
+            set -- --workspace
+            if ! printf '%s\n' "$emulator" | grep -v '^emulator-rs/crates/' >/dev/null; then
+                set --
+                for crate in $(printf '%s\n' "$emulator" | cut -d / -f 3 | sort -u); do
+                    [ ! -f "emulator-rs/crates/$crate/Cargo.toml" ] || set -- "$@" -p "$crate"
+                done
+                [ $# -gt 0 ] || set -- --workspace # only a crate that is gone
+            fi
+            rust emulator-rs "$@"
+        fi
+        [ -z "$window" ] || rust emulator-rs/emu-window-winit
+        [ -z "$module" ] || rust mstar-py
+    fi
+fi
+exit $failed

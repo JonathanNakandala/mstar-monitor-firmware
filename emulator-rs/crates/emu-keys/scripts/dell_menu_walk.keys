@@ -1,0 +1,23 @@
+# The 17/18-key walk of osd_rows_build/emulate_menu.py (scenario `stock`): settle 10,000 ticks with the source plugged,
+# open the shortcut bar and the main menu, enter the Display panel, walk it down and up. ok = menu, up = button2, down = button3.
+plug
+wait 10000
+mark settled
+tap ok
+tap ok
+tap down
+tap down
+tap down
+tap ok
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap up
+tap up
+tap up
+tap up
+tap up
+tap up

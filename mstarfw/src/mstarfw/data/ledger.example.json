@@ -1,0 +1,27 @@
+{
+  "schema": "mstarfw.ledger/1",
+  "units": [
+    {
+      "label": "example-unit-a",
+      "family": "dell-up2718q",
+      "jedec": "c22016",
+      "size": 4194304,
+      "records": [
+        {
+          "experiment": "E1",
+          "outcome": "pass",
+          "at": "2026-01-01T00:00:00Z",
+          "session_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "image_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ]
+    },
+    {
+      "label": "example-unit-b",
+      "family": "dell-up2718q",
+      "jedec": "c22016",
+      "size": 4194304,
+      "records": []
+    }
+  ]
+}

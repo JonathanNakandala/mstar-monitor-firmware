@@ -1,0 +1,13 @@
+name = "example-brightness-limit"
+description = "a brightness above 100 from the computer is ignored; stock looks at the low byte only"
+sources = ["brightness.c"]
+
+[[wrap]]
+function = "ddc_ci_command_dispatch"
+around = "check_brightness"
+proto = "uint32_t (uint32_t input)"
+
+[check]
+behaviour = "differs"   # for a brightness above 100; check.py wants everything else to be as in stock
+result = "differs"      # check.py compares the results
+script = "check.py"

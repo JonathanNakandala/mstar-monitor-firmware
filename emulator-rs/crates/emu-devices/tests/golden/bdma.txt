@@ -1,0 +1,185 @@
+reset
+r 4 2 0
+w 8 2 4045
+w 10 2 1000
+w 14 2 0
+w 18 2 100
+w 1c 2 0
+w 20 2 2000
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+r 4 2 8
+dram 100 2000 889dc140
+w 8 2 345
+w 10 2 0
+w 14 2 0
+w 18 2 0
+w 1c 2 0
+w 20 2 0
+w 24 2 1
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+r 30 2 4a89
+r 34 2 f511
+r 30 4 4a89
+w 8 2 4045
+w 10 2 e458
+w 14 2 15
+w 18 2 0
+w 1c 2 2
+w 20 2 100
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+dram 20000 100 5510fc96
+w 8 2 4045
+w 10 2 e458
+w 14 2 15
+w 18 2 0
+w 1c 2 3
+w 20 2 0
+w 24 2 1
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+dram 30000 10000 8018406a
+w 8 2 4045
+w 10 2 e470
+w 14 2 17
+w 18 2 0
+w 1c 2 4
+w 20 2 100
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+dram 40000 100 439db468
+w 8 2 4040
+w 10 2 100
+w 14 2 0
+w 18 2 0
+w 1c 2 5
+w 20 2 800
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+dram 50000 800 eb67322e
+w 8 2 340
+w 10 2 100
+w 14 2 0
+w 18 2 0
+w 1c 2 0
+w 20 2 800
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+r 30 2 8de1
+r 34 2 bed7
+log copy,1000,100,2000;crc,0,f5114a89,10000;withheld,15e478,20000,e0;copy,15e458,20000,100;withheld,15e478,30000,ffe0;copy,15e458,30000,10000;withheld,17e470,40000,10;copy,17e470,40000,100;copy,100,50000,800;crc,100,bed78de1,800
+reset
+w 8 2 1234
+w 10 2 0
+w 14 2 0
+w 18 2 0
+w 1c 2 0
+w 20 2 10
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start UnknownRegister
+r 4 2 0
+reset
+w 8 2 4045
+w 10 2 fff0
+w 14 2 1f
+w 18 2 0
+w 1c 2 0
+w 20 2 100
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start UnknownRegister
+r 4 2 0
+reset
+w 8 2 4045
+w 10 2 0
+w 14 2 0
+w 18 2 fff0
+w 1c 2 fff
+w 20 2 100
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start UnknownRegister
+r 4 2 0
+reset
+w 8 2 345
+w 10 2 0
+w 14 2 0
+w 18 2 0
+w 1c 2 0
+w 20 2 10
+w 24 2 0
+w 28 2 1021
+w 2c 2 0
+w 30 2 0
+w 34 2 0
+start UnknownRegister
+r 4 2 0
+reset
+w 8 2 345
+w 10 2 0
+w 14 2 0
+w 18 2 0
+w 1c 2 0
+w 20 2 10
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 5
+w 34 2 0
+start UnknownRegister
+r 4 2 0
+reset stage2
+w 8 2 345
+w 10 2 0
+w 14 2 0
+w 18 2 0
+w 1c 2 0
+w 20 2 100
+w 24 2 0
+w 28 2 1db7
+w 2c 2 4c1
+w 30 2 0
+w 34 2 0
+start ok
+start ok
+start ok
+start CrcLoop
+start CrcLoop

@@ -1,0 +1,9 @@
+# A stored picture setting that is out of range stops the start, or a later input or preset change. See README.md.
+name = "startup-check"
+description = "clamp byte +1 of all sixteen picture records to 2 and the brightness and contrast bytes to 100 before the stock settings check"
+sources = ["startup_check.c"]
+
+[[wrap]]
+function = "settings_sanitize_clamp"
+before = "clamp_record_select"
+proto = "void (void)"

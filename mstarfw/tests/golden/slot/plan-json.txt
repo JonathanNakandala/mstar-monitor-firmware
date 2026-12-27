@@ -1,0 +1,401 @@
+{
+ "schema": "mstarfw.report/1",
+ "command": "slot plan",
+ "title": "second slot at 0x2d0000: P 0x2d1080, E 0x2d5049, CRC-32 0xecbe8f68",
+ "subject": "<TMP>/synth.bin",
+ "exit_code": 0,
+ "worst": "ok",
+ "result": "",
+ "findings": [
+  {
+   "severity": "ok",
+   "code": "plan",
+   "message": "slot [0x2d0000, 0x2d5049) fits free flash, 0x12afb7 bytes below 4 MB, window 0x7b0000",
+   "evidence": "[C]",
+   "location": ""
+  }
+ ],
+ "sections": [
+  {
+   "title": "Slot descriptor",
+   "text": "",
+   "tables": [
+    {
+     "columns": [
+      "offset",
+      "field",
+      "value",
+      "note"
+     ],
+     "rows": [
+      [
+       "+0x0",
+       "P (prefix start)",
+       "0x002d1080",
+       "slot prefix = base + 0x1080"
+      ],
+      [
+       "+0x4",
+       "load address",
+       "0x00200000",
+       "the loader jumps to 0x200100 (constant)"
+      ],
+      [
+       "+0x8",
+       "load end",
+       "0x00203fc9",
+       "load + length at prefix+0x114a"
+      ],
+      [
+       "+0xc",
+       "E (end)",
+       "0x002d5049",
+       "P + length"
+      ],
+      [
+       "+0x10",
+       "reserved",
+       "0x00000000",
+       ""
+      ],
+      [
+       "+0x14",
+       "expected CRC-32",
+       "0xecbe8f68",
+       "CRC-32 over [P, E) after the pointer edit (poly 0x04C11DB7, seed 0)"
+      ],
+      [
+       "+0x18",
+       "second slot (+0x18)",
+       "0x00000000",
+       "0 in a second descriptor"
+      ],
+      [
+       "+0x1c",
+       "window (+0x1c)",
+       "0x00000000",
+       "0: window from BE u32 at P+0x2008"
+      ],
+      [
+       "0x2d0040",
+       "end magic",
+       "0x55aaabcd",
+       "found through u32 at slot prefix+0x114e (a flash offset)"
+      ]
+     ],
+     "caption": ""
+    }
+   ],
+   "findings": []
+  },
+  {
+   "title": "Writes (free flash, header last)",
+   "text": "",
+   "tables": [
+    {
+     "columns": [
+      "range",
+      "bytes",
+      "what",
+      "how"
+     ],
+     "rows": [
+      [
+       "0x2d1080-0x2d5049",
+       16329,
+       "copy of the application prefix + stream, u32 at +0x114e = 0x2d0040",
+       "ISP flasher policy: free flash"
+      ],
+      [
+       "0x2d0000-0x2d1000",
+       4096,
+       "slot descriptor + end magic: written LAST (an incomplete slot stays unused)",
+       "free flash"
+      ]
+     ],
+     "caption": "0 sector(s) read 0x00 and need an erase before programming; the rest reads 0xFF"
+    }
+   ],
+   "findings": []
+  },
+  {
+   "title": "Arming (external programmer only)",
+   "text": "",
+   "tables": [
+    {
+     "columns": [
+      "sector",
+      "word",
+      "now",
+      "after",
+      "why not over USB"
+     ],
+     "rows": [
+      [
+       "0x10000",
+       "0x10018",
+       "0x0",
+       "0x2d0000",
+       "desc+0x1c must also be set to 1 in the same write; below the write floor; the sector also holds the PM 8051 bank-0 program from 0x10080 [C]; flash can only clear bits, so 0 -> offset needs a 4 KB erase"
+      ]
+     ],
+     "caption": "disarm: erase or zero the slot descriptor sector (free flash) and the range test fails, the primary boots"
+    }
+   ],
+   "findings": []
+  },
+  {
+   "title": "Model check of the planned (armed) image",
+   "text": "",
+   "tables": [
+    {
+     "columns": [
+      "test",
+      "what",
+      "value",
+      "result",
+      "tag"
+     ],
+     "rows": [
+      [
+       "armed",
+       "descriptor+0x18",
+       "0x2d0000",
+       "pass",
+       "[C]"
+      ],
+      [
+       "desc-in-image",
+       "second descriptor inside the image",
+       "0x2d0000+32",
+       "pass",
+       "[C]"
+      ],
+      [
+       "window-source",
+       "desc+0x1c (non-zero: R = 4 MB; zero: R = BE u32 at P+0x2008)",
+       "0x1",
+       "pass",
+       "[C]"
+      ],
+      [
+       "range",
+       "P >= L",
+       "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+       "pass",
+       "[C]"
+      ],
+      [
+       "range",
+       "P < L+R",
+       "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+       "pass",
+       "[C]"
+      ],
+      [
+       "range",
+       "E >= L",
+       "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+       "pass",
+       "[C]"
+      ],
+      [
+       "range",
+       "E < L+R",
+       "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+       "pass",
+       "[C]"
+      ],
+      [
+       "prefix-in-image",
+       "P + 0x3800 and E inside the image",
+       "0x2d1080",
+       "pass",
+       "[C]"
+      ],
+      [
+       "end-magic",
+       "u32 at flash[P+0x114e -> 0x2d0040] == 0x55aaabcd",
+       "0x2d0040",
+       "pass",
+       "[C]"
+      ],
+      [
+       "start-magic",
+       "u32 at P+0x1100 == 0x55aa5678",
+       "",
+       "pass",
+       "[C]"
+      ],
+      [
+       "marker",
+       "be ad de at P+0x1147",
+       "",
+       "pass",
+       "[C]"
+      ],
+      [
+       "crc",
+       "CRC-32 over [P, E) equals desc+0x14",
+       "stored 0xecbe8f68 computed 0xecbe8f68",
+       "pass",
+       "[C]"
+      ],
+      [
+       "handoff",
+       "load == 0x200000 and load_end-load == length at +0x114a",
+       "load 0x200000 copy 0x3fc9 length 0x3fc9",
+       "pass",
+       "[C]"
+      ]
+     ],
+     "caption": "stage 2 second-slot tests in listing order (read from the boot code)"
+    }
+   ],
+   "findings": []
+  }
+ ],
+ "notes": [
+  "planning and verifying only: no flash is written, no slot is armed, no file intended for flashing is produced; arming needs an external programmer",
+  "[C 66a] a bad slot costs one wasted CRC pass and boots the primary; a CRC-correct slot with a bad application boots it every time (no boot counter)",
+  "[U] the trailer CRC-32 at 0x2c2260 goes stale when arming; the loader never reads it, the application and the Dell updater were not shown to ignore it",
+  "[U] reach of CPU-window reads above 0x2c2xxx and above 4 MB; whether the application reads RAM 0x201150; untested on hardware"
+ ],
+ "data": {
+  "sha256": "f8024ebe4976672db0bb7ca7f48281fbe6de336c06d4734ea88b3e3925559aa8",
+  "size": 346369,
+  "slot_descriptor": 2949120,
+  "slot_prefix": 2953344,
+  "load": 2097152,
+  "load_end": 2113481,
+  "end": 2969673,
+  "length": 16329,
+  "crc32": 3971911528,
+  "end_magic_at": 2949184,
+  "window": 8060928,
+  "words": [
+   2953344,
+   2097152,
+   2113481,
+   2969673,
+   0,
+   3971911528,
+   0,
+   0
+  ],
+  "below_4mb_by": 1224631,
+  "descriptor_word_at": 65560,
+  "descriptor_word_now": 0,
+  "erase_sectors": 0,
+  "ok": true,
+  "armed_model": {
+   "state": "good",
+   "reason": "all tests pass: stage 2 boots slot B",
+   "boots": "slot B",
+   "slot": {
+    "descriptor": 2949120,
+    "prefix": 2953344,
+    "load": 2097152,
+    "load_end": 2113481,
+    "end": 2969673,
+    "crc_stored": 3971911528,
+    "window": 4194304,
+    "crc_computed": 3971911528
+   },
+   "steps": [
+    [
+     "armed",
+     "descriptor+0x18",
+     "0x2d0000",
+     true,
+     "[C]"
+    ],
+    [
+     "desc-in-image",
+     "second descriptor inside the image",
+     "0x2d0000+32",
+     true,
+     "[C]"
+    ],
+    [
+     "window-source",
+     "desc+0x1c (non-zero: R = 4 MB; zero: R = BE u32 at P+0x2008)",
+     "0x1",
+     true,
+     "[C]"
+    ],
+    [
+     "range",
+     "P >= L",
+     "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+     true,
+     "[C]"
+    ],
+    [
+     "range",
+     "P < L+R",
+     "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+     true,
+     "[C]"
+    ],
+    [
+     "range",
+     "E >= L",
+     "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+     true,
+     "[C]"
+    ],
+    [
+     "range",
+     "E < L+R",
+     "P 0x2d1080 E 0x2d5049 L 0x20000 R 0x400000",
+     true,
+     "[C]"
+    ],
+    [
+     "prefix-in-image",
+     "P + 0x3800 and E inside the image",
+     "0x2d1080",
+     true,
+     "[C]"
+    ],
+    [
+     "end-magic",
+     "u32 at flash[P+0x114e -> 0x2d0040] == 0x55aaabcd",
+     "0x2d0040",
+     true,
+     "[C]"
+    ],
+    [
+     "start-magic",
+     "u32 at P+0x1100 == 0x55aa5678",
+     "",
+     true,
+     "[C]"
+    ],
+    [
+     "marker",
+     "be ad de at P+0x1147",
+     "",
+     true,
+     "[C]"
+    ],
+    [
+     "crc",
+     "CRC-32 over [P, E) equals desc+0x14",
+     "stored 0xecbe8f68 computed 0xecbe8f68",
+     true,
+     "[C]"
+    ],
+    [
+     "handoff",
+     "load == 0x200000 and load_end-load == length at +0x114a",
+     "load 0x200000 copy 0x3fc9 length 0x3fc9",
+     true,
+     "[C]"
+    ]
+   ]
+  },
+  "judge": []
+ }
+}

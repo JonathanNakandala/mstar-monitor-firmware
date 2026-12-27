@@ -1,0 +1,21 @@
+{"scenario": "pixel-compensation-codes", "description": "VCP EB: Get, Set on, refused values, off, and a stock code beside it."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "01eb"}
+{"op": "ddc", "payload": "03eb0001", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01eb"}
+{"op": "ddc", "payload": "03eb0001", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01eb"}
+{"op": "ddc", "payload": "03eb0002", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01eb"}
+{"op": "ddc", "payload": "03eb0100", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01eb"}
+{"op": "ddc", "payload": "03eb0000", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01eb"}
+{"op": "ddc", "payload": "0110"}

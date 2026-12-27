@@ -1,0 +1,13 @@
+[package]
+name = "mstar-bulk"
+description = "Bulk loops of mstarfw that were slow in Python: menu glyph store search, bitmap pixel codecs, shared byte runs; std only"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

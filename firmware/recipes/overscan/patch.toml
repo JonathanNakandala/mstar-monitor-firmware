@@ -1,0 +1,18 @@
+# No HDMI overscan. The window mode callback (0x262dc9) shrinks the capture rectangle to 97 % x 97 % when the test 0x261aa3
+# says "video timing without IT content", and to 100 % x 100 % otherwise. The two 97 immediates become 100, so every source gets
+# the rectangle a source with the IT content bit already gets. The test is not changed: the OSD resolution text uses it too.
+# README.md beside this file. Tried in the emulator only.
+name = "overscan"
+description = "No 97 % overscan on any HDMI video timing (480/576/720-line YCbCr, all interlaced timings)"
+
+[[instructions]]
+at = 0x262ef7
+expect = "bn.ori r5,r0,0x61\nbn.ori r6,r0,0x61"   # width and height percent
+asm = """
+bn.ori r5,r0,0x64
+bn.ori r6,r0,0x64
+"""
+
+[check]
+behaviour = "differs"       # interlaced timings lose the inset; check.py
+script = "check.py"

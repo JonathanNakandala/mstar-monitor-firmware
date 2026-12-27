@@ -1,0 +1,24 @@
+{"scenario": "hdr-tone-codes", "description": "VCP EF: Get, Set of each value, refused values, and stock codes beside it."}
+{"op": "load", "image": "", "board": "dell-up2718q"}
+{"op": "event", "name": "source_plug_dp1"}
+{"op": "run", "ticks": 10000}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "03ef0001", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "03ef0012", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "03ef0003", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "03ef0100", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "03ef0000", "allow_writes": true}
+{"op": "run", "ticks": 2000}
+{"op": "ddc", "payload": "01ef"}
+{"op": "ddc", "payload": "0110"}
+{"op": "ddc", "payload": "01dc"}
+{"op": "ddc", "payload": "01ea"}
+{"op": "ddc", "payload": "f30000"}

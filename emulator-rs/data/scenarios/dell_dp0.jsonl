@@ -1,0 +1,27 @@
+{"scenario": "dell-dp0", "description": "a source on the full-size DisplayPort (dp0, firmware port 5, receiver 0, capture bank 0xa0260400) stopped a strict run on 0xa02c3ab4. Port record 0 is at 0x3bef14: +8 state, +0x1c status flags. Each case reloads the cached boot.", "needs": ["firmware-library/UP2718Q-full-1.bin"]}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp0": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "SDR 4K60: port 0 state"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "SDR 4K60: port 0 flags"}
+{"expect": "memory", "address": "0x3bef7c", "size": 1, "not_equals": 4, "name": "SDR 4K60 on dp0: port 1 (mDP) is not locked"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp0": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr422", "depth": 8, "vrr": {"kind": "freesync", "min_hz": 24, "max_hz": 144}}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "FreeSync: port 0 state"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "FreeSync: port 0 flags"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp0": "d"}, "signals": {"s": {"timing": "cta:97", "format": "ycbcr422", "depth": 10, "hdr": "hdr10"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "HDR10: port 0 state"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "HDR10: port 0 flags"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp0": "d"}, "signals": {"s": {"timing": "cta:16", "hdr": "hlg"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "HLG 1080p: port 0 state"}
+{"expect": "memory", "address": "0x3bef30", "size": 1, "equals": 64, "name": "HLG 1080p: port 0 flags"}
+{"op": "load", "image": "firmware-library/UP2718Q-full-1.bin", "board": "dell-up2718q", "cache": true}
+{"op": "source", "file": {"schema": "emu.source/1", "board": "dell-up2718q", "devices": {"d": {"kind": "pc", "link": "dp"}}, "ports": {"dp0": "d"}, "signals": {"s": {"timing": "cta:97"}}, "timeline": [{"at": {"ticks": 0}, "do": "plug", "port": "dp0", "signal": "s"}, {"at": {"ticks": 12000}, "do": "unplug", "port": "dp0"}, {"at": {"ticks": 18000}, "do": "plug", "port": "dp0", "signal": "s"}]}}
+{"op": "run", "ticks": 30000}
+{"expect": "memory", "address": "0x3bef1c", "size": 1, "equals": 4, "name": "unplug and replug: port 0 state"}
+{"expect": "no_halt", "name": "strict: no halt"}

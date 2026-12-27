@@ -1,0 +1,16 @@
+[package]
+name = "aeon-target"
+description = "Toolchain Target loader: core, SoC and board overlay data, per-board tier caps, option gates"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+aeon-confidence = { path = "../aeon-confidence" }
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+{
+"schema": "emu.recipe/1",
+"name": "standby_race",
+"description": "The standby request survives; nothing differs in these scenarios",
+"pokes_file": ".mstarfw/patchkit/out/standby_race/pokes.json",
+"scenarios": [
+  {"name": "menu", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_nine_walk.jsonl"},
+  {"name": "pbp", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_pbp.jsonl"},
+  {"name": "input", "kind": "serve", "file": "emulator-rs/data/scenarios/dell_input_dp_hdmi.jsonl"}
+],
+"expect": {
+}
+}

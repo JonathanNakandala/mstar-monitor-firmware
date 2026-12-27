@@ -1,0 +1,240 @@
+lld links AEON objects (-m aeonelf).
+
+diff --git a/lld/ELF/Arch/Aeon.cpp b/lld/ELF/Arch/Aeon.cpp
+new file mode 100644
+index 000000000..7e58c38a9
+--- /dev/null
++++ b/lld/ELF/Arch/Aeon.cpp
+@@ -0,0 +1,158 @@
++//===- Aeon.cpp -----------------------------------------------------------===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++//
++// AEON R2 (MStar/MediaTek 32-bit core), ELF32 little endian data, instructions of 2, 3 and 4 bytes with the most
++// significant byte first. Static, non-PIC links only: no GOT, PLT, TLS or dynamic relocations.
++//
++// A relocation carries its type and the offset of the first byte its field touches (not the instruction start). The TYPE
++// defines the field: a window of 1 to 4 bytes starting at the offset (read most significant byte first), a bit position
++// and a width inside it; all other bits of the window are kept. The table below is that rule; it does not look at the
++// instruction. Every row was compared with the output of the original AEON linker on small test links.
++//
++// Relocation types 152, 154 (bg.btb, bg.loop) and 69 are not supported: their formula is not known.
++//
++//===----------------------------------------------------------------------===//
++
++#include "Symbols.h"
++#include "Target.h"
++#include "llvm/BinaryFormat/ELF.h"
++#include "llvm/Support/Endian.h"
++
++using namespace llvm;
++using namespace llvm::object;
++using namespace llvm::support::endian;
++using namespace llvm::ELF;
++using namespace lld;
++using namespace lld::elf;
++
++namespace {
++// What a relocation computes from S+A (or S+A-P) before it is truncated to the field.
++enum class Kind : uint8_t {
++  Lo,       // (S+A), truncated to the field width, no range check
++  Hi,       // (S+A) >> 16
++  UHi,      // (S+A+0x8000) >> 16: the high half adjusted for a signed low half
++  Scaled,   // (S+A) >> Shift, truncated, no range check
++  PCRel,    // S+A-P, the byte displacement itself (bit 0 included), range checked as a signed field of Width bits
++  AbsUnsigned, // (S+A), must fit Width bits unsigned (as the original linker, which refuses larger values)
++  Data32,   // 32-bit little endian data word
++};
++
++struct FieldRow {
++  RelType Type;
++  Kind K;
++  uint8_t WindowBytes; // bytes starting at the relocation offset that hold the field
++  uint8_t LowBit;      // field LSB inside the window
++  uint8_t Width;
++  uint8_t Shift;       // right shift of the value (Scaled)
++};
++
++// type, kind, window bytes, low bit, width, shift. A pc-relative field holds the byte displacement S+A-P itself, bit 0
++// included: a jump to an odd address is legal.
++constexpr FieldRow kRows[] = {
++    {R_AEON_DATA32, Kind::Data32, 4, 0, 32, 0},
++    {R_AEON_LO16, Kind::Lo, 2, 0, 16, 0},
++    {R_AEON_HI16, Kind::Hi, 2, 0, 16, 0},
++    {R_AEON_UHI16, Kind::UHi, 2, 0, 16, 0},
++    {R_AEON_PCREL9, Kind::PCRel, 2, 0, 10, 0},
++    {R_AEON_PCREL17, Kind::PCRel, 3, 0, 18, 0},
++    {R_AEON_ABS16, Kind::AbsUnsigned, 2, 0, 16, 0},
++    {R_AEON_ABS8, Kind::AbsUnsigned, 1, 0, 8, 0},
++    {R_AEON_OFF7S1, Kind::Scaled, 1, 1, 7, 1},
++    {R_AEON_OFF6S2, Kind::Scaled, 1, 2, 6, 2},
++    {R_AEON_OFF15S1, Kind::Scaled, 2, 1, 15, 1},
++    {R_AEON_OFF14S2, Kind::Scaled, 2, 2, 14, 2},
++    {R_AEON_HI5, Kind::Hi, 1, 0, 5, 0},
++    {R_AEON_UHI5, Kind::UHi, 1, 0, 5, 0},
++    {R_AEON_HI13, Kind::Hi, 2, 0, 13, 0},
++    {R_AEON_UHI13, Kind::UHi, 2, 0, 13, 0},
++    {R_AEON_HI16_MOVHI, Kind::Hi, 3, 5, 16, 0},
++    {R_AEON_UHI16_MOVHI, Kind::UHi, 3, 5, 16, 0},
++    {R_AEON_PCREL7, Kind::PCRel, 2, 2, 8, 0},
++    {R_AEON_PCREL12, Kind::PCRel, 2, 3, 13, 0},
++    {R_AEON_PCREL15, Kind::PCRel, 3, 2, 16, 0},
++    {R_AEON_PCREL22, Kind::PCRel, 4, 3, 23, 0},
++    {R_AEON_PCREL24, Kind::PCRel, 4, 1, 25, 0},
++};
++
++const FieldRow *findRow(RelType type) {
++  for (const FieldRow &r : kRows)
++    if (r.Type == type)
++      return &r;
++  return nullptr;
++}
++
++class Aeon final : public TargetInfo {
++public:
++  Aeon(Ctx &ctx) : TargetInfo(ctx) {}
++  uint32_t calcEFlags() const override { return 2; } // the value that marks an R2 object
++  RelExpr getRelExpr(RelType type, const Symbol &s,
++                     const uint8_t *loc) const override;
++  void relocate(uint8_t *loc, const Relocation &rel,
++                uint64_t val) const override;
++};
++} // namespace
++
++RelExpr Aeon::getRelExpr(RelType type, const Symbol &s,
++                         const uint8_t *loc) const {
++  const FieldRow *r = findRow(type);
++  if (!r) {
++    Err(ctx) << (loc ? getErrorLoc(ctx, loc) : std::string("(a section without contents, such as .bss): ")) << "AEON relocation type " << type
++             << " is not supported (types 152, 154 and 69 have no known formula; any other "
++                "number is not an AEON relocation)";
++    return R_NONE;
++  }
++  return r->K == Kind::PCRel ? R_PC : R_ABS;
++}
++
++void Aeon::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
++  const FieldRow *r = findRow(rel.type);
++  if (!r) // getRelExpr has reported it
++    return;
++  if (r->K == Kind::Data32) {
++    write32le(loc, val);
++    return;
++  }
++  uint32_t v32 = static_cast<uint32_t>(val);
++  uint64_t v;
++  switch (r->K) {
++  case Kind::Lo:
++    v = v32;
++    break;
++  case Kind::Hi:
++    v = v32 >> 16;
++    break;
++  case Kind::UHi:
++    v = static_cast<uint32_t>(v32 + 0x8000) >> 16;
++    break;
++  case Kind::Scaled:
++    v = v32 >> r->Shift;
++    break;
++  case Kind::AbsUnsigned:
++    checkUInt(ctx, loc, v32, r->Width, rel);
++    v = v32;
++    break;
++  case Kind::PCRel: {
++    int64_t sv = static_cast<int32_t>(v32);
++    checkInt(ctx, loc, sv, r->Width, rel);
++    v = static_cast<uint64_t>(sv);
++    break;
++  }
++  default:
++    return;
++  }
++  // The field sits in a window of WindowBytes bytes (most significant byte first) starting at the offset.
++  uint32_t window = 0;
++  for (unsigned i = 0; i != r->WindowBytes; ++i)
++    window = (window << 8) | loc[i];
++  uint32_t mask = (r->Width == 32 ? ~0u : ((1u << r->Width) - 1)) << r->LowBit;
++  window = (window & ~mask) | ((static_cast<uint32_t>(v) << r->LowBit) & mask);
++  for (unsigned i = 0; i != r->WindowBytes; ++i)
++    loc[i] = window >> (8 * (r->WindowBytes - 1 - i));
++}
++
++void elf::setAeonTargetInfo(Ctx &ctx) { ctx.target.reset(new Aeon(ctx)); }
+diff --git a/lld/ELF/CMakeLists.txt b/lld/ELF/CMakeLists.txt
+index e22897c27..06f8f0e20 100644
+--- a/lld/ELF/CMakeLists.txt
++++ b/lld/ELF/CMakeLists.txt
+@@ -22,6 +22,7 @@ add_lld_library(lldELF
+   AArch64ErrataFix.cpp
+   Arch/AArch64.cpp
+   Arch/AMDGPU.cpp
++  Arch/Aeon.cpp
+   Arch/ARM.cpp
+   Arch/AVR.cpp
+   Arch/Hexagon.cpp
+diff --git a/lld/ELF/Driver.cpp b/lld/ELF/Driver.cpp
+index 51d9e3241..4f360760b 100644
+--- a/lld/ELF/Driver.cpp
++++ b/lld/ELF/Driver.cpp
+@@ -178,6 +178,7 @@ static std::tuple<ELFKind, uint16_t, uint8_t> parseEmulation(Ctx &ctx,
+           .Case("elf64loongarch", {ELF64LEKind, EM_LOONGARCH})
+           .Case("elf64_s390", {ELF64BEKind, EM_S390})
+           .Case("hexagonelf", {ELF32LEKind, EM_HEXAGON})
++          .Case("aeonelf", {ELF32LEKind, EM_AEON})
+           .Default({ELFNoneKind, EM_NONE});
+ 
+   if (ret.first == ELFNoneKind)
+diff --git a/lld/ELF/InputFiles.cpp b/lld/ELF/InputFiles.cpp
+index 05c0f3f1c..b6f9e935e 100644
+--- a/lld/ELF/InputFiles.cpp
++++ b/lld/ELF/InputFiles.cpp
+@@ -1768,6 +1768,8 @@ static uint16_t getBitcodeMachineKind(Ctx &ctx, StringRef path,
+     return EM_MIPS;
+   case Triple::msp430:
+     return EM_MSP430;
++  case Triple::aeon:
++    return EM_AEON;
+   case Triple::ppc:
+   case Triple::ppcle:
+     return EM_PPC;
+diff --git a/lld/ELF/ScriptParser.cpp b/lld/ELF/ScriptParser.cpp
+index 0c54fde48..6693cf8c9 100644
+--- a/lld/ELF/ScriptParser.cpp
++++ b/lld/ELF/ScriptParser.cpp
+@@ -484,6 +484,7 @@ static std::pair<ELFKind, uint16_t> parseBfdName(StringRef s) {
+       .Case("elf64-littleriscv", {ELF64LEKind, EM_RISCV})
+       .Case("elf64-sparc", {ELF64BEKind, EM_SPARCV9})
+       .Case("elf32-msp430", {ELF32LEKind, EM_MSP430})
++      .Case("elf32-aeon", {ELF32LEKind, EM_AEON})
+       .Case("elf32-loongarch", {ELF32LEKind, EM_LOONGARCH})
+       .Case("elf64-loongarch", {ELF64LEKind, EM_LOONGARCH})
+       .Case("elf64-s390", {ELF64BEKind, EM_S390})
+diff --git a/lld/ELF/Target.cpp b/lld/ELF/Target.cpp
+index 89e4dbeed..e80c01f5e 100644
+--- a/lld/ELF/Target.cpp
++++ b/lld/ELF/Target.cpp
+@@ -59,6 +59,8 @@ void elf::setTarget(Ctx &ctx) {
+     return setAArch64TargetInfo(ctx);
+   case EM_AMDGPU:
+     return setAMDGPUTargetInfo(ctx);
++  case EM_AEON:
++    return setAeonTargetInfo(ctx);
+   case EM_ARM:
+     return setARMTargetInfo(ctx);
+   case EM_AVR:
+diff --git a/lld/ELF/Target.h b/lld/ELF/Target.h
+index 50f0cd8a9..99e6ea8dd 100644
+--- a/lld/ELF/Target.h
++++ b/lld/ELF/Target.h
+@@ -207,6 +207,7 @@ protected:
+ 
+ void setAArch64TargetInfo(Ctx &);
+ void setAMDGPUTargetInfo(Ctx &);
++void setAeonTargetInfo(Ctx &);
+ void setARMTargetInfo(Ctx &);
+ void setAVRTargetInfo(Ctx &);
+ void setHexagonTargetInfo(Ctx &);

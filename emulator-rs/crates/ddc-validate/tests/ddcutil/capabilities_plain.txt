@@ -1,0 +1,14 @@
+Model: ACME 27
+MCCS version: 2.1
+Commands:
+   Op Code: 01 (VCP Request)
+   Op Code: 03 (VCP Set)
+VCP Features:
+   Feature: 10 (Brightness)
+   Feature: 10 (Brightness)
+   Feature: 60 (Input Source)
+      Values:
+         0f: DisplayPort-1
+         11: HDMI-1
+   Feature: E0 (Manufacturer specific feature)
+      Values: 00 01 02 (interpretation unavailable)

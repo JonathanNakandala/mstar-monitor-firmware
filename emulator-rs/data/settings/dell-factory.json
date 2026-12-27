@@ -1,0 +1,8 @@
+{
+  "schema": "emu.settings/1",
+  "board": "dell-up2718q",
+  "description": "Factory-mode flag set.",
+  "settings": {
+    "factory_mode": true
+  }
+}

@@ -1,0 +1,21 @@
+# Pixel compensation for local dimming as an option, VCP EB. Off after every start. Tried in the emulator only.
+name = "pixel-compensation"
+description = "VCP EB: pixel compensation on/off (stock tables and loaders). Default: stock"
+sources = ["pixcomp.c"]
+cave = 0x377000      # not 0x375000, 0x375700, 0x376000 or 0x376400 (other recipes)
+
+# The same site as ddc_new_codes, hdr_tone and hdr_modes: to combine, build with -DPARSER=<their dispatcher> and list both sources.
+[[instructions]]
+at = 0x210643
+expect = "bg.jal 2781d2"
+asm = "bg.jal pixcomp_ddc_dispatch\nbt.mov r3,r3"    # longer than the call on purpose: it then runs from the cave
+
+[lint]
+writes = [
+  { addr = 0x4878e2, len = 128, why = "the DDC reply stock built in its port buffer, for Get VCP EB" },
+]
+
+[check]
+behaviour = "differs"
+result = "same"
+script = "check.py"
