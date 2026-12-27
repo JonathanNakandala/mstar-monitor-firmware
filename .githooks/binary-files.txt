@@ -46,6 +46,7 @@ docs/dell-up2718q/images/custom-hdr-list.png
 docs/dell-up2718q/images/custom-hdr-screen.png
 docs/dell-up2718q/images/custom-live-calibration.png
 docs/dell-up2718q/images/custom-menu.png
+docs/dell-up2718q/images/custom-menu-walk.gif
 docs/dell-up2718q/images/custom-signal.png
 docs/dell-up2718q/images/custom-status.png
 docs/dell-up2718q/images/custom-test-patterns.png

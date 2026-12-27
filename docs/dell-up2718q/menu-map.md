@@ -77,7 +77,7 @@ stores nothing unless accepted (emulator; the time is from the code).
 | Row | Choices | Default | Greyed when | Code |
 |---|---|---|---|---|
 | Aspect Ratio | Wide 16:9, Auto Resize, 4:3, 1:1 | Wide 16:9 | PIP/PBP is on | - |
-| Sharpness | 0 to 10 | 5 | | - |
+| Sharpness | 0 to 100 %, in steps of 10 (stored as 0 to 10) | 50 % | | - |
 | Response Time | Normal, Fast | Normal | | - |
 | Uniformity Compensation | Calibrated, Off | Off | HDR signal with Smart HDR on, or a preset other than Standard and Color Temp. | `E4` |
 | Smart HDR | Off, Normal, Vivid | Vivid | PIP/PBP is on | `EA`: on and off only |
@@ -111,7 +111,7 @@ Choosing the input that the other port has makes the two swap.
 | Row | Choices | Default | Code |
 |---|---|---|---|
 | Language | English, Español, Français, Deutsch, Português (Brasil), Русский, 简体中文, 日本語 | English | - |
-| Transparency | 0 to 5 | 1 | - |
+| Transparency | 0 to 100 %, in steps of 20 (stored as 0 to 5) | 20 % | - |
 | Timer | 5 to 60 seconds | 20 | - |
 | Reset Menu | | | - |
 
@@ -164,6 +164,14 @@ C4, the one on the test monitor.
 
 *Drawn by the [emulator](../tools/emulator.md) running the real firmware and menu code, with an HDR signal at 3840 x 2160,
 60 Hz. Not a photograph.*
+
+A walk through it: Others, Custom, turning the features on, choosing Reference zoned, then Backlight, Status and Signal. The
+ring marks the button that is pressed.
+
+![Moving picture, 24 seconds: the menu is opened, Others and Custom are chosen, Custom features is turned on, HDR is set to Reference zoned, the Backlight, Status and Signal lists are shown, and the menu is closed](images/custom-menu-walk.gif)
+
+*Drawn by the emulator from the same firmware and menu code. Played faster than the emulated monitor ran, so it does not show
+how quick the menu is.*
 
 | Row | Choices or list | After a start | Greyed when |
 |---|---|---|---|
@@ -282,3 +290,6 @@ All of this section was read in the code and used by the Custom menu, which runs
 `docs/tools/images/make_pictures.py menu IMAGE` drives the emulator through the menu and saves each list. `IMAGE` is a whole
 image with the menu in it, from [Building the menu](build-the-menu.md#3-make-the-image). `others STOCK CUSTOM`
 draws the two pictures in [Before and after](before-and-after.md#menu-and-everyday-use).
+
+`docs/tools/images/make_menu_clip.py UPDATE_FILE --out FOLDER` makes the moving picture. It needs only Dell's update file for
+M2T102, the [compiler](../tools/compiler.md) and the emulator. The image it builds on the way is for the emulator and cannot be flashed.
