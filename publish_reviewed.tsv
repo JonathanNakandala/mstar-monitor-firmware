@@ -58,3 +58,4 @@ mstarfw/tests/golden/rebase/rebase.moved.toml	hex-run	12e8b025016c0fc4bd3866923d
 mstarfw/tests/test_guide.py	hex-run	fdd834966dbf6a7603fdadcad50f2eef889dbef8cfbfb068c33b01c14b04c4bf	one Intel HEX example line, repeated; not firmware
 mstarfw/tests/test_osd.py	hex-run	63cd7b31eec3750cff8b434fbc25d8734427a6c7bb7cdeb4856b21c637fdbf6a	four SHA-256 values of drawn menu pages
 docs/dell-up2718q/images/custom-menu-walk.gif	high-entropy	9893f48c7f547f9ba8b855575fdc105e5842d8a24d73487b852cd201d8d96822	a clip of the menu, drawn by the emulator; compressed pictures look like random data
+docs/osd/images/demo-snake.gif	high-entropy	5b98a2667242a9fd4f37e7516dbe77519e4b7863db326f7478930435c5e1331f	a clip of the Snake example, drawn by the emulator; compressed pictures look like random data

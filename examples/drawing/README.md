@@ -15,6 +15,7 @@ Small C programs that draw on the menu layer of the Dell UP2718Q, beside Dell's 
 | `slider.c` | A level bar that follows the Up and Down buttons |
 | `bounce.c` | Something that moves, and how to paint only what changed |
 | `stopwatch.c` | A small readout that keeps counting |
+| `snake.c` | A game: Up turns the snake left, Down turns it right |
 | `gradient.c` | Colour gradients, which the emulator draws only approximately |
 
 You need the [emulator and the compiler](../../docs/setup.md), and FILE: Dell's [update file](../../docs/firmwares.md#getting-a-firmware-file)
@@ -25,6 +26,13 @@ poetry run python examples/drawing/demo.py --list
 poetry run python examples/drawing/demo.py firmware-library/up2718q.dat shapes --out out/shapes.png
 poetry run python examples/drawing/demo.py firmware-library/up2718q.dat slider --press up up down --out out/slider.png
 poetry run python examples/drawing/demo.py firmware-library/up2718q.dat bounce --seconds 3 --out out/bounce.gif
+```
+
+`snake.c` can also play itself, and a film of the game is saved. `snake_play.py` reads the game from the emulator's memory and presses
+the two buttons; `--free-letters` draws the words with the free font Roboto instead of Dell's.
+
+```sh
+poetry run python examples/drawing/snake_play.py firmware-library/up2718q.dat --out out/snake.gif --free-letters
 ```
 
 One takes about 10 to 20 seconds. `--emu` and `--tools` say where the emulator and the compiler are, if not in the usual place, or

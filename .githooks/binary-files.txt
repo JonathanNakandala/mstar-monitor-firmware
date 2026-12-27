@@ -38,6 +38,7 @@ docs/osd/images/demo-shapes.png
 docs/osd/images/demo-pixels.png
 docs/osd/images/demo-slider.png
 docs/osd/images/demo-bounce.gif
+docs/osd/images/demo-snake.gif
 docs/osd/images/demo-stopwatch.png
 docs/osd/images/demo-text.png
 docs/dell-up2718q/images/custom-backlight.png

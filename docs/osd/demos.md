@@ -81,6 +81,25 @@ How smooth this is on a monitor, and whether it tears, is not known.
 `stopwatch.c`. A small box in the corner that is painted only when its number changes. A readout of the refresh rate would work the same way.
 How to ask the firmware for the signal's details is in `firmware/menu/signal.c`.
 
+## A game
+
+![Moving picture, 12 seconds: a green snake eats ten red pieces, grows from 3 to 13 parts and runs into the wall. Bites and Length are counted at the top](images/demo-snake.gif)
+
+`snake.c`. Snake, steered with two buttons of the monitor: Up turns the snake left and Down turns it right, as the snake sees it. The film
+runs at 2.5 times the emulated speed, and the letters are Roboto.
+
+* The rules are in `snake_game.h` and know nothing about a monitor, so they are also tested on a computer.
+* The snake makes four steps a second. Only the part around what changed is painted.
+* The firmware can empty more of the layer than a program asked for. The game therefore paints the whole box around its changes, or
+  see-through gaps stay behind.
+* The game stands still while the menu is closed.
+
+`snake_play.py` plays it by itself, with the same two buttons, and saves the film:
+
+```sh
+poetry run python examples/drawing/snake_play.py FILE --out out/snake.gif --free-letters
+```
+
 ## Gradients
 
 `gradient.c`. The picture, and what is approximate about it: [Gradients](drawing.md#gradients).
