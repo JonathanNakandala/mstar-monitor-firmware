@@ -292,4 +292,5 @@ image with the menu in it, from [Building the menu](build-the-menu.md#3-make-the
 draws the two pictures in [Before and after](before-and-after.md#menu-and-everyday-use).
 
 `docs/tools/images/make_menu_clip.py UPDATE_FILE --out FOLDER` makes the moving picture. It needs only Dell's update file for
-M2T102, the [compiler](../tools/compiler.md) and the emulator. The image it builds on the way is for the emulator and cannot be flashed.
+M2T102, the [compiler](../tools/compiler.md) and the emulator. The image it builds on the way is for the emulator and cannot be
+flashed.
